@@ -1,0 +1,17 @@
+services:
+  dev:
+    image: uav-avoidance-dev:gui
+    build:
+      dockerfile: docker/Dockerfile.gui
+    command: ["gz", "sim", "-v", "4", "-r", "scenarios/empty.sdf"]
+    environment:
+      DISPLAY: "${DISPLAY:?Run this override from a WSLg shell with DISPLAY set}"
+      QT_QPA_PLATFORM: xcb
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    volumes:
+      - type: bind
+        source: /mnt/wslg/.X11-unix
+        target: /tmp/.X11-unix
+        read_only: true
+        bind:
+          create_host_path: false
