@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <model name="environment_box">
+    <static>true</static>
+    <link name="body">
+      <pose>0 0 0.45 0 0 0</pose>
+      <collision name="collision">
+        <geometry>
+          <box>
+            <size>1.2 1.0 0.9</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <box>
+            <size>1.2 1.0 0.9</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.49 0.48 1</ambient>
+          <diffuse>0.08 0.49 0.48 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

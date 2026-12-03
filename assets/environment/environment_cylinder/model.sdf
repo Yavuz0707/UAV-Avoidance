@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <model name="environment_cylinder">
+    <static>true</static>
+    <link name="body">
+      <pose>0 0 0.625 0 0 0</pose>
+      <collision name="collision">
+        <geometry>
+          <cylinder>
+            <radius>0.38</radius>
+            <length>1.25</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <cylinder>
+            <radius>0.38</radius>
+            <length>1.25</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.89 0.43 0.12 1</ambient>
+          <diffuse>0.89 0.43 0.12 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>
