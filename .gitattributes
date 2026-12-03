@@ -1,0 +1,2 @@
+# Keep Linux scripts runnable when Git is configured for Windows line endings.
+*.sh text eol=lf

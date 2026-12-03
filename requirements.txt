@@ -1,0 +1,2 @@
+# Task 1 uses the Python standard library only.
+# Future PyPI entries should pin versions and include distribution hashes.

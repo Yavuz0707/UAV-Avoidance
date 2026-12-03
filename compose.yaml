@@ -1,0 +1,21 @@
+name: uav-avoidance
+
+services:
+  dev:
+    image: uav-avoidance-dev:task1
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        USER_UID: "${UAV_UID:-1000}"
+        USER_GID: "${UAV_GID:-1000}"
+    working_dir: /workspace
+    init: true
+    command: ["sleep", "infinity"]
+    volumes:
+      - type: bind
+        source: .
+        target: /workspace
+        bind:
+          create_host_path: false
