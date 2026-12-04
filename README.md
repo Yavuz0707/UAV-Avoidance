@@ -336,6 +336,160 @@ The Python standard-library runner checks model manifests, world includes, the X
 
 The suite covers local resource resolution and passive simulator startup and shutdown. Use the GUI instructions above for visual appearance checks.
 
+## Python simulation data foundation
+
+The package under `src/uav_avoidance/` uses Python 3.12 and the standard library. Run it from the source tree with `PYTHONPATH=/workspace/src` inside the existing container.
+
+| Module | Purpose |
+| --- | --- |
+| `state.py` | Frozen, typed records for observations |
+| `state_reader.py` | Read-only interface for a single run and world |
+| `errors.py` | Invalid-record, unavailable-data, and read-timeout exceptions |
+| `adapters/mock.py` | In-memory reader with fixed snapshots and simulated deadlines |
+| `analysis/` | Package namespace for simulator-independent analysis |
+
+Simulation timestamps use integer nanoseconds. A model identity includes its run, world, entity ID, and name, since numeric entity IDs can be reused. Positions are in metres, with an explicit reference frame and body frame. Orientations use a unit quaternion in `(x, y, z, w)` order, rotating body-frame vectors into the reference frame. Validation uses an absolute norm tolerance of `1e-6` and preserves the supplied quaternion.
+
+A pose sample can have a position, an orientation, or both. Statistics can report iterations, paused state, step size, real time, and real-time factor. In both records, `None` means an unavailable optional measurement. Zero and `False` are valid values. Invalid observation values raise `InvalidRecordError`. Consumers handle `DataUnavailableError` when an entire requested observation is unavailable and `ReadTimeoutError` when its deadline expires. A successful inventory can be empty. Reader timeouts are wall-clock seconds, with zero permitting an immediate read.
+
+Run the standard-library unit tests and the existing offline Gazebo regression suite from the repository root:
+
+```bash
+docker run --rm --pull=never --network none \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  -e PYTHONPATH=/workspace/src uav-avoidance-dev:task1 \
+  python -B -m unittest discover -s tests -v
+
+docker run --rm --pull=never --network none \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  uav-avoidance-dev:task1 python -B tests/gazebo-regression.py
+```
+
+## Read-only Gazebo Transport inspection
+
+The [Gazebo adapter](src/uav_avoidance/adapters/gazebo_transport.py) uses the official Gazebo Transport 13 and Messages 10 Python bindings already installed in the container. Use `/usr/bin/python3` with `PYTHONPATH=/workspace/src` inside the container. The isolated project venv keeps its system site-packages disabled. Gazebo imports happen when the adapter connects, so the records and mock reader also work in that venv.
+
+Set `GZ_PARTITION` and `GZ_IP` before initializing Gazebo Transport. For an isolated run with reader and server in the same container, use the same unique partition and `GZ_IP=127.0.0.1` for both.
+
+```python
+from uav_avoidance.adapters.gazebo_transport import GazeboTransportReader
+
+with GazeboTransportReader("civilian_demo", timeout_s=3.0) as reader:
+    print(reader.discover_worlds(timeout_s=2.0))
+    models = reader.list_models(timeout_s=2.0)
+    print(models)
+    print(reader.read_clock(timeout_s=2.0))
+    print(reader.read_statistics(timeout_s=2.0))
+    cube = next(model for model in models if model.name == "drop_cube")
+    print(reader.read_pose(cube, timeout_s=2.0))
+```
+
+Discovery uses the `/gazebo/worlds` getter. Omit the world name to select the sole discovered world. If several worlds are found, supply a name from the listed choices. Inventory uses the selected world's `scene/info` getter and returns top-level `ModelIdentity` records. Each reader assigns its own run ID. Reconnect to give a new simulation session its own identity scope.
+
+Clock, statistics, and pose reads take one message from `/world/<world>/clock`, `/world/<world>/stats`, or `/world/<world>/pose/info`. Each call unsubscribes when it finishes or times out. Pose reads require a top-level model from the latest inventory and use the pose frame's simulation timestamp, expressed in integer nanoseconds. Separate reads can represent different simulation steps.
+
+A successful empty inventory returns an empty tuple. A received pose frame without the requested model raises `DataUnavailableError`, while no frame by the deadline raises `ReadTimeoutError`. Native service timeouts use millisecond precision. Use a context manager or call `close()` to release the node. [Gazebo Transport Python API](https://gazebosim.org/api/transport/13/python.html)
+
+For protobuf time fields, a present message with zero seconds and nanoseconds becomes 0 ns. An absent optional time or pose field becomes `None`. Absent simulation time makes the observation unavailable. Iteration count, paused, and real-time factor are proto3 scalars without field presence, so the adapter preserves the values decoded from Gazebo, including 0 and `False`. Orientation, when present, is validated as a unit quaternion. This interface provides individual observations for passive inspection.
+
+From the repository root, run the integration checks with the simulator and reader in the same disposable, network-disabled container. This checks protobuf zero and absent fields and compares the civilian cube's early fall and settled height with the known drop behavior.
+
+```bash
+(
+  set -e
+  for world in empty civilian_demo; do
+    docker run --rm --pull=never --network none --init \
+      --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+      -e PYTHONPATH=/workspace/src uav-avoidance-dev:task1 \
+      /usr/bin/python3 -B tests/gazebo-transport-integration.py "$world"
+  done
+)
+```
+
+The unit test and Gazebo regression commands in [Python simulation data foundation](#python-simulation-data-foundation) also apply to this adapter.
+
+## Generic physics data export
+
+[The export module](src/uav_avoidance/analysis/export.py) uses Python 3.12 and the standard library. Wrap each simulation timestamp, pose, or statistics observation in an `ExportRecord(run_id, world_name, observation)` to attach its source identity. For poses, that identity must match the enclosed model. Pass an iterable of records and a file path to `write_csv` or `write_ndjson`. Use `read_csv` or `read_ndjson` to validate the schema and reconstruct the records in file order.
+
+### Schema version 1
+
+Every record has the same fields. The following groups list the fields in CSV header order. NDJSON uses the same field names and writes one UTF-8 JSON object per line.
+
+| Applies to | Fields | Representation |
+| --- | --- | --- |
+| All records | `schema_version`, `record_type`, `run_id`, `world_name`, `simulation_time_ns` | Version integer `1`, type `clock`, `pose`, or `statistics`, run and world strings, and integer simulation time in nanoseconds |
+| Pose identity and frames | `entity_id`, `model_name`, `reference_frame`, `body_frame` | Run-scoped integer entity ID and strings naming the model and two coordinate frames |
+| Pose position | `position_x_m`, `position_y_m`, `position_z_m` | Cartesian coordinates in metres in the right-handed reference frame |
+| Pose orientation | `orientation_qx`, `orientation_qy`, `orientation_qz`, `orientation_qw` | Unit quaternion rotating body-frame vectors into the reference frame |
+| Statistics | `iterations`, `paused`, `step_size_ns`, `real_time_ns`, `real_time_factor` | Integer iteration count, boolean paused status, integer time values in nanoseconds, and dimensionless real-time factor |
+
+Clock records use only the common fields. Pose records include at least one complete position or quaternion group. Statistics fields are individually optional. Unavailable and inapplicable fields are empty cells in CSV and `null` in NDJSON. CSV booleans are `true` and `false`, while integers such as `0` are written as decimal digits. An empty export is a header-only CSV or an empty NDJSON file. For exact large timestamps, use an integer-capable NDJSON reader or import CSV time columns as integer or text. Tools using binary64 for every number may round integers above `2**53`.
+
+Writers consume the iterable once and replace the destination after a successful write. The parent directory must already exist. File errors surface as `OSError` subclasses, and invalid records or schemas raise `InvalidRecordError`. Readers return an in-memory tuple. The exporter preserves the supplied observations and frames as recorded.
+
+### Reproduce the falling-cube exports
+
+From the repository root with the CPU development service running, execute the following to replay two previously measured time and height pairs from the same `civilian_demo` run. The example assigns a replay-local run and entity ID, uses zero for the nominal horizontal position, and leaves the unreported orientation empty. It writes both files to the ignored `results/` directory and reads them back for comparison.
+
+```bash
+docker compose exec -T -e PYTHONPATH=/workspace/src dev python -B - <<'PYTHON'
+from pathlib import Path
+
+from uav_avoidance.analysis.export import ExportRecord, read_csv, read_ndjson, write_csv, write_ndjson
+from uav_avoidance.state import CartesianPosition, CoordinateFrame, ModelIdentity, PoseSample, SimulationTimestamp
+
+run_id, world_name = "task5-4-civilian-replay", "civilian_demo"
+model = ModelIdentity(run_id, world_name, 0, "drop_cube")
+frame = CoordinateFrame(world_name, "drop_cube")
+samples = ((19_000_000, 1.198136), (1_043_000_000, 0.299962))
+records = tuple(
+    ExportRecord(
+        run_id, world_name,
+        PoseSample(model, SimulationTimestamp(time_ns), frame, position=CartesianPosition(0.0, 0.0, z_m)),
+    )
+    for time_ns, z_m in samples
+)
+
+for suffix, write, read in (("csv", write_csv, read_csv), ("ndjson", write_ndjson, read_ndjson)):
+    path = Path("results") / f"task5-5-falling-cube.{suffix}"
+    write(path, records)
+    restored = read(path)
+    assert restored == records
+    print(f"{path}: {len(restored)} pose records verified")
+    for record in restored:
+        pose = record.observation
+        print(f"  {pose.timestamp.nanoseconds} ns, Z = {pose.position.z:.6f} m")
+PYTHON
+```
+
+The export tests use fixed `MockStateReader` data and run with the [Python unit tests](#python-simulation-data-foundation). Run the [headless Gazebo regression suite](#automated-headless-regression-suite) separately to verify the simulation worlds and local assets.
+
+## End-to-end physics data verification
+
+From the repository root, run all Task 5 checks using the existing CPU image.
+
+```bash
+time docker run --rm --pull=never --network none --init \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  uav-avoidance-dev:task1 bash tests/task5-checks.sh
+```
+
+The runner uses the system Python for the native Gazebo bindings. It runs the Python unit tests, probes the empty and falling-cube worlds, then runs the existing headless regression suite. The checkout is mounted read-only and the container has no external network. The reader and headless server share loopback and a unique Gazebo Transport partition for each world. Each probe has a 30-second outer deadline and a five-second grace period before forced termination. On a successful run the reader closes, the test removes its temporary export files, and it reaps the server. Docker removes the test container when the command exits.
+
+| Check | Verified result |
+| --- | --- |
+| Python unit tests | 57 passed in 0.028 s |
+| Empty world | Discovered `task1_empty`, returned an empty inventory, and exported live clock and statistics records |
+| Falling-cube world | Discovered `civilian_demo`, returned `ground_plane` and `drop_cube`, and exported live clock, statistics, and two cube poses |
+| Cube physics | Z = 1.199971 m at 2,000,000 ns and Z = 0.299952 m at 1,017,000,000 ns |
+| CSV and NDJSON | Both recreated the exact records in order. Each format read back two live records and one fixture in the empty case, and four live records in the cube case |
+| Expected errors | Missing providers raised `ReadTimeoutError` in 0.253 s and 0.250 s. Unavailable worlds and closed readers raised `DataUnavailableError`. Both writers rejected an invalid record with `InvalidRecordError` and a missing parent directory with `FileNotFoundError`. A failed write preserved the previous export |
+| Offline Gazebo regression | 15 passed in 24.69 s |
+| Total wall time | 30.739 s, including Docker startup and cleanup |
+
+The live records preserve the observations exactly as received. A separately labeled protobuf fixture exercises a missing real-time field alongside a zero timestamp, a zero step size, and a false paused value. Live clock, statistics, and pose calls can sample different simulation steps. Exact sampling times vary between runs. The cube check uses a 1 cm tolerance for free fall and settled height, and requires its early sample within 380 simulated milliseconds. A heavily loaded host can miss that window.
+
 ## Reproducibility and version records
 
 The Ubuntu 24.04 image index is pinned by digest. The OSRF signing key is verified against its recorded SHA-256, scoped to the official Gazebo APT source, and installed inside the image. The Harmonic metapackage, Sim CLI, and Sim runtime are pinned. Python is constrained to Ubuntu's `python3.12` package line. The Ubuntu patch revisions for Python, pip, Git, curl and CA certificates, and Ubuntu and Gazebo transitive APT packages come from their live repositories. This allows security updates but can change package revisions on a fresh build. The Gazebo pins require the corresponding versions to remain available from OSRF. Any future Python packages should use exact versions and hashes, which the image enforces at install time. VS Code and its extensions use locally installed versions.
