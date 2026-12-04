@@ -490,6 +490,201 @@ The runner uses the system Python for the native Gazebo bindings. It runs the Py
 
 The live records preserve the observations exactly as received. A separately labeled protobuf fixture exercises a missing real-time field alongside a zero timestamp, a zero step size, and a false paused value. Live clock, statistics, and pose calls can sample different simulation steps. Exact sampling times vary between runs. The cube check uses a 1 cm tolerance for free fall and settled height, and requires its early sample within 380 simulated milliseconds. A heavily loaded host can miss that window.
 
+## Optional CPU CartPole benchmark environment
+
+The [standalone benchmark package](src/rl_benchmarks/) runs headless CartPole without Gazebo. Its optional Docker image uses Ubuntu 24.04 on Linux `amd64` and CPython 3.12. The image installs packages into `/opt/rl-venv`, runs as an unprivileged user, and leaves the Gazebo image, Compose services, and project requirements untouched.
+
+The [CPU lock](docker/rl-cpu/requirements-cpu.lock) and [PyTorch lock](docker/rl-cpu/torch-cpu.lock) pin one wheel per dependency with SHA-256 hashes. A build stage fetches the PyTorch CPU wheel from the official PyTorch CPU index and the remaining wheels from PyPI. The final stage installs from that wheelhouse with networking disabled and runs `pip check`. The final image contains the installed virtual environment and lock files. An initial build needs network access to Ubuntu and the wheel sources. Fresh builds follow Ubuntu's APT security updates for the interpreter and operating system packages.
+
+Build the optional image from the repository root.
+
+```bash
+docker build --platform linux/amd64 --progress=plain \
+  -t uav-avoidance-rl-cpu:task6.2 docker/rl-cpu
+```
+
+Check the Python interpreter and installed dependencies from a fresh offline container.
+
+```bash
+docker run --rm --pull=never --network none uav-avoidance-rl-cpu:task6.2 \
+  sh -ec 'python -VV; python -m pip check; python -m pip list --disable-pip-version-check'
+```
+
+Run the bounded, headless smoke test. Repeat the command to verify that a new container uses the same installed environment and produces the same seeded result.
+
+```bash
+docker run --rm --pull=never --network none --init \
+  --mount "type=bind,source=$PWD/src,target=/workspace/src,readonly" \
+  uav-avoidance-rl-cpu:task6.2 \
+  timeout --kill-after=5s 45s python -B -m rl_benchmarks.cartpole_smoke
+```
+
+The smoke test imports the four pinned libraries, checks a CPU matrix multiplication, and exercises two independently created `CartPole-v1` environments using the same seed and fixed actions. It checks the observation and action spaces and compares both trajectories for up to 16 steps, stopping at termination or truncation. For the existing Gazebo and passive-data tests, use the separate [Task 5 verification command](#end-to-end-physics-data-verification).
+
+The verified image uses Python 3.12.3 with Gymnasium 1.4.0, Stable-Baselines3 2.9.2, PyTorch 2.15.0+cpu, and NumPy 2.5.5. The 15 wheels totaled 236,465,220 bytes, and the installed virtual environment was 996,943,173 apparent bytes. Two fresh offline containers produced identical smoke-test output, including 16 steps and a return of 16 with seed 123.
+
+## CartPole observations, actions, and seeded random policy
+
+[The factory](src/rl_benchmarks/cartpole.py) creates a fresh headless `CartPole-v1` instance. The observation is a NumPy `float32` array in a `Box` with shape `(4,)`.
+
+| Index | Observation | Unit |
+| --- | --- | --- |
+| 0 | Cart position | m |
+| 1 | Cart velocity | m/s |
+| 2 | Pole angle from vertical | rad |
+| 3 | Pole angular velocity | rad/s |
+
+The action space is `Discrete(2)` starting at zero. Action `0` pushes the cart left and action `1` pushes it right. `reset(seed=...)` returns `(observation, info)`. `step(action)` returns `(observation, reward, terminated, truncated, info)`. CartPole terminates when the cart position exceeds ±2.4 m or the pole angle exceeds ±12°. The standard wrapper truncates at 500 steps. Both flags can be true on the same step and either ends the episode. [CartPole specification](https://gymnasium.farama.org/environments/classic_control/cart_pole/) · [Gymnasium environment API](https://gymnasium.farama.org/api/env/)
+
+[The random-policy runner](src/rl_benchmarks/random_policy.py) seeds the environment reset and the action space separately with the requested seed. It checks each sampled action and validates all reset and step observations. Each episode record contains the seed, return, length, both raw end flags, and a reason derived from the flags. The reasons are `state_threshold`, `time_limit`, and `state_threshold_and_time_limit`. The state-threshold label covers either CartPole failure condition.
+
+From the repository root, run the benchmark unit tests and the existing smoke test in the Task 6.2 image.
+
+```bash
+docker run --rm --pull=never --network none --init \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  uav-avoidance-rl-cpu:task6.2 \
+  timeout --kill-after=5s 45s python -B -m unittest discover -s tests/benchmarks -v
+
+docker run --rm --pull=never --network none --init \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  uav-avoidance-rl-cpu:task6.2 \
+  timeout --kill-after=5s 45s python -B -m rl_benchmarks.cartpole_smoke
+```
+
+The table records Task 6.3 results. The [batch evaluation command](#cartpole-reward-accounting-and-batch-evaluation) reproduces the same episode records with aggregate statistics.
+
+| Seed | Return | Steps | Terminated | Truncated | Reason |
+| ---: | ---: | ---: | --- | --- | --- |
+| 123 | 19.0 | 19 | true | false | `state_threshold` |
+| 456 | 13.0 | 13 | true | false | `state_threshold` |
+| 789 | 18.0 | 18 | true | false | `state_threshold` |
+
+Two fresh network-disabled containers produced byte-identical JSON for these three seeds. The eight benchmark tests passed in 0.053 s, covering the observation and action spaces, reset and step signatures, seeded replay, and all three episode end cases. The existing smoke test passed with a 16-step fixed-action rollout. The [unified Task 5 checks](#end-to-end-physics-data-verification) also passed with 57 unit tests, two integration cases, and 15 Gazebo checks in 31.070 s.
+
+These three seeds form a reproducible smoke baseline for the pinned image. The report summarizes episodes and does not store the per-step observations or actions.
+
+## CartPole reward accounting and batch evaluation
+
+Standard `CartPole-v1` emits `+1.0` for each step, including the step that ends an episode. The tests read the raw Gymnasium rewards for a naturally terminated run and a one-step time limit. The benchmark uses the original environment reward. [Gymnasium CartPole rewards](https://gymnasium.farama.org/environments/classic_control/cart_pole/#rewards)
+
+[Episode accounting](src/rl_benchmarks/episode_stats.py) sums raw rewards and counts every step, including zero-reward steps. When either end flag becomes true, it returns an immutable record containing the seed, cumulative return, length, and both flags. Further steps on that accumulator raise an error. Records require a nonnegative integer seed, a positive integer length, finite return, and boolean end flags with at least one set.
+
+[Batch evaluation](src/rl_benchmarks/random_policy.py) opens and closes a fresh CartPole environment for each requested seed and retains input order. The `return_statistics` report contains the episode count, mean, population standard deviation, minimum, and maximum return. A single episode has zero standard deviation. An empty batch raises `ValueError`.
+
+From the repository root, generate the JSON report.
+
+```bash
+docker run --rm --pull=never --network none --init \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  uav-avoidance-rl-cpu:task6.2 \
+  timeout --kill-after=5s 45s python -B -m rl_benchmarks.random_policy --seed 123 --seed 456 --seed 789 \
+  > results/task6-4-cartpole-evaluation.json
+```
+
+The three episodes reproduced the per-episode results above, in order. The mean return was **16.666666666666668**, the population standard deviation was **2.6246692913372702**, and the minimum and maximum returns were **13.0** and **19.0**. Repeating the command in a fresh offline container produced byte-identical JSON.
+
+The [benchmark unit and smoke commands](#cartpole-observations-actions-and-seeded-random-policy) passed. The benchmark suite ran 17 tests in 0.055 s. The [unified Task 5 command](#end-to-end-physics-data-verification) passed 57 Python tests, both live integration cases, and all 15 Gazebo regression checks in 30.772 s. The results describe three fixed seeds on the pinned CPU image.
+
+## First CPU PPO experiment on CartPole
+
+[Training](src/rl_benchmarks/train_ppo.py) uses the existing standard, headless `CartPole-v1` factory. The run used Stable-Baselines3 2.9.2 PPO with `MlpPolicy`, one environment, one PyTorch CPU thread, seed 42, and a requested 50,000 environment steps. Actor and critic each use two 64-unit Tanh layers with orthogonal initialization.
+
+| PPO setting | Value |
+| --- | ---: |
+| Rollout steps | 2,048 |
+| Minibatch size, optimization epochs | 64, 10 |
+| Learning rate | 0.0003 |
+| Discount, GAE lambda | 0.99, 0.95 |
+| Policy clip, value-loss coefficient | 0.2, 0.5 |
+| Entropy coefficient, max gradient norm | 0, 0.5 |
+
+Advantage normalization is enabled. Value-function clipping, target KL stopping, and state-dependent exploration are disabled. The remaining settings use SB3 2.9.2 defaults. [Stable-Baselines3 PPO reference](https://stable-baselines3.readthedocs.io/en/v2.9.2/modules/ppo.html)
+
+Run these commands from the repository root in Ubuntu WSL with the Task 6.2 image available. For a repeat experiment, choose a new output directory and pass the same directory to evaluation. Both commands use fresh offline containers.
+
+```bash
+docker run --rm --pull=never --network none --init \
+  --mount "type=bind,source=$PWD/src,target=/workspace/src,readonly" \
+  --mount "type=bind,source=$PWD/results,target=/workspace/results" \
+  uav-avoidance-rl-cpu:task6.2 \
+  timeout --kill-after=5s 180s python -B -m rl_benchmarks.train_ppo \
+  --output-dir results/task6-5-cartpole-ppo --timesteps 50000 --seed 42
+
+docker run --rm --pull=never --network none --init \
+  --mount "type=bind,source=$PWD/src,target=/workspace/src,readonly" \
+  --mount "type=bind,source=$PWD/results,target=/workspace/results" \
+  uav-avoidance-rl-cpu:task6.2 \
+  timeout --kill-after=5s 60s python -B -m rl_benchmarks.evaluate_ppo \
+  --run-dir results/task6-5-cartpole-ppo --first-seed 10000 --episodes 20
+```
+
+The run directory contains `configuration.json` with effective settings and software versions, `training-progress.jsonl` with every completed training episode and rollout, `training-summary.json` with measured time and checkpoint SHA-256, `model.zip`, and `evaluation.json` with all paired episode records. Use checkpoints created by this experiment. The evaluation process checks the checkpoint size, SHA-256, ZIP integrity, and trained timestep count on reload.
+
+Training completed **51,200** steps across 25 full rollouts, with **391** completed episodes. The requested budget is rounded up to a full rollout. The learning call took **22.739 s** and averaged **2,251.62 steps/s**, including progress logging. The checkpoint was **141,711 bytes**.
+
+| Timestep | Mean return of episodes ending in that rollout |
+| ---: | ---: |
+| 2,048 | 21.97 |
+| 10,240 | 87.22 |
+| 20,480 | 390.20 |
+| 22,528 | 379.00 |
+| 26,624 | 500.00 |
+| 28,672 | 446.50 |
+| 51,200 | 500.00 |
+
+[Evaluation](src/rl_benchmarks/evaluate_ppo.py) loaded the checkpoint on CPU in a fresh process and used deterministic action selection. Both policies used the same 20 held-out reset seeds, 10000–10019.
+
+| Policy | Mean return | Population standard deviation | Minimum | Maximum |
+| --- | ---: | ---: | ---: | ---: |
+| Reloaded PPO | 500.0 | 0.00 | 500 | 500 |
+| Seeded random | 24.1 | 10.49 | 9 | 44 |
+
+All PPO episodes reached the 500-step time limit. All random episodes terminated at a state threshold. These results describe one training seed and one held-out seed set.
+
+The [benchmark unit and smoke commands](#cartpole-observations-actions-and-seeded-random-policy) passed with 24 tests, including a short separate checkpoint round trip and rejection of modified checkpoint bytes. The [unified Task 5 checks](#end-to-end-physics-data-verification) passed with 57 Python tests, two live integration cases, and 15 Gazebo checks in 30.794 s.
+
+## CartPole PPO reproducibility and routine verification
+
+Run the [routine benchmark checks](tests/task6-checks.sh) from the repository root in Ubuntu WSL. They use the existing CPU image, a read-only checkout, and no network. The suite runs all benchmark unit tests, including a 16-step training, checkpoint integrity, and reload test, followed by the headless CartPole smoke test.
+
+```bash
+time docker run --rm --pull=never --network none --init \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  uav-avoidance-rl-cpu:task6.2 bash tests/task6-checks.sh
+```
+
+The routine passed all 24 tests and the smoke test in **4.276 s**. The [unified Task 5 checks](#end-to-end-physics-data-verification) also passed, with 57 Python tests, two live integration cases, and 15 Gazebo checks in **30.734 s**.
+
+### Optional three-seed training batch
+
+The [batch runner](tests/run-cartpole-repro.sh) trains seeds 42, 43, and 44 sequentially with the Task 6.5 settings and a 50,000-step request. Each training run and each model reload uses a separate offline container. All evaluations use the same held-out seeds, 10000–10019. The runner saves exit codes and logs for all three seeds and returns failure if a training or evaluation process fails. The original run directory is outside its writable mount.
+
+Run the batch with a new directory name. The measured batch is under `results/task6-6-cartpole-ppo/`. The [report script](tests/cartpole-repro-report.py) checks the saved configurations, progress totals, checkpoint integrity, and evaluation seed and checkpoint metadata. It also compares policy tensors and episode records with the Task 6.5 reference.
+
+```bash
+batch=task6-6-cartpole-ppo-repeat
+time bash tests/run-cartpole-repro.sh "$batch"
+
+docker run --rm --pull=never --network none --init \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  uav-avoidance-rl-cpu:task6.2 \
+  timeout --kill-after=5s 45s python -B tests/cartpole-repro-report.py \
+  --original results/task6-5-cartpole-ppo --batch "results/$batch" \
+  > "results/$batch/aggregate.json"
+```
+
+| Run | Actual steps | Training time (s) | Steps/s | Completed training episodes | Mean training return | Last 100 mean training return |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original seed 42 | 51,200 | 22.739 | 2,251.62 | 391 | 130.02 | 396.80 |
+| Repeat seed 42 | 51,200 | 22.509 | 2,274.67 | 391 | 130.02 | 396.80 |
+| Seed 43 | 51,200 | 24.770 | 2,067.03 | 362 | 140.62 | 394.90 |
+| Seed 44 | 51,200 | 22.387 | 2,287.04 | 371 | 137.75 | 400.74 |
+
+The three-run batch took **88.732 s** including training, evaluation, and Docker startup and shutdown. Each PPO run returned 500 on all 20 held-out episodes, so the mean, minimum, and maximum were 500 and the population standard deviation was zero. The random policy gave the same episode records in every evaluation, with mean 24.1, population standard deviation 10.4876, minimum 9, and maximum 44. All three fresh model reloads verified the checkpoint size, SHA-256, ZIP integrity, and stored timesteps.
+
+The seed 42 repeat exactly matched all logged training events after removing elapsed-time fields, the policy tensors, and both policies' held-out episode records. The seed 42 policy and optimizer archive members were byte-identical. The complete checkpoint ZIPs had different timestamps and differed in SB3's serialized `data` member. Seeds 43 and 44 produced different training histories and policy tensors, while their held-out returns reached the same 500-step ceiling. The three fixed training seeds and the capped evaluation do not quantify variation on other hardware, versions, or tasks.
+
 ## Reproducibility and version records
 
 The Ubuntu 24.04 image index is pinned by digest. The OSRF signing key is verified against its recorded SHA-256, scoped to the official Gazebo APT source, and installed inside the image. The Harmonic metapackage, Sim CLI, and Sim runtime are pinned. Python is constrained to Ubuntu's `python3.12` package line. The Ubuntu patch revisions for Python, pip, Git, curl and CA certificates, and Ubuntu and Gazebo transitive APT packages come from their live repositories. This allows security updates but can change package revisions on a fresh build. The Gazebo pins require the corresponding versions to remain available from OSRF. Any future Python packages should use exact versions and hashes, which the image enforces at install time. VS Code and its extensions use locally installed versions.
