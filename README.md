@@ -223,6 +223,49 @@ docker compose -p uav-avoidance-x3 -f compose.yaml -f compose.gui.yaml down
 
 Both SDF files passed validation. A second headless test with networking disabled ran for 5,000 iterations and returned the body and four rotor visuals with five local mesh references. Ogre 2 reported OpenGL 4.6 via D3D12 on the RTX 4050. The viewport capture and owner confirmed the orange body and all four propellers. The empty-world smoke test and the 1,500-iteration civilian demo regression both passed.
 
+## Upstream civilian quadcopter demonstration
+
+The Gazebo Sim 8.15.0 package includes the official `quadcopter.sdf` motor-model example. The launcher verifies that packaged file against the SHA-256 of the version-tagged upstream source. It changes only the X3 include URI in a scratch copy so Fuel revision 4 resolves to the repository's [local X3 asset](assets/drones/x3_uav/ATTRIBUTION.md). The stock motor systems, settings, and example inputs are used. The packaged Fuel URL requires either network access or a populated Fuel cache. In the earlier empty-cache offline run, Gazebo logged an unresolved model URI despite returning exit code zero. [Gazebo Sim 8.15.0 quadcopter example](https://github.com/gazebosim/gz-sim/blob/gz-sim8_8.15.0/examples/worlds/quadcopter.sdf)
+
+### Reproduce the headless check
+
+From the repository root in WSL, use the existing CPU image. The checkout is mounted read-only and the results directory is mounted separately. The launcher requires a clean SDF validation result before starting the bounded server run. It checks scene assets, DART initialization, all four motor systems, sampled rise and return, and clean shutdown. It uses the read-only Gazebo adapter for observations and checks the NDJSON export by reading it back. Each run with `--results` keeps the versioned summary, observations, and Gazebo log in a fresh ignored results directory.
+
+```bash
+docker run --rm --pull=never --network none \
+  --user "$(id -u):$(id -g)" \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  --mount "type=bind,source=$PWD/results,target=/workspace/results" \
+  -e PYTHONPATH=/workspace/src uav-avoidance-dev:task1 \
+  /usr/bin/python3 -B tests/upstream-quadcopter-demo.py --results /workspace/results
+```
+
+### Open the WSLg inspection view
+
+Run from the repository root in a WSLg shell with the existing GUI image and `DISPLAY` set. The window starts paused for inspection. Use Gazebo's Play control to observe the scene, and close the window to remove the disposable container. The GUI launcher prepares the same world and leaves the input sequence to the headless check or to the upstream example instructions.
+
+```bash
+docker run --rm -it --pull=never --network none \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  --mount type=bind,source=/mnt/wslg/.X11-unix,target=/tmp/.X11-unix,readonly \
+  -e DISPLAY -e QT_QPA_PLATFORM=xcb -e LIBGL_ALWAYS_SOFTWARE=1 \
+  -e PYTHONPATH=/workspace/src uav-avoidance-dev:gui \
+  /usr/bin/python3 -B tests/upstream-quadcopter-demo.py --gui
+```
+
+### Observations and interpretation
+
+| Evidence | Initial model-origin height | Highest sampled height | Final sampled height |
+| --- | ---: | ---: | ---: |
+| Task 9.2 offline probe | 0.053909 m at 0.607 s | 0.209027 m at 1.451 s | 0.054997 m at 2.234 s |
+| Task 9.3 launcher verification | 0.053907 m at 0.605 s | 0.183158 m at 1.483 s | 0.054997 m at 2.214 s |
+
+The Task 9.2 probe verified 92 NDJSON observations in a temporary directory. Those raw samples were ephemeral and the recorded summary did not expose orientation. The Task 9.3 launcher retained 86 observations, including 84 world-relative model poses. The sampled quaternions stayed effectively at identity. The maximum sampled rotation from world-frame identity was `1.56e-17 rad`, and the maximum horizontal displacement from the initial sample was `7.72e-18 m`, both at floating-point scale in this run. The simulator reported a 1 ms step and exited cleanly after loading all four motor systems. The owner separately confirmed rendering, position inspection, and simulation execution in WSLg, with an indicated real-time factor of about 0.918–0.938.
+
+These are model-origin positions and sampled peaks. Stock input publication and pose reads use separate Transport operations, so command application and pose timestamps are not synchronized per physics step. The sampled peaks differed by about 26 mm. The two runs reproduce the rise and return, while peak-height repeatability and exact command-to-motion timing remain unestablished. The stock motor inputs demonstrate a rise and return in an empty scene. Stabilization, obstacle clearance, and behavior outside this demonstration remain unverified. The example motor parameters have no independent calibration against a physical X3 in this project.
+
+The next research stage should define a simulation-only measurement protocol for repeatable input timing, pose and attitude coverage, and bounded response criteria. Claims about physical fidelity or accidental-contact behavior need independent reference measurements, uncertainty estimates, and traceable acceptance criteria.
+
 ## Static environment demo
 
 [`scenarios/environment_demo.sdf`](scenarios/environment_demo.sdf) displays three static primitives on a lit, gridded ground plane. Each reusable model directory has a `model.config` and a `model.sdf`. Visuals and collisions use the same primitive dimensions and pose. The models have ground-level origins and use matte materials with distinct colors.
