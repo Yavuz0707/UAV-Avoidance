@@ -124,16 +124,17 @@ def _pose_sample(frame, model: ModelIdentity) -> PoseSample:
 class _GazeboConnection:
     """Own the native node used for inventory requests and one-shot reads."""
 
-    def __init__(self) -> None:
+    def __init__(self, *, partition: str | None = None) -> None:
         try:
             from google.protobuf.message import DecodeError
             from gz.msgs10.clock_pb2 import Clock
             from gz.msgs10.empty_pb2 import Empty
+            import gz.msgs10.pose_pb2  # Register the nested Pose_V message type.
             from gz.msgs10.pose_v_pb2 import Pose_V
             from gz.msgs10.scene_pb2 import Scene
             from gz.msgs10.stringmsg_v_pb2 import StringMsg_V
             from gz.msgs10.world_stats_pb2 import WorldStatistics
-            from gz.transport13 import Node
+            from gz.transport13 import Node, NodeOptions
         except ImportError as error:
             raise DataUnavailableError(
                 "Gazebo Transport 13 and Messages 10 bindings are unavailable. "
@@ -148,7 +149,14 @@ class _GazeboConnection:
         self._worlds = StringMsg_V
         self._decode_error = DecodeError
         try:
-            self._node = Node()
+            if partition is None:
+                self._node = Node()
+            else:
+                options = NodeOptions()
+                options.partition = partition
+                if options.partition != partition:
+                    raise ValueError(f"Invalid Gazebo Transport partition: {partition!r}")
+                self._node = Node(options)
         except (OSError, RuntimeError) as error:
             raise DataUnavailableError(f"Could not initialize Gazebo Transport: {error}") from error
 
@@ -213,18 +221,20 @@ class _GazeboConnection:
 class GazeboTransportReader:
     """Discover and inspect one world with read-only requests and one-shot reads.
 
-    Configure GZ_PARTITION and GZ_IP before initializing Gazebo Transport
-    in this process. Use one reader per world and close it, preferably
+    Pass partition to isolate this reader from the process default GZ_PARTITION.
+    Configure GZ_IP before initializing Gazebo Transport. Close the reader, preferably
     with a context manager. Calls on a reader must be serialized.
     """
 
-    def __init__(self, world_name: str | None = None, *, timeout_s: float = 3.0) -> None:
+    def __init__(
+        self, world_name: str | None = None, *, timeout_s: float = 3.0, partition: str | None = None,
+    ) -> None:
         deadline = _deadline(timeout_s)
         if world_name is not None:
             _validate_world_name(world_name)
         if timeout_s < 0.001:
             raise ReadTimeoutError("Discovery requires at least one millisecond")
-        self._connection: _GazeboConnection | None = _GazeboConnection()
+        self._connection: _GazeboConnection | None = _GazeboConnection(partition=partition)
 
         try:
             worlds = self._discover(deadline)

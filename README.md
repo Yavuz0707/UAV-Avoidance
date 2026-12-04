@@ -318,6 +318,95 @@ docker compose -p uav-avoidance-environment -f compose.yaml -f compose.gui.yaml 
 
 All three model files and the world passed SDF validation. With networking disabled, a 3,500-iteration run exited with status 0. Across 145 pose snapshots from 0.019 to 2.467 simulated seconds, all three models retained their initial positions and identity orientations within a tolerance of `1e-12` per component. The owner confirmed all three shapes in the GUI with D3D12 on the RTX 4050. The empty-world smoke test and bounded civilian and X3 demo runs passed. The static check covered gravity and time stepping. Contact response under an applied load was outside this test.
 
+## Static civilian arenas
+
+The [arena catalog](scenarios/arenas/catalog.json) records the unique world IDs, intended uses, and obstacle instances. All four worlds use the same directional lighting, grid, and gray 20 × 20 m ground visual. Their right-handed world frame has Z up, with positions in metres and rotations in radians. The ground collision is at Z = 0. The common [ground model](assets/environment/arena_ground/model.sdf) offsets the rendered surface slightly below the grid to avoid overlapping surfaces. Obstacles use the existing local teal box, orange cylinder, and slate-blue wall assets. [Gazebo Harmonic SDF world guide](https://gazebosim.org/docs/harmonic/sdf_worlds/) · [SDFormat world and include reference](https://sdformat.org/spec/1.10/world/)
+
+| Arena ID | Contents and purpose |
+| --- | --- |
+| `arena_empty` | Ground, light, and grid for baseline inspection |
+| `arena_single` | One box centered on the world origin |
+| `arena_multiple` | Two boxes, two cylinders, and one wall for mixed-scene inspection |
+| `arena_inspection_holdout` | One box, cylinder, and wall with separate placements and rotated geometry for an independent manual inspection layout |
+
+The held-out designation reserves a layout for visual inspection. It does not define a train/test split or establish generalization. These worlds contain static geometry for passive inspection. The ground visual and grid do not define enclosing boundaries.
+
+### Validate and run offline
+
+Run from the project root with the existing Task 1 CPU image. The command syntax-checks each arena and runs it for 2,000 iterations at a 1 ms step. Review the server log for the named world's initialization, clean shutdown, and any error diagnostics.
+
+```bash
+docker run --rm --pull=never --network none \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  -w /workspace/scenarios/arenas -e GZ_IP=127.0.0.1 \
+  uav-avoidance-dev:task1 bash -ec '
+    for sdf in arena_empty.sdf arena_single.sdf arena_multiple.sdf arena_inspection_holdout.sdf; do
+      gz sdf -k "$sdf"
+      GZ_PARTITION="arena-check-${sdf%.sdf}" \
+        timeout --kill-after=3s 15s gz sim -s -r --iterations 2000 -v 4 "$sdf"
+    done
+  '
+```
+
+The offline acceptance run validated the four worlds and all four referenced model files. Each arena initialized with DART, returned the expected model names and poses, and shut down cleanly after 2,000 iterations. Two samples of each static model showed zero translational displacement.
+
+### Open an arena in WSLg
+
+From the project root in a WSLg shell, define the command below with the existing GUI image and `DISPLAY` set. Run one arena at a time and close its window to remove the disposable container.
+
+```bash
+inspect_arena() {
+  docker run --rm -it --pull=never --network none \
+    --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+    --mount type=bind,source=/mnt/wslg/.X11-unix,target=/tmp/.X11-unix,readonly \
+    -w /workspace/scenarios/arenas \
+    -e DISPLAY -e QT_QPA_PLATFORM=xcb -e LIBGL_ALWAYS_SOFTWARE=1 \
+    -e GZ_IP=127.0.0.1 -e GZ_PARTITION="arena-view-$1" \
+    uav-avoidance-dev:gui gz sim -v 4 -r "$1.sdf"
+}
+
+inspect_arena arena_empty
+inspect_arena arena_single
+inspect_arena arena_multiple
+inspect_arena arena_inspection_holdout
+```
+
+## Read-only arena inspection interface
+
+The `uav_avoidance.arenas` module selects a static world by its exact ID in the [arena catalog](scenarios/arenas/catalog.json). It checks catalog metadata, world identity, local static-model includes, and expected instance names before launch. The held-out world is marked `inspection_only` in its exported metadata.
+
+`select_arena(root, identifier)` returns a validated arena. Use `with open_arena(arena) as inspection` to start a headless server and obtain an initialized snapshot. Each server and reader use a dedicated Gazebo Transport partition. Initialization shares one wall-clock deadline, five seconds by default. Leaving the context reaps the server and removes its temporary log. Initialization errors include the arena ID and the captured diagnostic tail. [Gazebo Transport partitions](https://gazebosim.org/api/transport/13/classgz_1_1transport_1_1NodeOptions.html)
+
+From the repository root in WSL, inspect all four arenas offline with the existing CPU image. To inspect just one arena, pass only its ID. Omit `--results` and the writable results mount for a console-only inspection.
+
+```bash
+docker run --rm --pull=never --network none \
+  --user "$(id -u):$(id -g)" \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  --mount "type=bind,source=$PWD/results,target=/workspace/results" \
+  -e PYTHONPATH=/workspace/src -e GZ_IP=127.0.0.1 uav-avoidance-dev:task1 \
+  /usr/bin/python3 -B -m uav_avoidance.arenas \
+  arena_empty arena_single arena_multiple arena_inspection_holdout \
+  --results /workspace/results
+```
+
+Each export creates a fresh ignored directory. `summary.json` records the schema version, run and world identity, catalog description and role, clock and timestep, model identifiers, and SHA-256 digests of the catalog, world, and referenced model SDFs. `observations.ndjson` uses the existing schema and contains one clock sample, one statistics sample, and one pose per model. The records retain their own simulation timestamps and may come from different updates. The four arenas returned 1, 2, 6, and 4 model records respectively, including the shared ground. All reported a 1 ms step.
+
+For example, in the saved `arena_multiple` inspection, the clock sample was at 3 ms, statistics were at 98 ms, and the six poses spanned 100–185 ms of simulation time. The 1 ms physics step does not determine observation cadence. Treat these as separate observations. Comparisons that require simultaneity need samples aligned by simulation timestamp, with missing matches reported explicitly.
+
+Run Gazebo inspection with `/usr/bin/python3` in `uav-avoidance-dev:task1` to use the installed Gazebo Transport and Messages bindings. The educational Gymnasium and Stable-Baselines3 benchmarks use the separate `/opt/rl-venv` interpreter in `uav-avoidance-rl-cpu:task6.2`. Simulator-independent Python records and saved reports can be used for offline analysis in either environment.
+
+The snapshot covers top-level scene models. Contacts, continuous trajectories, and GUI rendering performance remain outside its scope. The owner separately confirmed that all four layouts rendered in WSLg, with an indicated real-time factor of approximately 0.89–0.95. The held-out designation is for manual inspection rather than a statistical evaluation split.
+
+Run the arena unit tests without saved results or a live Gazebo server:
+
+```bash
+docker run --rm --pull=never --network none \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  -e PYTHONPATH=/workspace/src uav-avoidance-dev:task1 \
+  /usr/bin/python3 -SB -m unittest discover -s tests -p 'test_arenas.py' -v
+```
+
 ## Combined passive visualization demo
 
 [`scenarios/passive_demo.sdf`](scenarios/passive_demo.sdf) places the passive OpenRobotics X3 beside the teal box, orange cylinder, and slate-blue wall on the same lit, gridded ground plane. The four models are spaced for inspection. The X3 uses its original mass, inertia, joints, and collision geometry and settles under gravity. See the [X3 attribution and provenance](assets/drones/x3_uav/ATTRIBUTION.md).

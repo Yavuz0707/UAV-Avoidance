@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "coordinate_convention": {
+    "world_axes": "right-handed, Z up",
+    "position_unit": "m",
+    "rotation_unit": "rad",
+    "ground_collision_z_m": 0,
+    "visible_ground_size_m": [20, 20]
+  },
+  "arenas": [
+    {
+      "id": "arena_empty",
+      "title": "Empty arena",
+      "purpose": "Baseline inspection of the ground, grid, and lighting.",
+      "world": "arena_empty.sdf",
+      "obstacle_instances": []
+    },
+    {
+      "id": "arena_single",
+      "title": "Single-obstacle arena",
+      "purpose": "Inspect a single static primitive at the world origin.",
+      "world": "arena_single.sdf",
+      "obstacle_instances": ["box_center"]
+    },
+    {
+      "id": "arena_multiple",
+      "title": "Multiple-obstacle arena",
+      "purpose": "Inspect a mixed layout of reusable static primitives.",
+      "world": "arena_multiple.sdf",
+      "obstacle_instances": ["box_west", "box_east", "cylinder_south", "cylinder_north", "wall_north"]
+    },
+    {
+      "id": "arena_inspection_holdout",
+      "title": "Held-out inspection arena",
+      "purpose": "Separate manual inspection layout with relocated and rotated primitives.",
+      "world": "arena_inspection_holdout.sdf",
+      "obstacle_instances": ["box_northeast", "cylinder_southwest", "wall_east"]
+    }
+  ]
+}
