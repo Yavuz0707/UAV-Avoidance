@@ -685,6 +685,213 @@ The three-run batch took **88.732 s** including training, evaluation, and Docker
 
 The seed 42 repeat exactly matched all logged training events after removing elapsed-time fields, the policy tensors, and both policies' held-out episode records. The seed 42 policy and optimizer archive members were byte-identical. The complete checkpoint ZIPs had different timestamps and differed in SB3's serialized `data` member. Seeds 43 and 44 produced different training histories and policy tensors, while their held-out returns reached the same 500-step ceiling. The three fixed training seeds and the capped evaluation do not quantify variation on other hardware, versions, or tasks.
 
+## Simulator-independent experiment evaluation
+
+The [benchmark experiments package](src/benchmark_experiments/) uses the Python standard library. It implements the Task 7.1 separation of training, validation, and test data and can evaluate existing records without loading a simulator or a policy. The CartPole episode statistics reuse its scalar statistics calculation and retain their existing interface.
+
+- [Records](src/benchmark_experiments/records.py) define immutable `SeedManifest`, `ExperimentConfig`, `EvaluationResult`, and `ExperimentRun` values. Configuration uses named experiment, benchmark, and algorithm identifiers. A run adds a run ID, execution status, optional wall-clock duration, and reproducibility metadata. Use `JsonObject` to take immutable snapshots of parameters and nested metadata such as package versions, source revisions, and artifact hashes.
+- `SeedManifest` keeps independent ordered training, validation, and test seeds and rejects duplicates within or across splits. Each run can record at most one evaluation for each declared split and seed. An absent row is missing. A recorded failure or incomplete result stays in the run, including any partial measurements and notes. A completed evaluation can record `success=False`.
+- [Evaluation](src/benchmark_experiments/evaluation.py) counts all four coverage outcomes and computes the mean, population standard deviation, minimum, and maximum of available completed scores. Success rate uses completed rows with known success flags as its denominator. An empty score or success sample yields `None`.
+- `compare_paired(candidate, reference, split="test")` requires the same experiment, benchmark, and declared seed set for the chosen split. It emits every declared seed in candidate order and calculates candidate minus reference only when both rows have completed scores. `ExperimentRun.to_json()` and `ExperimentRun.from_json()` round-trip schema version 1, including partial results and reproducibility metadata. Unknown measurements appear as JSON `null`.
+
+Run these commands from the repository root in Ubuntu WSL using the existing benchmark image. The first runs the synthetic tests with site packages disabled. The second runs the complete benchmark and smoke suite, including the existing bounded checkpoint test.
+
+```bash
+docker run --rm --pull=never --network none --init \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  uav-avoidance-rl-cpu:task6.2 \
+  python -SB -m unittest discover -s tests/benchmarks -p test_experiment_eval.py -v
+
+time docker run --rm --pull=never --network none --init \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  uav-avoidance-rl-cpu:task6.2 bash tests/task6-checks.sh
+```
+
+The [saved-results replay](tests/experiment-eval-replay.py) uses the existing `results/task6-5-cartpole-ppo/` files. It compares its summaries with the recorded statistics and verifies that both run records survive a JSON round trip.
+
+```bash
+docker run --rm --pull=never --network none --init \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  uav-avoidance-rl-cpu:task6.2 \
+  python -SB tests/experiment-eval-replay.py results/task6-5-cartpole-ppo \
+  > results/task7-2-cartpole-experiment-report.json
+```
+
+The saved CartPole evaluation reproduced 20 paired scores. PPO averaged 500.0 and the random policy averaged 24.1. The mean paired difference was 475.9, with a population standard deviation of 10.4876 and a range of 456 to 491. The input provides returns without explicit success labels, so the replay leaves both success rates unavailable.
+
+The 13 synthetic tests passed, and the complete benchmark suite passed 37 tests plus the headless smoke test in 4.381 s. The [unified Task 5 checks](#end-to-end-physics-data-verification) passed 57 Python tests, both live integration cases, and all 15 Gazebo regression checks in 30.760 s.
+
+The evaluator reports descriptive statistics for one paired run comparison. It assumes the same seed identifies the same benchmark instance in both runs. Cross-run uncertainty estimates and hierarchical comparisons are outside the current API.
+
+## Importing saved CartPole PPO experiments
+
+[The importer](src/rl_benchmarks/import_reports.py) reads the Task 6.5 original run and Task 6.6 batch manifest. It converts saved configuration, training summaries, evaluation rows, and process outcomes to the [generic experiment records](src/benchmark_experiments/records.py). The result preserves training and evaluation seeds, episode lengths and both end flags, and observed training time and timesteps. It checks that the batch settings match the original apart from the training seed, that evaluation uses the same seed set, and that checkpoint size and SHA-256 match both reports and the model file when available. This reads checkpoint bytes without loading models or running policies.
+
+A failed or interrupted run can retain partial measurements. Missing data appears as JSON `null` or as a missing evaluation row, with counts in each summary. The original random-policy evaluation is the single paired reference for every PPO run. Per-run metrics include available completed episode scores. Aggregates give one observation to each independent training seed and exclude same-seed repeats and reuse of a verified checkpoint. Repeats and reused checkpoints remain in the report.
+
+From the repository root in Ubuntu WSL, run the importer against the existing saved files.
+
+```bash
+docker run --rm --pull=never --network none --init \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  uav-avoidance-rl-cpu:task6.2 \
+  python -SB -m rl_benchmarks.import_reports \
+  --original results/task6-5-cartpole-ppo --batch results/task6-6-cartpole-ppo \
+  > results/task7-3-cartpole-comparison.json
+```
+
+All four imported checkpoints verified. Independent training seeds 42, 43, and 44 each used 51,200 steps and scored 500.0 on every one of the 20 held-out seeds. The seed-42 repeat is listed separately. The random baseline averaged 24.1 (population standard deviation 10.4876, range 9–44). Each PPO run exceeded the random baseline by a mean of 475.9 on the shared seeds.
+
+| Independent training metric | Mean | Population SD | Min | Max |
+| --- | ---: | ---: | ---: | ---: |
+| Wall-clock training seconds | 23.299 | 1.050 | 22.387 | 24.770 |
+| Training steps per second | 2,201.90 | 96.45 | 2,067.03 | 2,287.04 |
+| Completed training episodes | 374.67 | 12.12 | 362 | 391 |
+
+The 500-step time limit caps the standard CartPole return. Equal capped scores leave differences beyond the horizon unmeasured. This report is descriptive and uses the original fixed evaluation seeds. Success remains unknown where the saved records supply no explicit success label.
+
+Run the importer tests and the full benchmark suite using the existing offline CPU image.
+
+```bash
+docker run --rm --pull=never --network none --init \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  uav-avoidance-rl-cpu:task6.2 \
+  python -SB -m unittest discover -s tests/benchmarks -p test_import_reports.py -v
+
+time docker run --rm --pull=never --network none --init \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  uav-avoidance-rl-cpu:task6.2 bash tests/task6-checks.sh
+```
+
+All 10 importer tests passed with site packages disabled. The full benchmark suite passed 47 tests and the existing smoke test in 4.408 s. The [unified Task 5 checks](#end-to-end-physics-data-verification) passed 57 Python tests, both live integration cases, and 15 Gazebo regression checks in 30.587 s.
+
+## Mathematical potential field diagnostics
+
+The [independent diagnostics module](src/potential_diagnostics/interval.py) samples a scalar function `U(x)` on a closed one-dimensional interval. It reports sampled global extrema including endpoints, interior local extrema, nearly flat bands, and numerical stationarity candidates. The analytic derivative, when supplied, measures approximation error independently of those detections.
+
+The example grid has 1,001 binary64 samples on `[-2, 3]`, nominal spacing `0.005`, and machine epsilon about `2.22e-16`. The slope estimate uses centered differences inside the interval and second-order one-sided differences at the endpoints. Local extrema use the sign of neighboring value differences. Adjacent values differing by at most `1e-12` form near-flat bands. Absolute numerical derivatives up to `1e-4` mark near-zero interior bands in the example. A change between nonzero derivative signs is recorded as a bracket. [NumPy gradient reference](https://numpy.org/doc/stable/reference/generated/numpy.gradient.html)
+
+| Example | Analytic and sampled observations | Max absolute derivative error |
+| --- | --- | ---: |
+| `x²` | Sampled minimum 0 at `x=0`. Sampled maximum 9 at the right endpoint. | 1.87e-13 |
+| `x⁴/4 − x³/3 − x²` | Higher local minimum −5/12 at `x=-1`, local maximum 0 at `x=0`, and global minimum −8/3 at `x=2`. The derivative factors as `(x+1)x(x-2)`. | 1.33e-4 |
+| `x³` | Stationary inflection at 0 with a near-zero band from about −0.005 to 0.005. Sampled extrema occur at the endpoints. | 5.00e-5 |
+| `max(|x|−0.5, 0)²` | Flat minimum on `[-0.5, 0.5]`. The sampled minimum selects the first tied sample. | 2.50e-3 |
+
+Grid extrema are resolved to grid spacing. Off-grid extrema, narrow features, and stationary points without sign changes can be missed. Tolerances depend on the magnitude and units of the field. A numerical near-zero band is evidence to inspect, and analytic confirmation requires additional information. The flat-bottom example is once differentiable and its second derivative jumps at the band edges. For academic context on local minima and assumptions behind special potential functions, see [Koren and Borenstein (1991)](https://www.cs.cmu.edu/~motionplanning/papers/sbp_papers/integrated1/borenstein_potential_field_limitations.pdf) and [Rimon and Koditschek (1992)](https://doi.org/10.1109/70.163777).
+
+From the repository root in Ubuntu WSL, generate the JSON report in the existing offline benchmark image. The numerical fields matched exactly across two fresh containers after excluding measured wall times.
+
+```bash
+docker run --rm --pull=never --network none --init \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  uav-avoidance-rl-cpu:task6.2 python -B -m potential_diagnostics \
+  > results/task7-4-potential-diagnostics.json
+```
+
+The command below discovers the complete benchmark suite. Four tests share a fixture that trains PPO, so this command skips them and blocks the training entry point during the run. The 54 other tests passed, including all 11 diagnostics tests. The existing saved CartPole reports also passed the [read-only importer check](#importing-saved-cartpole-ppo-experiments).
+
+```bash
+time docker run --rm --pull=never --network none --init -i \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  uav-avoidance-rl-cpu:task6.2 python -B - <<'PY'
+import sys
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, "tests/benchmarks")
+from test_ppo import PPOCheckpointTests
+
+unittest.skip("Task 7.4 prohibits PPO training")(PPOCheckpointTests)
+with patch("rl_benchmarks.train_ppo.PPO.learn", side_effect=AssertionError("training disabled")):
+    suite = unittest.defaultTestLoader.discover("tests/benchmarks")
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+sys.exit(not result.wasSuccessful())
+PY
+```
+
+The benchmark command took 1.719 s. The [unified Task 5 checks](#end-to-end-physics-data-verification) passed 57 Python tests, both live integration cases, and 15 Gazebo regression checks in 30.574 s.
+
+## Consolidated abstract research report
+
+The [consolidator](src/benchmark_experiments/research_report.py) reads the existing CartPole comparison, scalar diagnostics, and optional PPO reproducibility evidence. It validates the embedded generic experiment records, recalculates descriptive and paired statistics, and preserves the saved episode details, training costs, diagnostic grids, numerical errors, and missing measurements. The exported JSON records source SHA-256 values.
+
+The report has separate sections for learned-policy evaluation and mathematical function diagnostics. Comparable measurements share a quantity, unit, and evaluation scope. CartPole returns are paired on the same declared test seeds. CartPole returns and derivative errors have different meanings and units. PPO training and scalar-field sampling both report seconds for different workloads, so they cannot support a common speed ranking.
+
+From the repository root in Ubuntu WSL, generate the summary using the existing offline CPU image and the saved Task 6.6, 7.3, and 7.4 artifacts. This command regenerates the scalar diagnostics for verification. It reads the saved PPO records without loading or training a model.
+
+```bash
+docker run --rm --pull=never --network none --init \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  uav-avoidance-rl-cpu:task6.2 bash -euo pipefail -c '
+  python -B -m potential_diagnostics |
+    python -SB -m benchmark_experiments.research_report \
+      --cartpole results/task7-3-cartpole-comparison.json \
+      --diagnostics results/task7-4-potential-diagnostics.json \
+      --ppo-reproducibility results/task6-6-cartpole-ppo/aggregate.json \
+      --diagnostics-replay-stdin
+' > results/task7-5-research-summary.json
+```
+
+The three independent PPO runs averaged **500.0** across their run means, with population standard deviation **0.0** at the CartPole ceiling. The held-out random baseline averaged **24.1**, with population standard deviation **10.4876**. Mean paired PPO minus random return was **475.9**. Training used **51,200** steps per independent run and averaged **23.299 s**. The saved seed 42 repeat retained exact policy tensors, training events apart from timing, and held-out episode records. Its complete checkpoint archive differed byte for byte.
+
+The scalar diagnostics reproduced the saved numerical fields exactly after excluding execution time. Maximum derivative error ranged from **1.87e-13** for the quadratic to **2.50e-3** for the flat-bottom example. The reported timings are the saved per-function sampling times. Two fresh executions produced identical consolidated JSON. CartPole's time limit and the finite scalar grids bound the conclusions from each study.
+
+Run the focused tests and the routine benchmark suite.
+
+```bash
+docker run --rm --pull=never --network none --init \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  uav-avoidance-rl-cpu:task6.2 \
+  python -SB -m unittest discover -s tests/benchmarks -p test_research_report.py -v
+
+time docker run --rm --pull=never --network none --init \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  uav-avoidance-rl-cpu:task6.2 bash tests/task6-checks.sh
+```
+
+All 7 consolidation tests passed with site packages disabled. The benchmark suite passed 65 tests and its smoke test in 4.894 s, including the existing 16-step checkpoint fixture. The [unified Task 5 checks](#end-to-end-physics-data-verification) passed 57 Python tests, both live integration cases, and all 15 Gazebo regression checks in 31.047 s.
+
+## Automated Task 7 research verification
+
+The [Task 7 runner](tests/task7-checks.sh) reuses the four existing test modules for experiment records and pairing, saved CartPole report import, scalar diagnostics, and consolidated reporting. The routine uses synthetic fixtures and temporary files. It needs the existing CPU benchmark image and can run with only the source and test directories mounted.
+
+From the repository root in Ubuntu WSL, run the routine checks without the saved results directory.
+
+```bash
+time docker run --rm --pull=never --network none --init \
+  --mount "type=bind,source=$PWD/src,target=/workspace/src,readonly" \
+  --mount "type=bind,source=$PWD/tests,target=/workspace/tests,readonly" \
+  uav-avoidance-rl-cpu:task6.2 bash -ec 'test ! -e results
+    printf "PASS saved results directory is absent\n"
+    bash tests/task7-checks.sh'
+```
+
+| Fixture suite | Passed | Unit test time |
+| --- | ---: | ---: |
+| Experiment records, seed separation, and descriptive and paired statistics | 13 | 0.003 s |
+| CartPole report import, checkpoint metadata, missing values, and unsuccessful runs | 10 | 0.033 s |
+| Scalar potential diagnostics and analytic checks | 11 | 0.005 s |
+| Report generation, serialization, and measurement compatibility | 7 | 0.015 s |
+
+All 41 tests passed. End-to-end wall time including Docker was 0.901 s.
+
+### Optional replay of saved results
+
+Use this command when the original Task 6.5 and 6.6 experiment artifacts and the Task 7.3 through 7.5 reports are available. The repository mount is read-only. The replay verifies the saved checkpoint hashes through the importer and compares its output with the saved CartPole comparison. It regenerates the scalar diagnostic fields, checks their numerical equality apart from wall times, and compares the final consolidated JSON with the saved report.
+
+```bash
+time docker run --rm --pull=never --network none --init \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  uav-avoidance-rl-cpu:task6.2 bash tests/task7-checks.sh --saved-artifacts
+```
+
+The replay passed in 0.855 s. All four checkpoints verified, the four numerical fields reproduced, and both JSON reports matched byte for byte. All original artifacts retained their checksums.
+
+The [broader benchmark suite](#cartpole-ppo-reproducibility-and-routine-verification) passed 65 tests and its headless smoke test in 5.529 s, including the existing bounded 16-step checkpoint fixture. The [unified Task 5 suite](#end-to-end-physics-data-verification) passed 57 Python unit tests, both live integration cases, and all 15 Gazebo regression checks in 31.025 s.
+
+The checks establish reproducibility for the pinned CPU image and supplied fixtures and artifacts. CartPole scores remain capped at 500. The scalar diagnostics depend on grid resolution and tolerances, and their timings describe a different workload from policy training.
+
 ## Reproducibility and version records
 
 The Ubuntu 24.04 image index is pinned by digest. The OSRF signing key is verified against its recorded SHA-256, scoped to the official Gazebo APT source, and installed inside the image. The Harmonic metapackage, Sim CLI, and Sim runtime are pinned. Python is constrained to Ubuntu's `python3.12` package line. The Ubuntu patch revisions for Python, pip, Git, curl and CA certificates, and Ubuntu and Gazebo transitive APT packages come from their live repositories. This allows security updates but can change package revisions on a fresh build. The Gazebo pins require the corresponding versions to remain available from OSRF. Any future Python packages should use exact versions and hashes, which the image enforces at install time. VS Code and its extensions use locally installed versions.

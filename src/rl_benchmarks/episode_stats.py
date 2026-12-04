@@ -4,7 +4,8 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from math import isfinite
 from numbers import Real
-from statistics import mean, pstdev
+
+from benchmark_experiments.evaluation import describe
 
 
 def _validate_seed(seed: int) -> None:
@@ -96,6 +97,10 @@ def summarize_returns(episodes: Iterable[EpisodeResult]) -> ReturnStatistics:
         if not isinstance(episode, EpisodeResult):
             raise ValueError("expected completed EpisodeResult records")
         returns.append(episode.episode_return)
-    if not returns:
+    statistics = describe(returns)
+    if statistics is None:
         raise ValueError("at least one completed episode is required")
-    return ReturnStatistics(len(returns), mean(returns), pstdev(returns), min(returns), max(returns))
+    return ReturnStatistics(
+        statistics.count, statistics.mean, statistics.population_stddev,
+        statistics.minimum, statistics.maximum,
+    )
