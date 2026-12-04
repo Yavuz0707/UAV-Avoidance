@@ -892,6 +892,201 @@ The [broader benchmark suite](#cartpole-ppo-reproducibility-and-routine-verifica
 
 The checks establish reproducibility for the pinned CPU image and supplied fixtures and artifacts. CartPole scores remain capped at 500. The scalar diagnostics depend on grid resolution and tolerances, and their timings describe a different workload from policy training.
 
+## Passive rigid-body measurement validation
+
+Run from the repository root in WSL or Linux with the existing CPU image. The runner uses a read-only checkout and a separate writable results mount. It creates a fresh results directory for every batch.
+
+```bash
+docker run --rm --pull=never --network none \
+  --user "$(id -u):$(id -g)" \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  --mount "type=bind,source=$PWD/results,target=/workspace/results" \
+  -e PYTHONPATH=/workspace/src uav-avoidance-dev:task1 \
+  /usr/bin/python3 -B tests/passive-physics-validation.py
+```
+
+The runner adds a stationary box marker and three sphere probes to a generated copy of the civilian cube world. The marker origin is `(1.25, -2.5, 0.75) m` and its body-to-world quaternion in `(x, y, z, w)` order is `(1, 2, 3, 4) / √30`. Its four distinct components make a field-ordering mistake observable. The probes are placed using SDF `relative_to` with unequal offsets along the three body axes. The expected directions of those axes in world coordinates are `(4, 28, -10) / 30`, `(-20, 10, 20) / 30`, and `(22, 4, 20) / 30`, respectively. The runner checks observed probe offsets against that mapping and the reported quaternion. A quaternion and its negative represent the same rotation. [SDFormat pose frame semantics](https://sdformat.org/tutorials/specification/pose_frame_semantics/1.7/)
+
+The runner validates the generated SDF, then opens read-only pose, clock, and statistics subscriptions for each of three isolated headless trials. Each trial requests 2,000 iterations at 1 ms. The timing audit counts duplicates, backward transitions, off-grid stamps, and unobserved step slots between the first and last valid stamp of each stream. It joins messages only when their simulation timestamps match exactly and are unique in their streams. The streams publish at different rates. Gazebo Sim 8.15.0 limits the scene pose publisher to 60 messages per second, and transport startup can miss the first update. An unobserved step slot measures coverage of the sampled stream. Its cause cannot be inferred from these messages. [Gazebo Sim 8.15.0 SceneBroadcaster source](https://github.com/gazebosim/gz-sim/blob/gz-sim8_8.15.0/src/systems/scene_broadcaster/SceneBroadcaster.cc#L655-L664)
+
+Acceptance criteria are defined in `src/uav_avoidance/analysis/physics_validation.py` and saved before starting Gazebo.
+
+| Check | Acceptance |
+| --- | --- |
+| Marker | At most 1 µm position and probe-offset error and 1 µrad orientation error |
+| Timing | Nonempty streams with monotonic, unique stamps on the 1 ms grid and a consistent iteration-to-time offset in running statistics |
+| Free fall, 0.10–0.38 simulated seconds | At least 8 unique poses with no gap above 65 ms including window edges. At most 3 mm maximum height error, 2 mm RMSE, and 0.15 m/s² error in fitted gravity. |
+| Rest, 1.10–1.90 simulated seconds | At least 20 unique poses with the same gap bound. At most 3 mm error from the 0.300 m resting height and at most 1 mm within-window height span. |
+| Repeatability | All trials contribute at six fixed times. Cross-trial height span is at most 2 mm at each time. Use linear interpolation only between samples inside the same window and at most 65 ms apart. |
+
+The free-fall reference is `z(t) = 1.2 - 0.5 × 9.81 × t²` in metres. The fit fixes the initial center height at 1.2 m and the initial velocity at zero. The rest reference is half of the 0.6 m cube edge above the ground collision plane. The windows exclude impact and the transition into rest.
+
+Each batch saves `summary.json`, the generated SDF, and each trial's report, server log, and CSV and NDJSON observations when captured. The reports include world digests, Gazebo package versions, the loaded DART engine, fixture and physics settings, and trial outcomes. Exports are verified by reading them back. Failed or incomplete trials retain their outcome and any captured data. The batch exits nonzero if a trial or the repeatability check fails.
+
+The verified batch passed all three trials. Each captured 17 free-fall and 47 rest samples. Free-fall RMSE was 1.246 mm and maximum error was 1.844 mm. The maximum rest-height error was 0.0203 mm. All three trials reported identical heights at all 17 shared fall timestamps and all 47 shared rest timestamps. The span at each of the six fixed reference times was also zero. Transport delivery timing can vary between runs.
+
+The metrics describe this fixture, engine, and timestep. The runner does not measure forces, penetration, rebound, or sensitivity to changing the timestep. The exported statistics record the reported step size and simulation iterations. The detector and solver use runtime defaults and are not independently queried.
+
+Run the regression suites from the same directory.
+
+```bash
+docker run --rm --pull=never --network none \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  uav-avoidance-dev:task1 bash tests/task5-checks.sh
+
+for task in 6 7; do
+  docker run --rm --pull=never --network none \
+    --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+    uav-avoidance-rl-cpu:task6.2 bash "tests/task${task}-checks.sh"
+done
+```
+
+## Passive simulation measurement metrics
+
+The simulator-independent `uav_avoidance.analysis.measurement_metrics` module uses the Task 8.2 timing audit and the generic experiment package's descriptive statistics. The replay reads existing pose and clock records through the NDJSON reader. It can run with Python's site packages disabled and does not start Gazebo.
+
+### Record and metric definitions
+
+`Measurement`, `ContactEvent`, `SamplingWindow`, `Tolerance`, and `MeasurementReport` are immutable. Each metric has a name, unit, value, and provenance. `measured` identifies a directly supplied observation or a count of supplied observations. `inferred` identifies a derived quantity or an estimate. For example, elapsed duration is computed from the endpoints even when the event itself was observed directly. `unavailable` carries a JSON `null`. A valid zero remains zero.
+
+| Metric group | Definition and assumptions |
+| --- | --- |
+| Contact | Count supplied event IDs separately for observed and inferred events. A bounded event has duration `end_ns - start_ns`. The sum and maximum describe bounded durations only. Overlapping intervals each contribute their own duration. Unbounded events retain their identity and count. An empty collection means zero reported events; an unavailable collection gives null counts and durations. |
+| Stationarity | For each position, compute the Euclidean displacement `‖pᵢ − p_ref‖₂` in metres. Use one model and frame with a declared reference position in that same frame. Report mean, population standard deviation, minimum, maximum, and counts of known and missing positions. |
+| Timing | For an inclusive declared grid, `N = (end_ns − start_ns) / step_ns + 1`. Coverage is `unique on-grid stamps within the window / N`, and missing slots are `N − unique on-grid stamps`. Timestamp completeness is the fraction of supplied observations with a timestamp and is unavailable for an empty stream. Count absent timestamp fields, duplicate observations, backward transitions, in-window off-grid observations, and observations outside the window separately. Duplicates and maximum observed gaps are calculated from the supplied valid timestamps across the input stream. |
+| Reference error | Pair each available observation with its known reference at the same timestamp. The residual is `eᵢ = observedᵢ − referenceᵢ`. Bias is `mean(eᵢ)`, MAE is `mean(abs(eᵢ))`, RMSE is `sqrt(mean(eᵢ²))`, and maximum absolute error is `max(abs(eᵢ))`. The summary preserves the number of pairs missing either side. |
+| Acceptance | Each explicit tolerance provides an inclusive lower or upper bound, or both, in the metric's declared unit. The check yields `passed`, `failed`, or `unavailable`. The source run's `completed`, `failed`, or `incomplete` outcome is retained independently. |
+
+Version 1 JSON contains `schema_version`, `run_id`, `source_outcome`, `measurements`, `tolerances`, `contacts`, and `checks`. Units are explicit per metric and tolerance. The supported units are `count`, `ns`, `m`, `m/s^2`, `rad`, and `1` for dimensionless values. Contact endpoints are integer nanoseconds. `contacts: null` means no contact collection was available, and `contacts: []` means the supplied collection was empty. Use a JSON reader that preserves integers when exchanging nanosecond timestamps. Reading back a report validates the schema version and checks that serialized acceptance results agree with the values.
+
+### Reproduce the synthetic checks and saved cube replay
+
+Run from the repository root. Substitute another Task 8.2 results directory if needed. The replay creates a unique ignored results directory, with one versioned JSON report per dataset.
+
+```bash
+docker run --rm --pull=never --network none \
+  --user "$(id -u):$(id -g)" \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  --mount "type=bind,source=$PWD/results,target=/workspace/results" \
+  -e PYTHONPATH=/workspace/src uav-avoidance-dev:task1 \
+  /usr/bin/python3 -SB tests/passive-measurement-replay.py results/task8-2-iumssqk_
+```
+
+For just the new unit tests, run the following command. The existing offline Task 5, Task 6, and Task 7 commands are in the preceding section. The Task 5 runner discovers these unit tests automatically.
+
+```bash
+docker run --rm --pull=never --network none \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  -e PYTHONPATH=/workspace/src uav-avoidance-dev:task1 \
+  /usr/bin/python3 -SB -m unittest discover -s tests -p 'test_measurement_metrics.py' -v
+```
+
+The synthetic replay retained two observed events with 12 ms of bounded duration, one with an unknown end, and one inferred event with 5 ms of duration. It also verified a 5 mm displacement, 60% expected-slot coverage, 80% timestamp completeness, one duplicate timestamp, and one absent timestamp field. All three saved cube trials reproduced the Task 8.2 free-fall RMSE of 1.246063 mm and maximum resting-height error of 0.020228 mm. The stationary marker's observed maximum displacement was 0 m. The cube pose stream covered 118 of 2,000 physics-step slots and the clock covered 1,999. Contact counts remain unavailable for these trials because they contain no contact event records.
+
+Coverage depends on the declared schedule. For example, 5.9% cube pose coverage against a 1 ms physics grid is compatible with a throttled pose publisher. It cannot establish transport loss. The contact metrics describe supplied intervals and the durations for which both boundaries are available. Unknown boundaries, impact forces, collision severity, and real-world safety are outside the evidence of this replay. Comparisons should use the same units, observation window, provenance, and reference definitions.
+
+## Passive rigid-body contact experiment
+
+The isolated [contact fixture](scenarios/contact_validation.sdf) uses a 1 kg, 0.6 m cube dropped vertically from a center height of 1.2 m onto a plane at zero elevation. A stationary control box centered at `(3, -2, 1) m` is clear of the plane and drop. The fixture explicitly selects DART and requests collision names in contact reports. The solver and collision detector use runtime defaults.
+
+The Harmonic Contact system reads physics-generated contact data for named collision elements. The fixture publishes `gz.msgs.Contacts` on `/passive_contact/cube` and `/passive_contact/control`. The runner subscribes before starting the headless world. It verifies the cube–plane pair by scoped collision name in either order and records the positive snapshots using their simulation stamps. A decoded raw NDJSON stream retains the topic and full message for each received batch. Pose, clock, and statistics records use the existing versioned observation exporter. [Gazebo Harmonic contact-sensor guide](https://gazebosim.org/docs/harmonic/sensors/#contact-sensor) · [Gazebo Sim 8.15.0 Contact implementation](https://github.com/gazebosim/gz-sim/blob/gz-sim8_8.15.0/src/systems/contact/Contact.cc#L133-L163)
+
+The Contact system publishes only when contact data is present. The first positive snapshot is the first received observation of contact. A silent interval provides no event boundary, and the last positive snapshot does not establish separation. When the expected pair appears, the measurement report retains one confirmed occurrence with unknown onset and end to represent evidence of at least one contact. Duration and total distinct episode count remain unknown. The control reports the count of received positive messages, and its true event count remains unknown. The server log confirms that both publishers initialized.
+
+### Protocol and acceptance
+
+Run three independent trials per timestep at 0.5, 1, and 2 ms. Each starts a fresh Gazebo server in its own Transport partition and runs for two simulated seconds. The analytic first-touch time for free fall from rest is `sqrt(2 × (1.2 − 0.3) / 9.81) = 0.428352937 s`, rounded to the nearest nanosecond for comparison. The height reference in the rest window is half the cube edge, 0.300 m. The batch writes the acceptance rules and fixture hashes before collecting each group's observations.
+
+| Check | Declared acceptance |
+| --- | --- |
+| First received cube–plane contact | Absolute difference from the analytic first-touch time at most two timesteps plus 1 ms. The expected pair, timestamps, DART initialization, and reported timestep must be verified. |
+| Cube rest | During 1.10–1.90 simulated seconds, at least 20 valid position samples, gaps no larger than 65 ms including window edges, and a maximum height error of 3 mm. |
+| Stationary control | At least 20 positions, maximum displacement of 1 µm from the declared origin, and zero received contact messages. |
+| Clock | At least 95% unique coverage against the declared step grid. |
+| Within-timestep repeatability | All three trials complete. First-seen timestamp span is at most one timestep and resting mean height span is at most 1 mm. |
+
+An ignored batch directory retains `summary.json`, exact generated world variants, and individual trial outcomes, logs, raw contact messages, measurements, and clock and pose exports. Positive samples can recur at consecutive physics steps. The summary records the observed contact cadence and gaps separately from the clock coverage. A numerical failure or incomplete batch exits nonzero and preserves the available evidence.
+
+### Reproduce the experiment
+
+Run from the repository root with the existing CPU image. The command mounts the checkout read-only and mounts the ignored results directory separately for output.
+
+```bash
+docker run --rm --pull=never --network none \
+  --user "$(id -u):$(id -g)" \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  --mount "type=bind,source=$PWD/results,target=/workspace/results" \
+  -e PYTHONPATH=/workspace/src uav-avoidance-dev:task1 \
+  /usr/bin/python3 -B tests/passive-contact-experiment.py
+```
+
+Run the new contact unit tests separately with the same image. The existing Task 5 runner discovers them automatically. The Task 5, Task 6, and Task 7 offline run commands are listed in the [passive rigid-body measurement validation section](#passive-rigid-body-measurement-validation).
+
+```bash
+docker run --rm --pull=never --network none \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  -e PYTHONPATH=/workspace/src uav-avoidance-dev:task1 \
+  /usr/bin/python3 -SB -m unittest discover -s tests -p 'test_contact_validation.py' -v
+```
+
+### Observed results
+
+All nine trials passed. Each cube–plane stream contained one positive snapshot per step from its first received snapshot through the final update at 2.000 simulated seconds. No collision names or contact timestamps were missing in those snapshots. All nine control trials returned zero contact messages and measured zero displacement.
+
+| Timestep | First observed contact | Difference from ideal time | Positive snapshots per trial | Mean resting center height | Largest resting-height error | Span of trial mean resting heights |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0.5 ms | 429.0 ms | +0.647063 ms | 3,143 | 0.299401465 m | 0.99704 mm | 0.001531 mm |
+| 1 ms | 429.0 ms | +0.647063 ms | 1,572 | 0.299996902 m | 0.02023 mm | 0 mm |
+| 2 ms | 430.0 ms | +1.647063 ms | 786 | 0.298353195 m | 2.04242 mm | 0.000933 mm |
+
+The first observed timestamp was identical across all three trials at each timestep. The 1 ms group had the smallest resting-height error in this sweep. The three settings establish timestep sensitivity for this fixture and sampled rest window. They do not establish a convergence rate.
+
+This experiment measures positive contact reports and geometric displacement for one simulated fixture. Simulator contact, continuous physical onset, and receipt time can differ. Step quantization, contact solver behavior, and transport scheduling can affect the observations. The experiment establishes no independent contact-force calibration, collision severity, or real-world physical fidelity.
+
+## Consolidated passive physics report
+
+The report combines saved Task 8.2 physics trials, Task 8.3 measurement replay and synthetic checks, and Task 8.4 contact trials. It generates deterministic version 1 JSON with per-trial values, explicit metric units, acceptance tolerances, recorded fixture checksums, and SHA-256 digests of the input JSON files. Missing measurements remain null, and aggregate ranges state how many trials supplied a value. Task 8.3 replay summarizes the same Task 8.2 runs and adds no independent trials.
+
+From the repository root, run:
+
+```bash
+out=$(mktemp -d results/task8-5-XXXXXX)
+docker run --rm --pull=never --network none \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  -e PYTHONPATH=/workspace/src uav-avoidance-dev:task1 \
+  /usr/bin/python3 -SB -m uav_avoidance.analysis.passive_physics_report \
+  --physics results/task8-2-iumssqk_ \
+  --measurements results/task8-3-ji2o0s6i \
+  --contact results/task8-4-rl1qf7ok > "$out/summary.json"
+```
+
+The command reads saved JSON and starts no simulation. To run the report unit tests, replace the Python invocation and its options with `/usr/bin/python3 -SB -m unittest discover -s tests -p test_passive_physics_report.py`.
+
+Positive contact snapshots provide evidence of the named collision pair. They leave independent event counts, exact onset, separation, and duration unavailable. Sampling coverage is relative to the declared time grid. The three timestep settings show sensitivity for this fixture and rest window, without establishing a convergence rate or a universally preferable timestep. Remaining research gaps include independent bench references with uncertainty, instrumentation for both contact boundaries, cross-host replication, and a claim-to-evidence table for the academic report.
+
+## Automated Task 8 verification
+
+From the repository root, run the Task 8 unit suites and validate the contact fixture SDF in the existing CPU image. The empty results mount demonstrates that the routine check is independent of saved experiments. SDF validation does not start a simulator.
+
+```bash
+docker run --rm --pull=never --network none \
+  --tmpfs /workspace/results:ro \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  uav-avoidance-dev:task1 bash tests/task8-checks.sh
+```
+
+When the archived results are available, run the optional read-only replay. It regenerates the consolidation from the saved Task 8.2, 8.3, and 8.4 reports and compares it byte for byte with the saved Task 8.5 JSON. It exits nonzero on a mismatch.
+
+```bash
+docker run --rm --pull=never --network none \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  uav-avoidance-dev:task1 bash tests/task8-checks.sh --saved-artifacts \
+    results/task8-2-iumssqk_ results/task8-3-ji2o0s6i \
+    results/task8-4-rl1qf7ok results/task8-5-h25eDa/summary.json
+```
+
+The routine check covers metric arithmetic, record validation, missing evidence, tolerance checks, and report generation from synthetic inputs. The replay checks reproducibility of the archived report. The physical evidence remains limited to the original passive fixtures, host, and tested timesteps. Positive contact snapshots cannot establish an independent event count, continuous contact boundaries, or real-world safety.
+
 ## Reproducibility and version records
 
 The Ubuntu 24.04 image index is pinned by digest. The OSRF signing key is verified against its recorded SHA-256, scoped to the official Gazebo APT source, and installed inside the image. The Harmonic metapackage, Sim CLI, and Sim runtime are pinned. Python is constrained to Ubuntu's `python3.12` package line. The Ubuntu patch revisions for Python, pip, Git, curl and CA certificates, and Ubuntu and Gazebo transitive APT packages come from their live repositories. This allows security updates but can change package revisions on a fresh build. The Gazebo pins require the corresponding versions to remain available from OSRF. Any future Python packages should use exact versions and hashes, which the image enforces at install time. VS Code and its extensions use locally installed versions.
