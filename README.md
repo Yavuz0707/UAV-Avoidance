@@ -266,6 +266,12 @@ These are model-origin positions and sampled peaks. Stock input publication and 
 
 The next research stage should define a simulation-only measurement protocol for repeatable input timing, pose and attitude coverage, and bounded response criteria. Claims about physical fidelity or accidental-contact behavior need independent reference measurements, uncertainty estimates, and traceable acceptance criteria.
 
+## Standard stabilized X3 demonstration
+
+The offline Gazebo Sim 8.15.0 velocity-control example used the local X3 Fuel revision 4 asset with the upstream controller settings and a **4 ms** physics step. The bounded headless run initialized four motor systems and the stock velocity controller. It recorded **385 observations**, including **379 poses**. After the stock zero-body-velocity input, the sampled model-origin height stayed between **0.385614 and 0.386742 m** for two seconds, an altitude span of **1.13 mm**.
+
+The owner's WSLg inspection confirmed model rendering and simulation execution with the X3 grounded. The measured airborne hover came from the headless run. Absolute position hold, disturbance rejection, autonomous obstacle avoidance, and real-world flight validation remain unverified. See the [Task 11 verification record](docs/task11-verification.md) for configuration, measurements, and limitations.
+
 ## Static environment demo
 
 [`scenarios/environment_demo.sdf`](scenarios/environment_demo.sdf) displays three static primitives on a lit, gridded ground plane. Each reusable model directory has a `model.config` and a `model.sdf`. Visuals and collisions use the same primitive dimensions and pose. The models have ground-level origins and use matte materials with distinct colors.
