@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "definition_status": "needs_advisor_confirmation",
+  "seed_ranges": {"train": [100000, 100499], "validation": [200000, 200099], "test": [300000, 300099]},
+  "families": [
+    {"id": "static", "name": "Static obstacles", "static_shapes": ["box", "wall", "cylinder"], "motion": null, "zone_shapes": [],
+     "repo_sources": ["scenarios/civilian_static_obstacles.sdf", "scenarios/civilian_narrow_passage.sdf"]},
+    {"id": "moving", "name": "Independent moving object", "static_shapes": [], "motion": "crossing", "zone_shapes": [],
+     "repo_sources": ["scenarios/civilian_moving_crossing.sdf", "scenarios/civilian_moving_parallel.sdf"]},
+    {"id": "oncoming", "name": "Encountering or oncoming object", "static_shapes": [], "motion": "oncoming", "zone_shapes": [],
+     "repo_sources": ["Task 13.6 instructions, steps 1 and 3"]},
+    {"id": "restricted", "name": "Restricted zones", "static_shapes": [], "motion": null, "zone_shapes": ["box", "cylinder"],
+     "repo_sources": ["scenarios/civilian_restricted_zones.sdf"]},
+    {"id": "mixed", "name": "Mixed obstacles and zones", "static_shapes": ["box", "wall", "cylinder"], "motion": "crossing", "zone_shapes": ["box", "cylinder"],
+     "repo_sources": ["scenarios/civilian_multiple_obstacles.sdf"]}
+  ]
+}

@@ -1,0 +1,438 @@
+{
+  "trials": [
+    {
+      "name": "box",
+      "index": 0,
+      "family": "box",
+      "seed": 0,
+      "split": "probe",
+      "expected": "physical_collision",
+      "diagnostics": {
+        "world_sha256": "2d5f49107f8e75fe224be04e423bf7c4124104f77123a466bfd1ab7aa18e209c",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "hover_m": [
+        -1.5,
+        -2.3514259824718966e-16,
+        0.4543954990057365
+      ],
+      "pre_episode_contact": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "ground_plane::link::collision"
+        ]
+      ],
+      "record": {
+        "outcome": "physical_collision",
+        "safe_success": false,
+        "terminal": {
+          "kind": "physical_collision",
+          "time_ns": 9124000000,
+          "identifier": "physical_box",
+          "depth_m": null,
+          "pairs": [
+            [
+              "x3::X3/base_link::X3/base_link_inertia_collision",
+              "physical_box::body::collision"
+            ]
+          ]
+        },
+        "time_to_terminal_ns": 2524000000,
+        "path_length_m": 0.9176550304145481,
+        "minimum_clearance_m": -0.1363508872312531,
+        "minimum_zone_boundary_distance_m": null,
+        "decisions": 26,
+        "decision_wall_s": [
+          0.04813861900038319,
+          0.03698511500078894,
+          0.048143677000553,
+          0.03622601900133304,
+          0.04905358599899046,
+          0.05022355599976436,
+          0.050877503999799956,
+          0.036310114001025795,
+          0.049672465000185184,
+          0.0360207760004414,
+          0.04928043799918669,
+          0.034643782000784995,
+          0.05042673000025388,
+          0.05101564100004907,
+          0.05111322800075868,
+          0.05235383699982776,
+          0.05152709900175978,
+          0.0510833400003321,
+          0.03528280499995162,
+          0.05113093199906871,
+          0.05084664199966937,
+          0.052071873000386404,
+          0.05092759000035585,
+          0.05072285899950657,
+          0.03566264599976421,
+          0.05080373200144095
+        ]
+      },
+      "matches_expected": true,
+      "first_analytic": {
+        "time_ns": 9120000000,
+        "object": "physical_box"
+      },
+      "first_contact": {
+        "time_ns": 9124000000,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "physical_box::body::collision"
+          ]
+        ],
+        "world_position_m": [
+          -0.5836491127687469,
+          0.004587779409050998,
+          0.43776015207422914
+        ],
+        "world_quaternion": [
+          -2.560174581341135e-05,
+          0.00332503952296399,
+          2.1777149766185597e-05,
+          0.9999944714759562
+        ],
+        "containing_batch_ns": [
+          9100000000,
+          9200000000
+        ],
+        "mid_batch": true,
+        "at_boundary_pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "physical_box::body::collision"
+          ]
+        ],
+        "boundary_position_m": [
+          -0.5838960128304037,
+          0.004588301031536012,
+          0.4384147110094666
+        ],
+        "boundary_orientation": [
+          -2.0988202122826807e-05,
+          0.004934587219054321,
+          2.1758176511847457e-05,
+          0.9999878243934047
+        ]
+      },
+      "sensor_minus_analytic_steps": 1.0,
+      "transport_contact_stamps_ns": [
+        9124000000,
+        9128000000,
+        9132000000,
+        9136000000,
+        9140000000,
+        9144000000,
+        9148000000,
+        9152000000,
+        9156000000,
+        9160000000,
+        9164000000,
+        9168000000,
+        9172000000,
+        9176000000,
+        9180000000,
+        9184000000,
+        9188000000,
+        9192000000,
+        9196000000,
+        9200000000
+      ],
+      "final_m": [
+        -0.5838960128304037,
+        0.004588301031536012,
+        0.4384147110094666
+      ]
+    },
+    {
+      "name": "crossing_collision",
+      "index": 0,
+      "family": "crossing_collision",
+      "seed": 0,
+      "split": "probe",
+      "expected": "physical_collision",
+      "diagnostics": {
+        "world_sha256": "ab9d6beb54de480964399d325683b9725f3034d237b28e2fb2dc5ef7692984a7",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "hover_m": [
+        -1.5,
+        -2.3514259824718966e-16,
+        0.4543954990057365
+      ],
+      "pre_episode_contact": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "ground_plane::link::collision"
+        ]
+      ],
+      "record": {
+        "outcome": "physical_collision",
+        "safe_success": false,
+        "terminal": {
+          "kind": "physical_collision",
+          "time_ns": 9232000000,
+          "identifier": "moving_box",
+          "depth_m": null,
+          "pairs": [
+            [
+              "x3::X3/base_link::X3/base_link_inertia_collision",
+              "moving_box::body::collision"
+            ]
+          ]
+        },
+        "time_to_terminal_ns": 2632000000,
+        "path_length_m": 0.967210532068725,
+        "minimum_clearance_m": -0.13590361781749888,
+        "minimum_zone_boundary_distance_m": null,
+        "decisions": 27,
+        "decision_wall_s": [
+          0.05235504399934143,
+          0.05014809100066486,
+          0.036379956000018865,
+          0.03587879599945154,
+          0.048790983000799315,
+          0.05138459400041029,
+          0.05109875599919178,
+          0.03575423100119224,
+          0.04935250400012592,
+          0.05070734699984314,
+          0.05110772599982738,
+          0.05171548799989978,
+          0.051808837000862695,
+          0.05101395599922398,
+          0.05049564599903533,
+          0.03719520999948145,
+          0.04867567300061637,
+          0.051951055000245105,
+          0.05160097699990729,
+          0.05160475299999234,
+          0.03535462100080622,
+          0.0482221420006681,
+          0.05163932499999646,
+          0.050333977000263985,
+          0.05145753900069394,
+          0.05057789300008153,
+          0.051788941000268096
+        ]
+      },
+      "matches_expected": true,
+      "first_analytic": {
+        "time_ns": 9228000000,
+        "object": "moving_box"
+      },
+      "first_contact": {
+        "time_ns": 9232000000,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "moving_box::body::collision"
+          ]
+        ],
+        "world_position_m": [
+          -0.5340963821825011,
+          0.004918811456108444,
+          0.43735393824150787
+        ],
+        "world_quaternion": [
+          -2.442443795636095e-05,
+          0.003372791260370266,
+          2.2820660879379696e-05,
+          0.99999431156471
+        ],
+        "containing_batch_ns": [
+          9200000000,
+          9300000000
+        ],
+        "mid_batch": true,
+        "at_boundary_pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "moving_box::body::collision"
+          ]
+        ],
+        "boundary_position_m": [
+          -0.5342937691025019,
+          0.004919195005649217,
+          0.43786357019553346
+        ],
+        "boundary_orientation": [
+          -2.103477754256825e-05,
+          0.004589865846227028,
+          2.280616563802749e-05,
+          0.999989466028983
+        ]
+      },
+      "sensor_minus_analytic_steps": 1.0
+    },
+    {
+      "name": "oncoming",
+      "index": 0,
+      "family": "oncoming",
+      "seed": 0,
+      "split": "probe",
+      "expected": "physical_collision",
+      "diagnostics": {
+        "world_sha256": "b3eb5e3b46584fe9c10d48fb83fcb347bc41f023e3c616bb309587e77590371f",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "hover_m": [
+        -1.5,
+        -2.3514259824718966e-16,
+        0.4543954990057365
+      ],
+      "pre_episode_contact": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "ground_plane::link::collision"
+        ]
+      ],
+      "record": {
+        "outcome": "physical_collision",
+        "safe_success": false,
+        "terminal": {
+          "kind": "physical_collision",
+          "time_ns": 9744000000,
+          "identifier": "moving_box",
+          "depth_m": null,
+          "pairs": [
+            [
+              "x3::X3/base_link::X3/base_link_inertia_collision",
+              "moving_box::body::collision"
+            ]
+          ]
+        },
+        "time_to_terminal_ns": 3144000000,
+        "path_length_m": 1.202410092391992,
+        "minimum_clearance_m": -0.13589117090355468,
+        "minimum_zone_boundary_distance_m": null,
+        "decisions": 32,
+        "decision_wall_s": [
+          0.03837716999987606,
+          0.05135427899949718,
+          0.05092146800052433,
+          0.051396677999946405,
+          0.05190367199975299,
+          0.05128852099915093,
+          0.05103154300013557,
+          0.05142437300128222,
+          0.03578379600003245,
+          0.04914164599904325,
+          0.05200327500097046,
+          0.05221680000067863,
+          0.05046901700006856,
+          0.049472513999717194,
+          0.05126878099872556,
+          0.03662210199945548,
+          0.04874480400030734,
+          0.035677783000210184,
+          0.049175767999258824,
+          0.03563622900037444,
+          0.05047931199987943,
+          0.052117719998932444,
+          0.0520165010002529,
+          0.03630982200047583,
+          0.05028747699907399,
+          0.051182598999730544,
+          0.05081150099977094,
+          0.03653242099971976,
+          0.03490709200013953,
+          0.03607761899911566,
+          0.048631978999765124,
+          0.05109528600041813
+        ]
+      },
+      "matches_expected": true,
+      "first_analytic": {
+        "time_ns": 9744000000,
+        "object": "moving_box"
+      },
+      "first_contact": {
+        "time_ns": 9744000000,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "moving_box::body::collision"
+          ]
+        ],
+        "world_position_m": [
+          -0.2989088290964454,
+          0.006493889403948065,
+          0.4355751739896856
+        ],
+        "world_quaternion": [
+          -2.284916128177379e-05,
+          0.00329709510511856,
+          2.7930326955837985e-05,
+          0.9999945639160647
+        ],
+        "containing_batch_ns": [
+          9700000000,
+          9800000000
+        ],
+        "mid_batch": true,
+        "at_boundary_pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "moving_box::body::collision"
+          ],
+          [
+            "x3::X3/rotor_0::X3/rotor_0_collision",
+            "moving_box::body::collision"
+          ],
+          [
+            "x3::X3/rotor_2::X3/rotor_2_collision",
+            "moving_box::body::collision"
+          ]
+        ],
+        "boundary_position_m": [
+          -0.29904403581480066,
+          0.00649409695005902,
+          0.4358981612357127
+        ],
+        "boundary_orientation": [
+          -2.102545062688722e-05,
+          0.004040184032286963,
+          2.7920601338441983e-05,
+          0.9999918378123672
+        ]
+      },
+      "sensor_minus_analytic_steps": 0.0
+    }
+  ],
+  "completed": 3,
+  "expected_matches": 3
+}

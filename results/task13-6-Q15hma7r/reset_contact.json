@@ -1,0 +1,43 @@
+{
+  "events": [
+    {
+      "kind": "physical_collision",
+      "time_ns": 9124000000,
+      "identifier": "physical_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "physical_box::body::collision"
+        ]
+      ]
+    },
+    {
+      "kind": "physical_collision",
+      "time_ns": 9124000000,
+      "identifier": "physical_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "physical_box::body::collision"
+        ]
+      ]
+    }
+  ],
+  "identical": true,
+  "server": {
+    "world_sha256": "2aadddffbdcdf7fb35ed31c186b4537ff21fdb31a4ee03a8eec77bd3445b6517",
+    "exit_code": 0,
+    "warnings_errors": [
+      "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+    ],
+    "contact_topics": [
+      "[Msg] Contact system publishing on /functional_x3/contact/0",
+      "[Msg] Contact system publishing on /functional_x3/contact/1",
+      "[Msg] Contact system publishing on /functional_x3/contact/2",
+      "[Msg] Contact system publishing on /functional_x3/contact/3",
+      "[Msg] Contact system publishing on /functional_x3/contact/4"
+    ]
+  }
+}

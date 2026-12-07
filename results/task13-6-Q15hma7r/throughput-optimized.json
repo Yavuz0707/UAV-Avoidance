@@ -1,0 +1,322 @@
+{
+  "seconds": 180.0860485760004,
+  "decisions": 29121,
+  "decisions_s": 161.70603014652897,
+  "resets": 90,
+  "workers": [
+    {
+      "index": 5,
+      "decisions": 2899,
+      "resets": 9,
+      "outcomes": {
+        "timeout": 9
+      },
+      "start": 15637.32439776,
+      "end": 15817.329245282,
+      "profile_totals_s": {
+        "inference": 6.648235381031554,
+        "control": 154.67556962398157,
+        "ledger": 1.3064203420217382,
+        "tracker": 1.7592043859840487
+      },
+      "server": {
+        "world_sha256": "adeb3b71775e7cd1fd01fc9dd2d48ba217a57c91b78c34124b8b1540c0313e20",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized.",
+          "[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized.",
+          "[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      }
+    },
+    {
+      "index": 0,
+      "decisions": 2894,
+      "resets": 9,
+      "outcomes": {
+        "timeout": 9
+      },
+      "start": 15637.323849351,
+      "end": 15817.337978164,
+      "profile_totals_s": {
+        "inference": 6.678210191012113,
+        "control": 154.22211297899412,
+        "ledger": 1.316057649011782,
+        "tracker": 1.7583008149431407
+      },
+      "server": {
+        "world_sha256": "a1b98578c3e74bc4bccf210a7abad2fcb255eb71f0abad68da92810240a15634",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "decisions": 2916,
+      "resets": 9,
+      "outcomes": {
+        "timeout": 9
+      },
+      "start": 15637.324091976,
+      "end": 15817.372783819,
+      "profile_totals_s": {
+        "inference": 6.6519159040344675,
+        "control": 155.29875442900993,
+        "ledger": 1.3359851399436593,
+        "tracker": 1.775144394057861
+      },
+      "server": {
+        "world_sha256": "c033cd6d80a75ce8e7216dcaf826d1c7f10ccc8acd799278d779bc79e95fbfee",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized.",
+          "[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized.",
+          "[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "decisions": 2918,
+      "resets": 9,
+      "outcomes": {
+        "timeout": 9
+      },
+      "start": 15637.323955736,
+      "end": 15817.376945557,
+      "profile_totals_s": {
+        "inference": 6.73208278295715,
+        "control": 155.0842178980747,
+        "ledger": 1.3149194729739975,
+        "tracker": 1.7813449460118136
+      },
+      "server": {
+        "world_sha256": "956e4070fcf6f25321f9f65c8d880321a5e242893cfdd25f3709c45326f2d9ec",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized.",
+          "[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "decisions": 2926,
+      "resets": 9,
+      "outcomes": {
+        "timeout": 9
+      },
+      "start": 15637.324446781,
+      "end": 15817.325498086,
+      "profile_totals_s": {
+        "inference": 6.738226768948152,
+        "control": 155.690239993035,
+        "ledger": 1.3181976669548021,
+        "tracker": 1.774549713038141
+      },
+      "server": {
+        "world_sha256": "c443804dfdacf43ff9d270e7cf38c75a929c9d3219ea833a02d04ad7342a7ba1",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      }
+    },
+    {
+      "index": 9,
+      "decisions": 2924,
+      "resets": 9,
+      "outcomes": {
+        "timeout": 9
+      },
+      "start": 15637.323910392,
+      "end": 15817.348751454,
+      "profile_totals_s": {
+        "inference": 6.704314142003568,
+        "control": 155.81212914200842,
+        "ledger": 1.338416070009771,
+        "tracker": 1.7688589039844373
+      },
+      "server": {
+        "world_sha256": "bed19e3495a43d0e5c63d4d2195728d58d1104fc40672dde374a97e50122ea1d",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "decisions": 2931,
+      "resets": 9,
+      "outcomes": {
+        "timeout": 9
+      },
+      "start": 15637.324183848,
+      "end": 15817.359428085,
+      "profile_totals_s": {
+        "inference": 6.755022884974096,
+        "control": 155.79327210293195,
+        "ledger": 1.3255654930580931,
+        "tracker": 1.8036731259708176
+      },
+      "server": {
+        "world_sha256": "d62808eb4cbd97ab1a4c7a155b161922ab5576125368ccaedb20bdf75c7b1813",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized.",
+          "[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "decisions": 2898,
+      "resets": 9,
+      "outcomes": {
+        "timeout": 9
+      },
+      "start": 15637.324000057,
+      "end": 15817.409897927,
+      "profile_totals_s": {
+        "inference": 6.673852676027309,
+        "control": 154.5159498449466,
+        "ledger": 1.2930932949984708,
+        "tracker": 1.760692349065721
+      },
+      "server": {
+        "world_sha256": "ed4f37da531c979472ff15bcaf5877a0c43c879345470059ace071ba47f77943",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized.",
+          "[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "decisions": 2908,
+      "resets": 9,
+      "outcomes": {
+        "timeout": 9
+      },
+      "start": 15637.323907383,
+      "end": 15817.365801432,
+      "profile_totals_s": {
+        "inference": 6.722082827029226,
+        "control": 154.47199430897672,
+        "ledger": 1.3150478890729573,
+        "tracker": 1.7687523879340006
+      },
+      "server": {
+        "world_sha256": "0b2f6f68f1aa195ad4e9845634e44c3ec723d749bf90649a77db19f404468006",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] [Wrn] [Component.hh:127] [Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEETrying to serialize component with data type [Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized.",
+          "St10shared_ptrIN3sdf3v147ElementEE[Wrn] [Component.hh:127] [Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "decisions": 2907,
+      "resets": 9,
+      "outcomes": {
+        "timeout": 9
+      },
+      "start": 15637.324302375,
+      "end": 15817.370508582,
+      "profile_totals_s": {
+        "inference": 6.606489304993374,
+        "control": 154.57041564697101,
+        "ledger": 1.321292307056865,
+        "tracker": 1.7772314099474897
+      },
+      "server": {
+        "world_sha256": "b1ad5cccc6c347d6ecd53da5bdea1ac789e9436446cbf55ea3351e42223c44b8",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      }
+    }
+  ],
+  "mean_components_ms": {
+    "inference": 2.297669477799904,
+    "control": 53.23081817138595,
+    "ledger": 0.4527658845885147,
+    "tracker": 0.6087618018247132
+  }
+}

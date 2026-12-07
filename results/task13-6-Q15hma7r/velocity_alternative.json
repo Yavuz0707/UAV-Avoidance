@@ -1,0 +1,55 @@
+{
+  "samples": [
+    {
+      "epoch": 0,
+      "time_ns": 1000000000,
+      "position_m": [
+        0.5000000000000003,
+        2.0,
+        0.6
+      ]
+    },
+    {
+      "epoch": 0,
+      "time_ns": 2000000000,
+      "position_m": [
+        1.0000000000000007,
+        2.0,
+        0.6
+      ]
+    },
+    {
+      "epoch": 1,
+      "time_ns": 1000000000,
+      "position_m": [
+        0.5000000000000003,
+        2.0,
+        0.6
+      ]
+    },
+    {
+      "epoch": 1,
+      "time_ns": 2000000000,
+      "position_m": [
+        1.0000000000000007,
+        2.0,
+        0.6
+      ]
+    }
+  ],
+  "server": {
+    "world_sha256": "0f9aacd93d34d79f92d6f7089d6b0f4067f3f5287b2535cda2253d765febb797",
+    "exit_code": 0,
+    "warnings_errors": [
+      "[M[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized.",
+      "[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+    ],
+    "contact_topics": [
+      "[Msg] Contact system publishing on /functional_x3/contact/0",
+      "[Msg] Contact system publishing on /functional_x3/contact/1",
+      "[Msg] Contact system publishing on /functional_x3/contact/2",
+      "[Msg] Contact system publishing on /functional_x3/contact/3",
+      "[Msg] Contact system publishing on /functional_x3/contact/4"
+    ]
+  }
+}
