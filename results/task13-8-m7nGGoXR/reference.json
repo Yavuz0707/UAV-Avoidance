@@ -1,0 +1,21 @@
+{
+  "sample_count": 31,
+  "max_legacy_m": 0.0,
+  "max_full_audit_m": 0.0,
+  "full_ticks_identical": true,
+  "server": {
+    "world_sha256": "bf0e262b53dffd2dfffc66cc5408c821457540079304679f861df3bda67bbc63",
+    "exit_code": 0,
+    "warnings_errors": [
+      "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+    ],
+    "contact_topics": [
+      "[Msg] Contact system publishing on /functional_x3/contact/0",
+      "[Msg] Contact system publishing on /functional_x3/contact/1",
+      "[Msg] Contact system publishing on /functional_x3/contact/2",
+      "[Msg] Contact system publishing on /functional_x3/contact/3",
+      "[Msg] Contact system publishing on /functional_x3/contact/4"
+    ]
+  },
+  "wall_s": 16.67059126899767
+}

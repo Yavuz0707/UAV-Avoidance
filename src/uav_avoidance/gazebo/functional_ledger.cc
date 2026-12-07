@@ -33,6 +33,12 @@ class FunctionalLedger : public gz::sim::System,
     this->world = gz::sim::World(_entity);
     this->ledger.open(_sdf->Get<std::string>("path"), std::ios::out | std::ios::trunc);
     this->ledger << std::setprecision(17);
+    const auto boundaryPath = _sdf->Get<std::string>("boundary_path", "").first;
+    if (!boundaryPath.empty())
+    {
+      this->boundary.open(boundaryPath, std::ios::out | std::ios::trunc);
+      this->boundary << std::setprecision(17);
+    }
     this->motion = _sdf->Get<std::string>("motion", "").first;
     if (!this->motion.empty())
     {
@@ -50,6 +56,8 @@ class FunctionalLedger : public gz::sim::System,
     this->collisionEntities.clear();
     this->droneEntity = gz::sim::kNullEntity;
     this->movingEntity = gz::sim::kNullEntity;
+    this->publishedPause = false;
+    this->advanced = false;
   }
 
   public: void PreUpdate(const gz::sim::UpdateInfo &_info,
@@ -77,18 +85,26 @@ class FunctionalLedger : public gz::sim::System,
   public: void PostUpdate(const gz::sim::UpdateInfo &_info,
       const gz::sim::EntityComponentManager &_ecm) override
   {
-    if (_info.paused || _info.dt.count() <= 0 || !this->ledger)
-      return;
     if (this->droneEntity == gz::sim::kNullEntity ||
         (!this->motion.empty() && this->movingEntity == gz::sim::kNullEntity))
       return;
-    const auto timeNs = std::chrono::duration_cast<std::chrono::nanoseconds>(_info.simTime).count();
-    this->ledger << this->epoch << '\t' << _info.iterations << '\t' << timeNs;
-    this->WritePose(gz::sim::worldPose(this->droneEntity, _ecm));
-    if (!this->motion.empty())
-      this->WritePose(gz::sim::worldPose(this->movingEntity, _ecm));
-    else
-      this->ledger << "\t-";
+    if (_info.paused)
+    {
+      // Physics can refresh a model Pose on entry to pause without a new
+      // iteration. Keep this pose distinct from the active contact journal.
+      if (this->boundary && this->advanced && !this->publishedPause)
+      {
+        this->WriteFrame(this->boundary, _info, _ecm);
+        this->boundary << '\n' << std::flush;
+        this->publishedPause = true;
+      }
+      return;
+    }
+    if (_info.dt.count() <= 0 || !this->ledger)
+      return;
+    this->advanced = true;
+    this->publishedPause = false;
+    this->WriteFrame(this->ledger, _info, _ecm);
     std::array<const gz::sim::components::ContactSensorData *, 5> sources{};
     std::size_t providers = 0;
     if (this->collisionEntities.size() == sources.size())
@@ -130,17 +146,30 @@ class FunctionalLedger : public gz::sim::System,
     }
   }
 
-  private: void WritePose(const gz::math::Pose3d &_pose)
+  private: void WriteFrame(std::ostream &_stream,
+      const gz::sim::UpdateInfo &_info, const gz::sim::EntityComponentManager &_ecm)
   {
-    this->ledger << '\t' << _pose.Pos().X() << ',' << _pose.Pos().Y() << ',' << _pose.Pos().Z()
-                 << ',' << _pose.Rot().X() << ',' << _pose.Rot().Y() << ',' << _pose.Rot().Z()
-                 << ',' << _pose.Rot().W();
+    const auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(_info.simTime).count();
+    _stream << this->epoch << '\t' << _info.iterations << '\t' << ns;
+    this->WritePose(_stream, gz::sim::worldPose(this->droneEntity, _ecm));
+    if (!this->motion.empty())
+      this->WritePose(_stream, gz::sim::worldPose(this->movingEntity, _ecm));
+    else
+      _stream << "\t-";
+  }
+
+  private: void WritePose(std::ostream &_stream, const gz::math::Pose3d &_pose)
+  {
+    _stream << '\t' << _pose.Pos().X() << ',' << _pose.Pos().Y() << ',' << _pose.Pos().Z()
+            << ',' << _pose.Rot().X() << ',' << _pose.Rot().Y() << ',' << _pose.Rot().Z()
+            << ',' << _pose.Rot().W();
   }
 
   private: gz::sim::World world{gz::sim::kNullEntity};
   private: gz::sim::Entity droneEntity{gz::sim::kNullEntity};
   private: gz::sim::Entity movingEntity{gz::sim::kNullEntity};
-  private: std::ofstream ledger;
+  private: std::ofstream ledger, boundary;
+  private: bool publishedPause{false}, advanced{false};
   private: std::string motion;
   private: gz::math::Vector3d origin;
   private: gz::math::Vector3d velocity;

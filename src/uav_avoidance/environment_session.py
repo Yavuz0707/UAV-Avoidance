@@ -1,0 +1,189 @@
+"""Lifecycle and exact-boundary evidence for a disposable Gazebo layout."""
+
+from dataclasses import dataclass
+import math
+import os
+from pathlib import Path
+import signal
+import subprocess
+import tempfile
+import time
+from uuid import uuid4
+from xml.etree import ElementTree as ET
+
+from .adapters.x3_control import X3Control
+from .errors import DataUnavailableError, ReadTimeoutError
+from .functional_detectors import Ledger, Tick
+from .functional_scenarios import ROOT
+from .functional_scenarios_v2 import materialize
+
+
+@dataclass(frozen=True, slots=True)
+class Boundary:
+    ticks: tuple[Tick, ...]
+    wall_s: float
+    tick: Tick
+
+
+def add_paused_journal(document, path, *, active_path=None, plugin=None):
+    world=document.find("world")
+    journal=world.find("./plugin[@name='uav_avoidance::FunctionalLedger']")
+    if journal is None:
+        journal=ET.SubElement(world,"plugin",name="uav_avoidance::FunctionalLedger",filename=str(plugin))
+        ET.SubElement(journal,"path").text=str(active_path)
+    ET.SubElement(journal,"boundary_path").text=str(path)
+
+
+class PausedJournal:
+    """Require a native paused-phase record at the verified iteration and time."""
+
+    def __init__(self,path):
+        self._file=path.open("rb")
+
+    def close(self):
+        self._file.close()
+
+    def read(self,expected,*,epoch=0,discard_earlier=False,timeout_s=2.0):
+        deadline=time.monotonic()+timeout_s
+        key=epoch,expected.iterations,expected.timestamp.nanoseconds
+        if not expected.paused:
+            raise DataUnavailableError("Expected a paused world boundary")
+        while time.monotonic()<deadline:
+            line=self._file.readline()
+            if not line.endswith(b"\n"):
+                if line:
+                    self._file.seek(-len(line),os.SEEK_CUR)
+                time.sleep(0.0005)
+                continue
+            try:
+                a,b,c,pose,mover=line.decode("ascii").rstrip("\n").split("\t")
+                actual=int(a),int(b),int(c)
+                xyzq=tuple(map(float,pose.split(",")))
+                motion=None if mover=="-" else tuple(map(float,mover.split(",")))
+            except (UnicodeError,ValueError) as error:
+                raise DataUnavailableError(f"Invalid paused pose row: {error}") from error
+            if len(xyzq)!=7 or (motion is not None and len(motion)!=7) or not all(map(math.isfinite,xyzq+(motion or ()))):
+                raise DataUnavailableError("Malformed paused pose")
+            if discard_earlier and actual[0]==epoch and actual[1]<expected.iterations and actual[2]<key[2]:
+                continue
+            if actual!=key:
+                raise DataUnavailableError(f"Paused pose does not match exact boundary {key}: {actual}")
+            return Tick(*actual,xyzq[:3],xyzq[3:],motion)
+        raise ReadTimeoutError(f"Missing native paused pose at {key}")
+
+
+def measured_velocity(earlier, later):
+    interval=(later.time_ns-earlier.time_ns)/1e9
+    if interval<=0 or earlier.epoch!=later.epoch:
+        raise DataUnavailableError("Cannot differentiate a stale or reset pose")
+    return tuple((x-y)/interval for x,y in zip(later.position,earlier.position,strict=True))
+
+
+def signal_group(pid, signal_number):
+    try:
+        os.killpg(pid,signal_number)
+    except ProcessLookupError:
+        pass
+
+
+class GazeboEpisode:
+    """Fresh server and journal per layout. Every pose comes from its physics tick."""
+
+    SETTLE_S=0.025
+    STEPS=25
+
+    def __init__(self, spec, plugin, *, allow_sealed_test=False, verification="light", pid_file=None):
+        if spec.layout.split=="test" and not allow_sealed_test:
+            raise PermissionError("Sealed test simulations require explicit opt-in")
+        self.partition=f"task138-{uuid4().hex}"
+        self._temp=tempfile.TemporaryDirectory(prefix="task138-world-")
+        self._pid_file=pid_file
+        self.control=self.ledger=self.paused=self.process=None
+        self._log=None
+        folder=Path(self._temp.name)
+        world=folder/"functional.sdf"
+        log_path=folder/"gazebo.log"
+        log_path.touch()
+        self._log_path=log_path
+        journal=folder/"ticks.tsv"
+        paused_path=folder/"paused.tsv"
+        started=time.perf_counter()
+        try:
+            data=materialize(spec,plugin=Path(plugin).resolve(),ledger=journal,allow_test=allow_sealed_test)
+            document=ET.fromstring(data)
+            add_paused_journal(document,paused_path)
+            world.write_bytes(b"<?xml version='1.0'?>\n<!-- Task 13.8 disposable copy -->\n"
+                              +ET.tostring(document,encoding="utf-8"))
+            env=os.environ | {"GZ_PARTITION":self.partition,"GZ_IP":"127.0.0.1",
+                              "GZ_SIM_RESOURCE_PATH":str(ROOT/"assets/drones")}
+            self._log=log_path.open("wb")
+            self.process=subprocess.Popen(["gz","sim","-s","-v","3","--seed","42",str(world)],
+                                          stdout=self._log,stderr=subprocess.STDOUT,env=env,start_new_session=True)
+            if self._pid_file:
+                self._pid_file.write_text(str(self.process.pid),encoding="ascii")
+            self.control=X3Control("functional_x3",partition=self.partition,verification=verification,
+                                   audit_every=100,timeout_s=12.0)
+            self.ledger=Ledger(journal)
+            self.paused=PausedJournal(paused_path)
+            begin=self.control.pause()
+            if begin.iterations!=0 or begin.timestamp.nanoseconds!=0:
+                raise DataUnavailableError("Fresh layout did not begin paused at iteration zero")
+            self.control.send_twist(0,0,.1,0)
+            time.sleep(.05)
+            self.control.step(1000)
+            self.control.send_twist(0,0,0,0)
+            time.sleep(.05)
+            end=self.control.step(650)
+            ticks=self.ledger.read(epoch=0,before=begin,end=end)
+            self.detector_hover=ticks[-1]
+            self.hover=self.paused.read(end,discard_earlier=True)
+            self.hover_velocity=measured_velocity(ticks[-2],self.hover)
+            if not 0.38<=self.hover.position[2]<=0.70 or self.detector_hover.pairs:
+                raise DataUnavailableError("Fresh layout did not reach a valid hover")
+            self.startup_wall_s=time.perf_counter()-started
+            self._boundary=end
+        except BaseException:
+            self.close()
+            raise
+
+    def step(self, twist):
+        if self.process is None or self.process.poll() is not None:
+            raise DataUnavailableError("Gazebo server exited before the decision")
+        started=time.perf_counter()
+        self.control.send_twist(*twist)
+        time.sleep(self.SETTLE_S)
+        after=self.control.step(self.STEPS)
+        ticks=self.ledger.read(epoch=0,before=self._boundary,end=after)
+        pose=self.paused.read(after)
+        self._boundary=after
+        return Boundary(tuple(ticks),time.perf_counter()-started,pose)
+
+    def close(self):
+        if self.control is not None:
+            self.control.close()
+            self.control=None
+        if self.ledger is not None:
+            self.ledger.close()
+            self.ledger=None
+        if self.paused is not None:
+            self.paused.close()
+            self.paused=None
+        if self.process is not None:
+            if self.process.poll() is None:
+                signal_group(self.process.pid,signal.SIGINT)
+                try:
+                    self.process.wait(timeout=4)
+                except subprocess.TimeoutExpired:
+                    signal_group(self.process.pid,signal.SIGKILL)
+                    self.process.wait(timeout=4)
+            if self._pid_file:
+                self._pid_file.unlink(missing_ok=True)
+            self.process=None
+        if self._log is not None:
+            self._log.close()
+            self._log=None
+        self._temp.cleanup()
+
+
+def episode_fault(error):
+    return f"{type(error).__name__}: {error}"

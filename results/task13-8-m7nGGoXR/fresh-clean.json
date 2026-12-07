@@ -1,0 +1,263 @@
+{
+  "attempts": [
+    {
+      "family": "s3_encounter",
+      "startup_s": 3.2137729249989206,
+      "switch_s": 3.2137729249989206,
+      "hover_m": [
+        -3.3652,
+        0.238,
+        0.4543954990057361
+      ],
+      "hover_time_ns": 6600000000,
+      "mover_pose": [
+        2.3854,
+        -0.020068504911321297,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "inventory": [
+        "destination_marker",
+        "ground_plane",
+        "moving_box",
+        "start_marker",
+        "x3"
+      ],
+      "inventory_matches": true,
+      "witness_outcome": "physical_collision"
+    },
+    {
+      "family": "x1_restricted_zone",
+      "startup_s": 2.917881931000011,
+      "switch_s": 2.990767326002242,
+      "hover_m": [
+        -3.2773,
+        0.2069,
+        0.45439549900573634
+      ],
+      "hover_time_ns": 6600000000,
+      "mover_pose": null,
+      "inventory": [
+        "destination_marker",
+        "ground_plane",
+        "restricted_zone",
+        "start_marker",
+        "x3",
+        "zone_secondary"
+      ],
+      "inventory_matches": true,
+      "witness_outcome": "restricted_zone"
+    },
+    {
+      "family": "s3_encounter",
+      "startup_s": 3.111466764999932,
+      "switch_s": 3.176644656999997,
+      "hover_m": [
+        -3.3652,
+        0.238,
+        0.4543954990057361
+      ],
+      "hover_time_ns": 6600000000,
+      "mover_pose": [
+        2.3854,
+        -0.020068504911321297,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "inventory": [
+        "destination_marker",
+        "ground_plane",
+        "moving_box",
+        "start_marker",
+        "x3"
+      ],
+      "inventory_matches": true,
+      "witness_outcome": "physical_collision"
+    },
+    {
+      "family": "x1_restricted_zone",
+      "startup_s": 2.8369203670008574,
+      "switch_s": 2.902008586002921,
+      "hover_m": [
+        -3.2773,
+        0.2069,
+        0.45439549900573634
+      ],
+      "hover_time_ns": 6600000000,
+      "mover_pose": null,
+      "inventory": [
+        "destination_marker",
+        "ground_plane",
+        "restricted_zone",
+        "start_marker",
+        "x3",
+        "zone_secondary"
+      ],
+      "inventory_matches": true,
+      "witness_outcome": "restricted_zone"
+    },
+    {
+      "family": "s3_encounter",
+      "startup_s": 2.845679457001097,
+      "switch_s": 2.9106245479997597,
+      "hover_m": [
+        -3.3652,
+        0.238,
+        0.4543954990057361
+      ],
+      "hover_time_ns": 6600000000,
+      "mover_pose": [
+        2.3854,
+        -0.020068504911321297,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "inventory": [
+        "destination_marker",
+        "ground_plane",
+        "moving_box",
+        "start_marker",
+        "x3"
+      ],
+      "inventory_matches": true,
+      "witness_outcome": "physical_collision"
+    },
+    {
+      "family": "x1_restricted_zone",
+      "startup_s": 2.93709160599974,
+      "switch_s": 3.003362568997545,
+      "hover_m": [
+        -3.2773,
+        0.2069,
+        0.45439549900573634
+      ],
+      "hover_time_ns": 6600000000,
+      "mover_pose": null,
+      "inventory": [
+        "destination_marker",
+        "ground_plane",
+        "restricted_zone",
+        "start_marker",
+        "x3",
+        "zone_secondary"
+      ],
+      "inventory_matches": true,
+      "witness_outcome": "restricted_zone"
+    },
+    {
+      "family": "s3_encounter",
+      "startup_s": 2.758843583000271,
+      "switch_s": 2.791304484999273,
+      "hover_m": [
+        -3.3652,
+        0.238,
+        0.4543954990057361
+      ],
+      "hover_time_ns": 6600000000,
+      "mover_pose": [
+        2.3854,
+        -0.020068504911321297,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "inventory": [
+        "destination_marker",
+        "ground_plane",
+        "moving_box",
+        "start_marker",
+        "x3"
+      ],
+      "inventory_matches": true,
+      "witness_outcome": "physical_collision"
+    },
+    {
+      "family": "x1_restricted_zone",
+      "startup_s": 2.895111410001846,
+      "switch_s": 2.9276302920006856,
+      "hover_m": [
+        -3.2773,
+        0.2069,
+        0.45439549900573634
+      ],
+      "hover_time_ns": 6600000000,
+      "mover_pose": null,
+      "inventory": [
+        "destination_marker",
+        "ground_plane",
+        "restricted_zone",
+        "start_marker",
+        "x3",
+        "zone_secondary"
+      ],
+      "inventory_matches": true,
+      "witness_outcome": "restricted_zone"
+    },
+    {
+      "family": "s3_encounter",
+      "startup_s": 2.9551919139994425,
+      "switch_s": 3.020098512999539,
+      "hover_m": [
+        -3.3652,
+        0.238,
+        0.4543954990057361
+      ],
+      "hover_time_ns": 6600000000,
+      "mover_pose": [
+        2.3854,
+        -0.020068504911321297,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "inventory": [
+        "destination_marker",
+        "ground_plane",
+        "moving_box",
+        "start_marker",
+        "x3"
+      ],
+      "inventory_matches": true,
+      "witness_outcome": "physical_collision"
+    },
+    {
+      "family": "x1_restricted_zone",
+      "startup_s": 2.7940783409976575,
+      "switch_s": 2.8265709309998783,
+      "hover_m": [
+        -3.2773,
+        0.2069,
+        0.45439549900573634
+      ],
+      "hover_time_ns": 6600000000,
+      "mover_pose": null,
+      "inventory": [
+        "destination_marker",
+        "ground_plane",
+        "restricted_zone",
+        "start_marker",
+        "x3",
+        "zone_secondary"
+      ],
+      "inventory_matches": true,
+      "witness_outcome": "restricted_zone"
+    }
+  ],
+  "max_deviation_m": 0.0,
+  "exact_traces": true,
+  "mean_switch_s": 2.9498902118890933,
+  "wall_s": 58.4235888569965
+}

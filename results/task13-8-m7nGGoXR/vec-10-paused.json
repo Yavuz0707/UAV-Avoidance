@@ -1,0 +1,30 @@
+{
+  "workers": 10,
+  "partitions": [
+    "task138-5de20342654b4f229f61c00e3089c99a",
+    "task138-aba4f21167684f6cb8d920d64cd67902",
+    "task138-15c09a5a20ca492bbc36e9606a262264",
+    "task138-e5fc8fb8f2704e688d74eb1218524132",
+    "task138-2c959e73c3d8416686877fc55a8b2e48",
+    "task138-b720b3ca97814b1d915ec268b0f8053a",
+    "task138-22d08fdd447a465192ef0c7213256b5b",
+    "task138-12ea3b621187439fb656e7d9d2b55337",
+    "task138-e94a0ea9c11d47e098bc941eb3109b49",
+    "task138-636194d192384362bbc2cbd263af7fa2"
+  ],
+  "reset_equal": true,
+  "identical_steps": 12,
+  "crash": {
+    "fault": true,
+    "truncated": true,
+    "restarted": true,
+    "old_pid": 10,
+    "new_pid": 3090,
+    "old_partition": "task138-5de20342654b4f229f61c00e3089c99a",
+    "new_partition": "task138-bdb9d29c12c34283b61d6a79fa80570f",
+    "peers_advanced_exactly": true
+  },
+  "vecnormalize_smoke": true,
+  "orphans": 0,
+  "wall_s": 18.322750939998514
+}

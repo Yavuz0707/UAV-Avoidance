@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "/workspace/tests/task13-8-verification.py", line 317, in main
+    result=operations[args.phase]()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tests/task13-8-verification.py", line 246, in persistent_switch
+    with previous["open_control"](partition) as c:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tests/functional-scenario-verification.py", line 82, in open_control
+    return X3Control("functional_x3", partition=partition, verification="light", audit_every=100, timeout_s=10)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/src/uav_avoidance/adapters/x3_control.py", line 189, in __init__
+    self._transport = _GazeboControlTransport(world_name, partition, timeout_s)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/src/uav_avoidance/adapters/x3_control.py", line 90, in __init__
+    self.model = next((model for model in reader.list_models(
+                                          ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/src/uav_avoidance/adapters/gazebo_transport.py", line 282, in list_models
+    models = _request(lambda ms: connection.models(endpoint, ms), endpoint, deadline)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/src/uav_avoidance/adapters/gazebo_transport.py", line 57, in _request
+    ok, result = operation(timeout_ms)
+                 ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/src/uav_avoidance/adapters/gazebo_transport.py", line 282, in <lambda>
+    models = _request(lambda ms: connection.models(endpoint, ms), endpoint, deadline)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/src/uav_avoidance/adapters/gazebo_transport.py", line 175, in models
+    return ok, tuple((model.id, model.name) for model in message.model) if ok else ()
+                                                         ^^^^^^^^^^^^^
+TypeError: No message class registered for 'gz.msgs.Model'

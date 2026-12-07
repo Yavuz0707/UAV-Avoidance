@@ -1,0 +1,9 @@
+{
+  "gymnasium": "pass",
+  "sb3": "pass",
+  "repeats": 5,
+  "observations_per_repeat": 21,
+  "observations_equal": true,
+  "rewards_equal": true,
+  "wall_s": 70.94091033600125
+}

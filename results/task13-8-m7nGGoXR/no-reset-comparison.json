@@ -1,0 +1,10 @@
+{
+  "workers": 10,
+  "elapsed_s": 6.1267215959996975,
+  "decisions": 1200,
+  "decisions_s": 195.86331469403024,
+  "resets": 0,
+  "faults": 0,
+  "probe": "fixed validation layout and zero action; initial reset excluded",
+  "wall_s": 11.70400505499856
+}

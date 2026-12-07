@@ -1,0 +1,21 @@
+--- a/src/uav_avoidance/gazebo/functional_ledger.cc
++++ b/src/uav_avoidance/gazebo/functional_ledger.cc
+@@ -19,0 +20 @@
++#include <gz/sim/components/Pose.hh>
+@@ -35,0 +37,2 @@
++    this->trace.open(_sdf->Get<std::string>("path") + ".trace");
++    this->trace << std::setprecision(17);
+@@ -79,0 +83,9 @@
++    auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(_info.simTime).count();
++    if (this->droneEntity != gz::sim::kNullEntity && ns >= 7392000000LL && ns <= 7404000000LL && this->logged < 120)
++    {
++      auto world = gz::sim::worldPose(this->droneEntity, _ecm);
++      auto local = _ecm.Component<gz::sim::components::Pose>(this->droneEntity)->Data();
++      this->trace << ns << '\t' << _info.iterations << '\t' << _info.paused
++                  << '\t' << local.Pos().Z() << '\t' << world.Pos().Z() << std::endl;
++      ++this->logged;
++    }
+@@ -143 +155,2 @@
+-  private: std::ofstream ledger;
++  private: std::ofstream ledger,trace;
++  private: unsigned int logged{0};

@@ -1,0 +1,224 @@
+{
+  "factory": [
+    {
+      "index": 0,
+      "wall_s": 1.4088767989996995,
+      "before": [
+        "destination_marker",
+        "ground_plane",
+        "start_marker",
+        "static_obstacle",
+        "x3"
+      ],
+      "mutated": [
+        "destination_marker",
+        "ground_plane",
+        "restricted_zone",
+        "start_marker",
+        "x3"
+      ],
+      "after_reset": [
+        "destination_marker",
+        "ground_plane",
+        "start_marker",
+        "static_obstacle",
+        "x3"
+      ],
+      "requests_accepted": [
+        true,
+        true
+      ],
+      "reset": {
+        "iteration": 0,
+        "time_ns": 0,
+        "paused": true
+      },
+      "original_present_after_reset": true,
+      "replacement_present_after_reset": false
+    },
+    {
+      "index": 1,
+      "wall_s": 1.3416829199995846,
+      "before": [
+        "destination_marker",
+        "ground_plane",
+        "start_marker",
+        "static_obstacle",
+        "x3"
+      ],
+      "mutated": [
+        "destination_marker",
+        "ground_plane",
+        "restricted_zone",
+        "start_marker",
+        "x3"
+      ],
+      "after_reset": [
+        "destination_marker",
+        "ground_plane",
+        "start_marker",
+        "static_obstacle",
+        "x3"
+      ],
+      "requests_accepted": [
+        true,
+        true
+      ],
+      "reset": {
+        "iteration": 0,
+        "time_ns": 0,
+        "paused": true
+      },
+      "original_present_after_reset": true,
+      "replacement_present_after_reset": false
+    },
+    {
+      "index": 2,
+      "wall_s": 1.3641400029991928,
+      "before": [
+        "destination_marker",
+        "ground_plane",
+        "start_marker",
+        "static_obstacle",
+        "x3"
+      ],
+      "mutated": [
+        "destination_marker",
+        "ground_plane",
+        "restricted_zone",
+        "start_marker",
+        "x3"
+      ],
+      "after_reset": [
+        "destination_marker",
+        "ground_plane",
+        "start_marker",
+        "static_obstacle",
+        "x3"
+      ],
+      "requests_accepted": [
+        true,
+        true
+      ],
+      "reset": {
+        "iteration": 0,
+        "time_ns": 0,
+        "paused": true
+      },
+      "original_present_after_reset": true,
+      "replacement_present_after_reset": false
+    },
+    {
+      "index": 3,
+      "wall_s": 1.3256735039976775,
+      "before": [
+        "destination_marker",
+        "ground_plane",
+        "start_marker",
+        "static_obstacle",
+        "x3"
+      ],
+      "mutated": [
+        "destination_marker",
+        "ground_plane",
+        "restricted_zone",
+        "start_marker",
+        "x3"
+      ],
+      "after_reset": [
+        "destination_marker",
+        "ground_plane",
+        "start_marker",
+        "static_obstacle",
+        "x3"
+      ],
+      "requests_accepted": [
+        true,
+        true
+      ],
+      "reset": {
+        "iteration": 0,
+        "time_ns": 0,
+        "paused": true
+      },
+      "original_present_after_reset": true,
+      "replacement_present_after_reset": false
+    },
+    {
+      "index": 4,
+      "wall_s": 1.3198840010009008,
+      "before": [
+        "destination_marker",
+        "ground_plane",
+        "start_marker",
+        "static_obstacle",
+        "x3"
+      ],
+      "mutated": [
+        "destination_marker",
+        "ground_plane",
+        "restricted_zone",
+        "start_marker",
+        "x3"
+      ],
+      "after_reset": [
+        "destination_marker",
+        "ground_plane",
+        "start_marker",
+        "static_obstacle",
+        "x3"
+      ],
+      "requests_accepted": [
+        true,
+        true
+      ],
+      "reset": {
+        "iteration": 0,
+        "time_ns": 0,
+        "paused": true
+      },
+      "original_present_after_reset": true,
+      "replacement_present_after_reset": false
+    }
+  ],
+  "reset_only": {
+    "wall_s": 0.5189347740015364,
+    "before": [
+      "destination_marker",
+      "ground_plane",
+      "start_marker",
+      "static_obstacle",
+      "x3"
+    ],
+    "after": [
+      "destination_marker",
+      "ground_plane",
+      "start_marker",
+      "static_obstacle",
+      "x3"
+    ],
+    "iteration": 0,
+    "time_ns": 0,
+    "paused": true
+  },
+  "server": {
+    "world_sha256": "19b5b288e0729318c84909f0ab748bbf8ce756fc31b6c71efb2086c1c9f3a17c",
+    "exit_code": 0,
+    "warnings_errors": [
+      "[Msg] Serving world controls on [/world/functional_x3/control], [/world/func[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized.",
+      "[Wrn] [Physics.cc:3218] Failed to find link [46].",
+      "[Msg] Pose service on [\u001b[Wrn] [Physics.cc:3218] Failed to find link [49].",
+      "[Msg] Physics service on [/wo[Wrn] [Physics.cc:3218] Failed to find link [52].",
+      "[Msg] Enable collision service[Wrn] [Physics.cc:3218] Failed to find link [55].",
+      "[Msg] Material[Wrn] [Physics.cc:3218] Failed to find link [58]."
+    ],
+    "contact_topics": [
+      "[Msg] Contact system publishing on /functional_x3/contact/0",
+      "[Msg] Contact system publishing on /functional_x3/contact/1",
+      "[Msg] Contact system publishing on /functional_x3/contact/2",
+      "[Msg] Contact system publishing on /functional_x3/contact/3",
+      "[Msg] Contact system publishing on /functional_x3/contact/4"
+    ]
+  },
+  "wall_s": 9.641772443999798
+}
