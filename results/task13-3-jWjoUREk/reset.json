@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "phase": "reset",
+  "stock_world_sha256": "836751d49d0049171586c5dbc58a18ad7a37ef8a475de9a796b5b1ff8168547b",
+  "local_model_sha256": "3c34314d0142fb70dc8fa5df308ff47feb56bb099a6009c2bed88d4986406514",
+  "stock_step_ns": 4000000,
+  "cases": {
+    "restart": {
+      "initial": {
+        "time_ns": 0,
+        "position_m": [
+          0.0,
+          0.0,
+          0.053302
+        ],
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "yaw_rad": 0.0,
+        "velocity_world_mps": null
+      },
+      "idle": {
+        "time_ns": 200000000,
+        "position_m": [
+          -4.7494042480358783e-20,
+          -9.254648705007804e-20,
+          0.05350191087812221
+        ],
+        "orientation_xyzw": [
+          4.402378464930346e-19,
+          -1.3222493121023046e-18,
+          7.605115697400445e-20,
+          1.0
+        ],
+        "yaw_rad": 1.521023139480089e-19,
+        "velocity_world_mps": [
+          -2.374702124017939e-19,
+          -4.627324352503902e-19,
+          0.0009995543906110224
+        ]
+      },
+      "hover": {
+        "time_ns": 6800000000,
+        "position_m": [
+          -2.64576135082626e-16,
+          -6.679228855411947e-17,
+          0.4500423176031303
+        ],
+        "orientation_xyzw": [
+          -1.740323365157185e-17,
+          -1.625013056221835e-17,
+          -1.1998020112927461e-17,
+          1.0
+        ],
+        "yaw_rad": -2.3996040225854923e-17,
+        "velocity_world_mps": [
+          -4.008009712729479e-17,
+          -1.0106021525313544e-17,
+          0.06008187980681941
+        ]
+      },
+      "ready_wall_s": 2.344361874000242,
+      "hover_wall_s": 9.460289918999479,
+      "server": {
+        "mode": "headless",
+        "server_exit_code": 0,
+        "warnings_errors": [],
+        "controller_initialized": true,
+        "motor_count": 4,
+        "dartsim": true
+      },
+      "case_wall_s": 3.4667998988879845e-05
+    },
+    "all": {
+      "mechanism": "all",
+      "server": {
+        "mode": "headless",
+        "server_exit_code": 0,
+        "warnings_errors": [],
+        "controller_initialized": true,
+        "motor_count": 8,
+        "dartsim": true
+      },
+      "before": {
+        "time_ns": 7200000000,
+        "position_m": [
+          0.06859962419565804,
+          3.939852062042468e-05,
+          0.4514830934580965
+        ],
+        "orientation_xyzw": [
+          -0.00011237440868942961,
+          0.03655607387997851,
+          5.522254035135829e-06,
+          0.9993315970207179
+        ],
+        "yaw_rad": 2.8287519014163237e-06,
+        "velocity_world_mps": null
+      },
+      "request": {
+        "request_ok": true,
+        "ack": true
+      },
+      "after": {
+        "time_ns": 0,
+        "position_m": [
+          0.0,
+          0.0,
+          0.053302
+        ],
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "yaw_rad": 0.0,
+        "velocity_world_mps": null
+      },
+      "ready_wall_s": 0.30136125100034405,
+      "idle": {
+        "time_ns": 200000000,
+        "position_m": [
+          -4.7494042480358783e-20,
+          -9.254648705007804e-20,
+          0.05350191087812221
+        ],
+        "orientation_xyzw": [
+          4.402378464930346e-19,
+          -1.3222493121023046e-18,
+          7.605115697400445e-20,
+          1.0
+        ],
+        "yaw_rad": 1.521023139480089e-19,
+        "velocity_world_mps": [
+          -2.374702124017939e-19,
+          -4.627324352503902e-19,
+          0.0009995543906110224
+        ]
+      },
+      "idle_error_m": 0.0,
+      "idle_yaw_error_rad": 0.0,
+      "matches_fresh_idle": true,
+      "hover": {
+        "time_ns": 6800000000,
+        "position_m": [
+          -2.64576135082626e-16,
+          -6.679228855411947e-17,
+          0.4500423176031303
+        ],
+        "orientation_xyzw": [
+          -1.740323365157185e-17,
+          -1.625013056221835e-17,
+          -1.1998020112927461e-17,
+          1.0
+        ],
+        "yaw_rad": -2.3996040225854923e-17,
+        "velocity_world_mps": [
+          -4.008009712729479e-17,
+          -1.0106021525313544e-17,
+          0.06008187980681941
+        ]
+      },
+      "hover_wall_s": 7.253485659999569,
+      "hover_error_m": 0.0,
+      "matches_fresh_hover": true,
+      "wall_s_to_result": 7.253748085000552,
+      "case_wall_s": 17.173491682999156
+    },
+    "time_only": {
+      "mechanism": "time_only",
+      "server": {
+        "mode": "headless",
+        "server_exit_code": 0,
+        "warnings_errors": [],
+        "controller_initialized": true,
+        "motor_count": 8,
+        "dartsim": true
+      },
+      "before": {
+        "time_ns": 7200000000,
+        "position_m": [
+          0.06859962419565804,
+          3.939852062042468e-05,
+          0.4514830934580965
+        ],
+        "orientation_xyzw": [
+          -0.00011237440868942961,
+          0.03655607387997851,
+          5.522254035135829e-06,
+          0.9993315970207179
+        ],
+        "yaw_rad": 2.8287519014163237e-06,
+        "velocity_world_mps": null
+      },
+      "request": {
+        "request_ok": true,
+        "ack": true
+      },
+      "after": {
+        "time_ns": 0,
+        "position_m": [
+          0.0,
+          0.0,
+          0.053302
+        ],
+        "orientation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "yaw_rad": 0.0,
+        "velocity_world_mps": null
+      },
+      "ready_wall_s": 0.3017965400013054,
+      "idle": {
+        "time_ns": 200000000,
+        "position_m": [
+          -4.7494042480358783e-20,
+          -9.254648705007804e-20,
+          0.05350191087812221
+        ],
+        "orientation_xyzw": [
+          4.402378464930346e-19,
+          -1.3222493121023046e-18,
+          7.605115697400445e-20,
+          1.0
+        ],
+        "yaw_rad": 1.521023139480089e-19,
+        "velocity_world_mps": [
+          -2.374702124017939e-19,
+          -4.627324352503902e-19,
+          0.0009995543906110224
+        ]
+      },
+      "idle_error_m": 0.0,
+      "idle_yaw_error_rad": 0.0,
+      "matches_fresh_idle": true,
+      "hover": {
+        "time_ns": 6800000000,
+        "position_m": [
+          -2.64576135082626e-16,
+          -6.679228855411947e-17,
+          0.4500423176031303
+        ],
+        "orientation_xyzw": [
+          -1.740323365157185e-17,
+          -1.625013056221835e-17,
+          -1.1998020112927461e-17,
+          1.0
+        ],
+        "yaw_rad": -2.3996040225854923e-17,
+        "velocity_world_mps": [
+          -4.008009712729479e-17,
+          -1.0106021525313544e-17,
+          0.06008187980681941
+        ]
+      },
+      "hover_wall_s": 7.432557235000786,
+      "hover_error_m": 0.0,
+      "matches_fresh_hover": true,
+      "wall_s_to_result": 7.43272749100106,
+      "case_wall_s": 17.34029678600018
+    },
+    "set_pose": {
+      "mechanism": "set_pose",
+      "server": {
+        "mode": "headless",
+        "server_exit_code": 0,
+        "warnings_errors": [],
+        "controller_initialized": true,
+        "motor_count": 4,
+        "dartsim": true
+      },
+      "before": {
+        "time_ns": 7200000000,
+        "position_m": [
+          0.06859962419565804,
+          3.939852062042468e-05,
+          0.4514830934580965
+        ],
+        "orientation_xyzw": [
+          -0.00011237440868942961,
+          0.03655607387997851,
+          5.522254035135829e-06,
+          0.9993315970207179
+        ],
+        "yaw_rad": 2.8287519014163237e-06,
+        "velocity_world_mps": null
+      },
+      "request": {
+        "request_ok": true,
+        "ack": true
+      },
+      "after": {
+        "time_ns": 7200000000,
+        "position_m": [
+          0.0,
+          0.0,
+          0.053302000000000016
+        ],
+        "orientation_xyzw": [
+          1.7470054537119944e-21,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "yaw_rad": 0.0,
+        "velocity_world_mps": null
+      },
+      "ready_wall_s": 0.3011219660002098,
+      "idle": {
+        "time_ns": 7400000000,
+        "position_m": [
+          0.05983261224609502,
+          4.2360367915581316e-05,
+          0.05821964332472043
+        ],
+        "orientation_xyzw": [
+          -8.390945179440561e-05,
+          0.00410553532412446,
+          6.739577858018095e-05,
+          0.9999915664627954
+        ],
+        "yaw_rad": 0.0001341059551928465,
+        "velocity_world_mps": [
+          0.2991630612304751,
+          0.00021180183957790656,
+          0.024588216623602083
+        ]
+      },
+      "idle_error_m": 0.0600183328827952,
+      "idle_yaw_error_rad": 0.00013410595519284635,
+      "matches_fresh_idle": false,
+      "hover": {
+        "time_ns": 14000000000,
+        "position_m": [
+          0.23472044072748147,
+          0.0016239389125346203,
+          0.48130797093238153
+        ],
+        "orientation_xyzw": [
+          2.8235096246213457e-12,
+          -2.6105588964508656e-09,
+          0.0002217299927445696,
+          0.9999999754179061
+        ],
+        "yaw_rad": 0.0004434599891228649,
+        "velocity_world_mps": [
+          0.0264981558305131,
+          0.00023963311282106654,
+          0.06410429206176683
+        ]
+      },
+      "hover_wall_s": 7.329067691000091,
+      "hover_error_m": 0.23679920513168923,
+      "matches_fresh_hover": false,
+      "wall_s_to_result": 7.329208776000087,
+      "case_wall_s": 17.164425046999895
+    },
+    "set_pose_vector": {
+      "mechanism": "set_pose_vector",
+      "server": {
+        "mode": "headless",
+        "server_exit_code": 0,
+        "warnings_errors": [],
+        "controller_initialized": true,
+        "motor_count": 4,
+        "dartsim": true
+      },
+      "before": {
+        "time_ns": 7200000000,
+        "position_m": [
+          0.06859962419565804,
+          3.939852062042468e-05,
+          0.4514830934580965
+        ],
+        "orientation_xyzw": [
+          -0.00011237440868942961,
+          0.03655607387997851,
+          5.522254035135829e-06,
+          0.9993315970207179
+        ],
+        "yaw_rad": 2.8287519014163237e-06,
+        "velocity_world_mps": null
+      },
+      "request": {
+        "request_ok": true,
+        "ack": true
+      },
+      "after": {
+        "time_ns": 7200000000,
+        "position_m": [
+          0.0,
+          0.0,
+          0.053302000000000016
+        ],
+        "orientation_xyzw": [
+          1.7470054537119944e-21,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "yaw_rad": 0.0,
+        "velocity_world_mps": null
+      },
+      "ready_wall_s": 0.30320593000033114,
+      "idle": {
+        "time_ns": 7400000000,
+        "position_m": [
+          0.05983261224609502,
+          4.2360367915581316e-05,
+          0.05821964332472043
+        ],
+        "orientation_xyzw": [
+          -8.390945179440561e-05,
+          0.00410553532412446,
+          6.739577858018095e-05,
+          0.9999915664627954
+        ],
+        "yaw_rad": 0.0001341059551928465,
+        "velocity_world_mps": [
+          0.2991630612304751,
+          0.00021180183957790656,
+          0.024588216623602083
+        ]
+      },
+      "idle_error_m": 0.0600183328827952,
+      "idle_yaw_error_rad": 0.00013410595519284635,
+      "matches_fresh_idle": false,
+      "hover": {
+        "time_ns": 14000000000,
+        "position_m": [
+          0.23472044072748147,
+          0.0016239389125346203,
+          0.48130797093238153
+        ],
+        "orientation_xyzw": [
+          2.8235096246213457e-12,
+          -2.6105588964508656e-09,
+          0.0002217299927445696,
+          0.9999999754179061
+        ],
+        "yaw_rad": 0.0004434599891228649,
+        "velocity_world_mps": [
+          0.0264981558305131,
+          0.00023963311282106654,
+          0.06410429206176683
+        ]
+      },
+      "hover_wall_s": 7.234220364000066,
+      "hover_error_m": 0.23679920513168923,
+      "matches_fresh_hover": false,
+      "wall_s_to_result": 7.234531685000547,
+      "case_wall_s": 17.102296388000468
+    },
+    "respawn": {
+      "mechanism": "respawn",
+      "server": {
+        "mode": "headless",
+        "server_exit_code": 0,
+        "warnings_errors": [],
+        "controller_initialized": true,
+        "motor_count": 8,
+        "dartsim": true
+      },
+      "before": {
+        "time_ns": 7200000000,
+        "position_m": [
+          0.06859962419565804,
+          3.939852062042468e-05,
+          0.4514830934580965
+        ],
+        "orientation_xyzw": [
+          -0.00011237440868942961,
+          0.03655607387997851,
+          5.522254035135829e-06,
+          0.9993315970207179
+        ],
+        "yaw_rad": 2.8287519014163237e-06,
+        "velocity_world_mps": null
+      },
+      "remove": {
+        "request_ok": true,
+        "ack": true
+      },
+      "request": {
+        "request_ok": true,
+        "ack": true
+      },
+      "after": {
+        "time_ns": 7208000000,
+        "position_m": [
+          -3.2205041504320564e-21,
+          -6.312266968731813e-21,
+          0.05330599817304458
+        ],
+        "orientation_xyzw": [
+          4.103777191079306e-20,
+          -6.487019690348552e-20,
+          2.740726819990844e-21,
+          1.0
+        ],
+        "yaw_rad": 5.481453639981688e-21,
+        "velocity_world_mps": null
+      },
+      "ready_wall_s": 0.5037256329997035,
+      "idle": {
+        "time_ns": 7408000000,
+        "position_m": [
+          -4.682053068355502e-20,
+          -9.422401498431569e-20,
+          0.05350590909659319
+        ],
+        "orientation_xyzw": [
+          4.388276525556827e-19,
+          -1.3263180059107887e-18,
+          7.90076136984655e-20,
+          1.0
+        ],
+        "yaw_rad": 1.58015227396931e-19,
+        "velocity_world_mps": [
+          -2.180001326656148e-19,
+          -4.395587400779194e-19,
+          0.0009995546177430509
+        ]
+      },
+      "idle_error_m": 3.998218470982473e-06,
+      "idle_yaw_error_rad": 5.91291344892209e-21,
+      "matches_fresh_idle": false,
+      "hover": {
+        "time_ns": 14008000000,
+        "position_m": [
+          -1.1702673761990964e-16,
+          -1.176972241701446e-16,
+          0.4500463158216012
+        ],
+        "orientation_xyzw": [
+          4.461003282047323e-18,
+          -1.426393088762236e-17,
+          -1.1881952161537911e-17,
+          1.0
+        ],
+        "yaw_rad": -2.3763904323075822e-17,
+        "velocity_world_mps": [
+          -1.7724229862003956e-17,
+          -1.78186363871455e-17,
+          0.0600818798068194
+        ]
+      },
+      "hover_wall_s": 7.648260902000402,
+      "hover_error_m": 3.998218470913084e-06,
+      "matches_fresh_hover": false,
+      "wall_s_to_result": 7.648466807999284,
+      "case_wall_s": 17.687078416000077
+    }
+  }
+}

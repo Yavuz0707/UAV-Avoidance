@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "phase": "throughput",
+  "stock_world_sha256": "836751d49d0049171586c5dbc58a18ad7a37ef8a475de9a796b5b1ff8168547b",
+  "local_model_sha256": "3c34314d0142fb70dc8fa5df308ff47feb56bb099a6009c2bed88d4986406514",
+  "stock_step_ns": 4000000,
+  "seed": null,
+  "cases": {
+    "headless": {
+      "batches": 295,
+      "substeps": 25,
+      "sim_s": 29.5,
+      "wall_s": 60.054209707001064,
+      "sim_s_per_wall_s": 0.4912228492211915,
+      "server": {
+        "mode": "headless",
+        "server_exit_code": 0,
+        "warnings_errors": [],
+        "controller_initialized": true,
+        "motor_count": 4,
+        "dartsim": true
+      },
+      "case_wall_s": 69.2723170600002
+    }
+  }
+}
