@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "best_completed_sustained": {
+    "workers": 10,
+    "verification": "light",
+    "state_source": "service",
+    "n_substeps": 25,
+    "full_audit_every_batches": 100
+  },
+  "wall_s": 838.8647339649997,
+  "sustained_measured_decisions_s": 175.24875471297827,
+  "complete_episode_measured_decisions_s": 175.94180304078276,
+  "policy_pilot_decisions_s": 193.03357139812198,
+  "measured_episode_count": 490,
+  "measured_reset_count": 500,
+  "reset_wall_s": {
+    "mean": 1.13195855948397,
+    "median": 1.1067069174996504,
+    "p95": 1.3801426290010568
+  },
+  "verified_position_and_orientation_checks_failed": 0,
+  "start_total_sampled_rss_bytes": 2087559168,
+  "end_total_sampled_rss_bytes": 2116337664,
+  "total_peak_sampled_rss_bytes": 2120384512,
+  "complete_minute_decisions_s": [
+    180.11666666666667,
+    170.51666666666668,
+    175.38333333333333,
+    172.11666666666667,
+    170.61666666666667,
+    179.35,
+    178.2,
+    177.25,
+    181.26666666666668,
+    175.36666666666667,
+    178.86666666666667,
+    174.25,
+    178.6
+  ],
+  "reported_cpu_mhz_range": [
+    3187.199,
+    3187.199
+  ],
+  "sustained_headroom": {
+    "host_cpu_idle_fraction": 0.4702752474805887,
+    "min_host_available_bytes": 5720825856
+  },
+  "learner_seconds_per_synthetic_2048_decision_buffer_10_epochs": 0.10235893000572105,
+  "projected_serial_learner_fraction": 0.00871690918625687,
+  "projected_training_hours": {
+    "100000": 0.15926882014892343,
+    "500000": 0.7963441007446171,
+    "1000000": 1.5926882014892343,
+    "2000000": 3.1853764029784686
+  },
+  "projected_evaluation_hours_2500_30sim_second_episodes": 1.1841036623061225
+}

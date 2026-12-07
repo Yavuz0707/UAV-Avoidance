@@ -1,0 +1,7 @@
+{
+  "clients": 1,
+  "inference_batches": 495,
+  "inference_samples": 495,
+  "mean_batch_size": 1.0,
+  "mean_cpu_inference_ms": 0.5232512423868004
+}

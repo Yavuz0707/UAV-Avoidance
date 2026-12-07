@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "result": {
+    "variant": "lean_uncapped",
+    "mode": "light",
+    "substeps": 25,
+    "batches": 4,
+    "verified_sim_s_per_wall_s": 1.9241104756761838,
+    "wall_s": 0.2078882709993195,
+    "timing": {
+      "ack_s": {
+        "mean": 0.02712242950019572,
+        "median": 0.027129345000503235,
+        "p95": 0.028202858000440756,
+        "count": 4,
+        "signal_equivalent_sim_s_per_wall_s": 3.686985341754815
+      },
+      "clock_s": {
+        "mean": 0.03870913275022758,
+        "median": 0.038574094000068726,
+        "p95": 0.04085112200118601,
+        "count": 4,
+        "signal_equivalent_sim_s_per_wall_s": 2.5833696829441903
+      },
+      "pose_s": {
+        "mean": 0.0515980766673844,
+        "median": 0.051677326000572066,
+        "p95": 0.05214490400067007,
+        "count": 3,
+        "signal_equivalent_sim_s_per_wall_s": 1.9380567350335152
+      },
+      "total_s": {
+        "mean": 0.0519580322497859,
+        "median": 0.05209582799943746,
+        "p95": 0.05248705499980133,
+        "count": 4,
+        "signal_equivalent_sim_s_per_wall_s": 1.924630238482753
+      }
+    },
+    "stats_interarrival_s": {
+      "mean": 0.1010163606470622,
+      "median": 0.10048956799982989,
+      "p95": 0.11262793700007023
+    },
+    "raw_batches": [
+      {
+        "ack_s": 0.027737570000681444,
+        "clock_s": 0.04085112200118601,
+        "pose_s": 0.050972000000911066,
+        "total_s": 0.051153418000467354,
+        "iteration": 2050,
+        "timestamp_ns": 8200000000
+      },
+      {
+        "ack_s": 0.02602816999933566,
+        "clock_s": 0.03735042100015562,
+        "total_s": 0.05248705499980133,
+        "iteration": 2075,
+        "timestamp_ns": 8300000000
+      },
+      {
+        "ack_s": 0.028202858000440756,
+        "clock_s": 0.03979776699998183,
+        "pose_s": 0.05214490400067007,
+        "total_s": 0.05231491599988658,
+        "iteration": 2100,
+        "timestamp_ns": 8400000000
+      },
+      {
+        "ack_s": 0.026521120000325027,
+        "clock_s": 0.03683722099958686,
+        "pose_s": 0.051677326000572066,
+        "total_s": 0.05187673999898834,
+        "iteration": 2125,
+        "timestamp_ns": 8500000000
+      }
+    ],
+    "agreement": {
+      "samples": 16,
+      "max_m": 0.0,
+      "mean_m": 0.0,
+      "exact": true
+    },
+    "server": {
+      "mode": "headless",
+      "process_group": 8,
+      "server_exit_code": 0,
+      "warnings_errors": [],
+      "controller_initialized": true,
+      "motor_count": 4,
+      "dartsim": true
+    }
+  }
+}

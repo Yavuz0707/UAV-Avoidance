@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "result": {
+    "error": "At least one driver failed",
+    "workers": [
+      {
+        "index": 0,
+        "error": "BrokenBarrierError: "
+      },
+      {
+        "index": 1,
+        "error": "BrokenBarrierError: "
+      },
+      {
+        "index": 2,
+        "error": "BrokenBarrierError: "
+      },
+      {
+        "index": 3,
+        "error": "BrokenBarrierError: "
+      },
+      {
+        "index": 4,
+        "error": "BrokenBarrierError: "
+      },
+      {
+        "index": 5,
+        "error": "BrokenBarrierError: "
+      },
+      {
+        "index": 6,
+        "error": "BrokenBarrierError: "
+      },
+      {
+        "index": 7,
+        "error": "ReadTimeoutError: No qualifying X3 statistics before the deadline"
+      },
+      {
+        "index": 8,
+        "error": "BrokenBarrierError: "
+      },
+      {
+        "index": 9,
+        "error": "BrokenBarrierError: "
+      },
+      {
+        "index": 10,
+        "error": "BrokenBarrierError: "
+      },
+      {
+        "index": 11,
+        "error": "BrokenBarrierError: "
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "result": {
+    "-1": {
+      "rejection": "ReadTimeoutError: No qualifying X3 boundary clock before the deadline",
+      "requested_steps": 25,
+      "observed_steps": 24,
+      "observed_ns": 96000000,
+      "server": {
+        "mode": "headless",
+        "process_group": 8,
+        "server_exit_code": 0,
+        "warnings_errors": [],
+        "controller_initialized": true,
+        "motor_count": 4,
+        "dartsim": true
+      }
+    },
+    "1": {
+      "rejection": "DataUnavailableError: World advanced past expected X3 boundary 25",
+      "requested_steps": 25,
+      "observed_steps": 26,
+      "observed_ns": 104000000,
+      "server": {
+        "mode": "headless",
+        "process_group": 22,
+        "server_exit_code": 0,
+        "warnings_errors": [],
+        "controller_initialized": true,
+        "motor_count": 4,
+        "dartsim": true
+      }
+    },
+    "interior_running": {
+      "true_paused_at_ns": 400000000,
+      "clock_interior_count": 99,
+      "pose_interior_count": 20,
+      "first_interior_clock_ns": 4000000,
+      "first_interior_pose_ns": 12000000,
+      "first_clock_without_matching_pose_ns": 4000000,
+      "server": {
+        "mode": "headless",
+        "process_group": 45,
+        "server_exit_code": 0,
+        "warnings_errors": [],
+        "controller_initialized": true,
+        "motor_count": 4,
+        "dartsim": true
+      }
+    }
+  }
+}

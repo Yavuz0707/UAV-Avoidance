@@ -6,7 +6,7 @@ from threading import Condition
 import time
 
 from .gazebo_transport import (
-    GazeboTransportReader, _deadline, _pose_sample, _request, _simulation_statistics, _validate_world_name,
+    GazeboTransportReader, _clock_timestamp, _deadline, _pose_sample, _request, _simulation_statistics, _validate_world_name,
 )
 from ..errors import DataUnavailableError, ReadTimeoutError
 from ..state import PoseSample, SimulationStatistics
@@ -110,6 +110,34 @@ class _GazeboControlTransport:
             self.close()
             raise
 
+    def enable_boundary_state(self, *, use_topic=False):
+        from gz.msgs10.clock_pb2 import Clock
+        from gz.msgs10.empty_pb2 import Empty
+        from gz.msgs10.serialized_map_pb2 import SerializedStepMap
+
+        self.clock = _Stream()
+        self._Empty = Empty
+        self._SerializedStepMap = SerializedStepMap
+        topic = self.prefix + "/clock"
+        if not self._node.subscribe(Clock, topic, self.clock.receive):
+            raise DataUnavailableError(f"Cannot subscribe to {topic}")
+        self._subscriptions.append(topic)
+        if use_topic:
+            self.states = _Stream()
+            topic = self.prefix + "/state"
+            if not self._node.subscribe(SerializedStepMap, topic, self.states.receive):
+                raise DataUnavailableError(f"Cannot subscribe to {topic}")
+            self._subscriptions.append(topic)
+
+    def read_state_statistics(self, deadline):
+        endpoint = self.prefix + "/state"
+        response = _request(lambda ms: self._node.request(
+            endpoint, self._Empty(), self._Empty, self._SerializedStepMap, ms
+        ), endpoint, deadline)
+        if not response.HasField("stats"):
+            raise DataUnavailableError(f"Missing world statistics from {endpoint}")
+        return _simulation_statistics(response.stats)
+
     def control(self, deadline, **fields):
         endpoint = self.prefix + "/control"
         request = self._WorldControl(**fields)
@@ -136,19 +164,39 @@ class _GazeboControlTransport:
 class X3Control:
     """One exclusive, sequential controller for a stock 4 ms Gazebo X3 world.
 
-    Use a private Gazebo partition. A step is verified through WorldStatistics,
-    and paused observations must have exactly the selected boundary timestamp.
-    A Twist publish has no controller-side acknowledgment.
+    Use a private Gazebo partition. Full mode uses the world statistics topic.
+    Light mode verifies the same boundary in SceneBroadcaster state and audits
+    it periodically against the statistics topic. A paused pose must match that
+    timestamp exactly. A Twist publish has no controller-side acknowledgment.
     """
 
-    def __init__(self, world_name: str, *, partition: str, timeout_s: float = 5.0, settle_s: float = 0.025):
+    def __init__(
+        self, world_name: str, *, partition: str, timeout_s: float = 5.0, settle_s: float = 0.025,
+        verification: str = "full", audit_every: int = 100, state_source: str = "service",
+    ):
         _validate_world_name(world_name)
         if not isinstance(partition, str) or not partition.strip():
             raise ValueError("A private Gazebo partition is required")
         if not math.isfinite(settle_s) or not 0 <= settle_s < timeout_s:
             raise ValueError("Setpoint settling time must be nonnegative and below the operation timeout")
+        if verification not in ("full", "light"):
+            raise ValueError("verification must be 'full' or 'light'")
+        if state_source not in ("service", "topic"):
+            raise ValueError("state_source must be 'service' or 'topic'")
+        if type(audit_every) is not int or audit_every < 1:
+            raise ValueError("audit_every must be a positive integer")
         _deadline(timeout_s)
         self._transport = _GazeboControlTransport(world_name, partition, timeout_s)
+        if verification == "light":
+            try:
+                self._transport.enable_boundary_state(use_topic=state_source == "topic")
+            except BaseException:
+                self._transport.close()
+                raise
+        self._verification = verification
+        self._audit_every = audit_every
+        self._state_source = state_source
+        self._completed_batches = 0
         self._timeout_s = timeout_s
         self._settle_s = settle_s
         self._boundary: SimulationStatistics | None = None
@@ -211,6 +259,41 @@ class X3Control:
             raise DataUnavailableError("Call pause() to establish a paused boundary")
         return self._boundary
 
+    def _light_boundary(self, before, target, deadline, *, clock_since, state_since):
+        expected_ns = before.timestamp.nanoseconds + (target - before.iterations) * STEP_NS
+
+        def reached(message):
+            stamp = _clock_timestamp(message)
+            if stamp.nanoseconds > expected_ns:
+                raise DataUnavailableError(f"Clock passed expected X3 boundary {expected_ns} ns")
+            return stamp if stamp.nanoseconds == expected_ns else None
+
+        def check_stats(stats, *, allow_older=False):
+            if stats.timestamp.nanoseconds > expected_ns or stats.iterations > target:
+                raise DataUnavailableError(f"World advanced past expected X3 boundary {target}")
+            if allow_older and stats.timestamp.nanoseconds < expected_ns:
+                return None
+            if not stats.paused:
+                return None
+            self._verify_delta(before, stats)
+            if stats.iterations != target or stats.timestamp.nanoseconds != expected_ns:
+                raise DataUnavailableError(f"Unexpected paused X3 state: {stats}")
+            return stats
+
+        self._transport.clock.wait(reached, deadline, "boundary clock", since=clock_since)
+        if self._state_source == "topic":
+            def accept(message):
+                if not message.HasField("stats"):
+                    return None
+                return check_stats(_simulation_statistics(message.stats), allow_older=True)
+
+            return self._transport.states.wait(accept, deadline, "paused state", since=state_since)
+        while time.monotonic() < deadline:
+            result = check_stats(self._transport.read_state_statistics(deadline))
+            if result is not None:
+                return result
+        raise ReadTimeoutError(f"No paused state at X3 boundary {target}")
+
     def step(self, n_substeps: int) -> SimulationStatistics:
         """Advance a paused world by exactly n_substeps and verify the endpoint."""
         self._validate_count(n_substeps)
@@ -219,12 +302,21 @@ class X3Control:
         target = before.iterations + n_substeps
         self._boundary = None
         since = self._transport.stats.sequence
+        light = self._verification == "light"
+        clock_since = self._transport.clock.sequence if light else 0
+        state_since = self._transport.states.sequence if light and self._state_source == "topic" else 0
         self._transport.control(deadline, pause=True, multi_step=n_substeps)
-        after = self._statistics(deadline, lambda stats: stats.paused and
-                                 stats.iterations >= target, since=since)
-        self._verify_delta(before, after)
-        if after.iterations != target:
-            raise DataUnavailableError(f"Expected paused iteration {target}, got {after.iterations}")
+        after = None
+        if light:
+            after = self._light_boundary(before, target, deadline, clock_since=clock_since, state_since=state_since)
+        if not light or (self._completed_batches + 1) % self._audit_every == 0:
+            audit = self._statistics(deadline, lambda stats: stats.paused and
+                                     stats.iterations >= target, since=since)
+            self._verify_delta(before, audit)
+            if audit.iterations != target:
+                raise DataUnavailableError(f"Expected paused iteration {target}, got {audit.iterations}")
+            after = audit
+        self._completed_batches += 1
         self._boundary = after
         return after
 

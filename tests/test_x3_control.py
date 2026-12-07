@@ -2,7 +2,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from uav_avoidance.adapters.x3_control import STEP_NS, X3Control, _Stream
+from uav_avoidance.adapters.x3_control import STEP_NS, X3Control, _Stream, _simulation_statistics
 from uav_avoidance.errors import DataUnavailableError, ReadTimeoutError
 from uav_avoidance.state import ModelIdentity
 
@@ -137,3 +137,99 @@ class X3ControlTests(unittest.TestCase):
         self.transport.close.assert_called_once()
         with self.assertRaisesRegex(DataUnavailableError, "closed"):
             self.env.pause()
+
+
+    def light(self, **kwargs):
+        self.transport.clock = _Stream()
+        session = self.enterContext(X3Control("multicopter", partition="unit-test", timeout_s=0.02,
+                                              settle_s=0, verification="light", **kwargs))
+        session.pause()
+        return session
+
+    def clock_only(self, iteration):
+        self.transport.clock.receive(Message(sim=stamp(iteration)))
+
+    def test_light_waits_for_exact_paused_state_and_avoids_stats_on_ordinary_batch(self):
+        session = self.light(audit_every=3)
+        self.transport.control.side_effect = lambda *_a, **_k: self.clock_only(25)
+        self.transport.read_state_statistics.side_effect = [
+            _simulation_statistics(statistics(25, paused=False)),
+            _simulation_statistics(statistics(25)),
+        ]
+        with patch.object(session, "_statistics", side_effect=AssertionError("unexpected topic audit")):
+            result = session.step(25)
+        self.assertEqual((result.iterations, result.timestamp.nanoseconds, result.paused), (25, 100_000_000, True))
+        self.assertEqual(self.transport.read_state_statistics.call_count, 2)
+
+    def test_light_rejects_missed_step_before_reading_state(self):
+        session = self.light()
+        self.transport.control.side_effect = lambda *_a, **_k: self.clock_only(24)
+        with self.assertRaisesRegex(ReadTimeoutError, "boundary clock"):
+            session.step(25)
+        self.transport.read_state_statistics.assert_not_called()
+        with self.assertRaisesRegex(DataUnavailableError, "verified world boundary"):
+            session.read_pose()
+
+    def test_light_rejects_overshoot_after_clock_reaches_the_target(self):
+        session = self.light()
+        self.transport.control.side_effect = lambda *_a, **_k: self.clock_only(25)
+        self.transport.read_state_statistics.return_value = _simulation_statistics(statistics(26))
+        with self.assertRaisesRegex(DataUnavailableError, "past expected"):
+            session.step(25)
+
+    def test_light_rejects_wrong_iteration_even_when_timestamp_matches(self):
+        session = self.light()
+        self.transport.control.side_effect = lambda *_a, **_k: self.clock_only(25)
+        wrong = statistics(24)
+        wrong.sim_time = stamp(25)
+        self.transport.read_state_statistics.return_value = _simulation_statistics(wrong)
+        with self.assertRaisesRegex(DataUnavailableError, "timing delta"):
+            session.step(25)
+
+    def test_light_periodic_full_audit_detects_disagreeing_stats_topic(self):
+        session = self.light(audit_every=2)
+        self.transport.control.side_effect = lambda *_a, **_k: self.clock_only(25)
+        self.transport.read_state_statistics.return_value = _simulation_statistics(statistics(25))
+        session.step(25)
+
+        def advance(*_args, **_kwargs):
+            self.clock_only(50)
+            self.transport.stats.receive(statistics(51))
+
+        self.transport.control.side_effect = advance
+        self.transport.read_state_statistics.return_value = _simulation_statistics(statistics(50))
+        with self.assertRaisesRegex(DataUnavailableError, "Expected paused iteration 50, got 51"):
+            session.step(25)
+
+    def test_verification_options_never_enable_unverified_steps(self):
+        with self.assertRaisesRegex(ValueError, "verification"):
+            X3Control("multicopter", partition="unit-test", verification="off")
+        with self.assertRaisesRegex(ValueError, "audit_every"):
+            X3Control("multicopter", partition="unit-test", audit_every=0)
+
+    def test_topic_light_accepts_exact_paused_state_with_one_request(self):
+        self.transport.states = _Stream()
+        session = self.light(state_source="topic")
+        self.transport.control.reset_mock()
+
+        def advance(*_args, **_kwargs):
+            self.clock_only(50)
+            self.transport.states.receive(Message(stats=statistics(50)))
+
+        self.transport.control.side_effect = advance
+        self.assertEqual(session.step(50).timestamp.nanoseconds, 200_000_000)
+        self.transport.control.assert_called_once()
+        self.transport.read_state_statistics.assert_not_called()
+
+    def test_topic_light_rejects_pose_only_or_unpaused_state(self):
+        self.transport.states = _Stream()
+        session = self.light(state_source="topic")
+
+        def advance(*_args, **_kwargs):
+            self.clock_only(25)
+            self.transport.states.receive(Message(stats=statistics(25, paused=False)))
+            self.transport.poses.receive(pose(25))
+
+        self.transport.control.side_effect = advance
+        with self.assertRaisesRegex(ReadTimeoutError, "paused state"):
+            session.step(25)

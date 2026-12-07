@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "result": {
+    "error": "At least one driver failed",
+    "workers": [
+      {
+        "index": 0,
+        "error": "DataUnavailableError: Reset hover mismatched reference: position deviation 0.0"
+      },
+      {
+        "index": 1,
+        "error": "DataUnavailableError: Reset hover mismatched reference: position deviation 0.0"
+      },
+      {
+        "index": 2,
+        "error": "DataUnavailableError: Reset hover mismatched reference: position deviation 0.0"
+      },
+      {
+        "index": 3,
+        "error": "DataUnavailableError: Reset hover mismatched reference: position deviation 0.0"
+      },
+      {
+        "index": 4,
+        "error": "DataUnavailableError: Reset hover mismatched reference: position deviation 0.0"
+      },
+      {
+        "index": 5,
+        "error": "DataUnavailableError: Reset hover mismatched reference: position deviation 0.0"
+      },
+      {
+        "index": 6,
+        "error": "DataUnavailableError: Reset hover mismatched reference: position deviation 0.0"
+      },
+      {
+        "index": 7,
+        "error": "DataUnavailableError: Reset hover mismatched reference: position deviation 0.0"
+      },
+      {
+        "index": 8,
+        "error": "DataUnavailableError: Reset hover mismatched reference: position deviation 0.0"
+      },
+      {
+        "index": 9,
+        "error": "DataUnavailableError: Reset hover mismatched reference: position deviation 0.0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,831 @@
+{
+  "schema_version": 1,
+  "result": {
+    "instances": 10,
+    "mode": "scale",
+    "wall_s": 14.04416184100046,
+    "workers": [
+      {
+        "index": 0,
+        "partition": "x3-probe-5e542db8fb2841bc850c6e0442211466",
+        "reference": {
+          "samples": 16,
+          "max_m": 0.0,
+          "mean_m": 0.0,
+          "exact": true
+        },
+        "isolation_ok": true,
+        "isolation_dx_m": 0.2309132820917603,
+        "start": 12163.952863625,
+        "end": 12177.983611213,
+        "wall_s": 14.03074758799994,
+        "decisions": 292,
+        "decisions_s": 20.81143561086784,
+        "cpu_percent_one_logical_cpu": 74.12292135377585,
+        "peak_rss_bytes": 209809408,
+        "start_rss_bytes": 208605184,
+        "end_rss_bytes": 209809408,
+        "host_start": {
+          "idle_ticks": 19230121,
+          "total_ticks": 19452376,
+          "available_bytes": 5934235648,
+          "reported_cpu_mhz_mean": 3187.199
+        },
+        "host_end": {
+          "idle_ticks": 19240736,
+          "total_ticks": 19473410,
+          "available_bytes": 5914996736,
+          "reported_cpu_mhz_mean": 3187.199
+        },
+        "host_samples": [
+          {
+            "idle_ticks": 19231907,
+            "total_ticks": 19455895,
+            "available_bytes": 5932093440,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19233709,
+            "total_ticks": 19459502,
+            "available_bytes": 5916319744,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19235529,
+            "total_ticks": 19463148,
+            "available_bytes": 5916123136,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19237393,
+            "total_ticks": 19466892,
+            "available_bytes": 5915156480,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19239234,
+            "total_ticks": 19470449,
+            "available_bytes": 5915955200,
+            "reported_cpu_mhz_mean": 3187.199
+          }
+        ],
+        "minute_decisions": {
+          "0": 292
+        },
+        "reset_wall_s": [],
+        "episode_decisions": 0,
+        "episode_wall_s": 0,
+        "inference_roundtrip_s": null,
+        "server": {
+          "mode": "headless",
+          "process_group": 23,
+          "server_exit_code": 0,
+          "warnings_errors": [],
+          "controller_initialized": true,
+          "motor_count": 4,
+          "dartsim": true
+        }
+      },
+      {
+        "index": 1,
+        "partition": "x3-probe-c3af2d1ae68740dca01ec203a30db821",
+        "reference": {
+          "samples": 16,
+          "max_m": 0.0,
+          "mean_m": 0.0,
+          "exact": true
+        },
+        "isolation_ok": true,
+        "isolation_dx_m": 0.0002816022015611763,
+        "start": 12163.95282509,
+        "end": 12177.996005356,
+        "wall_s": 14.04318026600049,
+        "decisions": 290,
+        "decisions_s": 20.650592992963997,
+        "cpu_percent_one_logical_cpu": 74.41334371602544,
+        "peak_rss_bytes": 209035264,
+        "start_rss_bytes": 208596992,
+        "end_rss_bytes": 209002496,
+        "host_start": {
+          "idle_ticks": 19230121,
+          "total_ticks": 19452376,
+          "available_bytes": 5934235648,
+          "reported_cpu_mhz_mean": 3187.199
+        },
+        "host_end": {
+          "idle_ticks": 19240741,
+          "total_ticks": 19473436,
+          "available_bytes": 5924491264,
+          "reported_cpu_mhz_mean": 3187.199
+        },
+        "host_samples": [
+          {
+            "idle_ticks": 19231919,
+            "total_ticks": 19455917,
+            "available_bytes": 5932093440,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19233699,
+            "total_ticks": 19459480,
+            "available_bytes": 5916319744,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19235567,
+            "total_ticks": 19463226,
+            "available_bytes": 5916123136,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19237406,
+            "total_ticks": 19466918,
+            "available_bytes": 5915185152,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19239204,
+            "total_ticks": 19470392,
+            "available_bytes": 5915955200,
+            "reported_cpu_mhz_mean": 3187.199
+          }
+        ],
+        "minute_decisions": {
+          "0": 290
+        },
+        "reset_wall_s": [],
+        "episode_decisions": 0,
+        "episode_wall_s": 0,
+        "inference_roundtrip_s": null,
+        "server": {
+          "mode": "headless",
+          "process_group": 22,
+          "server_exit_code": 0,
+          "warnings_errors": [],
+          "controller_initialized": true,
+          "motor_count": 4,
+          "dartsim": true
+        }
+      },
+      {
+        "index": 2,
+        "partition": "x3-probe-3a1adcdcbfdd4bf1a5ed91a104e12b5f",
+        "reference": {
+          "samples": 16,
+          "max_m": 0.0,
+          "mean_m": 0.0,
+          "exact": true
+        },
+        "isolation_ok": true,
+        "isolation_dx_m": 0.0002816022015611763,
+        "start": 12163.952746146,
+        "end": 12177.996509035,
+        "wall_s": 14.043762888999481,
+        "decisions": 288,
+        "decisions_s": 20.507324303060628,
+        "cpu_percent_one_logical_cpu": 73.5557847397973,
+        "peak_rss_bytes": 209195008,
+        "start_rss_bytes": 208523264,
+        "end_rss_bytes": 208875520,
+        "host_start": {
+          "idle_ticks": 19230121,
+          "total_ticks": 19452376,
+          "available_bytes": 5934235648,
+          "reported_cpu_mhz_mean": 3187.199
+        },
+        "host_end": {
+          "idle_ticks": 19240739,
+          "total_ticks": 19473424,
+          "available_bytes": 5924491264,
+          "reported_cpu_mhz_mean": 3187.199
+        },
+        "host_samples": [
+          {
+            "idle_ticks": 19231910,
+            "total_ticks": 19455901,
+            "available_bytes": 5932093440,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19233712,
+            "total_ticks": 19459509,
+            "available_bytes": 5916319744,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19235523,
+            "total_ticks": 19463141,
+            "available_bytes": 5916123136,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19237479,
+            "total_ticks": 19467070,
+            "available_bytes": 5914935296,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19239283,
+            "total_ticks": 19470550,
+            "available_bytes": 5915955200,
+            "reported_cpu_mhz_mean": 3187.199
+          }
+        ],
+        "minute_decisions": {
+          "0": 288
+        },
+        "reset_wall_s": [],
+        "episode_decisions": 0,
+        "episode_wall_s": 0,
+        "inference_roundtrip_s": null,
+        "server": {
+          "mode": "headless",
+          "process_group": 33,
+          "server_exit_code": 0,
+          "warnings_errors": [],
+          "controller_initialized": true,
+          "motor_count": 4,
+          "dartsim": true
+        }
+      },
+      {
+        "index": 3,
+        "partition": "x3-probe-bb17feed6b4d45cf8edd220ffa9a32e5",
+        "reference": {
+          "samples": 16,
+          "max_m": 0.0,
+          "mean_m": 0.0,
+          "exact": true
+        },
+        "isolation_ok": true,
+        "isolation_dx_m": 0.0002816022015611763,
+        "start": 12163.952667809,
+        "end": 12177.965685805,
+        "wall_s": 14.01301799599969,
+        "decisions": 291,
+        "decisions_s": 20.766404502090275,
+        "cpu_percent_one_logical_cpu": 74.14534116038418,
+        "peak_rss_bytes": 208805888,
+        "start_rss_bytes": 208207872,
+        "end_rss_bytes": 208510976,
+        "host_start": {
+          "idle_ticks": 19230121,
+          "total_ticks": 19452376,
+          "available_bytes": 5934235648,
+          "reported_cpu_mhz_mean": 3187.199
+        },
+        "host_end": {
+          "idle_ticks": 19240730,
+          "total_ticks": 19473377,
+          "available_bytes": 5914996736,
+          "reported_cpu_mhz_mean": 3187.199
+        },
+        "host_samples": [
+          {
+            "idle_ticks": 19231922,
+            "total_ticks": 19455924,
+            "available_bytes": 5932093440,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19233760,
+            "total_ticks": 19459594,
+            "available_bytes": 5916319744,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19235558,
+            "total_ticks": 19463209,
+            "available_bytes": 5916123136,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19237422,
+            "total_ticks": 19466942,
+            "available_bytes": 5915185152,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19239247,
+            "total_ticks": 19470471,
+            "available_bytes": 5915955200,
+            "reported_cpu_mhz_mean": 3187.199
+          }
+        ],
+        "minute_decisions": {
+          "0": 291
+        },
+        "reset_wall_s": [],
+        "episode_decisions": 0,
+        "episode_wall_s": 0,
+        "inference_roundtrip_s": null,
+        "server": {
+          "mode": "headless",
+          "process_group": 20,
+          "server_exit_code": 0,
+          "warnings_errors": [],
+          "controller_initialized": true,
+          "motor_count": 4,
+          "dartsim": true
+        }
+      },
+      {
+        "index": 4,
+        "partition": "x3-probe-e030f41c58f74234be976ac895c49aa2",
+        "reference": {
+          "samples": 16,
+          "max_m": 0.0,
+          "mean_m": 0.0,
+          "exact": true
+        },
+        "isolation_ok": true,
+        "isolation_dx_m": 0.0002816022015611763,
+        "start": 12163.952784861,
+        "end": 12177.956283042,
+        "wall_s": 14.003498181000396,
+        "decisions": 295,
+        "decisions_s": 21.066164767332836,
+        "cpu_percent_one_logical_cpu": 74.1957464178265,
+        "peak_rss_bytes": 208904192,
+        "start_rss_bytes": 208289792,
+        "end_rss_bytes": 208883712,
+        "host_start": {
+          "idle_ticks": 19230121,
+          "total_ticks": 19452376,
+          "available_bytes": 5934235648,
+          "reported_cpu_mhz_mean": 3187.199
+        },
+        "host_end": {
+          "idle_ticks": 19240722,
+          "total_ticks": 19473358,
+          "available_bytes": 5914996736,
+          "reported_cpu_mhz_mean": 3187.199
+        },
+        "host_samples": [
+          {
+            "idle_ticks": 19231888,
+            "total_ticks": 19455860,
+            "available_bytes": 5932093440,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19233671,
+            "total_ticks": 19459428,
+            "available_bytes": 5916319744,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19235444,
+            "total_ticks": 19462978,
+            "available_bytes": 5916123136,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19237321,
+            "total_ticks": 19466741,
+            "available_bytes": 5915095040,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19239114,
+            "total_ticks": 19470237,
+            "available_bytes": 5915955200,
+            "reported_cpu_mhz_mean": 3187.199
+          }
+        ],
+        "minute_decisions": {
+          "0": 295
+        },
+        "reset_wall_s": [],
+        "episode_decisions": 0,
+        "episode_wall_s": 0,
+        "inference_roundtrip_s": null,
+        "server": {
+          "mode": "headless",
+          "process_group": 21,
+          "server_exit_code": 0,
+          "warnings_errors": [],
+          "controller_initialized": true,
+          "motor_count": 4,
+          "dartsim": true
+        }
+      },
+      {
+        "index": 5,
+        "partition": "x3-probe-1d5eed69d7fb4e50882c41758b36042a",
+        "reference": {
+          "samples": 16,
+          "max_m": 0.0,
+          "mean_m": 0.0,
+          "exact": true
+        },
+        "isolation_ok": true,
+        "isolation_dx_m": 0.0002816022015611763,
+        "start": 12163.952426535,
+        "end": 12177.989053434,
+        "wall_s": 14.036626899000112,
+        "decisions": 291,
+        "decisions_s": 20.73147645042337,
+        "cpu_percent_one_logical_cpu": 74.16311678656606,
+        "peak_rss_bytes": 209485824,
+        "start_rss_bytes": 208789504,
+        "end_rss_bytes": 209063936,
+        "host_start": {
+          "idle_ticks": 19230121,
+          "total_ticks": 19452376,
+          "available_bytes": 5934235648,
+          "reported_cpu_mhz_mean": 3187.199
+        },
+        "host_end": {
+          "idle_ticks": 19240737,
+          "total_ticks": 19473417,
+          "available_bytes": 5914996736,
+          "reported_cpu_mhz_mean": 3187.199
+        },
+        "host_samples": [
+          {
+            "idle_ticks": 19231924,
+            "total_ticks": 19455926,
+            "available_bytes": 5932093440,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19233737,
+            "total_ticks": 19459555,
+            "available_bytes": 5916319744,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19235549,
+            "total_ticks": 19463187,
+            "available_bytes": 5916123136,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19237458,
+            "total_ticks": 19467025,
+            "available_bytes": 5915185152,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19239246,
+            "total_ticks": 19470470,
+            "available_bytes": 5915955200,
+            "reported_cpu_mhz_mean": 3187.199
+          }
+        ],
+        "minute_decisions": {
+          "0": 291
+        },
+        "reset_wall_s": [],
+        "episode_decisions": 0,
+        "episode_wall_s": 0,
+        "inference_roundtrip_s": null,
+        "server": {
+          "mode": "headless",
+          "process_group": 24,
+          "server_exit_code": 0,
+          "warnings_errors": [],
+          "controller_initialized": true,
+          "motor_count": 4,
+          "dartsim": true
+        }
+      },
+      {
+        "index": 6,
+        "partition": "x3-probe-03f92a359ec84d7c957847fb30a34418",
+        "reference": {
+          "samples": 16,
+          "max_m": 0.0,
+          "mean_m": 0.0,
+          "exact": true
+        },
+        "isolation_ok": true,
+        "isolation_dx_m": 0.0002816022015611763,
+        "start": 12163.952347194,
+        "end": 12177.953488045,
+        "wall_s": 14.001140850999946,
+        "decisions": 291,
+        "decisions_s": 20.784020609236077,
+        "cpu_percent_one_logical_cpu": 73.77970202522634,
+        "peak_rss_bytes": 209068032,
+        "start_rss_bytes": 208560128,
+        "end_rss_bytes": 208953344,
+        "host_start": {
+          "idle_ticks": 19230120,
+          "total_ticks": 19452375,
+          "available_bytes": 5934235648,
+          "reported_cpu_mhz_mean": 3187.199
+        },
+        "host_end": {
+          "idle_ticks": 19240720,
+          "total_ticks": 19473355,
+          "available_bytes": 5914996736,
+          "reported_cpu_mhz_mean": 3187.199
+        },
+        "host_samples": [
+          {
+            "idle_ticks": 19231931,
+            "total_ticks": 19455943,
+            "available_bytes": 5932093440,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19233723,
+            "total_ticks": 19459526,
+            "available_bytes": 5916319744,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19235526,
+            "total_ticks": 19463145,
+            "available_bytes": 5916123136,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19237445,
+            "total_ticks": 19467000,
+            "available_bytes": 5915185152,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19239232,
+            "total_ticks": 19470447,
+            "available_bytes": 5915955200,
+            "reported_cpu_mhz_mean": 3187.199
+          }
+        ],
+        "minute_decisions": {
+          "0": 291
+        },
+        "reset_wall_s": [],
+        "episode_decisions": 0,
+        "episode_wall_s": 0,
+        "inference_roundtrip_s": null,
+        "server": {
+          "mode": "headless",
+          "process_group": 19,
+          "server_exit_code": 0,
+          "warnings_errors": [],
+          "controller_initialized": true,
+          "motor_count": 4,
+          "dartsim": true
+        }
+      },
+      {
+        "index": 7,
+        "partition": "x3-probe-dfd7e402952643d38e53082f41c406d5",
+        "reference": {
+          "samples": 16,
+          "max_m": 0.0,
+          "mean_m": 0.0,
+          "exact": true
+        },
+        "isolation_ok": true,
+        "isolation_dx_m": 0.0002816022015611763,
+        "start": 12163.952489527,
+        "end": 12177.977980895,
+        "wall_s": 14.025491368000075,
+        "decisions": 290,
+        "decisions_s": 20.676637444706632,
+        "cpu_percent_one_logical_cpu": 74.36459605113454,
+        "peak_rss_bytes": 208605184,
+        "start_rss_bytes": 207745024,
+        "end_rss_bytes": 208297984,
+        "host_start": {
+          "idle_ticks": 19230121,
+          "total_ticks": 19452376,
+          "available_bytes": 5934235648,
+          "reported_cpu_mhz_mean": 3187.199
+        },
+        "host_end": {
+          "idle_ticks": 19240733,
+          "total_ticks": 19473396,
+          "available_bytes": 5914996736,
+          "reported_cpu_mhz_mean": 3187.199
+        },
+        "host_samples": [
+          {
+            "idle_ticks": 19231946,
+            "total_ticks": 19455964,
+            "available_bytes": 5932093440,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19233787,
+            "total_ticks": 19459645,
+            "available_bytes": 5917818880,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19235612,
+            "total_ticks": 19463309,
+            "available_bytes": 5916123136,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19237482,
+            "total_ticks": 19467077,
+            "available_bytes": 5914935296,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19239256,
+            "total_ticks": 19470493,
+            "available_bytes": 5915955200,
+            "reported_cpu_mhz_mean": 3187.199
+          }
+        ],
+        "minute_decisions": {
+          "0": 290
+        },
+        "reset_wall_s": [],
+        "episode_decisions": 0,
+        "episode_wall_s": 0,
+        "inference_roundtrip_s": null,
+        "server": {
+          "mode": "headless",
+          "process_group": 27,
+          "server_exit_code": 0,
+          "warnings_errors": [],
+          "controller_initialized": true,
+          "motor_count": 4,
+          "dartsim": true
+        }
+      },
+      {
+        "index": 8,
+        "partition": "x3-probe-afc5c9daa4e849ad9065d44bce9f8e70",
+        "reference": {
+          "samples": 16,
+          "max_m": 0.0,
+          "mean_m": 0.0,
+          "exact": true
+        },
+        "isolation_ok": true,
+        "isolation_dx_m": 0.0002816022015611763,
+        "start": 12163.95255611,
+        "end": 12177.990561852,
+        "wall_s": 14.038005742000678,
+        "decisions": 291,
+        "decisions_s": 20.729440160388982,
+        "cpu_percent_one_logical_cpu": 74.44077308455837,
+        "peak_rss_bytes": 209567744,
+        "start_rss_bytes": 208756736,
+        "end_rss_bytes": 209264640,
+        "host_start": {
+          "idle_ticks": 19230121,
+          "total_ticks": 19452376,
+          "available_bytes": 5934235648,
+          "reported_cpu_mhz_mean": 3187.199
+        },
+        "host_end": {
+          "idle_ticks": 19240737,
+          "total_ticks": 19473417,
+          "available_bytes": 5914996736,
+          "reported_cpu_mhz_mean": 3187.199
+        },
+        "host_samples": [
+          {
+            "idle_ticks": 19231902,
+            "total_ticks": 19455882,
+            "available_bytes": 5932093440,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19233701,
+            "total_ticks": 19459485,
+            "available_bytes": 5916319744,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19235509,
+            "total_ticks": 19463109,
+            "available_bytes": 5916123136,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19237389,
+            "total_ticks": 19466880,
+            "available_bytes": 5915156480,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19239220,
+            "total_ticks": 19470420,
+            "available_bytes": 5915955200,
+            "reported_cpu_mhz_mean": 3187.199
+          }
+        ],
+        "minute_decisions": {
+          "0": 291
+        },
+        "reset_wall_s": [],
+        "episode_decisions": 0,
+        "episode_wall_s": 0,
+        "inference_roundtrip_s": null,
+        "server": {
+          "mode": "headless",
+          "process_group": 25,
+          "server_exit_code": 0,
+          "warnings_errors": [],
+          "controller_initialized": true,
+          "motor_count": 4,
+          "dartsim": true
+        }
+      },
+      {
+        "index": 9,
+        "partition": "x3-probe-51989993cd4246d6980c7f075bebfa3b",
+        "reference": {
+          "samples": 16,
+          "max_m": 0.0,
+          "mean_m": 0.0,
+          "exact": true
+        },
+        "isolation_ok": true,
+        "isolation_dx_m": 0.0002816022015611763,
+        "start": 12163.952631259,
+        "end": 12177.974641611,
+        "wall_s": 14.022010351998688,
+        "decisions": 288,
+        "decisions_s": 20.539137596553598,
+        "cpu_percent_one_logical_cpu": 74.02647508757859,
+        "peak_rss_bytes": 209432576,
+        "start_rss_bytes": 208551936,
+        "end_rss_bytes": 208719872,
+        "host_start": {
+          "idle_ticks": 19230121,
+          "total_ticks": 19452376,
+          "available_bytes": 5934235648,
+          "reported_cpu_mhz_mean": 3187.199
+        },
+        "host_end": {
+          "idle_ticks": 19240733,
+          "total_ticks": 19473391,
+          "available_bytes": 5914996736,
+          "reported_cpu_mhz_mean": 3187.199
+        },
+        "host_samples": [
+          {
+            "idle_ticks": 19231931,
+            "total_ticks": 19455943,
+            "available_bytes": 5932093440,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19233794,
+            "total_ticks": 19459659,
+            "available_bytes": 5917818880,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19235625,
+            "total_ticks": 19463334,
+            "available_bytes": 5916123136,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19237475,
+            "total_ticks": 19467059,
+            "available_bytes": 5914935296,
+            "reported_cpu_mhz_mean": 3187.199
+          },
+          {
+            "idle_ticks": 19239319,
+            "total_ticks": 19470623,
+            "available_bytes": 5915979776,
+            "reported_cpu_mhz_mean": 3187.199
+          }
+        ],
+        "minute_decisions": {
+          "0": 288
+        },
+        "reset_wall_s": [],
+        "episode_decisions": 0,
+        "episode_wall_s": 0,
+        "inference_roundtrip_s": null,
+        "server": {
+          "mode": "headless",
+          "process_group": 26,
+          "server_exit_code": 0,
+          "warnings_errors": [],
+          "controller_initialized": true,
+          "motor_count": 4,
+          "dartsim": true
+        }
+      }
+    ],
+    "aggregate_decisions_s": 206.98992456162944,
+    "mean_worker_decisions_s": 20.726263443762424,
+    "total_cpu_percent_one_logical_cpu": 741.2078004228732,
+    "total_peak_rss_bytes": 2091909120,
+    "min_host_available_bytes": 5914935296,
+    "host_cpu_idle_fraction": 0.5052430886558628,
+    "isolation_ok": true,
+    "max_reference_deviation_m": 0.0,
+    "resets": 0,
+    "reset_wall_s": null,
+    "effective_aggregate_episode_decisions_s": null
+  }
+}
