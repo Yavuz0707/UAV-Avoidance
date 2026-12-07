@@ -837,6 +837,39 @@ The smoke test imports the four pinned libraries, checks a CPU matrix multiplica
 
 The verified image uses Python 3.12.3 with Gymnasium 1.4.0, Stable-Baselines3 2.9.2, PyTorch 2.15.0+cpu, and NumPy 2.5.5. The 15 wheels totaled 236,465,220 bytes, and the installed virtual environment was 996,943,173 apparent bytes. Two fresh offline containers produced identical smoke-test output, including 16 steps and a return of 16 with seed 123.
 
+## Educational grid-world benchmark
+
+[`make_grid_world`](src/rl_benchmarks/grid_world.py) creates a standalone Gymnasium environment for an abstract agent on a 6 × 8 grid. Each reset samples a layout from the selected split and then samples one of its two safe start cells. The `train` split uses `train_gap` and `train_detour`. The `held_out` split uses `held_out_offset` and `held_out_gap`. Both splits have the same spaces and distinct layouts. Layout validation checks that a destination is reachable from each start without entering a restricted cell.
+
+The observation is a flat `float32` binary vector of length 192. It contains the agent, blocked-cell, restricted-cell, and destination masks in that order, with each mask flattened by row. `Discrete(4)` maps `0` to north, `1` to east, `2` to south, and `3` to west. A step returns the observation, reward, termination flag, truncation flag, and diagnostic information. The `info` dictionary reports the layout ID, grid position, step count, and transition event. [Gymnasium environment API](https://gymnasium.farama.org/api/env/)
+
+| Transition | Reward | Episode outcome |
+| --- | ---: | --- |
+| Move to a free cell | −0.01 | Continue |
+| Attempt to enter a blocked cell or leave the grid | −0.05 | Continue from the same cell |
+| Enter the destination | +1.00 | Terminate successfully |
+| Enter a restricted cell | −1.00 | Terminate unsuccessfully |
+
+The default limit is 64 steps. Reaching the limit without a terminal transition truncates the episode. If the destination or a restricted cell is reached on the last allowed step, the terminal transition takes precedence. The endpoint reward replaces the movement penalty.
+
+Seed the first reset with `env.reset(seed=42)`. Subsequent calls to `reset()` advance the environment's seeded generator. Matching reset seeds and action sequences reproduce the episode observations and outcomes. Seed the action space separately if using sampled actions.
+
+From the repository root in Ubuntu WSL, render a seeded held-out episode in the terminal or run the focused unit tests using the existing offline CPU image.
+
+```bash
+docker run --rm --pull=never --network none \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" -w /workspace \
+  -e PYTHONPATH=/workspace/src uav-avoidance-rl-cpu:task6.2 \
+  python -B -m rl_benchmarks.grid_world --split held_out --seed 42
+
+docker run --rm --pull=never --network none \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" -w /workspace \
+  -e PYTHONPATH=/workspace/src uav-avoidance-rl-cpu:task6.2 \
+  python -B -m unittest discover -s tests/benchmarks -p 'test_grid_world.py' -v
+```
+
+All 12 focused tests passed. Gymnasium and Stable-Baselines3 interface checks passed for both splits. An untrained Stable-Baselines3 CPU `MlpPolicy` produced valid actions for both splits at zero training timesteps. The benchmark exposes the entire grid, uses deterministic transitions after reset, and has four small fixed layouts. It is suitable for a first abstract PPO experiment. Policy performance and generalization beyond these layouts remain unmeasured. The benchmark has no physical dynamics or Gazebo integration. [Stable-Baselines3 custom environment guide](https://stable-baselines3.readthedocs.io/en/master/guide/custom_env.html)
+
 ## CartPole observations, actions, and seeded random policy
 
 [The factory](src/rl_benchmarks/cartpole.py) creates a fresh headless `CartPole-v1` instance. The observation is a NumPy `float32` array in a `Box` with shape `(4,)`.
