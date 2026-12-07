@@ -1,0 +1,40 @@
+{
+  "windows": {
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13500H",
+    "physical_cores": 12,
+    "logical_cpus": 16,
+    "physical_memory_bytes": 16802775040,
+    "wslconfig": "No .wslconfig in the Windows user profile"
+  },
+  "wsl": {
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "nproc": 16,
+    "cgroups": {
+      "cpu.max": "max 100000",
+      "cpuset.cpus.effective": "0-15",
+      "memory.max": "max"
+    },
+    "meminfo": {
+      "MemTotal": "7950196 kB",
+      "MemAvailable": "6853364 kB",
+      "SwapTotal": "2097152 kB"
+    }
+  },
+  "docker": {
+    "cpus": 16,
+    "memory_bytes": 8141000704,
+    "main_container_host_config": {
+      "NanoCpus": 0,
+      "CpuQuota": 0,
+      "CpuPeriod": 0,
+      "CpusetCpus": "",
+      "Memory": 0
+    },
+    "main_container_nproc": 16,
+    "main_container_cgroups": {
+      "cpu.max": "max 100000",
+      "cpuset.cpus.effective": "0-15",
+      "memory.max": "max"
+    }
+  }
+}

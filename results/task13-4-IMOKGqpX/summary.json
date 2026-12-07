@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "stock_verified_25_substep_batches": 210,
+  "largest_uncapped_batch": {
+    "substeps": 2500,
+    "requests": 1,
+    "sim_s": 10.0,
+    "wall_s": 0.6010233849992801,
+    "sim_s_per_wall_s": 16.638287709906624,
+    "samples": [
+      {
+        "service_ack_s": 0.0002658930006873561,
+        "run_stats_wait_s": 0.6007221759991808,
+        "verify_delta_s": 1.4909983292454854e-06
+      }
+    ]
+  },
+  "best_tested": {
+    "variant": "lean_uncapped",
+    "instances": 4,
+    "aggregate_sim_s_per_wall_s": 3.9717196944114392,
+    "speedup_vs_stock": 8.051632009819038
+  },
+  "measured_stock_sim_s_per_wall_s": 0.4932813235338986,
+  "extrapolated_stock_budget": {
+    "steps_per_hour": 17758.127647220346,
+    "training_hours": {
+      "100000": 5.631224303968378,
+      "500000": 28.15612151984189,
+      "1000000": 56.31224303968378
+    },
+    "evaluation_hours": 42.23418227976283
+  },
+  "extrapolated_best_budget": {
+    "steps_per_hour": 142981.9089988118,
+    "training_hours": {
+      "100000": 0.6993891793739516,
+      "500000": 3.4969458968697578,
+      "1000000": 6.9938917937395155
+    },
+    "evaluation_hours": 5.245418845304636
+  },
+  "physics_step_fractional_throughput_change_from_4ms": {
+    "4": 0.0,
+    "8": -0.01916096639322029,
+    "12": -0.03798461339550141
+  },
+  "includes_policy_or_resets_in_budget": false
+}

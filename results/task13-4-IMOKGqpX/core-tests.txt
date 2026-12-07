@@ -1,0 +1,170 @@
+test_caller_exception_still_cleans_up_and_escalates_if_needed (test_arenas.ArenaLifecycleTests.test_caller_exception_still_cleans_up_and_escalates_if_needed) ... ok
+test_session_uses_private_partition_and_exports_snapshot (test_arenas.ArenaLifecycleTests.test_session_uses_private_partition_and_exports_snapshot) ... ok
+test_timeout_closes_server_even_when_reader_creation_fails (test_arenas.ArenaLifecycleTests.test_timeout_closes_server_even_when_reader_creation_fails) ... ok
+test_catalog_selects_each_arena_and_reserves_holdout (test_arenas.ArenaSelectionTests.test_catalog_selects_each_arena_and_reserves_holdout) ... ok
+test_duplicate_metadata_and_remote_asset_are_rejected (test_arenas.ArenaSelectionTests.test_duplicate_metadata_and_remote_asset_are_rejected) ... ok
+test_missing_local_asset_fails_before_start (test_arenas.ArenaSelectionTests.test_missing_local_asset_fails_before_start) ... ok
+test_unknown_and_path_like_identifiers_are_rejected (test_arenas.ArenaSelectionTests.test_unknown_and_path_like_identifiers_are_rejected) ... ok
+test_analytic_drop_and_invalid_clearance (test_contact_validation.ContactValidationTests.test_analytic_drop_and_invalid_clearance) ... ok
+test_missing_stamp_and_unresolved_or_wrong_pairs_remain_explicit (test_contact_validation.ContactValidationTests.test_missing_stamp_and_unresolved_or_wrong_pairs_remain_explicit) ... ok
+test_pair_order_does_not_change_identity (test_contact_validation.ContactValidationTests.test_pair_order_does_not_change_identity) ... ok
+test_repeatability_requires_every_trial (test_contact_validation.ContactValidationTests.test_repeatability_requires_every_trial) ... ok
+test_silence_never_fabricates_an_event (test_contact_validation.ContactValidationTests.test_silence_never_fabricates_an_event) ... ok
+test_zero_and_invalid_timestamps (test_contact_validation.ContactValidationTests.test_zero_and_invalid_timestamps) ... ok
+test_csv_representation (test_export.ExportTests.test_csv_representation) ... ok
+test_empty_dataset (test_export.ExportTests.test_empty_dataset) ... ok
+test_failed_export_preserves_destination (test_export.ExportTests.test_failed_export_preserves_destination) ... ok
+test_file_errors_and_cleanup (test_export.ExportTests.test_file_errors_and_cleanup) ... ok
+test_invalid_csv_records (test_export.ExportTests.test_invalid_csv_records) ... ok
+test_invalid_envelope (test_export.ExportTests.test_invalid_envelope) ... ok
+test_invalid_ndjson_records (test_export.ExportTests.test_invalid_ndjson_records) ... ok
+test_ndjson_representation (test_export.ExportTests.test_ndjson_representation) ... ok
+test_round_trip_mixed_records_in_order (test_export.ExportTests.test_round_trip_mixed_records_in_order) ... ok
+test_clock_missing_simulation_time_is_unavailable (test_gazebo_observations.GazeboObservationTest.test_clock_missing_simulation_time_is_unavailable) ... ok
+test_clock_reads_only_simulation_time_and_keeps_zero (test_gazebo_observations.GazeboObservationTest.test_clock_reads_only_simulation_time_and_keeps_zero) ... ok
+test_clock_rejects_out_of_range_nanoseconds (test_gazebo_observations.GazeboObservationTest.test_clock_rejects_out_of_range_nanoseconds) ... ok
+test_empty_pose_frame_is_distinct_from_a_timed_out_read (test_gazebo_observations.GazeboObservationTest.test_empty_pose_frame_is_distinct_from_a_timed_out_read) ... ok
+test_partial_pose_preserves_missing_orientation (test_gazebo_observations.GazeboObservationTest.test_partial_pose_preserves_missing_orientation) ... ok
+test_pose_selects_model_id_and_uses_the_frame_timestamp (test_gazebo_observations.GazeboObservationTest.test_pose_selects_model_id_and_uses_the_frame_timestamp) ... ok
+test_pose_without_a_timestamp_is_unavailable (test_gazebo_observations.GazeboObservationTest.test_pose_without_a_timestamp_is_unavailable) ... ok
+test_statistics_distinguish_absent_time_from_present_zero_time (test_gazebo_observations.GazeboObservationTest.test_statistics_distinguish_absent_time_from_present_zero_time) ... ok
+test_statistics_missing_simulation_time_is_unavailable (test_gazebo_observations.GazeboObservationTest.test_statistics_missing_simulation_time_is_unavailable) ... ok
+test_exhausted_deadline_does_not_subscribe (test_gazebo_observations.GazeboSubscriptionTest.test_exhausted_deadline_does_not_subscribe) ... ok
+test_observation_after_deadline_is_rejected_and_unsubscribed (test_gazebo_observations.GazeboSubscriptionTest.test_observation_after_deadline_is_rejected_and_unsubscribed) ... ok
+test_one_shot_clock_returns_first_observation_and_unsubscribes (test_gazebo_observations.GazeboSubscriptionTest.test_one_shot_clock_returns_first_observation_and_unsubscribes) ... ok
+test_rejected_subscription_reports_unavailable (test_gazebo_observations.GazeboSubscriptionTest.test_rejected_subscription_reports_unavailable) ... ok
+test_wait_timeout_unsubscribes (test_gazebo_observations.GazeboSubscriptionTest.test_wait_timeout_unsubscribes) ... ok
+test_bad_model_record_is_reported (test_gazebo_transport.GazeboTransportReaderTest.test_bad_model_record_is_reported) ... ok
+test_close_is_idempotent_and_prevents_further_requests (test_gazebo_transport.GazeboTransportReaderTest.test_close_is_idempotent_and_prevents_further_requests) ... ok
+test_context_manager_closes_on_an_exception (test_gazebo_transport.GazeboTransportReaderTest.test_context_manager_closes_on_an_exception) ... ok
+test_deadline_expiry_during_discovery_is_a_timeout_and_releases_node (test_gazebo_transport.GazeboTransportReaderTest.test_deadline_expiry_during_discovery_is_a_timeout_and_releases_node) ... ok
+test_early_discovery_failure_reports_unsuccessful_result (test_gazebo_transport.GazeboTransportReaderTest.test_early_discovery_failure_reports_unsuccessful_result) ... ok
+test_explicit_selection_survives_rediscovery_and_returns_model_records (test_gazebo_transport.GazeboTransportReaderTest.test_explicit_selection_survives_rediscovery_and_returns_model_records) ... ok
+test_failed_scene_request_does_not_return_an_empty_inventory (test_gazebo_transport.GazeboTransportReaderTest.test_failed_scene_request_does_not_return_an_empty_inventory) ... ok
+test_invalid_or_immediate_timeout_does_not_open_transport (test_gazebo_transport.GazeboTransportReaderTest.test_invalid_or_immediate_timeout_does_not_open_transport) ... ok
+test_multiple_worlds_require_explicit_selection (test_gazebo_transport.GazeboTransportReaderTest.test_multiple_worlds_require_explicit_selection) ... ok
+test_pose_requires_a_model_from_the_latest_inventory (test_gazebo_transport.GazeboTransportReaderTest.test_pose_requires_a_model_from_the_latest_inventory) ... ok
+test_response_after_deadline_is_rejected_even_when_successful (test_gazebo_transport.GazeboTransportReaderTest.test_response_after_deadline_is_rejected_even_when_successful) ... ok
+test_selects_single_world_by_default_and_lists_empty_scene (test_gazebo_transport.GazeboTransportReaderTest.test_selects_single_world_by_default_and_lists_empty_scene) ... ok
+test_successful_empty_discovery_is_distinct_from_transport_failure (test_gazebo_transport.GazeboTransportReaderTest.test_successful_empty_discovery_is_distinct_from_transport_failure) ... ok
+test_unavailable_world_error_lists_choices (test_gazebo_transport.GazeboTransportReaderTest.test_unavailable_world_error_lists_choices) ... ok
+test_contact_counts_and_durations_separate_sources (test_measurement_metrics.MeasurementMetricTests.test_contact_counts_and_durations_separate_sources) ... ok
+test_empty_unavailable_and_unbounded_contacts (test_measurement_metrics.MeasurementMetricTests.test_empty_unavailable_and_unbounded_contacts) ... ok
+test_invalid_contact_records (test_measurement_metrics.MeasurementMetricTests.test_invalid_contact_records) ... ok
+test_number_provenance_and_units_are_validated (test_measurement_metrics.MeasurementMetricTests.test_number_provenance_and_units_are_validated) ... ok
+test_reference_error_preserves_sign_and_partial_data (test_measurement_metrics.MeasurementMetricTests.test_reference_error_preserves_sign_and_partial_data) ... ok
+test_reject_unknown_schema_and_tampered_checks (test_measurement_metrics.MeasurementMetricTests.test_reject_unknown_schema_and_tampered_checks) ... ok
+test_serialization_preserves_zero_missing_and_large_integer_times (test_measurement_metrics.MeasurementMetricTests.test_serialization_preserves_zero_missing_and_large_integer_times) ... ok
+test_stationary_displacement_preserves_missing_positions (test_measurement_metrics.MeasurementMetricTests.test_stationary_displacement_preserves_missing_positions) ... ok
+test_timing_counts_window_edges_duplicates_and_off_grid (test_measurement_metrics.MeasurementMetricTests.test_timing_counts_window_edges_duplicates_and_off_grid) ... ok
+test_tolerance_checks_keep_source_outcome_and_inclusive_bounds (test_measurement_metrics.MeasurementMetricTests.test_tolerance_checks_keep_source_outcome_and_inclusive_bounds) ... ok
+test_unavailable_timing_differs_from_empty_and_rejects_invalid_input (test_measurement_metrics.MeasurementMetricTests.test_unavailable_timing_differs_from_empty_and_rejects_invalid_input) ... ok
+test_consolidates_units_limits_sources_and_contact_semantics (test_passive_physics_report.PassivePhysicsReportTests.test_consolidates_units_limits_sources_and_contact_semantics) ... ok
+test_rejects_mixed_run_identity (test_passive_physics_report.PassivePhysicsReportTests.test_rejects_mixed_run_identity) ... ok
+test_retains_missing_and_incomplete_trials (test_passive_physics_report.PassivePhysicsReportTests.test_retains_missing_and_incomplete_trials) ... ok
+test_alignment_does_not_guess_or_reuse_duplicate_stamps (test_physics_validation.PhysicsValidationTests.test_alignment_does_not_guess_or_reuse_duplicate_stamps) ... ok
+test_analytic_fall_and_rest (test_physics_validation.PhysicsValidationTests.test_analytic_fall_and_rest) ... ok
+test_audit_preserves_duplicates_order_and_gaps (test_physics_validation.PhysicsValidationTests.test_audit_preserves_duplicates_order_and_gaps) ... ok
+test_direct_repeatability_uses_only_shared_timestamps (test_physics_validation.PhysicsValidationTests.test_direct_repeatability_uses_only_shared_timestamps) ... ok
+test_references_refuse_extrapolation_and_large_gaps (test_physics_validation.PhysicsValidationTests.test_references_refuse_extrapolation_and_large_gaps) ... ok
+test_rotated_probe_axes_and_quaternion_sign (test_physics_validation.PhysicsValidationTests.test_rotated_probe_axes_and_quaternion_sign) ... ok
+test_discovers_unregistered_world_and_loads_new_entry (test_scenarios.ScenarioCatalogTests.test_discovers_unregistered_world_and_loads_new_entry) ... ok
+test_duplicate_identifiers_fail (test_scenarios.ScenarioCatalogTests.test_duplicate_identifiers_fail) ... ok
+test_escaping_and_remote_world_paths_fail (test_scenarios.ScenarioCatalogTests.test_escaping_and_remote_world_paths_fail) ... ok
+test_invalid_metadata_fails_before_loading_world (test_scenarios.ScenarioCatalogTests.test_invalid_metadata_fails_before_loading_world) ... ok
+test_inventory_must_match_world (test_scenarios.ScenarioCatalogTests.test_inventory_must_match_world) ... ok
+test_missing_catalog_or_world_fails (test_scenarios.ScenarioCatalogTests.test_missing_catalog_or_world_fails) ... ok
+test_missing_local_asset_fails (test_scenarios.ScenarioCatalogTests.test_missing_local_asset_fails) ... ok
+test_real_catalog_matches_all_six_worlds (test_scenarios.ScenarioCatalogTests.test_real_catalog_matches_all_six_worlds) ... ok
+test_empty_inventory_is_successful (test_state.MockStateReaderTest.test_empty_inventory_is_successful) ... ok
+test_invalid_timeout_is_rejected (test_state.MockStateReaderTest.test_invalid_timeout_is_rejected) ... ok
+test_missing_data_raises_data_unavailable (test_state.MockStateReaderTest.test_missing_data_raises_data_unavailable) ... ok
+test_mock_rejects_invalid_model_argument (test_state.MockStateReaderTest.test_mock_rejects_invalid_model_argument) ... ok
+test_mock_rejects_mismatched_pose_and_mixed_inventories (test_state.MockStateReaderTest.test_mock_rejects_mismatched_pose_and_mixed_inventories) ... ok
+test_mock_returns_model_pose_and_statistics (test_state.MockStateReaderTest.test_mock_returns_model_pose_and_statistics) ... ok
+test_timeout_precedes_unavailable_data_without_sleeping (test_state.MockStateReaderTest.test_timeout_precedes_unavailable_data_without_sleeping) ... ok
+test_frame_rejects_empty_name (test_state.StateRecordsTest.test_frame_rejects_empty_name) ... ok
+test_model_identity_rejects_blank_labels_and_invalid_entity_id (test_state.StateRecordsTest.test_model_identity_rejects_blank_labels_and_invalid_entity_id) ... ok
+test_pose_distinguishes_partial_observation_from_zero_position (test_state.StateRecordsTest.test_pose_distinguishes_partial_observation_from_zero_position) ... ok
+test_pose_rejects_missing_observation_and_invalid_nested_values (test_state.StateRecordsTest.test_pose_rejects_missing_observation_and_invalid_nested_values) ... ok
+test_position_accepts_signed_finite_coordinates (test_state.StateRecordsTest.test_position_accepts_signed_finite_coordinates) ... ok
+test_position_rejects_nonfinite_and_non_numeric_coordinates (test_state.StateRecordsTest.test_position_rejects_nonfinite_and_non_numeric_coordinates) ... ok
+test_quaternion_accepts_identity_and_its_sign_equivalent (test_state.StateRecordsTest.test_quaternion_accepts_identity_and_its_sign_equivalent) ... ok
+test_quaternion_rejects_zero_norm_nonunit_and_nonfinite_values (test_state.StateRecordsTest.test_quaternion_rejects_zero_norm_nonunit_and_nonfinite_values) ... ok
+test_records_are_frozen (test_state.StateRecordsTest.test_records_are_frozen) ... ok
+test_statistics_distinguish_zero_and_false_from_unavailable (test_state.StateRecordsTest.test_statistics_distinguish_zero_and_false_from_unavailable) ... ok
+test_statistics_reject_invalid_values (test_state.StateRecordsTest.test_statistics_reject_invalid_values) ... ok
+test_time_and_entity_id_allow_zero (test_state.StateRecordsTest.test_time_and_entity_id_allow_zero) ... ok
+test_timestamp_rejects_non_integral_negative_and_bool_values (test_state.StateRecordsTest.test_timestamp_rejects_non_integral_negative_and_bool_values) ... ok
+test_ack_alone_does_not_allow_unverified_step (test_x3_control.X3ControlTests.test_ack_alone_does_not_allow_unverified_step) ... ok
+test_control_step_verifies_25_and_50_ticks_and_estimates_velocity (test_x3_control.X3ControlTests.test_control_step_verifies_25_and_50_ticks_and_estimates_velocity) ... ok
+test_inconsistent_iteration_timestamp_delta_is_rejected (test_x3_control.X3ControlTests.test_inconsistent_iteration_timestamp_delta_is_rejected) ... ok
+test_iteration_overshoot_and_invalid_timestep_are_rejected (test_x3_control.X3ControlTests.test_iteration_overshoot_and_invalid_timestep_are_rejected) ... ok
+test_pause_accepts_zero_reported_step_at_start (test_x3_control.X3ControlTests.test_pause_accepts_zero_reported_step_at_start) ... ok
+test_paused_future_pose_is_rejected (test_x3_control.X3ControlTests.test_paused_future_pose_is_rejected) ... ok
+test_rejected_service_does_not_claim_a_completed_step (test_x3_control.X3ControlTests.test_rejected_service_does_not_claim_a_completed_step) ... ok
+test_resume_requires_progress_and_pause_confirms_running_delta (test_x3_control.X3ControlTests.test_resume_requires_progress_and_pause_confirms_running_delta) ... ok
+test_stale_pose_times_out_and_exact_pose_can_be_retried (test_x3_control.X3ControlTests.test_stale_pose_times_out_and_exact_pose_can_be_retried) ... ok
+test_validation_precedes_publish_and_close_is_idempotent (test_x3_control.X3ControlTests.test_validation_precedes_publish_and_close_is_idempotent) ... ok
+test_distribution_uses_nearest_rank_percentile (test_x3_throughput.ThroughputProfileTests.test_distribution_uses_nearest_rank_percentile) ... ok
+test_experimental_step_sizes_are_applied_to_copies (test_x3_throughput.ThroughputProfileTests.test_experimental_step_sizes_are_applied_to_copies) ... ok
+test_lean_removes_only_unused_systems (test_x3_throughput.ThroughputProfileTests.test_lean_removes_only_unused_systems) ... ok
+test_projection_uses_aggregate_rate_and_fixed_decision_interval (test_x3_throughput.ThroughputProfileTests.test_projection_uses_aggregate_rate_and_fixed_decision_interval) ... ok
+test_reference_comparison_detects_nonzero_deviation (test_x3_throughput.ThroughputProfileTests.test_reference_comparison_detects_nonzero_deviation) ... ok
+test_reference_comparison_rejects_missing_or_misaligned_samples (test_x3_throughput.ThroughputProfileTests.test_reference_comparison_rejects_missing_or_misaligned_samples) ... ok
+test_uncapped_keeps_all_plugins_and_controller_settings (test_x3_throughput.ThroughputProfileTests.test_uncapped_keeps_all_plugins_and_controller_settings) ... ok
+
+----------------------------------------------------------------------
+Ran 115 tests in 0.149s
+
+OK
+
+End-to-end physics inspection for empty
+PASS protobuf round trip: present zero time, zero scalars, and absent real time
+PASS no provider: ReadTimeoutError in 0.253s
+PASS discovery: ('task1_empty',)
+PASS inventory: ()
+PASS clock and stats: clock=4000000 ns, stats=102000000 ns, iterations=102, step=1000000 ns, paused=False
+PASS CSV round trip: 2 live, 1 fixture
+PASS CSV errors: InvalidRecordError and FileNotFoundError
+PASS NDJSON round trip: 2 live, 1 fixture
+PASS NDJSON errors: InvalidRecordError and FileNotFoundError
+PASS cleanup: temporary export directory removed
+PASS cleanup: closed reader rejects further reads
+PASS unavailable world: World 'unavailable_test_world' is unavailable. Available worlds: ('task1_empty',)
+PASS cleanup: Gazebo server reaped (status 0)
+
+End-to-end physics inspection for civilian_demo
+PASS no provider: ReadTimeoutError in 0.254s
+PASS discovery: ('civilian_demo',)
+PASS inventory: ('ground_plane', 'drop_cube')
+PASS clock and stats: clock=21000000 ns, stats=100000000 ns, iterations=100, step=1000000 ns, paused=False
+PASS cube poses: 0.019s -> z=1.198136 m; 1.019s -> z=0.299952 m
+PASS CSV round trip: 4 live, 0 fixture
+PASS CSV errors: InvalidRecordError and FileNotFoundError
+PASS NDJSON round trip: 4 live, 0 fixture
+PASS NDJSON errors: InvalidRecordError and FileNotFoundError
+PASS cleanup: temporary export directory removed
+PASS cleanup: closed reader rejects further reads
+PASS unavailable world: World 'unavailable_test_world' is unavailable. Available worlds: ('civilian_demo',)
+PASS cleanup: Gazebo server reaped (status 0)
+
+Offline Gazebo regression
+PASS Local asset references: 4 local models, 3 meshes, 1 texture
+PASS SDF scenarios/empty.sdf: Valid.
+PASS SDF scenarios/civilian_demo.sdf: Valid.
+PASS SDF scenarios/x3_demo.sdf: Valid.
+PASS SDF scenarios/environment_demo.sdf: Valid.
+PASS SDF scenarios/passive_demo.sdf: Valid.
+PASS SDF assets/drones/x3_uav/model.sdf: Valid.
+PASS SDF assets/environment/environment_box/model.sdf: Valid.
+PASS SDF assets/environment/environment_cylinder/model.sdf: Valid.
+PASS SDF assets/environment/environment_wall/model.sdf: Valid.
+PASS Headless empty.sdf: 100 requested iterations, clean shutdown
+PASS Headless civilian_demo.sdf: 3000 requested iterations, clean shutdown
+PASS Headless x3_demo.sdf: 3000 requested iterations, clean shutdown, five local X3 visuals
+PASS Headless environment_demo.sdf: 3000 requested iterations, clean shutdown
+PASS Headless passive_demo.sdf: 3000 requested iterations, clean shutdown, five local X3 visuals
+15 passed, 0 failed in 24.66s
+
+Task 5 checks passed in 31 seconds (container wall time)

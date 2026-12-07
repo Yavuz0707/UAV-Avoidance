@@ -77,10 +77,12 @@ def make_world(directory, *, yaw=0, scene=False):
 
 
 @contextmanager
-def server(*, yaw=0, scene=False, gui=False, seed=None):
+def server(*, yaw=0, scene=False, gui=False, seed=None, world_transform=None):
     with tempfile.TemporaryDirectory(prefix="x3-characterization-") as scratch:
         directory = Path(scratch)
         file, world, model = make_world(directory, yaw=yaw, scene=scene)
+        if world_transform is not None:
+            world_transform(file)
         partition = f"x3-probe-{uuid4().hex}"
         env = os.environ | {"GZ_PARTITION": partition, "GZ_IP": "127.0.0.1",
                             "GZ_SIM_RESOURCE_PATH": str(MODEL.parents[1])}
@@ -96,6 +98,8 @@ def server(*, yaw=0, scene=False, gui=False, seed=None):
         with log.open("w") as stream:
             process = subprocess.Popen(args, env=env, stdout=stream, stderr=subprocess.STDOUT,
                                        start_new_session=True)
+            if world_transform is not None:
+                diagnostics["process_group"] = process.pid
             try:
                 yield world, partition, model, start, diagnostics
             finally:
