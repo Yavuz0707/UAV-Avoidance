@@ -37,3 +37,6 @@ htmlcov/
 *.log
 *.bag
 *.mcap
+
+# Local thesis source PDFs contain personal contact data
+/docs/thesis/

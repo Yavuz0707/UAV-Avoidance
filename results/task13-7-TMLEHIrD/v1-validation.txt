@@ -1,0 +1,15 @@
+family 200001 goal
+family 200000 goal
+family 200001 goal
+family 200000 goal
+family 200002 goal
+family 200002 goal
+family 200000 physical_collision
+family 200001 physical_collision
+family 200002 physical_collision
+family 200000 goal
+family 200002 goal
+family 200001 goal
+family 200001 goal
+family 200000 goal
+family 200002 goal

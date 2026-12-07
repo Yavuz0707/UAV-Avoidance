@@ -1,0 +1,2239 @@
+{
+  "wall_s": 37.84496904099797,
+  "catalog_sha256": "44174f6c472d8cb25bbd313c359d0c6c1d7c542ffdb3cc920014cf14982a68fb",
+  "trials": [
+    {
+      "family": "s1_static",
+      "seed": 200000,
+      "episodes": {
+        "straight": {
+          "outcome": "physical_collision",
+          "safe_success": false,
+          "safe_success_strict": false,
+          "safe_success_thesis": false,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "physical_collision",
+            "time_ns": 12632000000,
+            "identifier": "static_obstacle",
+            "depth_m": null,
+            "pairs": [
+              [
+                "x3::X3/base_link::X3/base_link_inertia_collision",
+                "static_obstacle::body::collision"
+              ]
+            ]
+          },
+          "time_to_terminal_ns": 6032000000,
+          "path_length_m": 2.5301812256415457,
+          "minimum_clearance_m": -0.13634700747192097,
+          "minimum_ground_clearance_m": 0.05667710445257196,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 61,
+          "decision_wall_mean_s": 0.05125833063917883,
+          "hover_position_m": [
+            -3.2395,
+            -0.1023,
+            0.4543954990057359
+          ],
+          "terminal_batch_position_m": [
+            -0.717052992528079,
+            0.07751441059987747,
+            0.42667710445257195
+          ],
+          "elapsed_wall_s": 5.848851597002067
+        },
+        "oracle": {
+          "outcome": "goal",
+          "safe_success": true,
+          "safe_success_strict": true,
+          "safe_success_thesis": true,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "goal",
+            "time_ns": 22792961787,
+            "identifier": "destination",
+            "depth_m": null,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 16192961787,
+          "path_length_m": 7.046851030048594,
+          "minimum_clearance_m": 0.43292188583460234,
+          "minimum_ground_clearance_m": 0.03180036160528299,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 162,
+          "decision_wall_mean_s": 0.05174048490101277,
+          "hover_position_m": [
+            -3.2395,
+            -0.1023,
+            0.4543954990057359
+          ],
+          "terminal_batch_position_m": [
+            2.9532197458108214,
+            0.491465925893128,
+            0.401800361605283
+          ],
+          "elapsed_wall_s": 9.658126605001598
+        }
+      },
+      "stratum": "conflict",
+      "unavoidable_at_start": false,
+      "route_m": [
+        [
+          -3.2395,
+          -0.1023,
+          0.45
+        ],
+        [
+          -1.5895000000000001,
+          1.4,
+          0.45
+        ],
+        [
+          1.5403000000000002,
+          1.4,
+          0.45
+        ],
+        [
+          3.1903,
+          0.3164,
+          0.45
+        ]
+      ],
+      "geometry": {
+        "direct_static_intersection": true,
+        "witness_bottleneck_diameter_m": 1.5527349248810227,
+        "passage_gap_m": null,
+        "solid_footprint_fraction": 0.013371940245261983,
+        "moving_footprint_fraction": 0.0,
+        "zone_footprint_fraction": 0.0,
+        "time_to_conflict_s": null,
+        "closing_speed_m_s": null
+      },
+      "rejections": [],
+      "server": {
+        "world_sha256": "3d670e5f80ceb2f16e54790c24b8d434ad03875549a14011093fee9a24c3ce8c",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "wall_s": 16.816312339000433
+    },
+    {
+      "family": "s1_static",
+      "seed": 200001,
+      "episodes": {
+        "straight": {
+          "outcome": "physical_collision",
+          "safe_success": false,
+          "safe_success_strict": false,
+          "safe_success_thesis": false,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "physical_collision",
+            "time_ns": 11596000000,
+            "identifier": "static_obstacle",
+            "depth_m": null,
+            "pairs": [
+              [
+                "x3::X3/base_link::X3/base_link_inertia_collision",
+                "static_obstacle::body::collision"
+              ]
+            ]
+          },
+          "time_to_terminal_ns": 4996000000,
+          "path_length_m": 2.0538889074731905,
+          "minimum_clearance_m": -0.1363082902122864,
+          "minimum_ground_clearance_m": 0.05982296235843282,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 50,
+          "decision_wall_mean_s": 0.051062271780319864,
+          "hover_position_m": [
+            -3.2715,
+            -0.199,
+            0.4543954990057359
+          ],
+          "terminal_batch_position_m": [
+            -1.2215911768757417,
+            -0.0953819583001673,
+            0.4298229623584328
+          ],
+          "elapsed_wall_s": 5.150943777996872
+        },
+        "oracle": {
+          "outcome": "goal",
+          "safe_success": true,
+          "safe_success_strict": true,
+          "safe_success_thesis": true,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "goal",
+            "time_ns": 23459722682,
+            "identifier": "destination",
+            "depth_m": null,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 16859722682,
+          "path_length_m": 7.359657409797293,
+          "minimum_clearance_m": 0.3763779911578785,
+          "minimum_ground_clearance_m": 0.027883807516479675,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 169,
+          "decision_wall_mean_s": 0.05124700473372297,
+          "hover_position_m": [
+            -3.2715,
+            -0.199,
+            0.4543954990057359
+          ],
+          "terminal_batch_position_m": [
+            3.2019504163353516,
+            -0.10412738218485222,
+            0.39788380751647967
+          ],
+          "elapsed_wall_s": 9.907461259997945
+        }
+      },
+      "stratum": "conflict",
+      "unavoidable_at_start": false,
+      "route_m": [
+        [
+          -3.2715,
+          -0.199,
+          0.45
+        ],
+        [
+          -1.6215000000000002,
+          -1.4,
+          0.45
+        ],
+        [
+          1.7664,
+          -1.4,
+          0.45
+        ],
+        [
+          3.4164,
+          0.0989,
+          0.45
+        ]
+      ],
+      "geometry": {
+        "direct_static_intersection": true,
+        "witness_bottleneck_diameter_m": 1.4549318199210353,
+        "passage_gap_m": null,
+        "solid_footprint_fraction": 0.011632007373487477,
+        "moving_footprint_fraction": 0.0,
+        "zone_footprint_fraction": 0.0,
+        "time_to_conflict_s": null,
+        "closing_speed_m_s": null
+      },
+      "rejections": [],
+      "server": {
+        "world_sha256": "e2566fe5590e9cad7af989cd3185a9d750958cf7860530f49e3fcbed0c829c19",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "wall_s": 16.460491113997705
+    },
+    {
+      "family": "s1_static",
+      "seed": 200002,
+      "episodes": {
+        "straight": {
+          "outcome": "physical_collision",
+          "safe_success": false,
+          "safe_success_strict": false,
+          "safe_success_thesis": false,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "physical_collision",
+            "time_ns": 12808000000,
+            "identifier": "static_obstacle",
+            "depth_m": null,
+            "pairs": [
+              [
+                "x3::X3/base_link::X3/base_link_inertia_collision",
+                "static_obstacle::body::collision"
+              ]
+            ]
+          },
+          "time_to_terminal_ns": 6208000000,
+          "path_length_m": 2.610985117070269,
+          "minimum_clearance_m": -0.13633077206725064,
+          "minimum_ground_clearance_m": 0.056160927337553956,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 63,
+          "decision_wall_mean_s": 0.0509523678890204,
+          "hover_position_m": [
+            -3.2329,
+            -0.1905,
+            0.4543954990057364
+          ],
+          "terminal_batch_position_m": [
+            -0.6258692279327494,
+            -0.07359581035403545,
+            0.42616092733755395
+          ],
+          "elapsed_wall_s": 5.840928293000616
+        },
+        "oracle": {
+          "outcome": "goal",
+          "safe_success": true,
+          "safe_success_strict": true,
+          "safe_success_thesis": true,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "goal",
+            "time_ns": 22358585403,
+            "identifier": "destination",
+            "depth_m": null,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 15758585403,
+          "path_length_m": 6.852902059257529,
+          "minimum_clearance_m": 0.26469948329767945,
+          "minimum_ground_clearance_m": 0.037020878679269176,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 158,
+          "decision_wall_mean_s": 0.05170303396832274,
+          "hover_position_m": [
+            -3.2329,
+            -0.1905,
+            0.4543954990057364
+          ],
+          "terminal_batch_position_m": [
+            3.0776824566056753,
+            0.2170182633628203,
+            0.40702087867926917
+          ],
+          "elapsed_wall_s": 9.384968632999517
+        }
+      },
+      "stratum": "conflict",
+      "unavoidable_at_start": false,
+      "route_m": [
+        [
+          -3.2329,
+          -0.1905,
+          0.45
+        ],
+        [
+          -1.5829,
+          0.95,
+          0.45
+        ],
+        [
+          1.681,
+          0.95,
+          0.45
+        ],
+        [
+          3.331,
+          0.0634,
+          0.45
+        ]
+      ],
+      "geometry": {
+        "direct_static_intersection": true,
+        "witness_bottleneck_diameter_m": 1.2177902039945765,
+        "passage_gap_m": null,
+        "solid_footprint_fraction": 0.011476177926421402,
+        "moving_footprint_fraction": 0.0,
+        "zone_footprint_fraction": 0.0,
+        "time_to_conflict_s": null,
+        "closing_speed_m_s": null
+      },
+      "rejections": [],
+      "server": {
+        "world_sha256": "1a526839f863d5e29fd7370a6b66743b4b8dd181fe563043c9ded8458c0d92be",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "wall_s": 16.61786201599898
+    },
+    {
+      "family": "s2_narrow_passage",
+      "seed": 200000,
+      "episodes": {
+        "straight": {
+          "outcome": "physical_collision",
+          "safe_success": false,
+          "safe_success_strict": false,
+          "safe_success_thesis": false,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "physical_collision",
+            "time_ns": 13848000000,
+            "identifier": "wall_upper",
+            "depth_m": null,
+            "pairs": [
+              [
+                "x3::X3/base_link::X3/base_link_inertia_collision",
+                "wall_upper::body::collision"
+              ]
+            ]
+          },
+          "time_to_terminal_ns": 7248000000,
+          "path_length_m": 3.0882996231462863,
+          "minimum_clearance_m": -0.13529952496725936,
+          "minimum_ground_clearance_m": 0.05277312995568001,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 73,
+          "decision_wall_mean_s": 0.051169556999748116,
+          "hover_position_m": [
+            -3.1742,
+            0.0655,
+            0.4543954990057364
+          ],
+          "terminal_batch_position_m": [
+            -0.10170047503274063,
+            -0.23114318734015876,
+            0.42277312995568
+          ],
+          "elapsed_wall_s": 6.3573211319999245
+        },
+        "oracle": {
+          "outcome": "goal",
+          "safe_success": true,
+          "safe_success_strict": true,
+          "safe_success_thesis": true,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "goal",
+            "time_ns": 22522312585,
+            "identifier": "destination",
+            "depth_m": null,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 15922312585,
+          "path_length_m": 6.9315341327719775,
+          "minimum_clearance_m": 0.4808295080319541,
+          "minimum_ground_clearance_m": 0.036232054339363884,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 160,
+          "decision_wall_mean_s": 0.05470972442474249,
+          "hover_position_m": [
+            -3.1742,
+            0.0655,
+            0.4543954990057364
+          ],
+          "terminal_batch_position_m": [
+            3.0326988921634856,
+            -0.740408378630714,
+            0.4062320543393639
+          ],
+          "elapsed_wall_s": 10.119182073001866
+        }
+      },
+      "stratum": "conflict",
+      "unavoidable_at_start": false,
+      "route_m": [
+        [
+          -3.1742,
+          0.0655,
+          0.45
+        ],
+        [
+          -0.6323,
+          -1.6196897091342062,
+          0.45
+        ],
+        [
+          1.3677000000000001,
+          -1.6196897091342062,
+          0.45
+        ],
+        [
+          3.2927,
+          -0.5989,
+          0.45
+        ]
+      ],
+      "geometry": {
+        "direct_static_intersection": true,
+        "witness_bottleneck_diameter_m": 1.7445000000000004,
+        "passage_gap_m": 1.7445,
+        "solid_footprint_fraction": 0.031688424749163877,
+        "moving_footprint_fraction": 0.0,
+        "zone_footprint_fraction": 0.0,
+        "time_to_conflict_s": null,
+        "closing_speed_m_s": null
+      },
+      "rejections": [],
+      "server": {
+        "world_sha256": "80ebecf783150255fcfecf3a8fe5b61852d8465fc1164ac64b80385fa2c2a332",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "wall_s": 17.869450744998176
+    },
+    {
+      "family": "s2_narrow_passage",
+      "seed": 200001,
+      "episodes": {
+        "straight": {
+          "outcome": "physical_collision",
+          "safe_success": false,
+          "safe_success_strict": false,
+          "safe_success_thesis": false,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "physical_collision",
+            "time_ns": 12672000000,
+            "identifier": "wall_lower",
+            "depth_m": null,
+            "pairs": [
+              [
+                "x3::X3/base_link::X3/base_link_inertia_collision",
+                "wall_lower::body::collision"
+              ]
+            ]
+          },
+          "time_to_terminal_ns": 6072000000,
+          "path_length_m": 2.548594912050144,
+          "minimum_clearance_m": -0.13589939812827959,
+          "minimum_ground_clearance_m": 0.05655108633638084,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 61,
+          "decision_wall_mean_s": 0.051124829737747235,
+          "hover_position_m": [
+            -3.1541,
+            -0.2489,
+            0.4543954990057364
+          ],
+          "terminal_batch_position_m": [
+            -0.6146006018717204,
+            -0.050198120664587835,
+            0.42655108633638084
+          ],
+          "elapsed_wall_s": 5.700947609999275
+        },
+        "oracle": {
+          "outcome": "goal",
+          "safe_success": true,
+          "safe_success_strict": true,
+          "safe_success_thesis": true,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "goal",
+            "time_ns": 22988716431,
+            "identifier": "destination",
+            "depth_m": null,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 16388716431,
+          "path_length_m": 7.142718801757361,
+          "minimum_clearance_m": 0.40574039980038534,
+          "minimum_ground_clearance_m": 0.03390597509176774,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 164,
+          "decision_wall_mean_s": 0.051650087372076,
+          "hover_position_m": [
+            -3.1541,
+            -0.2489,
+            0.4543954990057364
+          ],
+          "terminal_batch_position_m": [
+            3.1306779899131643,
+            0.3604867091789414,
+            0.40390597509176773
+          ],
+          "elapsed_wall_s": 9.764922251000826
+        }
+      },
+      "stratum": "conflict",
+      "unavoidable_at_start": false,
+      "route_m": [
+        [
+          -3.1541,
+          -0.2489,
+          0.45
+        ],
+        [
+          -1.1846,
+          1.4284930869591785,
+          0.45
+        ],
+        [
+          0.8154,
+          1.4284930869591785,
+          0.45
+        ],
+        [
+          3.3915,
+          0.2228,
+          0.45
+        ]
+      ],
+      "geometry": {
+        "direct_static_intersection": true,
+        "witness_bottleneck_diameter_m": 1.6242999999999999,
+        "passage_gap_m": 1.6243000000000003,
+        "solid_footprint_fraction": 0.026974796655518392,
+        "moving_footprint_fraction": 0.0,
+        "zone_footprint_fraction": 0.0,
+        "time_to_conflict_s": null,
+        "closing_speed_m_s": null
+      },
+      "rejections": [],
+      "server": {
+        "world_sha256": "836af9f7afeb8a9343311e7acdac8d161c716902a8693309a364447e47814d43",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "wall_s": 17.064947862996632
+    },
+    {
+      "family": "s2_narrow_passage",
+      "seed": 200002,
+      "episodes": {
+        "straight": {
+          "outcome": "physical_collision",
+          "safe_success": false,
+          "safe_success_strict": false,
+          "safe_success_thesis": false,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "physical_collision",
+            "time_ns": 13756000000,
+            "identifier": "wall_upper",
+            "depth_m": null,
+            "pairs": [
+              [
+                "x3::X3/base_link::X3/base_link_inertia_collision",
+                "wall_upper::body::collision"
+              ]
+            ]
+          },
+          "time_to_terminal_ns": 7156000000,
+          "path_length_m": 3.0461641264451296,
+          "minimum_clearance_m": -0.13574051422445454,
+          "minimum_ground_clearance_m": 0.05330148447735278,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 72,
+          "decision_wall_mean_s": 0.051255561152680054,
+          "hover_position_m": [
+            -3.3245,
+            -0.1096,
+            0.4543954990057361
+          ],
+          "terminal_batch_position_m": [
+            -0.28365948577554545,
+            -0.2652996379766237,
+            0.4233014844773528
+          ],
+          "elapsed_wall_s": 6.4092339649978385
+        },
+        "oracle": {
+          "outcome": "goal",
+          "safe_success": true,
+          "safe_success_strict": true,
+          "safe_success_thesis": true,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "goal",
+            "time_ns": 22977731871,
+            "identifier": "destination",
+            "depth_m": null,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 16377731871,
+          "path_length_m": 7.141042051236923,
+          "minimum_clearance_m": 0.5303018414526094,
+          "minimum_ground_clearance_m": 0.036535426035965324,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 164,
+          "decision_wall_mean_s": 0.05399424439642977,
+          "hover_position_m": [
+            -3.3245,
+            -0.1096,
+            0.4543954990057361
+          ],
+          "terminal_batch_position_m": [
+            3.2079149931477984,
+            -0.624681250658167,
+            0.4065354260359653
+          ],
+          "elapsed_wall_s": 10.163731587999791
+        }
+      },
+      "stratum": "conflict",
+      "unavoidable_at_start": false,
+      "route_m": [
+        [
+          -3.3245,
+          -0.1096,
+          0.45
+        ],
+        [
+          -0.8634999999999999,
+          -1.573733694085816,
+          0.45
+        ],
+        [
+          1.1365,
+          -1.573733694085816,
+          0.45
+        ],
+        [
+          3.4761,
+          -0.4999,
+          0.45
+        ]
+      ],
+      "geometry": {
+        "direct_static_intersection": true,
+        "witness_bottleneck_diameter_m": 1.8384,
+        "passage_gap_m": 1.8384000000000003,
+        "solid_footprint_fraction": 0.024710399999999997,
+        "moving_footprint_fraction": 0.0,
+        "zone_footprint_fraction": 0.0,
+        "time_to_conflict_s": null,
+        "closing_speed_m_s": null
+      },
+      "rejections": [],
+      "server": {
+        "world_sha256": "a95aaa30472e0d347f008e605a522de9a1c5667a1f83f1c9b4db231d4fda3dca",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "wall_s": 17.860338857997704
+    },
+    {
+      "family": "s3_encounter",
+      "seed": 200000,
+      "episodes": {
+        "straight": {
+          "outcome": "physical_collision",
+          "safe_success": false,
+          "safe_success_strict": false,
+          "safe_success_thesis": false,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "physical_collision",
+            "time_ns": 13492000000,
+            "identifier": "moving_box",
+            "depth_m": null,
+            "pairs": [
+              [
+                "x3::X3/base_link::X3/base_link_inertia_collision",
+                "moving_box::body::collision"
+              ]
+            ]
+          },
+          "time_to_terminal_ns": 6892000000,
+          "path_length_m": 2.9248411354742045,
+          "minimum_clearance_m": -0.13708929603330233,
+          "minimum_ground_clearance_m": 0.054100556594204596,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 69,
+          "decision_wall_mean_s": 0.05118514604359718,
+          "hover_position_m": [
+            -3.3652,
+            0.238,
+            0.4543954990057361
+          ],
+          "terminal_batch_position_m": [
+            -0.4452799039666978,
+            0.09328956956790033,
+            0.4241005565942046
+          ],
+          "elapsed_wall_s": 6.298664469999494
+        },
+        "oracle": {
+          "outcome": "goal",
+          "safe_success": true,
+          "safe_success_strict": true,
+          "safe_success_thesis": true,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "goal",
+            "time_ns": 22087858067,
+            "identifier": "destination",
+            "depth_m": null,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 15487858067,
+          "path_length_m": 6.723399622620666,
+          "minimum_clearance_m": 0.2816226053866533,
+          "minimum_ground_clearance_m": 0.03957946209795499,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 155,
+          "decision_wall_mean_s": 0.05214366472895152,
+          "hover_position_m": [
+            -3.3652,
+            0.238,
+            0.4543954990057361
+          ],
+          "terminal_batch_position_m": [
+            2.9406956656535583,
+            0.04821263741711232,
+            0.409579462097955
+          ],
+          "elapsed_wall_s": 9.454546031000064
+        }
+      },
+      "stratum": "conflict",
+      "unavoidable_at_start": false,
+      "route_m": [
+        [
+          -3.3652,
+          0.238,
+          0.45
+        ],
+        [
+          -1.7152000000000003,
+          0.95,
+          0.45
+        ],
+        [
+          1.5309,
+          0.95,
+          0.45
+        ],
+        [
+          3.1809,
+          -0.1268,
+          0.45
+        ]
+      ],
+      "geometry": {
+        "direct_static_intersection": false,
+        "witness_bottleneck_diameter_m": 4.7696,
+        "passage_gap_m": null,
+        "solid_footprint_fraction": 0.0,
+        "moving_footprint_fraction": 0.0030144927536231887,
+        "zone_footprint_fraction": 0.0,
+        "time_to_conflict_s": 6.589555010899248,
+        "closing_speed_m_s": 0.8202040354646223
+      },
+      "rejections": [],
+      "server": {
+        "world_sha256": "bd9c109686cb3b74a6afd75a831d09b1e5a4b1ee3e1c46b664faa42147e7ba35",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "wall_s": 17.041422800000873
+    },
+    {
+      "family": "s3_encounter",
+      "seed": 200001,
+      "episodes": {
+        "straight": {
+          "outcome": "physical_collision",
+          "safe_success": false,
+          "safe_success_strict": false,
+          "safe_success_thesis": false,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "physical_collision",
+            "time_ns": 14292000000,
+            "identifier": "moving_box",
+            "depth_m": null,
+            "pairs": [
+              [
+                "x3::X3/base_link::X3/base_link_inertia_collision",
+                "moving_box::body::collision"
+              ]
+            ]
+          },
+          "time_to_terminal_ns": 7692000000,
+          "path_length_m": 3.293396580680656,
+          "minimum_clearance_m": -0.13665576845778266,
+          "minimum_ground_clearance_m": 0.05164928603858454,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 77,
+          "decision_wall_mean_s": 0.051260220415539834,
+          "hover_position_m": [
+            -3.4068,
+            -0.0634,
+            0.4543954990057359
+          ],
+          "terminal_batch_position_m": [
+            -0.12732703154221742,
+            0.22405022173939743,
+            0.42164928603858454
+          ],
+          "elapsed_wall_s": 6.590289693998784
+        },
+        "oracle": {
+          "outcome": "goal",
+          "safe_success": true,
+          "safe_success_strict": true,
+          "safe_success_thesis": true,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "goal",
+            "time_ns": 23486493002,
+            "identifier": "destination",
+            "depth_m": null,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 16886493002,
+          "path_length_m": 7.387006820207929,
+          "minimum_clearance_m": 0.6706312560744624,
+          "minimum_ground_clearance_m": 0.029852182064889488,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 169,
+          "decision_wall_mean_s": 0.05602912856229738,
+          "hover_position_m": [
+            -3.4068,
+            -0.0634,
+            0.4543954990057359
+          ],
+          "terminal_batch_position_m": [
+            3.2927081431367835,
+            0.30012200214875867,
+            0.3998521820648895
+          ],
+          "elapsed_wall_s": 10.827628536000702
+        }
+      },
+      "stratum": "conflict",
+      "unavoidable_at_start": false,
+      "route_m": [
+        [
+          -3.4068,
+          -0.0634,
+          0.45
+        ],
+        [
+          -1.7568000000000001,
+          -0.95,
+          0.45
+        ],
+        [
+          1.8608000000000002,
+          -0.95,
+          0.45
+        ],
+        [
+          3.5108,
+          0.4989,
+          0.45
+        ]
+      ],
+      "geometry": {
+        "direct_static_intersection": false,
+        "witness_bottleneck_diameter_m": 4.4784,
+        "passage_gap_m": null,
+        "solid_footprint_fraction": 0.0,
+        "moving_footprint_fraction": 0.0030144927536231887,
+        "zone_footprint_fraction": 0.0,
+        "time_to_conflict_s": 7.377784999033368,
+        "closing_speed_m_s": 0.7862119779219809
+      },
+      "rejections": [],
+      "server": {
+        "world_sha256": "9496d63a313251d977ac7085a847d0945dd9e9c358288bd8677d1492019111d5",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "wall_s": 18.95598180700108
+    },
+    {
+      "family": "s3_encounter",
+      "seed": 200002,
+      "episodes": {
+        "straight": {
+          "outcome": "physical_collision",
+          "safe_success": false,
+          "safe_success_strict": false,
+          "safe_success_thesis": false,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "physical_collision",
+            "time_ns": 13204000000,
+            "identifier": "moving_box",
+            "depth_m": null,
+            "pairs": [
+              [
+                "x3::X3/base_link::X3/base_link_inertia_collision",
+                "moving_box::body::collision"
+              ]
+            ]
+          },
+          "time_to_terminal_ns": 6604000000,
+          "path_length_m": 2.792760018774721,
+          "minimum_clearance_m": -0.1256553329157335,
+          "minimum_ground_clearance_m": 0.05497219870805903,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 67,
+          "decision_wall_mean_s": 0.05101240019385882,
+          "hover_position_m": [
+            -3.3491,
+            -0.05609999999999947,
+            0.45439549900573634
+          ],
+          "terminal_batch_position_m": [
+            -0.5599440090707695,
+            -0.1646120751887624,
+            0.424972198708059
+          ],
+          "elapsed_wall_s": 6.284883090000221
+        },
+        "oracle": {
+          "outcome": "goal",
+          "safe_success": true,
+          "safe_success_strict": true,
+          "safe_success_thesis": true,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "goal",
+            "time_ns": 23391280451,
+            "identifier": "destination",
+            "depth_m": null,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 16791280451,
+          "path_length_m": 7.304300319797692,
+          "minimum_clearance_m": 0.8643559429616835,
+          "minimum_ground_clearance_m": 0.0326034213699144,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 168,
+          "decision_wall_mean_s": 0.05466156505952399,
+          "hover_position_m": [
+            -3.3491,
+            -0.05609999999999947,
+            0.45439549900573634
+          ],
+          "terminal_batch_position_m": [
+            3.2777681221206167,
+            -0.16780759960549915,
+            0.4026034213699144
+          ],
+          "elapsed_wall_s": 10.557646592998935
+        }
+      },
+      "stratum": "conflict",
+      "unavoidable_at_start": false,
+      "route_m": [
+        [
+          -3.3491,
+          -0.0561,
+          0.45
+        ],
+        [
+          -1.6991,
+          0.95,
+          0.45
+        ],
+        [
+          1.8483,
+          0.95,
+          0.45
+        ],
+        [
+          3.4983,
+          -0.3651,
+          0.45
+        ]
+      ],
+      "geometry": {
+        "direct_static_intersection": false,
+        "witness_bottleneck_diameter_m": 4.5034,
+        "passage_gap_m": null,
+        "solid_footprint_fraction": 0.0,
+        "moving_footprint_fraction": 0.0030144927536231887,
+        "zone_footprint_fraction": 0.0,
+        "time_to_conflict_s": 6.311632189338837,
+        "closing_speed_m_s": 0.781934482247403
+      },
+      "rejections": [],
+      "server": {
+        "world_sha256": "b8549a12332730193e5151b7da74a5eebcc02ab220d47512f9901f2ae2d5c712",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "wall_s": 17.953810507002345
+    },
+    {
+      "family": "s4_side_crossing",
+      "seed": 200000,
+      "episodes": {
+        "straight": {
+          "outcome": "physical_collision",
+          "safe_success": false,
+          "safe_success_strict": false,
+          "safe_success_thesis": false,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "physical_collision",
+            "time_ns": 13948000000,
+            "identifier": "moving_box",
+            "depth_m": null,
+            "pairs": [
+              [
+                "x3::X3/rotor_2::X3/rotor_2_collision",
+                "moving_box::body::collision"
+              ]
+            ]
+          },
+          "time_to_terminal_ns": 7348000000,
+          "path_length_m": 3.1362838048350565,
+          "minimum_clearance_m": -0.039304942993556746,
+          "minimum_ground_clearance_m": 0.05271295347488458,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 74,
+          "decision_wall_mean_s": 0.0512149049324295,
+          "hover_position_m": [
+            -3.3107,
+            0.0948,
+            0.4543954990057364
+          ],
+          "terminal_batch_position_m": [
+            -0.17903437711839573,
+            -0.048655887927540574,
+            0.4227129534748846
+          ],
+          "elapsed_wall_s": 6.786298727001849
+        },
+        "oracle": {
+          "outcome": "goal",
+          "safe_success": true,
+          "safe_success_strict": true,
+          "safe_success_thesis": true,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "goal",
+            "time_ns": 23381498942,
+            "identifier": "destination",
+            "depth_m": null,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 16781498942,
+          "path_length_m": 7.311904596274275,
+          "minimum_clearance_m": 0.4916608380178926,
+          "minimum_ground_clearance_m": 0.027667779471313714,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 168,
+          "decision_wall_mean_s": 0.055945605803875274,
+          "hover_position_m": [
+            -3.3107,
+            0.0948,
+            0.4543954990057364
+          ],
+          "terminal_batch_position_m": [
+            2.9605572127360067,
+            -0.022249019067677494,
+            0.3976677794713137
+          ],
+          "elapsed_wall_s": 10.786212178001733
+        }
+      },
+      "stratum": "conflict",
+      "unavoidable_at_start": false,
+      "route_m": [
+        [
+          -3.3107,
+          0.0948,
+          0.45
+        ],
+        [
+          -1.6607000000000003,
+          1.4,
+          0.45
+        ],
+        [
+          1.5067,
+          1.4,
+          0.45
+        ],
+        [
+          3.1567,
+          -0.2416,
+          0.45
+        ]
+      ],
+      "geometry": {
+        "direct_static_intersection": false,
+        "witness_bottleneck_diameter_m": 4.8786,
+        "passage_gap_m": null,
+        "solid_footprint_fraction": 0.0,
+        "moving_footprint_fraction": 0.0032508361204013378,
+        "zone_footprint_fraction": 0.0,
+        "time_to_conflict_s": 7.030309472911041,
+        "closing_speed_m_s": 0.7371943250800549
+      },
+      "rejections": [],
+      "server": {
+        "world_sha256": "b75a86590dc10751e860c9d3a66a38fe9a890b2418d2eeef2d065be454aaa9af",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "wall_s": 18.59529838399976
+    },
+    {
+      "family": "s4_side_crossing",
+      "seed": 200001,
+      "episodes": {
+        "straight": {
+          "outcome": "physical_collision",
+          "safe_success": false,
+          "safe_success_strict": false,
+          "safe_success_thesis": false,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "physical_collision",
+            "time_ns": 12560000000,
+            "identifier": "moving_box",
+            "depth_m": null,
+            "pairs": [
+              [
+                "x3::X3/rotor_0::X3/rotor_0_collision",
+                "moving_box::body::collision"
+              ]
+            ]
+          },
+          "time_to_terminal_ns": 5960000000,
+          "path_length_m": 2.498832118283807,
+          "minimum_clearance_m": -0.05213579294526066,
+          "minimum_ground_clearance_m": 0.05689600249636101,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 60,
+          "decision_wall_mean_s": 0.0511374618166883,
+          "hover_position_m": [
+            -3.2389,
+            -0.1517,
+            0.4543954990057359
+          ],
+          "terminal_batch_position_m": [
+            -0.7444152513495859,
+            -0.028852525734367994,
+            0.426896002496361
+          ],
+          "elapsed_wall_s": 6.024573593000241
+        },
+        "oracle": {
+          "outcome": "goal",
+          "safe_success": true,
+          "safe_success_strict": true,
+          "safe_success_thesis": true,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "goal",
+            "time_ns": 23809399720,
+            "identifier": "destination",
+            "depth_m": null,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 17209399720,
+          "path_length_m": 7.494330504709305,
+          "minimum_clearance_m": 0.43310172601786545,
+          "minimum_ground_clearance_m": 0.02148843767267805,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 173,
+          "decision_wall_mean_s": 0.051946804664627484,
+          "hover_position_m": [
+            -3.2389,
+            -0.1517,
+            0.4543954990057359
+          ],
+          "terminal_batch_position_m": [
+            3.129141692748202,
+            -0.10270660841132895,
+            0.39148843767267805
+          ],
+          "elapsed_wall_s": 10.536235868999938
+        }
+      },
+      "stratum": "conflict",
+      "unavoidable_at_start": false,
+      "route_m": [
+        [
+          -3.2389,
+          -0.1517,
+          0.45
+        ],
+        [
+          -1.9889000000000001,
+          -1.4,
+          0.45
+        ],
+        [
+          2.0566,
+          -1.4,
+          0.45
+        ],
+        [
+          3.3066,
+          0.1305,
+          0.45
+        ]
+      ],
+      "geometry": {
+        "direct_static_intersection": false,
+        "witness_bottleneck_diameter_m": 4.8868,
+        "passage_gap_m": null,
+        "solid_footprint_fraction": 0.0,
+        "moving_footprint_fraction": 0.0032508361204013378,
+        "zone_footprint_fraction": 0.0,
+        "time_to_conflict_s": 5.619825131287131,
+        "closing_speed_m_s": 0.7888157401764148
+      },
+      "rejections": [],
+      "server": {
+        "world_sha256": "55423fc59379c921377faaf24e79c939711649a893446f97e1f73e87dc4a30a9",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "wall_s": 17.207514969999465
+    },
+    {
+      "family": "s4_side_crossing",
+      "seed": 200002,
+      "episodes": {
+        "straight": {
+          "outcome": "physical_collision",
+          "safe_success": false,
+          "safe_success_strict": false,
+          "safe_success_thesis": false,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "physical_collision",
+            "time_ns": 14080000000,
+            "identifier": "moving_box",
+            "depth_m": null,
+            "pairs": [
+              [
+                "x3::X3/rotor_2::X3/rotor_2_collision",
+                "moving_box::body::collision"
+              ]
+            ]
+          },
+          "time_to_terminal_ns": 7480000000,
+          "path_length_m": 3.196455338373154,
+          "minimum_clearance_m": -0.04277515397139475,
+          "minimum_ground_clearance_m": 0.05235248433287876,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 75,
+          "decision_wall_mean_s": 0.0517542620798243,
+          "hover_position_m": [
+            -3.4303,
+            -0.1443,
+            0.45439549900573617
+          ],
+          "terminal_batch_position_m": [
+            -0.24070515259193678,
+            -0.32547593611379927,
+            0.42235248433287875
+          ],
+          "elapsed_wall_s": 6.80194991299868
+        },
+        "oracle": {
+          "outcome": "goal",
+          "safe_success": true,
+          "safe_success_strict": true,
+          "safe_success_thesis": true,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "goal",
+            "time_ns": 23387188896,
+            "identifier": "destination",
+            "depth_m": null,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 16787188896,
+          "path_length_m": 7.300479249373915,
+          "minimum_clearance_m": 0.4649291364231437,
+          "minimum_ground_clearance_m": 0.03061596970883157,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 168,
+          "decision_wall_mean_s": 0.05179983701171815,
+          "hover_position_m": [
+            -3.4303,
+            -0.1443,
+            0.45439549900573617
+          ],
+          "terminal_batch_position_m": [
+            3.028561553050628,
+            -0.35403930379378656,
+            0.40061596970883157
+          ],
+          "elapsed_wall_s": 10.010959655999613
+        }
+      },
+      "stratum": "conflict",
+      "unavoidable_at_start": false,
+      "route_m": [
+        [
+          -3.4303,
+          -0.1443,
+          0.45
+        ],
+        [
+          -1.7803,
+          0.95,
+          0.45
+        ],
+        [
+          1.5842,
+          0.95,
+          0.45
+        ],
+        [
+          3.2342,
+          -0.5663,
+          0.45
+        ]
+      ],
+      "geometry": {
+        "direct_static_intersection": false,
+        "witness_bottleneck_diameter_m": 4.6394,
+        "passage_gap_m": null,
+        "solid_footprint_fraction": 0.0,
+        "moving_footprint_fraction": 0.0032508361204013378,
+        "zone_footprint_fraction": 0.0,
+        "time_to_conflict_s": 6.961262123666103,
+        "closing_speed_m_s": 0.6886935262641148
+      },
+      "rejections": [],
+      "server": {
+        "world_sha256": "4ebc201fe17c45bef3f4a896e7a04f351d6d419e5a72d9a4e0e40db27dfc87bd",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "wall_s": 17.499470974998985
+    },
+    {
+      "family": "s5_multiple_threat",
+      "seed": 200000,
+      "episodes": {
+        "straight": {
+          "outcome": "physical_collision",
+          "safe_success": false,
+          "safe_success_strict": false,
+          "safe_success_thesis": false,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "physical_collision",
+            "time_ns": 11296000000,
+            "identifier": "static_obstacle",
+            "depth_m": null,
+            "pairs": [
+              [
+                "x3::X3/base_link::X3/base_link_inertia_collision",
+                "static_obstacle::body::collision"
+              ]
+            ]
+          },
+          "time_to_terminal_ns": 4696000000,
+          "path_length_m": 1.9158334745679013,
+          "minimum_clearance_m": -0.13512962613375118,
+          "minimum_ground_clearance_m": 0.06074610475412506,
+          "minimum_zone_boundary_distance_m": 2.4259548642653863,
+          "decisions": 47,
+          "decision_wall_mean_s": 0.051124592510840304,
+          "hover_position_m": [
+            -3.3667,
+            0.2342,
+            0.45439549900573634
+          ],
+          "terminal_batch_position_m": [
+            -1.4522900058626438,
+            0.2503729797432358,
+            0.43074610475412506
+          ],
+          "elapsed_wall_s": 5.230855431000236
+        },
+        "oracle": {
+          "outcome": "flight_boundary",
+          "safe_success": false,
+          "safe_success_strict": false,
+          "safe_success_thesis": false,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "flight_boundary",
+            "time_ns": 25962009521,
+            "identifier": "z_min",
+            "depth_m": 6.5558013974120755e-06,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 19362009521,
+          "path_length_m": 8.452479788119394,
+          "minimum_clearance_m": 0.4961667580608631,
+          "minimum_ground_clearance_m": -6.5558013974120755e-06,
+          "minimum_zone_boundary_distance_m": 2.4862075315956833,
+          "decisions": 194,
+          "decision_wall_mean_s": 0.05185711229899322,
+          "hover_position_m": [
+            -3.3667,
+            0.2342,
+            0.45439549900573634
+          ],
+          "terminal_batch_position_m": [
+            2.983225702528431,
+            1.315248402368464,
+            0.3699934441986026
+          ],
+          "elapsed_wall_s": 11.517776390999643,
+          "failure_classification": "needs_trace_review"
+        }
+      },
+      "stratum": "conflict",
+      "unavoidable_at_start": false,
+      "route_m": [
+        [
+          -3.3667,
+          0.2342,
+          0.45
+        ],
+        [
+          -2.5166999999999997,
+          2.35,
+          0.45
+        ],
+        [
+          2.5135,
+          2.35,
+          0.45
+        ],
+        [
+          3.3635,
+          0.2512,
+          0.45
+        ]
+      ],
+      "geometry": {
+        "direct_static_intersection": true,
+        "witness_bottleneck_diameter_m": 3.0999999999999996,
+        "passage_gap_m": null,
+        "solid_footprint_fraction": 0.004673656330088909,
+        "moving_footprint_fraction": 0.0032508361204013378,
+        "zone_footprint_fraction": 0.0028868473145794906,
+        "time_to_conflict_s": null,
+        "closing_speed_m_s": null
+      },
+      "rejections": [],
+      "server": {
+        "world_sha256": "9e82c624c92b88a2bf97fc8307aaf45935015df40941409bfe9ce89b8df25589",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "wall_s": 17.45291350700063
+    },
+    {
+      "family": "s5_multiple_threat",
+      "seed": 200001,
+      "episodes": {
+        "straight": {
+          "outcome": "physical_collision",
+          "safe_success": false,
+          "safe_success_strict": false,
+          "safe_success_thesis": false,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "physical_collision",
+            "time_ns": 10760000000,
+            "identifier": "static_obstacle",
+            "depth_m": null,
+            "pairs": [
+              [
+                "x3::X3/base_link::X3/base_link_inertia_collision",
+                "static_obstacle::body::collision"
+              ]
+            ]
+          },
+          "time_to_terminal_ns": 4160000000,
+          "path_length_m": 1.6694908972651676,
+          "minimum_clearance_m": -0.1362502622007199,
+          "minimum_ground_clearance_m": 0.06237276701028377,
+          "minimum_zone_boundary_distance_m": 2.761584727922494,
+          "decisions": 42,
+          "decision_wall_mean_s": 0.05126745947633199,
+          "hover_position_m": [
+            -3.4357,
+            0.0929,
+            0.4543954990057361
+          ],
+          "terminal_batch_position_m": [
+            -1.7685039313903597,
+            0.15007419715064074,
+            0.43237276701028377
+          ],
+          "elapsed_wall_s": 4.526003834998846
+        },
+        "oracle": {
+          "outcome": "goal",
+          "safe_success": true,
+          "safe_success_strict": true,
+          "safe_success_thesis": true,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "goal",
+            "time_ns": 27097682606,
+            "identifier": "destination",
+            "depth_m": null,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 20497682606,
+          "path_length_m": 8.963909642204204,
+          "minimum_clearance_m": 0.4868565786876258,
+          "minimum_ground_clearance_m": 0.0036198699513781962,
+          "minimum_zone_boundary_distance_m": 1.7591294495611614,
+          "decisions": 205,
+          "decision_wall_mean_s": 0.05200403095136053,
+          "hover_position_m": [
+            -3.4357,
+            0.0929,
+            0.4543954990057361
+          ],
+          "terminal_batch_position_m": [
+            3.1726936978045375,
+            0.5417887342008101,
+            0.3736198699513782
+          ],
+          "elapsed_wall_s": 12.073584141002357
+        }
+      },
+      "stratum": "conflict",
+      "unavoidable_at_start": false,
+      "route_m": [
+        [
+          -3.4357,
+          0.0929,
+          0.45
+        ],
+        [
+          -2.1857,
+          2.35,
+          0.45
+        ],
+        [
+          2.0556,
+          2.35,
+          0.45
+        ],
+        [
+          3.3056,
+          0.2851,
+          0.45
+        ]
+      ],
+      "geometry": {
+        "direct_static_intersection": true,
+        "witness_bottleneck_diameter_m": 3.0999999999999996,
+        "passage_gap_m": null,
+        "solid_footprint_fraction": 0.0046404510616503145,
+        "moving_footprint_fraction": 0.0032508361204013378,
+        "zone_footprint_fraction": 0.004349398788143424,
+        "time_to_conflict_s": null,
+        "closing_speed_m_s": null
+      },
+      "rejections": [],
+      "server": {
+        "world_sha256": "b22b7567bb2fd920efcd2e61c1e28a7c39b734b676457c07e2f32b64ff03422c",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized.",
+          "[Wrn] [Component.hh:127] [Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized.",
+          "[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "wall_s": 17.76309993399991
+    },
+    {
+      "family": "s5_multiple_threat",
+      "seed": 200002,
+      "episodes": {
+        "straight": {
+          "outcome": "restricted_zone",
+          "safe_success": false,
+          "safe_success_strict": false,
+          "safe_success_thesis": false,
+          "thesis_continuation_censored": true,
+          "terminal": {
+            "kind": "restricted_zone",
+            "time_ns": 16401990573,
+            "identifier": "restricted_zone",
+            "depth_m": 0.0009226779720999945,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 9801990573,
+          "path_length_m": 4.264776062067343,
+          "minimum_clearance_m": 0.7711877447855208,
+          "minimum_ground_clearance_m": 0.04529762191512732,
+          "minimum_zone_boundary_distance_m": 0.0,
+          "decisions": 99,
+          "decision_wall_mean_s": 0.05200873010082175,
+          "hover_position_m": [
+            -3.4487,
+            0.1338,
+            0.4543954990057361
+          ],
+          "terminal_batch_position_m": [
+            0.814874140530836,
+            0.2145079317400591,
+            0.4152976219151273
+          ],
+          "elapsed_wall_s": 7.685365475997969
+        },
+        "oracle": {
+          "outcome": "goal",
+          "safe_success": true,
+          "safe_success_strict": true,
+          "safe_success_thesis": true,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "goal",
+            "time_ns": 27340453929,
+            "identifier": "destination",
+            "depth_m": null,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 20740453929,
+          "path_length_m": 9.101022955221453,
+          "minimum_clearance_m": 0.405414627332058,
+          "minimum_ground_clearance_m": 0.002088025552533901,
+          "minimum_zone_boundary_distance_m": 1.0045655191215088,
+          "decisions": 208,
+          "decision_wall_mean_s": 0.050706843913408545,
+          "hover_position_m": [
+            -3.4487,
+            0.1338,
+            0.4543954990057361
+          ],
+          "terminal_batch_position_m": [
+            3.2896781374347714,
+            0.47692736626052,
+            0.3720880255525339
+          ],
+          "elapsed_wall_s": 11.839811337002175
+        }
+      },
+      "stratum": "conflict",
+      "unavoidable_at_start": false,
+      "route_m": [
+        [
+          -3.4487,
+          0.1338,
+          0.45
+        ],
+        [
+          -2.1987,
+          2.35,
+          0.45
+        ],
+        [
+          2.1696,
+          2.35,
+          0.45
+        ],
+        [
+          3.4196,
+          0.2198,
+          0.45
+        ]
+      ],
+      "geometry": {
+        "direct_static_intersection": true,
+        "witness_bottleneck_diameter_m": 2.6781444418081644,
+        "passage_gap_m": null,
+        "solid_footprint_fraction": 0.00632788807134894,
+        "moving_footprint_fraction": 0.0032508361204013378,
+        "zone_footprint_fraction": 0.0036584753555286447,
+        "time_to_conflict_s": null,
+        "closing_speed_m_s": null
+      },
+      "rejections": [],
+      "server": {
+        "world_sha256": "a0c1d8cbab5074ddc77b2ce90f75b0995d6d393084ba375aae60c1d6dbf0f404",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "wall_s": 20.558713817001262
+    },
+    {
+      "family": "x1_restricted_zone",
+      "seed": 200000,
+      "episodes": {
+        "straight": {
+          "outcome": "restricted_zone",
+          "safe_success": false,
+          "safe_success_strict": false,
+          "safe_success_thesis": false,
+          "thesis_continuation_censored": true,
+          "terminal": {
+            "kind": "restricted_zone",
+            "time_ns": 11909841884,
+            "identifier": "restricted_zone",
+            "depth_m": 0.000991709735263191,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 5309841884,
+          "path_length_m": 2.199747771278385,
+          "minimum_clearance_m": null,
+          "minimum_ground_clearance_m": 0.05886909702185633,
+          "minimum_zone_boundary_distance_m": 0.0,
+          "decisions": 54,
+          "decision_wall_mean_s": 0.05127525005533513,
+          "hover_position_m": [
+            -3.2165,
+            -0.2171,
+            0.45439549900573617
+          ],
+          "terminal_batch_position_m": [
+            -1.0170787894665743,
+            -0.22038761627021378,
+            0.4288690970218563
+          ],
+          "elapsed_wall_s": 5.4007625759986695
+        },
+        "oracle": {
+          "outcome": "goal",
+          "safe_success": true,
+          "safe_success_strict": true,
+          "safe_success_thesis": true,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "goal",
+            "time_ns": 22734144785,
+            "identifier": "destination",
+            "depth_m": null,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 16134144785,
+          "path_length_m": 7.009927800436564,
+          "minimum_clearance_m": null,
+          "minimum_ground_clearance_m": 0.03364561499448471,
+          "minimum_zone_boundary_distance_m": 0.3668972166960648,
+          "decisions": 162,
+          "decision_wall_mean_s": 0.05159801538273449,
+          "hover_position_m": [
+            -3.2165,
+            -0.2171,
+            0.45439549900573617
+          ],
+          "terminal_batch_position_m": [
+            3.1162080012210107,
+            -0.4387460683464052,
+            0.4036456149944847
+          ],
+          "elapsed_wall_s": 9.598413572999561
+        }
+      },
+      "stratum": "conflict",
+      "unavoidable_at_start": false,
+      "route_m": [
+        [
+          -3.2165,
+          -0.2171,
+          0.45
+        ],
+        [
+          -1.5665,
+          -1.4,
+          0.45
+        ],
+        [
+          1.7063000000000001,
+          -1.4,
+          0.45
+        ],
+        [
+          3.3563,
+          -0.2664,
+          0.45
+        ]
+      ],
+      "geometry": {
+        "direct_static_intersection": true,
+        "witness_bottleneck_diameter_m": 1.4381571601759942,
+        "passage_gap_m": null,
+        "solid_footprint_fraction": 0.0,
+        "moving_footprint_fraction": 0.0,
+        "zone_footprint_fraction": 0.006829919093293551,
+        "time_to_conflict_s": null,
+        "closing_speed_m_s": null
+      },
+      "rejections": [],
+      "server": {
+        "world_sha256": "f73002ce50c487a58638c8e68fe2d4efab194885a863f8d294c3e4bc45129f86",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "wall_s": 15.908874728000228
+    },
+    {
+      "family": "x1_restricted_zone",
+      "seed": 200001,
+      "episodes": {
+        "straight": {
+          "outcome": "restricted_zone",
+          "safe_success": false,
+          "safe_success_strict": false,
+          "safe_success_thesis": false,
+          "thesis_continuation_censored": true,
+          "terminal": {
+            "kind": "restricted_zone",
+            "time_ns": 11288044010,
+            "identifier": "restricted_zone",
+            "depth_m": 0.0018180114846623185,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 4688044010,
+          "path_length_m": 1.913945295890209,
+          "minimum_clearance_m": null,
+          "minimum_ground_clearance_m": 0.06074681408480004,
+          "minimum_zone_boundary_distance_m": 0.0,
+          "decisions": 47,
+          "decision_wall_mean_s": 0.05103957102155038,
+          "hover_position_m": [
+            -3.2467,
+            0.0652,
+            0.4543954990057361
+          ],
+          "terminal_batch_position_m": [
+            -1.3322478914476754,
+            0.06771233482554535,
+            0.43074681408480003
+          ],
+          "elapsed_wall_s": 5.354985199999646
+        },
+        "oracle": {
+          "outcome": "goal",
+          "safe_success": true,
+          "safe_success_strict": true,
+          "safe_success_thesis": true,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "goal",
+            "time_ns": 23361489305,
+            "identifier": "destination",
+            "depth_m": null,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 16761489305,
+          "path_length_m": 7.297876656483753,
+          "minimum_clearance_m": null,
+          "minimum_ground_clearance_m": 0.0272771916477213,
+          "minimum_zone_boundary_distance_m": 0.6054054581111941,
+          "decisions": 168,
+          "decision_wall_mean_s": 0.05116216488689437,
+          "hover_position_m": [
+            -3.2467,
+            0.0652,
+            0.4543954990057361
+          ],
+          "terminal_batch_position_m": [
+            3.034856943689175,
+            -0.16252104345901686,
+            0.3972771916477213
+          ],
+          "elapsed_wall_s": 9.961056642001495
+        }
+      },
+      "stratum": "conflict",
+      "unavoidable_at_start": false,
+      "route_m": [
+        [
+          -3.2467,
+          0.0652,
+          0.45
+        ],
+        [
+          -1.5967000000000002,
+          -1.4,
+          0.45
+        ],
+        [
+          1.6025,
+          -1.4,
+          0.45
+        ],
+        [
+          3.2525,
+          0.0354,
+          0.45
+        ]
+      ],
+      "geometry": {
+        "direct_static_intersection": true,
+        "witness_bottleneck_diameter_m": 1.8999330091912137,
+        "passage_gap_m": null,
+        "solid_footprint_fraction": 0.0,
+        "moving_footprint_fraction": 0.0,
+        "zone_footprint_fraction": 0.013713881860502514,
+        "time_to_conflict_s": null,
+        "closing_speed_m_s": null
+      },
+      "rejections": [],
+      "server": {
+        "world_sha256": "22f6712504ecb9ee9b98c0bee872dde14626e86e05ae6b718e355f219c48c779",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "wall_s": 15.90405605200067
+    },
+    {
+      "family": "x1_restricted_zone",
+      "seed": 200002,
+      "episodes": {
+        "straight": {
+          "outcome": "restricted_zone",
+          "safe_success": false,
+          "safe_success_strict": false,
+          "safe_success_thesis": false,
+          "thesis_continuation_censored": true,
+          "terminal": {
+            "kind": "restricted_zone",
+            "time_ns": 13047395141,
+            "identifier": "restricted_zone",
+            "depth_m": 0.00027794260882019195,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 6447395141,
+          "path_length_m": 2.7229652599649774,
+          "minimum_clearance_m": null,
+          "minimum_ground_clearance_m": 0.055411134753530156,
+          "minimum_zone_boundary_distance_m": 0.0,
+          "decisions": 65,
+          "decision_wall_mean_s": 0.052171523031071185,
+          "hover_position_m": [
+            -3.2773,
+            0.2069,
+            0.45439549900573634
+          ],
+          "terminal_batch_position_m": [
+            -0.5614578752796758,
+            0.38860524425668197,
+            0.42541113475353015
+          ],
+          "elapsed_wall_s": 6.064169557001151
+        },
+        "oracle": {
+          "outcome": "goal",
+          "safe_success": true,
+          "safe_success_strict": true,
+          "safe_success_thesis": true,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "goal",
+            "time_ns": 22573857981,
+            "identifier": "destination",
+            "depth_m": null,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 15973857981,
+          "path_length_m": 6.956240906763035,
+          "minimum_clearance_m": null,
+          "minimum_ground_clearance_m": 0.03645527652754943,
+          "minimum_zone_boundary_distance_m": 0.25236958463543324,
+          "decisions": 160,
+          "decision_wall_mean_s": 0.05159037182506836,
+          "hover_position_m": [
+            -3.2773,
+            0.2069,
+            0.45439549900573634
+          ],
+          "terminal_batch_position_m": [
+            3.1436722088437214,
+            0.752940403872967,
+            0.4064552765275494
+          ],
+          "elapsed_wall_s": 9.442767028001981
+        }
+      },
+      "stratum": "conflict",
+      "unavoidable_at_start": false,
+      "route_m": [
+        [
+          -3.2773,
+          0.2069,
+          0.45
+        ],
+        [
+          -1.6273,
+          1.4,
+          0.45
+        ],
+        [
+          1.754,
+          1.4,
+          0.45
+        ],
+        [
+          3.404,
+          0.6124,
+          0.45
+        ]
+      ],
+      "geometry": {
+        "direct_static_intersection": true,
+        "witness_bottleneck_diameter_m": 1.1819446065876877,
+        "passage_gap_m": null,
+        "solid_footprint_fraction": 0.0,
+        "moving_footprint_fraction": 0.0,
+        "zone_footprint_fraction": 0.010232521933744094,
+        "time_to_conflict_s": null,
+        "closing_speed_m_s": null
+      },
+      "rejections": [],
+      "server": {
+        "world_sha256": "b2c5930ecce36b9735b3320c1b9a185c988634c53427b11ff3d7ad28ef57eb05",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "wall_s": 16.48641001999931
+    }
+  ]
+}

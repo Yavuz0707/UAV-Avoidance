@@ -1,0 +1,132 @@
+{
+  "trials": [
+    {
+      "family": "s1_static",
+      "seed": 200009,
+      "episodes": {
+        "boundary": {
+          "outcome": "flight_boundary",
+          "safe_success": false,
+          "safe_success_strict": false,
+          "safe_success_thesis": false,
+          "thesis_continuation_censored": false,
+          "terminal": {
+            "kind": "flight_boundary",
+            "time_ns": 11621304089,
+            "identifier": "x_min",
+            "depth_m": 0.0012391600024983518,
+            "pairs": []
+          },
+          "time_to_terminal_ns": 5021304089,
+          "path_length_m": 2.067150163516718,
+          "minimum_clearance_m": 2.6179794417330173,
+          "minimum_ground_clearance_m": 0.05974005109387337,
+          "minimum_zone_boundary_distance_m": null,
+          "decisions": 51,
+          "decision_wall_mean_s": 0.05247824964681058,
+          "hover_position_m": [
+            -3.3142,
+            0.0546,
+            0.45439549900573617
+          ],
+          "terminal_batch_position_m": [
+            -5.381239160002498,
+            0.042278805824915576,
+            0.42974005109387337
+          ],
+          "elapsed_wall_s": 5.745246251997742
+        }
+      },
+      "stratum": "clear",
+      "unavoidable_at_start": false,
+      "route_m": [
+        [
+          -3.3142,
+          0.0546,
+          0.45
+        ],
+        [
+          3.5413,
+          0.3894,
+          0.45
+        ]
+      ],
+      "geometry": {
+        "direct_static_intersection": false,
+        "static_path_bottleneck_diameter_m": 1.800059120861826,
+        "passage_gap_m": null,
+        "solid_footprint_fraction": 0.007547378372352284,
+        "moving_footprint_fraction": 0.0,
+        "zone_footprint_fraction": 0.0,
+        "time_to_conflict_s": null,
+        "closing_speed_m_s": null
+      },
+      "rejections": [],
+      "server": {
+        "world_sha256": "ba0c7788efc2ef6b542b16651b90b6114d48a5f6340f7fc5ec052ec34e1b8218",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized."
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "wall_s": 6.38345544600088
+    },
+    {
+      "family": "s1_static",
+      "seed": 200009,
+      "episodes": {},
+      "stratum": "clear",
+      "unavoidable_at_start": false,
+      "route_m": [
+        [
+          -3.3142,
+          0.0546,
+          0.45
+        ],
+        [
+          3.5413,
+          0.3894,
+          0.45
+        ]
+      ],
+      "geometry": {
+        "direct_static_intersection": false,
+        "static_path_bottleneck_diameter_m": 1.800059120861826,
+        "passage_gap_m": null,
+        "solid_footprint_fraction": 0.007547378372352284,
+        "moving_footprint_fraction": 0.0,
+        "zone_footprint_fraction": 0.0,
+        "time_to_conflict_s": null,
+        "closing_speed_m_s": null
+      },
+      "rejections": [],
+      "server": {
+        "world_sha256": "d065caf807a0ac2963d7fbb20ad786ef2f48902ffbfe2c0c708167735de8c50f",
+        "exit_code": 0,
+        "warnings_errors": [
+          "[Msg] Publishing dynamic pose messages on [/world/functional_x3/dynamic_pose/info]\u001b[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized.",
+          "[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized.",
+          "[Wrn] [Component.hh:127] Trying to serialize component with data type [St10shared_ptrIN3sdf3v147ElementEE], which doesn't have `operator<<`. Component will not be serialized.], which doesn't have "
+        ],
+        "contact_topics": [
+          "[Msg] Contact system publishing on /functional_x3/contact/0",
+          "[Msg] Contact system publishing on /functional_x3/contact/1",
+          "[Msg] Contact system publishing on /functional_x3/contact/2",
+          "[Msg] Contact system publishing on /functional_x3/contact/3",
+          "[Msg] Contact system publishing on /functional_x3/contact/4"
+        ]
+      },
+      "error": "RuntimeError: StateReader and native ledger disagree at 7400000000 ns",
+      "wall_s": 3.919614801001444
+    }
+  ],
+  "matched": false,
+  "error": "Unexpected v2 detector fixture outcome"
+}

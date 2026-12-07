@@ -217,8 +217,15 @@ class EpisodeTracker:
         return self.event
 
     def outcome(self):
+        # D2 (advisor-unconfirmed). A first zone violation censors the
+        # continuation needed to measure zone-ignored arrival.
+        arrived = self.event is not None and self.event.kind == "goal"
+        thesis_censored = self.event is not None and self.event.kind == "restricted_zone"
         return {"outcome": self.event.kind if self.event else "incomplete",
-                "safe_success": self.event is not None and self.event.kind=="goal",
+                "safe_success": arrived,
+                "safe_success_strict": arrived,
+                "safe_success_thesis": arrived,
+                "thesis_continuation_censored": thesis_censored,
                 "terminal": asdict(self.event) if self.event else None,
                 "time_to_terminal_ns": self.event.time_ns-self.start_ns if self.event else None,
                 "path_length_m": self.path_length_m,

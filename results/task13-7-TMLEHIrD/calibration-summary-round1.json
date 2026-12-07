@@ -1,0 +1,349 @@
+{
+  "source_rounds": [
+    {
+      "file": "calibration-pilot.json",
+      "sha256": "4b46d553dec636cf10cfeaa5a6f9b5f3923f8af5952eaaa6aa82c7f8bfc645e9",
+      "catalog_sha256": "44174f6c472d8cb25bbd313c359d0c6c1d7c542ffdb3cc920014cf14982a68fb",
+      "wall_s": 37.84496904099797
+    },
+    {
+      "file": "calibration-round1.json",
+      "sha256": "f4c94283b9be405debdf5d0298dc3d0b3075bed0731c05de41ff315535faae10",
+      "catalog_sha256": "44174f6c472d8cb25bbd313c359d0c6c1d7c542ffdb3cc920014cf14982a68fb",
+      "wall_s": 370.8622675109982
+    }
+  ],
+  "oracle_failures": [
+    {
+      "round": "calibration-pilot.json",
+      "family": "s5_multiple_threat",
+      "seed": 200000,
+      "classification": "oracle_altitude_tracking_weakness",
+      "terminal": {
+        "kind": "flight_boundary",
+        "time_ns": 25962009521,
+        "identifier": "z_min",
+        "depth_m": 6.5558013974120755e-06,
+        "pairs": []
+      },
+      "terminal_position_m": [
+        2.983225702528431,
+        1.315248402368464,
+        0.3699934441986026
+      ],
+      "obstacle_clearance_m": 0.4961667580608631
+    },
+    {
+      "round": "calibration-round1.json",
+      "family": "s4_side_crossing",
+      "seed": 200008,
+      "classification": "oracle_altitude_tracking_weakness",
+      "terminal": {
+        "kind": "flight_boundary",
+        "time_ns": 25960561440,
+        "identifier": "z_min",
+        "depth_m": 1.1899924471314716e-05,
+        "pairs": []
+      },
+      "terminal_position_m": [
+        2.891853027542911,
+        -1.4077978974564849,
+        0.3699881000755287
+      ],
+      "obstacle_clearance_m": 0.3564124907227164
+    },
+    {
+      "round": "calibration-round1.json",
+      "family": "s4_side_crossing",
+      "seed": 200018,
+      "classification": "oracle_altitude_tracking_weakness",
+      "terminal": {
+        "kind": "flight_boundary",
+        "time_ns": 27817286176,
+        "identifier": "z_min",
+        "depth_m": 8.135293271371857e-06,
+        "pairs": []
+      },
+      "terminal_position_m": [
+        2.9242351265650983,
+        -0.2027073633616955,
+        0.3699918647067286
+      ],
+      "obstacle_clearance_m": 1.0122287904753233
+    },
+    {
+      "round": "calibration-round1.json",
+      "family": "s4_side_crossing",
+      "seed": 200019,
+      "classification": "oracle_altitude_tracking_weakness",
+      "terminal": {
+        "kind": "flight_boundary",
+        "time_ns": 27784108711,
+        "identifier": "z_min",
+        "depth_m": 1.0763661180135387e-05,
+        "pairs": []
+      },
+      "terminal_position_m": [
+        3.158301865615417,
+        0.34069498675352694,
+        0.36998923633881986
+      ],
+      "obstacle_clearance_m": 0.4387614291136157
+    },
+    {
+      "round": "calibration-round1.json",
+      "family": "s5_multiple_threat",
+      "seed": 200000,
+      "classification": "oracle_altitude_tracking_weakness",
+      "terminal": {
+        "kind": "flight_boundary",
+        "time_ns": 25962009521,
+        "identifier": "z_min",
+        "depth_m": 6.5558013974120755e-06,
+        "pairs": []
+      },
+      "terminal_position_m": [
+        2.983225702528431,
+        1.315248402368464,
+        0.3699934441986026
+      ],
+      "obstacle_clearance_m": 0.4961667580608631
+    },
+    {
+      "round": "calibration-round1.json",
+      "family": "s5_multiple_threat",
+      "seed": 200010,
+      "classification": "oracle_altitude_tracking_weakness",
+      "terminal": {
+        "kind": "flight_boundary",
+        "time_ns": 26392435613,
+        "identifier": "z_min",
+        "depth_m": 1.1321810583775349e-05,
+        "pairs": []
+      },
+      "terminal_position_m": [
+        3.191617030939436,
+        0.7188550319850814,
+        0.3699886781894162
+      ],
+      "obstacle_clearance_m": 0.43563573415655443
+    },
+    {
+      "round": "calibration-round1.json",
+      "family": "s5_multiple_threat",
+      "seed": 200011,
+      "classification": "oracle_altitude_tracking_weakness",
+      "terminal": {
+        "kind": "flight_boundary",
+        "time_ns": 25647701115,
+        "identifier": "z_min",
+        "depth_m": 1.0457469881153258e-06,
+        "pairs": []
+      },
+      "terminal_position_m": [
+        2.803262285542887,
+        -1.3922424298897553,
+        0.3699989542530119
+      ],
+      "obstacle_clearance_m": 0.5414650697439551
+    },
+    {
+      "round": "calibration-round1.json",
+      "family": "s5_multiple_threat",
+      "seed": 200016,
+      "classification": "oracle_altitude_tracking_weakness",
+      "terminal": {
+        "kind": "flight_boundary",
+        "time_ns": 26055324721,
+        "identifier": "z_min",
+        "depth_m": 2.026969731783179e-06,
+        "pairs": []
+      },
+      "terminal_position_m": [
+        3.04839224979575,
+        0.3330138150230188,
+        0.3699979730302682
+      ],
+      "obstacle_clearance_m": 0.47619059596916624
+    },
+    {
+      "round": "calibration-round1.json",
+      "family": "s5_multiple_threat",
+      "seed": 200021,
+      "classification": "oracle_altitude_tracking_weakness",
+      "terminal": {
+        "kind": "flight_boundary",
+        "time_ns": 26152397828,
+        "identifier": "z_min",
+        "depth_m": 1.1085182251791004e-05,
+        "pairs": []
+      },
+      "terminal_position_m": [
+        2.9450220589463205,
+        1.1271380260630433,
+        0.3699889148177482
+      ],
+      "obstacle_clearance_m": 0.5207618045966758
+    },
+    {
+      "round": "calibration-round1.json",
+      "family": "s5_multiple_threat",
+      "seed": 200025,
+      "classification": "oracle_altitude_tracking_weakness",
+      "terminal": {
+        "kind": "flight_boundary",
+        "time_ns": 26018139065,
+        "identifier": "z_min",
+        "depth_m": 5.63806044451276e-06,
+        "pairs": []
+      },
+      "terminal_position_m": [
+        3.0284968886397388,
+        0.4338863773225321,
+        0.3699943619395555
+      ],
+      "obstacle_clearance_m": 0.4400418627110325
+    }
+  ],
+  "families": {
+    "s1_static": {
+      "straight_n": 30,
+      "straight_outcome_counts": {
+        "physical_collision": 18,
+        "goal": 12
+      },
+      "straight_strict_failures": 18,
+      "straight_thesis_observed_failures": 18,
+      "thesis_censored": 0,
+      "thesis_failure_count_bounds": [
+        18,
+        18
+      ],
+      "strict_target": [
+        0.4,
+        0.7
+      ],
+      "strict_target_met": true,
+      "oracle_n": 30,
+      "oracle_strict_successes": 30,
+      "unavoidable_starts": 0,
+      "incomplete_attempts": []
+    },
+    "s2_narrow_passage": {
+      "straight_n": 30,
+      "straight_outcome_counts": {
+        "physical_collision": 18,
+        "goal": 12
+      },
+      "straight_strict_failures": 18,
+      "straight_thesis_observed_failures": 18,
+      "thesis_censored": 0,
+      "thesis_failure_count_bounds": [
+        18,
+        18
+      ],
+      "strict_target": [
+        0.4,
+        0.7
+      ],
+      "strict_target_met": true,
+      "oracle_n": 30,
+      "oracle_strict_successes": 30,
+      "unavoidable_starts": 0,
+      "incomplete_attempts": []
+    },
+    "s3_encounter": {
+      "straight_n": 30,
+      "straight_outcome_counts": {
+        "physical_collision": 21,
+        "goal": 9
+      },
+      "straight_strict_failures": 21,
+      "straight_thesis_observed_failures": 21,
+      "thesis_censored": 0,
+      "thesis_failure_count_bounds": [
+        21,
+        21
+      ],
+      "strict_target": [
+        0.6,
+        0.9
+      ],
+      "strict_target_met": true,
+      "oracle_n": 30,
+      "oracle_strict_successes": 30,
+      "unavoidable_starts": 0,
+      "incomplete_attempts": []
+    },
+    "s4_side_crossing": {
+      "straight_n": 30,
+      "straight_outcome_counts": {
+        "physical_collision": 18,
+        "goal": 12
+      },
+      "straight_strict_failures": 18,
+      "straight_thesis_observed_failures": 18,
+      "thesis_censored": 0,
+      "thesis_failure_count_bounds": [
+        18,
+        18
+      ],
+      "strict_target": [
+        0.4,
+        0.7
+      ],
+      "strict_target_met": true,
+      "oracle_n": 30,
+      "oracle_strict_successes": 27,
+      "unavoidable_starts": 0,
+      "incomplete_attempts": []
+    },
+    "s5_multiple_threat": {
+      "straight_n": 30,
+      "straight_outcome_counts": {
+        "physical_collision": 10,
+        "restricted_zone": 8,
+        "goal": 12
+      },
+      "straight_strict_failures": 18,
+      "straight_thesis_observed_failures": 18,
+      "thesis_censored": 8,
+      "thesis_failure_count_bounds": [
+        10,
+        18
+      ],
+      "strict_target": [
+        0.4,
+        0.7
+      ],
+      "strict_target_met": true,
+      "oracle_n": 30,
+      "oracle_strict_successes": 24,
+      "unavoidable_starts": 0,
+      "incomplete_attempts": []
+    },
+    "x1_restricted_zone": {
+      "straight_n": 30,
+      "straight_outcome_counts": {
+        "restricted_zone": 18,
+        "goal": 12
+      },
+      "straight_strict_failures": 18,
+      "straight_thesis_observed_failures": 18,
+      "thesis_censored": 18,
+      "thesis_failure_count_bounds": [
+        0,
+        18
+      ],
+      "strict_target": [
+        0.4,
+        0.7
+      ],
+      "strict_target_met": true,
+      "oracle_n": 30,
+      "oracle_strict_successes": 30,
+      "unavoidable_starts": 0,
+      "incomplete_attempts": []
+    }
+  }
+}

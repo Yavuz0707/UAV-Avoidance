@@ -1,0 +1,872 @@
+{
+  "families": {
+    "s1_static": {
+      "train": {
+        "accepted": 500,
+        "rejected_candidates": 0,
+        "rejection_causes": {},
+        "rejection_rate": 0.0,
+        "specs_sha256": "52cd16894a86130f31a9e90718ec44bcd8344e1cc1d50cfc90ad7a7cb758c687",
+        "descriptors": {
+          "direct_static_intersection": {
+            "n": 500,
+            "min": false,
+            "mean": 0.6,
+            "max": true
+          },
+          "static_path_bottleneck_diameter_m": {
+            "n": 500,
+            "min": 1.04157586410501,
+            "mean": 1.5677077538566766,
+            "max": 2.373864818753243
+          },
+          "passage_gap_m": {
+            "n": 0,
+            "min": null,
+            "mean": null,
+            "max": null
+          },
+          "solid_footprint_fraction": {
+            "n": 500,
+            "min": 0.004051078823537913,
+            "mean": 0.008796135300829202,
+            "max": 0.014990771014492752
+          },
+          "moving_footprint_fraction": {
+            "n": 500,
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "zone_footprint_fraction": {
+            "n": 500,
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "time_to_conflict_s": {
+            "n": 0,
+            "min": null,
+            "mean": null,
+            "max": null
+          },
+          "closing_speed_m_s": {
+            "n": 0,
+            "min": null,
+            "mean": null,
+            "max": null
+          }
+        }
+      },
+      "validation": {
+        "accepted": 100,
+        "rejected_candidates": 0,
+        "rejection_causes": {},
+        "rejection_rate": 0.0,
+        "specs_sha256": "2366615a3563332136063aad7450b322e30c2a6f9a778c3c990f4e9d1740a42b",
+        "descriptors": {
+          "direct_static_intersection": {
+            "n": 100,
+            "min": false,
+            "mean": 0.6,
+            "max": true
+          },
+          "static_path_bottleneck_diameter_m": {
+            "n": 100,
+            "min": 1.0431032220587224,
+            "mean": 1.5539482733072136,
+            "max": 2.341173924739542
+          },
+          "passage_gap_m": {
+            "n": 0,
+            "min": null,
+            "mean": null,
+            "max": null
+          },
+          "solid_footprint_fraction": {
+            "n": 100,
+            "min": 0.004127670642292454,
+            "mean": 0.008581851271371673,
+            "max": 0.014508635897435897
+          },
+          "moving_footprint_fraction": {
+            "n": 100,
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "zone_footprint_fraction": {
+            "n": 100,
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "time_to_conflict_s": {
+            "n": 0,
+            "min": null,
+            "mean": null,
+            "max": null
+          },
+          "closing_speed_m_s": {
+            "n": 0,
+            "min": null,
+            "mean": null,
+            "max": null
+          }
+        }
+      },
+      "test": {
+        "accepted": 100,
+        "rejected_candidates": 0,
+        "rejection_causes": {},
+        "rejection_rate": 0.0,
+        "specs_sha256": "533a28ab2d8685a6c293a9e6e0082e9684c35d5076f37c1b970a6669fbf0066e"
+      }
+    },
+    "s2_narrow_passage": {
+      "train": {
+        "accepted": 500,
+        "rejected_candidates": 0,
+        "rejection_causes": {},
+        "rejection_rate": 0.0,
+        "specs_sha256": "d1aad66119f7745296cab1f638fdfa0e0a7c737517740b3936e42435a5f775d2",
+        "descriptors": {
+          "direct_static_intersection": {
+            "n": 500,
+            "min": false,
+            "mean": 0.6,
+            "max": true
+          },
+          "static_path_bottleneck_diameter_m": {
+            "n": 500,
+            "min": 1.3677332479005833,
+            "mean": 1.6977170659037908,
+            "max": 1.9184
+          },
+          "passage_gap_m": {
+            "n": 500,
+            "min": 1.5825999999999996,
+            "mean": 1.7517260000000001,
+            "max": 1.9189999999999996
+          },
+          "solid_footprint_fraction": {
+            "n": 500,
+            "min": 0.021103946488294313,
+            "mean": 0.02669324834960981,
+            "max": 0.03301511125975473
+          },
+          "moving_footprint_fraction": {
+            "n": 500,
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "zone_footprint_fraction": {
+            "n": 500,
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "time_to_conflict_s": {
+            "n": 0,
+            "min": null,
+            "mean": null,
+            "max": null
+          },
+          "closing_speed_m_s": {
+            "n": 0,
+            "min": null,
+            "mean": null,
+            "max": null
+          }
+        }
+      },
+      "validation": {
+        "accepted": 100,
+        "rejected_candidates": 0,
+        "rejection_causes": {},
+        "rejection_rate": 0.0,
+        "specs_sha256": "b4603ed4b7c5a73e5165e1bde61e1d8b47b16675ab42681d5103f7b3163c352c",
+        "descriptors": {
+          "direct_static_intersection": {
+            "n": 100,
+            "min": false,
+            "mean": 0.6,
+            "max": true
+          },
+          "static_path_bottleneck_diameter_m": {
+            "n": 100,
+            "min": 1.4104972305956174,
+            "mean": 1.6940326540343205,
+            "max": 1.9181999999999992
+          },
+          "passage_gap_m": {
+            "n": 100,
+            "min": 1.5815000000000003,
+            "mean": 1.742013,
+            "max": 1.9181999999999995
+          },
+          "solid_footprint_fraction": {
+            "n": 100,
+            "min": 0.02116554024526198,
+            "mean": 0.027363484749163877,
+            "max": 0.03280619219620958
+          },
+          "moving_footprint_fraction": {
+            "n": 100,
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "zone_footprint_fraction": {
+            "n": 100,
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "time_to_conflict_s": {
+            "n": 0,
+            "min": null,
+            "mean": null,
+            "max": null
+          },
+          "closing_speed_m_s": {
+            "n": 0,
+            "min": null,
+            "mean": null,
+            "max": null
+          }
+        }
+      },
+      "test": {
+        "accepted": 100,
+        "rejected_candidates": 0,
+        "rejection_causes": {},
+        "rejection_rate": 0.0,
+        "specs_sha256": "cbc86f2dbca98d6fd248644ca364dd94a458ec4a8772fc7533726bc20475382e"
+      }
+    },
+    "s3_encounter": {
+      "train": {
+        "accepted": 500,
+        "rejected_candidates": 0,
+        "rejection_causes": {},
+        "rejection_rate": 0.0,
+        "specs_sha256": "b4b45011bb96c0d71958a8306e5d46c23c562a9b978a2c1173150c4376a5aa61",
+        "descriptors": {
+          "direct_static_intersection": {
+            "n": 500,
+            "min": false,
+            "mean": 0.0,
+            "max": false
+          },
+          "static_path_bottleneck_diameter_m": {
+            "n": 500,
+            "min": 4.401,
+            "mean": 4.7272544,
+            "max": 5.168000000000001
+          },
+          "passage_gap_m": {
+            "n": 0,
+            "min": null,
+            "mean": null,
+            "max": null
+          },
+          "solid_footprint_fraction": {
+            "n": 500,
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "moving_footprint_fraction": {
+            "n": 500,
+            "min": 0.0030144927536231887,
+            "mean": 0.0030144927536231887,
+            "max": 0.0030144927536231887
+          },
+          "zone_footprint_fraction": {
+            "n": 500,
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "time_to_conflict_s": {
+            "n": 350,
+            "min": 5.557235293440987,
+            "mean": 6.464214124824597,
+            "max": 7.564552458021618
+          },
+          "closing_speed_m_s": {
+            "n": 350,
+            "min": 0.6765801137869721,
+            "mean": 0.8183732082644034,
+            "max": 0.9193223270993093
+          }
+        }
+      },
+      "validation": {
+        "accepted": 100,
+        "rejected_candidates": 0,
+        "rejection_causes": {},
+        "rejection_rate": 0.0,
+        "specs_sha256": "f005025111e71fd9ce487a043b42014c3990160075e38c9419eb23c3358c7a88",
+        "descriptors": {
+          "direct_static_intersection": {
+            "n": 100,
+            "min": false,
+            "mean": 0.0,
+            "max": false
+          },
+          "static_path_bottleneck_diameter_m": {
+            "n": 100,
+            "min": 4.402799999999999,
+            "mean": 4.72977,
+            "max": 5.1286000000000005
+          },
+          "passage_gap_m": {
+            "n": 0,
+            "min": null,
+            "mean": null,
+            "max": null
+          },
+          "solid_footprint_fraction": {
+            "n": 100,
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "moving_footprint_fraction": {
+            "n": 100,
+            "min": 0.0030144927536231887,
+            "mean": 0.0030144927536231887,
+            "max": 0.0030144927536231887
+          },
+          "zone_footprint_fraction": {
+            "n": 100,
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "time_to_conflict_s": {
+            "n": 70,
+            "min": 5.682882892989024,
+            "mean": 6.485540984373871,
+            "max": 7.433600369044322
+          },
+          "closing_speed_m_s": {
+            "n": 70,
+            "min": 0.7115649754881338,
+            "mean": 0.8199911187486709,
+            "max": 0.909950715081359
+          }
+        }
+      },
+      "test": {
+        "accepted": 100,
+        "rejected_candidates": 0,
+        "rejection_causes": {},
+        "rejection_rate": 0.0,
+        "specs_sha256": "8366fd80fb50eb365e9cc04fc61afed6f2e5868c0c649f2ee95752b434aa3183"
+      }
+    },
+    "s4_side_crossing": {
+      "train": {
+        "accepted": 500,
+        "rejected_candidates": 0,
+        "rejection_causes": {},
+        "rejection_rate": 0.0,
+        "specs_sha256": "2910c36d3da0aa980b1ee726f0384546ee2900fe1b371d3d4571b63dd96a9016",
+        "descriptors": {
+          "direct_static_intersection": {
+            "n": 500,
+            "min": false,
+            "mean": 0.0,
+            "max": false
+          },
+          "static_path_bottleneck_diameter_m": {
+            "n": 500,
+            "min": 4.4033999999999995,
+            "mean": 4.723823599999999,
+            "max": 5.1638
+          },
+          "passage_gap_m": {
+            "n": 0,
+            "min": null,
+            "mean": null,
+            "max": null
+          },
+          "solid_footprint_fraction": {
+            "n": 500,
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "moving_footprint_fraction": {
+            "n": 500,
+            "min": 0.0032508361204013378,
+            "mean": 0.0032508361204013378,
+            "max": 0.0032508361204013378
+          },
+          "zone_footprint_fraction": {
+            "n": 500,
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "time_to_conflict_s": {
+            "n": 308,
+            "min": 4.963857097267274,
+            "mean": 6.44639318976395,
+            "max": 10.70587439446309
+          },
+          "closing_speed_m_s": {
+            "n": 308,
+            "min": 0.030032770663939296,
+            "mean": 0.7166495814459874,
+            "max": 0.8379674113833631
+          }
+        }
+      },
+      "validation": {
+        "accepted": 100,
+        "rejected_candidates": 0,
+        "rejection_causes": {},
+        "rejection_rate": 0.0,
+        "specs_sha256": "44cc69c7ba8a70cbb8c7ec02f2c7f2e784afa97438de54b6a18bc9c988d1607d",
+        "descriptors": {
+          "direct_static_intersection": {
+            "n": 100,
+            "min": false,
+            "mean": 0.0,
+            "max": false
+          },
+          "static_path_bottleneck_diameter_m": {
+            "n": 100,
+            "min": 4.4004,
+            "mean": 4.718994,
+            "max": 5.1344
+          },
+          "passage_gap_m": {
+            "n": 0,
+            "min": null,
+            "mean": null,
+            "max": null
+          },
+          "solid_footprint_fraction": {
+            "n": 100,
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "moving_footprint_fraction": {
+            "n": 100,
+            "min": 0.0032508361204013378,
+            "mean": 0.0032508361204013373,
+            "max": 0.0032508361204013378
+          },
+          "zone_footprint_fraction": {
+            "n": 100,
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "time_to_conflict_s": {
+            "n": 62,
+            "min": 5.2515473818866525,
+            "mean": 6.689237660269045,
+            "max": 10.00979719566663
+          },
+          "closing_speed_m_s": {
+            "n": 62,
+            "min": 0.046274943940499975,
+            "mean": 0.7203630747191427,
+            "max": 0.8414243870990397
+          }
+        }
+      },
+      "test": {
+        "accepted": 100,
+        "rejected_candidates": 0,
+        "rejection_causes": {},
+        "rejection_rate": 0.0,
+        "specs_sha256": "242a0e8459ff2359788bcd3fd3c8ce94f4217749b9b476cb45a122e97d861114"
+      }
+    },
+    "s5_multiple_threat": {
+      "train": {
+        "accepted": 500,
+        "rejected_candidates": 0,
+        "rejection_causes": {},
+        "rejection_rate": 0.0,
+        "specs_sha256": "f4a2f76f4ce544e3dcaa539ccce77644ba65833a5b1ff8028da63eb326a877fc",
+        "descriptors": {
+          "direct_static_intersection": {
+            "n": 500,
+            "min": false,
+            "mean": 0.376,
+            "max": true
+          },
+          "static_path_bottleneck_diameter_m": {
+            "n": 500,
+            "min": 1.044149883941202,
+            "mean": 1.763145677188558,
+            "max": 2.4033016177720103
+          },
+          "passage_gap_m": {
+            "n": 0,
+            "min": null,
+            "mean": null,
+            "max": null
+          },
+          "solid_footprint_fraction": {
+            "n": 500,
+            "min": 0.004051078823537913,
+            "mean": 0.006360369712589106,
+            "max": 0.00942769409141583
+          },
+          "moving_footprint_fraction": {
+            "n": 500,
+            "min": 0.0032508361204013378,
+            "mean": 0.0032508361204013378,
+            "max": 0.0032508361204013378
+          },
+          "zone_footprint_fraction": {
+            "n": 500,
+            "min": 0.0027517161020131735,
+            "mean": 0.004089285609048678,
+            "max": 0.005600931199308876
+          },
+          "time_to_conflict_s": {
+            "n": 123,
+            "min": 6.230440942606808,
+            "mean": 7.522040733578306,
+            "max": 11.064714760273292
+          },
+          "closing_speed_m_s": {
+            "n": 123,
+            "min": 0.008608472644748443,
+            "mean": 0.6736826640891113,
+            "max": 0.8109814148904452
+          }
+        }
+      },
+      "validation": {
+        "accepted": 100,
+        "rejected_candidates": 0,
+        "rejection_causes": {},
+        "rejection_rate": 0.0,
+        "specs_sha256": "ae6f01361c7e691aadc8bf34f439985075f76731117d29508721a95e1fc35d87",
+        "descriptors": {
+          "direct_static_intersection": {
+            "n": 100,
+            "min": false,
+            "mean": 0.44,
+            "max": true
+          },
+          "static_path_bottleneck_diameter_m": {
+            "n": 100,
+            "min": 1.0449447917465993,
+            "mean": 1.7050230389539425,
+            "max": 2.2722676842648486
+          },
+          "passage_gap_m": {
+            "n": 0,
+            "min": null,
+            "mean": null,
+            "max": null
+          },
+          "solid_footprint_fraction": {
+            "n": 100,
+            "min": 0.004053461460641856,
+            "mean": 0.006484835475437845,
+            "max": 0.009309146488294314
+          },
+          "moving_footprint_fraction": {
+            "n": 100,
+            "min": 0.0032508361204013378,
+            "mean": 0.0032508361204013373,
+            "max": 0.0032508361204013378
+          },
+          "zone_footprint_fraction": {
+            "n": 100,
+            "min": 0.002761541897096391,
+            "mean": 0.004228136001506562,
+            "max": 0.0055562022047742875
+          },
+          "time_to_conflict_s": {
+            "n": 19,
+            "min": 6.23158449916053,
+            "mean": 7.567738647109403,
+            "max": 10.493201644526552
+          },
+          "closing_speed_m_s": {
+            "n": 19,
+            "min": 0.0466620928496611,
+            "mean": 0.6082587788171422,
+            "max": 0.772359639226466
+          }
+        }
+      },
+      "test": {
+        "accepted": 100,
+        "rejected_candidates": 0,
+        "rejection_causes": {},
+        "rejection_rate": 0.0,
+        "specs_sha256": "72553939cdf9eea0755b83022fbc44f94f8da0a985250c7506d367d3ee869426"
+      }
+    },
+    "x1_restricted_zone": {
+      "train": {
+        "accepted": 500,
+        "rejected_candidates": 0,
+        "rejection_causes": {},
+        "rejection_rate": 0.0,
+        "specs_sha256": "be3d2df6170b710205eecb85704ba9ebde19d42a72b6f628e467cf9fdff69a31",
+        "descriptors": {
+          "direct_static_intersection": {
+            "n": 500,
+            "min": false,
+            "mean": 0.6,
+            "max": true
+          },
+          "static_path_bottleneck_diameter_m": {
+            "n": 500,
+            "min": 1.040930655942614,
+            "mean": 1.6380730098007878,
+            "max": 2.4418373224926926
+          },
+          "passage_gap_m": {
+            "n": 0,
+            "min": null,
+            "mean": null,
+            "max": null
+          },
+          "solid_footprint_fraction": {
+            "n": 500,
+            "min": 0.0,
+            "mean": 0.0016113088071348942,
+            "max": 0.004285395763656634
+          },
+          "moving_footprint_fraction": {
+            "n": 500,
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "zone_footprint_fraction": {
+            "n": 500,
+            "min": 0.005105394165982993,
+            "mean": 0.010839050385771242,
+            "max": 0.016203348174699535
+          },
+          "time_to_conflict_s": {
+            "n": 0,
+            "min": null,
+            "mean": null,
+            "max": null
+          },
+          "closing_speed_m_s": {
+            "n": 0,
+            "min": null,
+            "mean": null,
+            "max": null
+          }
+        }
+      },
+      "validation": {
+        "accepted": 100,
+        "rejected_candidates": 0,
+        "rejection_causes": {},
+        "rejection_rate": 0.0,
+        "specs_sha256": "098434c59ae01c2567b764a0f0f6b3c67b80860b66b21ccb478bebae1bd229ac",
+        "descriptors": {
+          "direct_static_intersection": {
+            "n": 100,
+            "min": false,
+            "mean": 0.6,
+            "max": true
+          },
+          "static_path_bottleneck_diameter_m": {
+            "n": 100,
+            "min": 1.040569026138617,
+            "mean": 1.611024209214647,
+            "max": 2.239598309623418
+          },
+          "passage_gap_m": {
+            "n": 0,
+            "min": null,
+            "mean": null,
+            "max": null
+          },
+          "solid_footprint_fraction": {
+            "n": 100,
+            "min": 0.0,
+            "mean": 0.0012856187290969901,
+            "max": 0.004285395763656634
+          },
+          "moving_footprint_fraction": {
+            "n": 100,
+            "min": 0.0,
+            "mean": 0.0,
+            "max": 0.0
+          },
+          "zone_footprint_fraction": {
+            "n": 100,
+            "min": 0.00523727976660719,
+            "mean": 0.011101106328860194,
+            "max": 0.016211323687286772
+          },
+          "time_to_conflict_s": {
+            "n": 0,
+            "min": null,
+            "mean": null,
+            "max": null
+          },
+          "closing_speed_m_s": {
+            "n": 0,
+            "min": null,
+            "mean": null,
+            "max": null
+          }
+        }
+      },
+      "test": {
+        "accepted": 100,
+        "rejected_candidates": 0,
+        "rejection_causes": {},
+        "rejection_rate": 0.0,
+        "specs_sha256": "0177ba6616043a0a064b0a865fefd167d911c74b66ac76764fa4fb66f5db9e2e"
+      }
+    }
+  },
+  "sdf_checks": [
+    {
+      "family": "s1_static",
+      "split": "train",
+      "seed": 100000,
+      "sha256": "7948a39223ce656711c159565e7992e9739c5d39c25397f37b8c72bff860bff7",
+      "valid": true
+    },
+    {
+      "family": "s1_static",
+      "split": "validation",
+      "seed": 200000,
+      "sha256": "da6c9e979ea978fd02e340e0a29fb17b6ac7ca8d09ae97dbce2637cc71c21e7d",
+      "valid": true
+    },
+    {
+      "family": "s1_static",
+      "split": "test",
+      "seed": 300000,
+      "sha256": "112443333424ef35355756c8e7e1514987d690323b456331933fca9f8ce274de",
+      "valid": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "split": "train",
+      "seed": 100000,
+      "sha256": "c35a60a77898d9d0d87a799de79af967284a125caa4862c91f9be47d1edfc4a6",
+      "valid": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "split": "validation",
+      "seed": 200000,
+      "sha256": "a6c0916dc78751bd01d936cfd9caf23c903916310caea9bf78417e6f57679976",
+      "valid": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "split": "test",
+      "seed": 300000,
+      "sha256": "bb4ef37862d8aeb1bb89a78fef276fc6a787314486ab4a095896fa3be09e8ba3",
+      "valid": true
+    },
+    {
+      "family": "s3_encounter",
+      "split": "train",
+      "seed": 100000,
+      "sha256": "b2549c109128b93bddaa40ab7e0dbf4751be3b51f6db757bacdc44218971af71",
+      "valid": true
+    },
+    {
+      "family": "s3_encounter",
+      "split": "validation",
+      "seed": 200000,
+      "sha256": "78e4aefb5d3462d1e6335bb7360d12782c0781baf44ad4377029b182b5e25ed2",
+      "valid": true
+    },
+    {
+      "family": "s3_encounter",
+      "split": "test",
+      "seed": 300000,
+      "sha256": "db033bcc8d7db101e1379c5565bb826bf0525957f182c8418c385e9315ff0465",
+      "valid": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "split": "train",
+      "seed": 100000,
+      "sha256": "38ce893159e487f0dddcb2fa47e5e50f1cb917c862e5ea53380ae7a9eb796ef2",
+      "valid": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "split": "validation",
+      "seed": 200000,
+      "sha256": "48bbcb0658fd4953373f8c953195d4d0c8038adad3071b5a12b416498a569e3e",
+      "valid": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "split": "test",
+      "seed": 300000,
+      "sha256": "3b9857a9646d6b703ecabfe6db88ed35dd88483f2631161273a8d6e89669db9f",
+      "valid": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "split": "train",
+      "seed": 100000,
+      "sha256": "193f15de44fddd70f1f5b8e7a3ab5851fc7a14d4fb86d49501e82a7e54564bd5",
+      "valid": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "split": "validation",
+      "seed": 200000,
+      "sha256": "040b2ad367bd34f4ccec8fbbfbacff4ed28bcebeed4b4325824223bda91ad6d6",
+      "valid": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "split": "test",
+      "seed": 300000,
+      "sha256": "9ab23af415c898c51fa6b95c636287a97cf7e4af717a202894f10a8def738448",
+      "valid": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "split": "train",
+      "seed": 100000,
+      "sha256": "21553652647a4cd28de297258ac98ac43a0b96ba06b350463fb5d2ea70f1040b",
+      "valid": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "split": "validation",
+      "seed": 200000,
+      "sha256": "5a8af439ff0471b5d004d113e30e15b3436bbda0647d00c462e973c5ca666e57",
+      "valid": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "split": "test",
+      "seed": 300000,
+      "sha256": "3a396e0da819b5f47c30a09f8b55dce44d17443294adaafec28ddbe4fdaa95ad",
+      "valid": true
+    }
+  ],
+  "sealed_manifest_sha256": "c3b8759b905193f2aeb98b4c5f362bf4f28974d68d205cf5e47748a9cfc0c514",
+  "wall_s": 7.673685057998227
+}

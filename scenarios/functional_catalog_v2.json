@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "seed_ranges": {"train": [100000, 100499], "validation": [200000, 200099], "test": [300000, 300099]},
+  "supersedes": {
+    "catalog": "scenarios/functional_catalog.json",
+    "sealed_manifest": "results/task13-6-Q15hma7r/sealed-test-manifest.json",
+    "sha256": "0237dee125254ae3c9a3cead6af8b4ad62efc894fe44cda41cec75af57bd645f",
+    "reason": "Thesis alignment and difficulty recalibration before any test layout was simulated"
+  },
+  "decisions": {
+    "D1": {"status": "advisor-unconfirmed", "summary": "Five main families, exactly three mixed threats in S5, supplementary X1"},
+    "D2": {"status": "advisor-unconfirmed", "summary": "Primary strict success plus thesis success observed up to the first terminal event"},
+    "D3": {"status": "advisor-unconfirmed", "summary": "Zones occupy a threat slot, with zero encoded motion, and use the shared geometry record"}
+  },
+  "shared": {
+    "start_x": [-3.45, -3.15], "start_y": [-0.25, 0.25],
+    "goal_x": [3.15, 3.55], "goal_y_offset": [-0.60, 0.60],
+    "start_z_m": 0.45, "goal_z_m": 0.45,
+    "hover_stamp_s": 6.60, "response_delay_s": 0.22, "response_tau_s": 0.40,
+    "steady_speed_m_s": 0.46, "survey_speed_m_s": 0.43,
+    "placement_margin_m": 0.15, "arrival_uncertainty_s": 1.15,
+    "max_threats": 3
+  },
+  "profiles": {"main": {"enabled": true}, "robustness": {"enabled": false, "share_main_splits": false}},
+  "families": [
+    {"id": "s1_static", "name": "Static obstacle", "main_comparison": true, "previous_id": "static",
+     "solid": "single", "motion": null, "zones": "none", "challenge_per_10": 6, "target": [0.4, 0.7],
+     "ranges": {"x": [-0.65, 0.40], "half_size": [0.34, 0.58], "clear_y": [1.20, 1.55], "challenge_y": [-0.16, 0.16]}},
+    {"id": "s2_narrow_passage", "name": "Narrow passage", "main_comparison": true, "previous_id": null,
+     "solid": "passage", "motion": null, "zones": "none", "challenge_per_10": 6, "target": [0.4, 0.7],
+     "ranges": {"x": [-0.35, 0.40], "width": [1.58, 1.92], "wall_half_depth": [0.16, 0.24], "challenge_offset": [1.18, 1.58], "bearing_offset": [0.38, 0.72]}},
+    {"id": "s3_encounter", "name": "Encounter", "main_comparison": true, "previous_id": "oncoming",
+     "solid": null, "motion": "encounter", "zones": "none", "challenge_per_10": 7, "target": [0.6, 0.9],
+     "ranges": {"x": [2.10, 2.85], "speed": [0.30, 0.46], "approach_slope": [-0.055, 0.055], "clear_y": [1.16, 1.52], "challenge_y": [-0.12, 0.12]}},
+    {"id": "s4_side_crossing", "name": "Side crossing", "main_comparison": true, "previous_id": "moving",
+     "solid": null, "motion": "crossing", "zones": "none", "challenge_per_10": 6, "target": [0.4, 0.7],
+     "ranges": {"x": [-0.50, 0.50], "speed": [0.48, 0.67], "start_offset": [1.55, 1.85], "conflict_jitter_s": [-0.20, 0.20], "clear_delay_s": [3.10, 4.10]}},
+    {"id": "s5_multiple_threat", "name": "Multiple threats", "main_comparison": true, "previous_id": "mixed",
+     "solid": "single", "motion": "crossing", "zones": "mixed", "challenge_per_10": 6, "target": [0.4, 0.7],
+     "ranges": {"x": [0.10, 0.70], "speed": [0.48, 0.64], "start_offset": [1.55, 1.80], "conflict_jitter_s": [-0.18, 0.18], "clear_delay_s": [3.25, 4.00],
+       "static_x": [-1.35, -0.85], "static_half": [0.34, 0.46], "zone_x": [1.16, 1.55], "zone_half": [0.28, 0.40], "clear_y": [1.24, 1.58]}},
+    {"id": "x1_restricted_zone", "name": "Supplementary restricted zones", "main_comparison": false, "previous_id": "restricted",
+     "solid": "optional", "motion": null, "zones": "supplementary", "challenge_per_10": 6, "target": [0.4, 0.7],
+     "ranges": {"x": [-0.6, 0.5], "zone_half": [0.38, 0.57], "clear_y": [1.24, 1.62]}}
+  ]
+}
