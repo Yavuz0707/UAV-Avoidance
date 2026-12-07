@@ -377,6 +377,182 @@ inspect_arena arena_multiple
 inspect_arena arena_inspection_holdout
 ```
 
+## Civilian static-obstacle visualization
+
+[`civilian_static_obstacles.sdf`](scenarios/civilian_static_obstacles.sdf) defines a separate static scene with the world ID `civilian_static_obstacles`. It shares the arena ground, grid, directional lighting, and right-handed Z-up coordinates. Positions below are model origins in metres. The box yaw values are in radians.
+
+| Object | Asset or geometry | World position `(x, y, z)` |
+| --- | --- | --- |
+| `arena_ground` | Shared 20 × 20 m ground model | `(0, 0, 0)` |
+| `box_west` | Local teal box, yaw 0 | `(-2.4, -0.4, 0)` |
+| `box_center` | Local teal box, yaw 0.55 | `(0.3, 1.3, 0)` |
+| `box_east` | Local teal box, yaw −0.30 | `(2.6, -1.8, 0)` |
+| `start_marker` | Blue disc, 1.4 m diameter | `(-5, -2.5, 0)` |
+| `destination_marker` | Amber square, 1.4 m per side | `(5, 2.5, 0)` |
+| `x3_display` | Local X3 Fuel revision 4, fixed above the start marker | `(-5, -2.5, 0.075)` |
+| `sun` | Shared arena-style directional light | `(0, 0, 10)` |
+
+The markers are visual pads without collision geometry. The local X3 is made static at the world include. The markers designate locations for inspection; the scene defines neither a route nor a destination success condition. The four existing arenas keep their own catalog entries.
+
+The network-disabled CPU check validated the scenario and its three referenced SDFs. Gazebo initialized with DART, returned the seven expected model names and both marker visuals, resolved five X3 mesh references and the body texture locally, and exited cleanly after 2,000 steps at a 1 ms timestep. Two X3 pose samples agreed exactly.
+
+From the repository root in WSLg, open the scene with the existing GUI image. Zoom out if either marker is outside the initial view, and close the window to remove the disposable container.
+
+```bash
+docker run --rm -it --pull=never --network none \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  --mount type=bind,source=/mnt/wslg/.X11-unix,target=/tmp/.X11-unix,readonly \
+  -w /workspace/scenarios -e DISPLAY -e QT_QPA_PLATFORM=xcb -e LIBGL_ALWAYS_SOFTWARE=1 \
+  -e GZ_IP=127.0.0.1 -e GZ_PARTITION=civilian-static-obstacles-gui \
+  -e GZ_SIM_RESOURCE_PATH=/workspace/assets/drones \
+  uav-avoidance-dev:gui gz sim -v 4 -r civilian_static_obstacles.sdf
+```
+
+## Civilian narrow passage visualization
+
+[`civilian_narrow_passage.sdf`](scenarios/civilian_narrow_passage.sdf) defines the world ID `civilian_narrow_passage`. It uses the same ground, grid, light, and marker styling as the static-obstacle scene. The passage is 3.2 m long along the world X axis, with **1.50 m between the inner wall faces**. The width is a geometric measurement for visual inspection.
+
+| Object | Asset or geometry | World position `(x, y, z)` in metres |
+| --- | --- | --- |
+| `arena_ground` | Shared arena ground | `(0, 0, 0)` |
+| `wall_north`, `wall_south` | Two slate-blue wall models, aligned along X | `(0, 0.86, 0)`, `(0, -0.86, 0)` |
+| `box_northwest`, `box_southwest` | Two teal box models outside the passage entrance | `(-2.5, 1.58, 0)`, `(-2.5, -1.58, 0)` |
+| `start_marker` | Blue disc, 1.4 m diameter | `(-5, 0, 0)` |
+| `destination_marker` | Amber square, 1.4 m per side | `(5, 0, 0)` |
+| `x3_display` | Local X3 Fuel revision 4, fixed above the start marker | `(-5, 0, 0.075)` |
+| `sun` | Shared arena-style directional light | `(0, 0, 10)` |
+
+The marker pads are visual only and the X3 is static. A network-disabled headless run validated the world and all four referenced SDF assets. Gazebo returned the eight expected models, resolved both marker visuals and the X3's local meshes and texture, and completed 2,000 iterations at a 1 ms step with DART. The sampled X3 pose stayed fixed. This scene defines no route or traversal test, and the geometric width does not establish vehicle clearance.
+
+From the repository root in WSLg, open the scene with the existing GUI image. Zoom out to see both markers and the full passage.
+
+```bash
+docker run --rm -it --pull=never --network none \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  --mount type=bind,source=/mnt/wslg/.X11-unix,target=/tmp/.X11-unix,readonly \
+  -w /workspace/scenarios \
+  -e DISPLAY -e QT_QPA_PLATFORM=xcb -e LIBGL_ALWAYS_SOFTWARE=1 \
+  -e GZ_IP=127.0.0.1 -e GZ_PARTITION=civilian-narrow-passage-gui \
+  -e GZ_SIM_RESOURCE_PATH=/workspace/assets/drones \
+  uav-avoidance-dev:gui gz sim -v 4 -r civilian_narrow_passage.sdf
+```
+
+## Civilian moving-object visualization
+
+The two worlds share the 20 × 20 m arena ground, grid, directional light, and right-handed Z-up frame. Each contains the teal box instances `box_northwest` at `(-2.5, 1.25, 0)` and `box_southeast` at `(2.5, -1.25, 0)`. The blue start disc is at `(-5, 0, 0)` and the amber destination square is at `(5, 0, 0)`. The local X3 is fixed at `(-5, 0, 0.075)`. Positions are in metres.
+
+| World ID and SDF | Motion of `moving_crate` |
+| --- | --- |
+| [`civilian_moving_crossing`](scenarios/civilian_moving_crossing.sdf) | Crosses the marker alignment along Y from `(0, -3)` to `(0, 3)` and back. |
+| [`civilian_moving_parallel`](scenarios/civilian_moving_parallel.sdf) | Moves along X in an offset lane from `(-3, 2.6)` to `(3, 2.6)` and back. |
+
+The pink crate uses a [local, project-authored COLLADA mesh](assets/environment/visualization_crate/crate.dae) without textures. Its SDFormat actor starts with the simulation, reaches the opposite endpoint at 4 simulated seconds, and returns at 8 seconds before looping. The motion uses predefined waypoints independent of the X3. The crate is a visual actor without collision geometry, and the markers provide location references. The scenes do not measure contact, clearance, or traversal. The motion is visible in the rendered viewport; a headless server-only run checks world initialization. Gazebo Sim 8.15 may warn that the rigid crate mesh has no skeleton. Its waypoint animation works without one. [Gazebo Harmonic actors](https://gazebosim.org/docs/harmonic/actors/)
+
+From the repository root in WSLg, launch either scene using the existing software-rendered GUI image. Close the window before running the next command. If needed, zoom out to see the full start disc and crate motion.
+
+```bash
+view_moving_scene() {
+  docker run --rm -it --pull=never --network none \
+    --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+    --mount type=bind,source=/mnt/wslg/.X11-unix,target=/tmp/.X11-unix,readonly \
+    -w /workspace/scenarios \
+    -e DISPLAY -e QT_QPA_PLATFORM=xcb -e LIBGL_ALWAYS_SOFTWARE=1 \
+    -e GZ_IP=127.0.0.1 -e GZ_PARTITION="$1-gui" \
+    -e GZ_SIM_RESOURCE_PATH=/workspace/assets/drones \
+    uav-avoidance-dev:gui gz sim -v 4 -r "$1.sdf"
+}
+
+view_moving_scene civilian_moving_crossing
+view_moving_scene civilian_moving_parallel
+```
+
+Both scenes passed `gz sdf -k` and completed 9,000 offline server iterations at the 1 ms timestep using DART. Four WSLg viewport captures per scene showed the pink crate moving while the boxes, markers, and X3 stayed fixed.
+
+## Civilian restricted-zone visualization
+
+[`civilian_restricted_zones.sdf`](scenarios/civilian_restricted_zones.sdf) defines a separate world with the shared 20 × 20 m arena ground, grid, and directional light. Object centers and model origins below are in world metres with Z up.
+
+| Object | Geometry or asset | World position `(x, y, z)` |
+| --- | --- | --- |
+| `restricted_zone_north` | Red box volume, 2.4 × 1.6 × 1.2 m | `(-0.8, 2.25, 0.62)` |
+| `restricted_zone_south` | Red cylinder volume, 1.9 m diameter and 1.3 m tall | `(1, -2.35, 0.67)` |
+| `box_west`, `box_east` | Two solid teal boxes from the existing environment model | `(-2.7, -1.3, 0)`, `(2.9, 1.5, 0)` |
+| `start_marker`, `destination_marker` | Blue disc and amber square | `(-5, 0, 0)`, `(5, 0, 0)` |
+| `x3_display` | Local X3 Fuel revision 4, fixed above the start marker | `(-5, 0, 0.075)` |
+
+Both zone volumes use SDFormat transparency of 0.60, have no collision geometry, and cast no shadows. They serve as visual annotations. The scene measures neither zone entry nor avoidance performance. [SDFormat visual specification](https://sdformat.org/spec/1.10/visual/)
+
+The world and all referenced model SDFs passed `gz sdf -k`. Gazebo completed 2,000 headless steps at 1 ms in a network-disabled container. A WSLg viewport capture showed both translucent zones alongside the opaque teal boxes.
+
+From the repository root in WSLg, run the command below. Close the window to remove the disposable container.
+
+```bash
+docker run --rm -it --pull=never --network none \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  --mount type=bind,source=/mnt/wslg/.X11-unix,target=/tmp/.X11-unix,readonly \
+  -w /workspace/scenarios \
+  -e DISPLAY -e QT_QPA_PLATFORM=xcb -e LIBGL_ALWAYS_SOFTWARE=1 \
+  -e GZ_IP=127.0.0.1 -e GZ_PARTITION=civilian-restricted-zones-gui \
+  -e GZ_SIM_RESOURCE_PATH=/workspace/assets/drones \
+  uav-avoidance-dev:gui gz sim -v 4 -r civilian_restricted_zones.sdf
+```
+
+## Civilian mixed obstacle visualization
+
+[`civilian_multiple_obstacles.sdf`](scenarios/civilian_multiple_obstacles.sdf) combines the existing arena ground, grid, and directional light with solid obstacles and visual annotations. Positions are in world metres with Z up.
+
+| Object | Asset or geometry | Position or animation |
+| --- | --- | --- |
+| `box_west`, `box_east` | Two solid teal boxes | `(-2.8, 2.55, 0)`, `(3.2, -1.65, 0)` |
+| `wall_west`, `wall_east` | Two solid slate-blue walls | `(-1.55, -3.65, 0)`, `(3.55, 2.9, 0)` |
+| `cylinder_center` | Solid orange cylinder | `(1.05, 0.75, 0)` |
+| `restricted_zone_north` | Translucent red box, 2.4 × 1.6 × 1.2 m | `(-0.25, 2.45, 0.62)` |
+| `restricted_zone_south` | Translucent red cylinder, 1.9 m diameter and 1.3 m tall | `(0.95, -2.5, 0.67)` |
+| `moving_crate` | Existing pink crate mesh on a looping SDFormat actor | `(-2, -1.8, 0)` to `(-2, 1.4, 0)` in 4 simulated seconds, then back in 4 seconds |
+| `start_marker`, `destination_marker` | Blue disc and amber square | `(-5, 0, 0)`, `(5, 0, 0)` |
+| `x3_display` | Passive local X3 Fuel revision 4 | `(-5, 0, 0.075)` |
+
+The solid obstacles have collision geometry. The red zones use 60% transparency and have no collision geometry. The marker pads and the pink crate are also visual only. The crate follows predefined waypoints independently of the static X3. The scene provides no zone enforcement, traversal test, or avoidance evaluation.
+
+The world and five referenced model SDFs passed `gz sdf -k`. The offline headless server ran 9,000 iterations at 1 ms using DART. Four WSLg viewport captures confirmed the crate changed position while the rest of the scene stayed fixed. Gazebo GUI can warn that the rigid crate mesh has no skeleton. Its waypoint animation renders without one.
+
+From the repository root in WSLg, launch the scene with the existing software-rendered GUI image. Close the window to remove the disposable container.
+
+```bash
+docker run --rm -it --pull=never --network none \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  --mount type=bind,source=/mnt/wslg/.X11-unix,target=/tmp/.X11-unix,readonly \
+  -w /workspace/scenarios \
+  -e DISPLAY -e QT_QPA_PLATFORM=xcb -e LIBGL_ALWAYS_SOFTWARE=1 \
+  -e GZ_IP=127.0.0.1 -e GZ_PARTITION=civilian-multiple-obstacles-gui \
+  -e GZ_SIM_RESOURCE_PATH=/workspace/assets/drones \
+  uav-avoidance-dev:gui gz sim -v 4 -r civilian_multiple_obstacles.sdf
+```
+
+## Civilian scenario catalog
+
+The [scenario catalog](scenarios/catalog.json) lists the six Task 12 worlds. Each version 1 entry records a unique ID matching the SDF world name, a category, a world path relative to `scenarios/`, an entity inventory, a visualization description, the grid setting, and an explicit `visualization_only` readiness status. The inventory separates ground, solid obstacles, animated visuals, restricted zones, reference markers, passive displays, and lights. Each world uses the same right-handed Z-up convention with positions in metres. See the [Task 12 verification record](docs/task12-verification.md) for completed checks and experiment-readiness limits.
+
+Run the catalog validator from the repository root in WSL. Add `--discover` to list SDF world files under `scenarios/` that are outside this catalog, including the separately managed arenas and earlier demos. To register another visualization scene, add its SDF and a catalog entry with the matching ID and actual entity names. Categories use lowercase identifiers and can be added in the catalog. The loader checks the listed world, supported local asset references, grid setting, and inventory against the SDF. It recognizes local single-model SDF includes, inline models, actor media, mesh references, and COLLADA image references. Discovery alone does not classify or register a world.
+
+```bash
+docker run --rm --pull=never --network none \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" -w /workspace \
+  -e PYTHONPATH=/workspace/src uav-avoidance-dev:task1 \
+  /usr/bin/python3 -SB -m uav_avoidance.scenarios --discover
+
+docker run --rm --pull=never --network none \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" -w /workspace \
+  -e PYTHONPATH=/workspace/src uav-avoidance-dev:task1 \
+  /usr/bin/python3 -SB -m unittest discover -s tests -p 'test_scenarios.py' -v
+```
+
+The validator performs static checks without starting Gazebo. Run `gz sdf -k <world-file>.sdf` from the directory containing the world for schema validation with relative includes. The separate [arena catalog](scenarios/arenas/catalog.json) retains its own static-scene inspection workflow.
+
+### Experiment readiness
+
+The scenes support visual inspection. A functional learning environment would also require a defined reset and seed protocol, synchronized observations and simulation steps, an action interface, and explicit episode and outcome definitions. The animated crate and restricted zones lack collision geometry, so visual overlap does not provide a contact or zone-entry measurement. Experiment comparisons would need a documented measurement procedure, reproducibility checks, and held-out evaluations. No Task 12 scene has been qualified for learning or safety evaluation.
+
 ## Read-only arena inspection interface
 
 The `uav_avoidance.arenas` module selects a static world by its exact ID in the [arena catalog](scenarios/arenas/catalog.json). It checks catalog metadata, world identity, local static-model includes, and expected instance names before launch. The held-out world is marked `inspection_only` in its exported metadata.

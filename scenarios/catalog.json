@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "scenarios": [
+    {
+      "id": "civilian_static_obstacles",
+      "category": "static_obstacles",
+      "world": "civilian_static_obstacles.sdf",
+      "experiment_readiness": "visualization_only",
+      "visualization": {
+        "description": "Inspect three solid teal boxes and the marked reference locations.",
+        "grid": true
+      },
+      "entities": {
+        "ground": [
+          "arena_ground"
+        ],
+        "solid_obstacles": [
+          "box_west",
+          "box_center",
+          "box_east"
+        ],
+        "animated_visuals": [],
+        "restricted_zones": [],
+        "reference_markers": [
+          "start_marker",
+          "destination_marker"
+        ],
+        "passive_displays": [
+          "x3_display"
+        ],
+        "lights": [
+          "sun"
+        ]
+      }
+    },
+    {
+      "id": "civilian_narrow_passage",
+      "category": "narrow_passage",
+      "world": "civilian_narrow_passage.sdf",
+      "experiment_readiness": "visualization_only",
+      "visualization": {
+        "description": "Inspect a 1.50 m gap between the two solid walls, with boxes outside the entrance.",
+        "grid": true
+      },
+      "entities": {
+        "ground": [
+          "arena_ground"
+        ],
+        "solid_obstacles": [
+          "wall_north",
+          "wall_south",
+          "box_northwest",
+          "box_southwest"
+        ],
+        "animated_visuals": [],
+        "restricted_zones": [],
+        "reference_markers": [
+          "start_marker",
+          "destination_marker"
+        ],
+        "passive_displays": [
+          "x3_display"
+        ],
+        "lights": [
+          "sun"
+        ]
+      }
+    },
+    {
+      "id": "civilian_moving_crossing",
+      "category": "moving_crossing",
+      "world": "civilian_moving_crossing.sdf",
+      "experiment_readiness": "visualization_only",
+      "visualization": {
+        "description": "Watch the pink crate move along world Y across the marker alignment.",
+        "grid": true
+      },
+      "entities": {
+        "ground": [
+          "arena_ground"
+        ],
+        "solid_obstacles": [
+          "box_northwest",
+          "box_southeast"
+        ],
+        "animated_visuals": [
+          "moving_crate"
+        ],
+        "restricted_zones": [],
+        "reference_markers": [
+          "start_marker",
+          "destination_marker"
+        ],
+        "passive_displays": [
+          "x3_display"
+        ],
+        "lights": [
+          "sun"
+        ]
+      }
+    },
+    {
+      "id": "civilian_moving_parallel",
+      "category": "moving_parallel",
+      "world": "civilian_moving_parallel.sdf",
+      "experiment_readiness": "visualization_only",
+      "visualization": {
+        "description": "Watch the pink crate move along world X in an offset lane.",
+        "grid": true
+      },
+      "entities": {
+        "ground": [
+          "arena_ground"
+        ],
+        "solid_obstacles": [
+          "box_northwest",
+          "box_southeast"
+        ],
+        "animated_visuals": [
+          "moving_crate"
+        ],
+        "restricted_zones": [],
+        "reference_markers": [
+          "start_marker",
+          "destination_marker"
+        ],
+        "passive_displays": [
+          "x3_display"
+        ],
+        "lights": [
+          "sun"
+        ]
+      }
+    },
+    {
+      "id": "civilian_restricted_zones",
+      "category": "restricted_zones",
+      "world": "civilian_restricted_zones.sdf",
+      "experiment_readiness": "visualization_only",
+      "visualization": {
+        "description": "Inspect two translucent red volumes alongside the solid teal boxes.",
+        "grid": true
+      },
+      "entities": {
+        "ground": [
+          "arena_ground"
+        ],
+        "solid_obstacles": [
+          "box_west",
+          "box_east"
+        ],
+        "animated_visuals": [],
+        "restricted_zones": [
+          "restricted_zone_north",
+          "restricted_zone_south"
+        ],
+        "reference_markers": [
+          "start_marker",
+          "destination_marker"
+        ],
+        "passive_displays": [
+          "x3_display"
+        ],
+        "lights": [
+          "sun"
+        ]
+      }
+    },
+    {
+      "id": "civilian_multiple_obstacles",
+      "category": "mixed_obstacles",
+      "world": "civilian_multiple_obstacles.sdf",
+      "experiment_readiness": "visualization_only",
+      "visualization": {
+        "description": "Inspect solid primitives, two translucent red volumes, and the independently animated pink crate.",
+        "grid": true
+      },
+      "entities": {
+        "ground": [
+          "arena_ground"
+        ],
+        "solid_obstacles": [
+          "box_west",
+          "box_east",
+          "wall_west",
+          "wall_east",
+          "cylinder_center"
+        ],
+        "animated_visuals": [
+          "moving_crate"
+        ],
+        "restricted_zones": [
+          "restricted_zone_north",
+          "restricted_zone_south"
+        ],
+        "reference_markers": [
+          "start_marker",
+          "destination_marker"
+        ],
+        "passive_displays": [
+          "x3_display"
+        ],
+        "lights": [
+          "sun"
+        ]
+      }
+    }
+  ]
+}

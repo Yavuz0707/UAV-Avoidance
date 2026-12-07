@@ -9,24 +9,22 @@ import json
 import math
 import os
 from pathlib import Path, PurePosixPath
-import re
 import signal
 import subprocess
 import tempfile
 import time
 from urllib.parse import urlsplit
 from uuid import uuid4
-from xml.etree import ElementTree as ET
 
 from .adapters.gazebo_transport import GazeboTransportReader
 from .analysis.export import ExportRecord, write_ndjson
+from .catalog_files import IDENTIFIER, parse_xml, read_local
 from .errors import DataUnavailableError, InvalidRecordError, ReadTimeoutError
 from .state import ModelIdentity, PoseSample, SimulationStatistics, SimulationTimestamp
 
 CATALOG = Path("scenarios/arenas/catalog.json")
 GROUND = "arena_ground"
 HOLDOUT = "arena_inspection_holdout"
-IDENTIFIER = re.compile(r"[a-z][a-z0-9_]*\Z")
 
 
 @dataclass(frozen=True, slots=True)
@@ -46,23 +44,6 @@ class Arena:
 
 class ArenaSessionError(RuntimeError):
     """The headless server could not be started, inspected, or reaped."""
-
-
-def _read_local(path, directory):
-    path = path.resolve()
-    if not path.is_relative_to(directory.resolve()):
-        raise InvalidRecordError(f"Path escapes its permitted directory: {path}")
-    try:
-        return path, path.read_bytes()
-    except OSError as error:
-        raise InvalidRecordError(f"Local file unavailable: {path}") from error
-
-
-def _xml(data, path):
-    try:
-        return ET.fromstring(data)
-    except ET.ParseError as error:
-        raise InvalidRecordError(f"Invalid SDF XML: {path}") from error
 
 
 def _catalog_entries(data):
@@ -99,14 +80,14 @@ def _catalog_entries(data):
 def select_arena(root: Path, identifier: str) -> Arena:
     """Resolve an exact catalog identifier and validate its static local includes."""
     root = root.resolve()
-    catalog_path, catalog_data = _read_local(root / CATALOG, root)
+    catalog_path, catalog_data = read_local(root / CATALOG, root)
     entries = _catalog_entries(catalog_data)
     if not isinstance(identifier, str) or identifier not in entries:
         raise InvalidRecordError(f"Unknown arena {identifier!r}. Available: {', '.join(sorted(entries))}")
     entry = entries[identifier]
 
-    world_path, world_data = _read_local(catalog_path.parent / entry["world"], catalog_path.parent)
-    worlds = _xml(world_data, world_path).findall("world")
+    world_path, world_data = read_local(catalog_path.parent / entry["world"], catalog_path.parent)
+    worlds = parse_xml(world_data, world_path).findall("world")
     if len(worlds) != 1 or worlds[0].get("name") != identifier:
         raise InvalidRecordError(f"World name must match the catalog identifier: {identifier}")
     world = worlds[0]
@@ -129,8 +110,8 @@ def select_arena(root: Path, identifier: str) -> Arena:
         if (not uri or parsed.scheme or parsed.netloc or parsed.query or parsed.fragment
                 or PurePosixPath(uri).is_absolute() or PurePosixPath(uri).suffix != ".sdf"):
             raise InvalidRecordError(f"Expected a relative local model SDF: {uri!r}")
-        path, data = _read_local(world_path.parent / uri, asset_root)
-        model_doc = _xml(data, path)
+        path, data = read_local(world_path.parent / uri, asset_root)
+        model_doc = parse_xml(data, path)
         models = model_doc.findall("model")
         if (len(models) != 1 or models[0].findtext("static") != "true"
                 or model_doc.find(".//uri") is not None
