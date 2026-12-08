@@ -47,6 +47,7 @@ class IsolatedVecEnv(VecEnv):
         self._closed=False
         self._pending=False
         self._last_obs=[]
+        self._resume_pending=False
         self._seed_base=[None]*n_workers
         self._episode_counts=[0]*n_workers
         try:
@@ -67,6 +68,31 @@ class IsolatedVecEnv(VecEnv):
         if len(seeds)!=len(self._workers):
             raise ValueError("Provide one seed per worker")
         self._seeds=list(seeds)
+
+    def episode_cursor(self):
+        """Describe the layouts and seed counters at a completed vector step."""
+        if self._pending:
+            raise RuntimeError("Cannot checkpoint while a vector step is pending")
+        return {
+            "base_seeds": self._seed_base.copy(),
+            "episode_indices": self._episode_counts.copy(),
+            "layouts": [info.copy() for info in self.reset_infos],
+            "faults": self.fault_budget.faults,
+            "episodes": self.fault_budget.episodes,
+            "restarts": self.restart_count,
+        }
+
+    def resume_episode_cursor(self, cursor):
+        """Start at the next distinct episode per worker after a restart."""
+        if self._last_obs:
+            raise RuntimeError("The cursor can only be restored before reset")
+        self._seed_base = list(cursor["base_seeds"])
+        self._episode_counts = [index + 1 for index in cursor["episode_indices"]]
+        self.seed_workers([None] * len(self._workers))
+        self._resume_pending=True
+        self.fault_budget.faults = cursor["faults"]
+        self.fault_budget.episodes = cursor["episodes"]
+        self.restart_count = cursor["restarts"]
 
     def _spawn(self,index):
         a,b=self._ctx.Pipe()
@@ -154,10 +180,13 @@ class IsolatedVecEnv(VecEnv):
             if value is not None:
                 self._seed_base[i]=int(value)
                 self._episode_counts[i]=0
+        reset_seeds = ([self._episode_seed(i, 0) for i in range(len(self._workers))]
+                       if self._resume_pending else self._seeds)
+        self._resume_pending=False
         failed=set()
         for i,slot in enumerate(self._workers):
             try:
-                self._send(slot,"reset",{"seed":self._seeds[i],"options":self._options[i],"prepare_seed":self._episode_seed(i,1)})
+                self._send(slot,"reset",{"seed":reset_seeds[i],"options":self._options[i],"prepare_seed":self._episode_seed(i,1)})
             except _Disconnected:
                 failed.add(i)
         deadline=time.monotonic()+self.timeout
@@ -171,7 +200,7 @@ class IsolatedVecEnv(VecEnv):
             except (_Disconnected,SimulationFault):
                 self.fault_budget.record(True)
                 self._restart(i)
-                obs,info,timing=self._reset_worker(i,self._seeds[i],self._options[i])
+                obs,info,timing=self._reset_worker(i,reset_seeds[i],self._options[i])
             observations.append(obs)
             metrics.append(timing)
             if "prefetch_fault" in timing:

@@ -4,12 +4,17 @@
 import argparse
 from collections import Counter
 from contextlib import closing
-from hashlib import sha256
+from uuid import uuid4
 import json
 from pathlib import Path
 import time
 
 import numpy as np
+
+from task13_9_checkpoint import (
+    append_row as append, checkpoints, load_state, read_rows, restore_rng,
+    rng_state, save_checkpoint, verified, write_json as write,
+)
 
 FAMILY="s1_static"
 SEEDS=tuple(range(200000,200020))
@@ -18,31 +23,10 @@ TOTAL=150_000
 INTERVAL=25_000
 
 
-def append(path,data):
-    with path.open("a",encoding="utf-8") as file:
-        print(json.dumps(data, allow_nan=False), file=file)
-
-
-def write(path,data):
-    path.write_text(json.dumps(data,allow_nan=False,indent=2)+"\n",encoding="utf-8")
-
-
 def layouts(split,scale,prefetch=True,*,fault_limit=.005):
     from uav_avoidance.environment import EnvironmentConfig
     return EnvironmentConfig(PLUGIN,split=split,families=(FAMILY,),prefetch=prefetch,
                              z_action_scale=scale,fault_fraction_limit=fault_limit)
-
-
-def save_checkpoint(model, env, folder, decisions, target):
-    tag=f"{decisions:06d}"
-    model.save(folder/f"ppo-{tag}.zip")
-    env.save(folder/f"vecnormalize-{tag}.pkl")
-    info={"decisions":decisions,"target":target}
-    for kind in ("ppo","vecnormalize"):
-        suffix="zip" if kind=="ppo" else "pkl"
-        name=f"{kind}-{tag}.{suffix}"
-        info[kind]={"file":name,"sha256":sha256((folder/name).read_bytes()).hexdigest()}
-    append(folder/"checkpoints.jsonl",info)
 
 
 def _value(values,name):
@@ -59,34 +43,83 @@ def train(args):
     from uav_avoidance.environment_vec import make_vec_env
 
     out=args.output
-    out.mkdir()
+    out.mkdir(exist_ok=True)
     n=args.workers
     steps=250 if n==10 else 125
     total=args.decisions
-    if total%n or total%(n*steps):
-        raise ValueError("The requested run must contain complete vector rollouts")
+    interval = args.checkpoint_every
+    if min(total, interval) <= 0 or total % (n * steps) or interval % (n * steps):
+        raise ValueError("The run and checkpoint period must contain complete vector rollouts")
     settings={"environment":"Gazebo functional v2","family":FAMILY,"split":"train","policy":"MlpPolicy",
               "layers":[64,64],"seed":0,"total_decisions":total,"workers":n,"n_steps":steps,"batch_size":steps,
               "z_action_scale":args.scale,"prefetch":True,"torch":torch.__version__,"sb3":stable_baselines3.__version__,
               "normalization":{"observations":True,"reward":True},"evaluation_seeds":list(SEEDS),
-              "checkpoints_every_decisions":INTERVAL,"tuning":False}
-    write(out/"configuration.json",settings)
+              "checkpoints_every_decisions":interval,"validation_every_decisions":INTERVAL,
+              "live_validation_workers":args.validation_workers,"tuning":False}
+    config = out / "configuration.json"
+    existing = json.loads(config.read_text()) if config.exists() else None
+    if existing is not None and any(existing.get(k) != v for k, v in settings.items()):
+        raise ValueError("Resume configuration differs from the saved experiment")
+    saved = checkpoints(out)
+    entry = saved[-1] if saved else None
+    state = load_state(out, entry) if entry else None
+    if state and state["target"] != total:
+        raise ValueError("Resume target differs from the checkpoint")
     torch.set_num_threads(1)
-    start=time.perf_counter()
-    training_vec=make_vec_env(layouts("train",args.scale),n,seed=0)
-    with closing(VecNormalize(training_vec,norm_obs=True,norm_reward=True)) as wrapped:
-        model=PPO("MlpPolicy",wrapped,n_steps=steps,batch_size=steps,seed=0,device="cpu",verbose=0,
-                  policy_kwargs={"net_arch":{"pi":[64,64],"vf":[64,64]}})
-        settings["ppo"]={name:getattr(model,name) for name in ("n_epochs","gamma","gae_lambda","ent_coef","vf_coef","max_grad_norm")}
+    start = time.perf_counter()
+    training_vec = make_vec_env(layouts("train", args.scale), n, seed=0)
+    attempt = uuid4().hex
+    if entry:
+        try:
+            wrapped = VecNormalize.load(verified(out, entry, "vecnormalize"), training_vec)
+        except BaseException:
+            training_vec.close()
+            raise
+    else:
+        wrapped = VecNormalize(training_vec, norm_obs=True, norm_reward=True)
+    with closing(wrapped):
+        if entry:
+            model = PPO.load(verified(out, entry, "ppo"), env=wrapped, device="cpu")
+            if model.num_timesteps != state["decisions"]:
+                raise ValueError("PPO model and resume state disagree on timestep")
+            if model.num_timesteps:
+                training_vec.resume_episode_cursor(state["cursor"])
+        else:
+            model = PPO("MlpPolicy", wrapped, n_steps=steps, batch_size=steps, seed=0, device="cpu", verbose=0,
+                        policy_kwargs={"net_arch":{"pi":[64,64],"vf":[64,64]}})
+        settings["ppo"] = {name: getattr(model, name) for name in
+                           ("n_epochs", "gamma", "gae_lambda", "ent_coef", "vf_coef", "max_grad_norm")}
         settings["ppo"].update({"learning_rate":model.lr_schedule(1.0),"clip_range":model.clip_range(1.0)})
-        write(out/"configuration.json",settings)
-        save_checkpoint(model,wrapped,out,0,0)
+        write(config, settings)
+        if entry is None:
+            entry = save_checkpoint(model, wrapped, training_vec, out, torch, total, INTERVAL)
+        start_step = model.num_timesteps
+        append(out / "attempts.jsonl", {"attempt": attempt, "start_decisions": start_step,
+                                        "restarted_episodes": n if start_step else 0})
+        if start_step == total:
+            write(out / "training-summary.json", {"actual_decisions": total, "complete": True,
+                   "last_attempt": attempt, "last_attempt_wall_s": time.perf_counter() - start,
+                   "faults": training_vec.fault_budget.faults, "restarts": training_vec.restart_count})
+            return
+
+        def validate_snapshot(snapshot):
+            if not args.validation_workers or not snapshot["validation"]:
+                return
+            # Validation loads a policy and can reseed the parent process.
+            random_state = rng_state(torch)
+            try:
+                replay_snapshot(out, snapshot, args.validation_workers, args.scale)
+            finally:
+                restore_rng(torch, random_state)
+
+        # This also covers a crash after a checkpoint was saved but before its validation.
+        for snapshot in checkpoints(out):
+            validate_snapshot(snapshot)
 
         class Health(BaseCallback):
             def __init__(self):
                 super().__init__()
-                self.next_target=INTERVAL
-                self.last_end=0
+                self.last_end=start_step
                 self.prev=np.zeros((n,3))
                 self.episode_returns=np.zeros(n)
                 self.reset_rollout()
@@ -107,8 +140,12 @@ def train(args):
                 self.max_altitude=None
                 self.min_altitude=None
 
+            def _on_training_start(self):
+                if state is not None:
+                    restore_rng(torch, state["rng"])
+
             def _on_rollout_start(self):
-                if self.num_timesteps:
+                if self.num_timesteps > self.last_end:
                     self.report()
                     self.checkpoint()
                 self.reset_rollout()
@@ -152,7 +189,7 @@ def train(args):
                 self.last_end=current
                 wall=time.perf_counter()-self.started
                 values=self.model.logger.name_to_value
-                row={"decisions":current,"rollout_decisions":executed,"elapsed_s":wall,"fps":executed/wall,
+                row={"attempt":attempt,"decisions":current,"rollout_decisions":executed,"elapsed_s":wall,"fps":executed/wall,
                      "episodes":self.outcomes.total(),"outcomes":dict(self.outcomes),"lower_boundary":self.z_min,
                      "lower_boundary_fraction":self.z_min/len(self.lengths) if self.lengths else None,
                      "strict_goals":self.goals,"mean_episode_return":float(np.mean(self.returns)) if self.returns else None,
@@ -171,24 +208,30 @@ def train(args):
                 print(f"z={args.scale} decisions={current} fps={row['fps']:.1f} episodes={row['episodes']}",flush=True)
 
             def checkpoint(self):
-                if self.num_timesteps>=self.next_target:
-                    save_checkpoint(model,wrapped,out,self.num_timesteps,self.next_target)
-                    self.next_target+=INTERVAL
+                current = self.num_timesteps
+                if current == total or current % interval == 0 or current % INTERVAL == 0:
+                    snapshot = save_checkpoint(model, wrapped, training_vec, out, torch, total, INTERVAL)
+                    validate_snapshot(snapshot)
 
             def _on_training_end(self):
                 self.report()
-                self.checkpoint()
-                if self.num_timesteps < self.next_target-INTERVAL or not (out/f"ppo-{self.num_timesteps:06d}.zip").exists():
-                    save_checkpoint(model,wrapped,out,self.num_timesteps,self.num_timesteps)
+                if self.num_timesteps > start_step:
+                    self.checkpoint()
 
-        callback=Health()
+        callback = Health()
+        complete = False
         try:
-            model.learn(total_timesteps=total,callback=callback,progress_bar=False)
+            model.learn(total_timesteps=total - start_step, reset_num_timesteps=not bool(start_step),
+                        callback=callback, progress_bar=False)
+            if model.num_timesteps != total:
+                raise RuntimeError(f"Training ended at {model.num_timesteps} decisions")
+            complete = True
         finally:
-            write(out/"training-summary.json",{"actual_decisions":model.num_timesteps,"wall_s":time.perf_counter()-start,
-                                                "faults":training_vec.fault_budget.faults,"restarts":training_vec.restart_count})
-        if model.num_timesteps!=total:
-            raise RuntimeError(f"Training ended at {model.num_timesteps} decisions")
+            write(out / "training-summary.json",
+                  {"actual_decisions": model.num_timesteps, "complete": complete,
+                   "last_attempt": attempt, "last_attempt_wall_s": time.perf_counter() - start,
+                   "faults": training_vec.fault_budget.faults, "restarts": training_vec.restart_count})
+
 
 
 def evaluate_group(folder, entry, workers, *, reference=False, scale=1.0):
@@ -200,15 +243,14 @@ def evaluate_group(folder, entry, workers, *, reference=False, scale=1.0):
     env=raw
     model=None
     if not reference:
-        for kind in ("ppo","vecnormalize"):
-            filed=folder/entry[kind]["file"]
-            if sha256(filed.read_bytes()).hexdigest()!=entry[kind]["sha256"]:
-                raw.close()
-                raise ValueError(f"Checkpoint checksum mismatch: {filed.name}")
-        env=VecNormalize.load(folder/entry["vecnormalize"]["file"],raw)
-        env.training=False
-        env.norm_reward=False
-        model=PPO.load(folder/entry["ppo"]["file"],env=env,device="cpu")
+        try:
+            env = VecNormalize.load(verified(folder, entry, "vecnormalize"), raw)
+            env.training = False
+            env.norm_reward = False
+            model = PPO.load(verified(folder, entry, "ppo"), env=env, device="cpu")
+        except BaseException:
+            raw.close()
+            raise
     started=time.perf_counter()
     trials=[]
     with closing(env):
@@ -264,24 +306,30 @@ def evaluate_group(folder, entry, workers, *, reference=False, scale=1.0):
             "trials":sorted(trials,key=lambda r:r["seed"])}
 
 
+def replay_snapshot(out, entry, workers, scale):
+    log = out / "validation.jsonl"
+    mode = "ppo" if entry else "straight"
+    step = entry["decisions"] if entry else None
+    if any((row["mode"], row["decisions"]) == (mode, step) for row in read_rows(log)):
+        return
+    print(f"Validation {mode} at checkpoint {step}, scale {scale}", flush=True)
+    data = evaluate_group(out, entry, workers, reference=entry is None, scale=scale)
+    append(log, data)
+    print({key: value for key, value in data.items() if key != "trials"}, flush=True)
+
+
 def evaluate(args):
-    out=args.output
-    entries=[json.loads(line) for line in (out/"checkpoints.jsonl").read_text().splitlines()]
-    log=out/"validation.jsonl"
-    modes=set()
-    if log.exists():
-        modes={(r["mode"],r["decisions"]) for r in map(json.loads,log.read_text().splitlines())}
+    out = args.output
+    entries = checkpoints(out)
+    if entries:
+        entries = [entry for entry in entries if entry["validation"]]
+    else:
+        entries = read_rows(out / "checkpoints.jsonl")  # Initial Task 13.9 format.
+    if not entries:
+        raise ValueError("No completed checkpoints to evaluate")
     for entry in entries:
-        if ("ppo",entry["decisions"]) in modes:
-            continue
-        data=evaluate_group(out,entry,args.workers,scale=args.scale)
-        append(log,data)
-        rates={k:v for k,v in data.items() if k!="trials"}
-        print(rates,flush=True)
-    if ("straight",None) not in modes:
-        data=evaluate_group(out,None,args.workers,reference=True,scale=args.scale)
-        append(log,data)
-        print({k:v for k,v in data.items() if k!="trials"},flush=True)
+        replay_snapshot(out, entry, args.workers, args.scale)
+    replay_snapshot(out, None, args.workers, args.scale)
 
 
 def chart(args):
@@ -291,13 +339,15 @@ def chart(args):
 
     fig,axes=plt.subplots(2,2,figsize=(9,6),layout="constrained")
     for folder,label in zip(args.runs,("A  z = 1.0","B  z = 0.25"),strict=True):
-        roll=[json.loads(line) for line in (folder/"rollouts.jsonl").read_text().splitlines()]
-        val=[d for d in map(json.loads,(folder/"validation.jsonl").read_text().splitlines()) if d["mode"]=="ppo"]
+        by_step = {row["decisions"]: row for row in read_rows(folder / "rollouts.jsonl")}
+        roll = [by_step[step] for step in sorted(by_step)]
+        val = sorted((row for row in read_rows(folder / "validation.jsonl") if row["mode"] == "ppo"),
+                     key=lambda row: row["decisions"])
         steps=[r["decisions"] for r in roll]
         axes[0,0].plot(steps,[r["mean_episode_return"] for r in roll],label=label,alpha=.8)
         axes[0,1].plot(steps,[r["lower_boundary_fraction"] for r in roll],label=label,alpha=.8)
-        axes[1,0].plot([r["decisions"] for r in val],[r["strict_success"]/r["valid"] for r in val],marker="o",label=label)
-        axes[1,1].plot([r["decisions"] for r in val],[r["lower_boundary"]/r["valid"] for r in val],marker="o",label=label)
+        axes[1,0].plot([r["decisions"] for r in val],[r["strict_success"]/max(1,r["valid"]) for r in val],marker="o",label=label)
+        axes[1,1].plot([r["decisions"] for r in val],[r["lower_boundary"]/max(1,r["valid"]) for r in val],marker="o",label=label)
     for ax,title in zip(axes.ravel(),("Training return","Training lower-boundary fraction",
                                      "Validation strict success","Validation lower-boundary fraction"),strict=True):
         ax.set_title(title)
@@ -305,7 +355,9 @@ def chart(args):
         ax.grid(alpha=.2)
         ax.legend()
     fig.suptitle("Task 13.9 pipeline smoke · fixed validation seed set")
-    fig.savefig(args.output,dpi=160)
+    temporary = args.output.with_name(f".{args.output.name}.{uuid4().hex}.tmp")
+    fig.savefig(temporary, dpi=160, format="png")
+    temporary.replace(args.output)
 
 
 def main():
@@ -315,6 +367,8 @@ def main():
     parser.add_argument("--workers",type=int,default=10,choices=(4,6,8,10))
     parser.add_argument("--scale",type=float,default=1.,choices=(1.,.25))
     parser.add_argument("--decisions",type=int,default=TOTAL)
+    parser.add_argument("--checkpoint-every", type=int, default=5000)
+    parser.add_argument("--validation-workers", type=int, default=0, choices=(0, 1, 2))
     parser.add_argument("--runs",type=Path,nargs=2)
     args=parser.parse_args()
     {"train":train,"evaluate":evaluate,"chart":chart}[args.phase](args)

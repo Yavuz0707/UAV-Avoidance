@@ -1,55 +1,41 @@
-# Task 13.9 resume notes
+# Task 13.9 detached smoke runs
 
-## State at shutdown
+## Aborted attempt
 
-Option A (z scale 1.0) was stopped before reaching 150,000 decisions. The final completed rollout logged 24,000 decisions. The latest persisted checkpoint is at **0 decisions**, including the PPO model and its matching VecNormalize state. Earlier complete rollouts and the halted logging prototype are retained under `results/task13-9-2cCmiRhT`. Option B (z scale 0.25) was never started and has no checkpoint. Validation and the learning-curves chart were not run.
+The original A run logged 24,000 decisions before shutdown and saved only its step-0 checkpoint. B never started in that attempt. The aborted attempt, its earlier logging prototype, and all original evidence remain at [results/task13-9-2cCmiRhT](../results/task13-9-2cCmiRhT/). The new supervisor uses a separate directory. The aborted attempt does not count toward either new 150,000-decision run.
 
-The model and normalization files in the last manifest row are `ppo-000000.zip` and `vecnormalize-000000.pkl`. Their SHA-256 hashes are `e5baa3e3caecebb5af2cd6a33c2d11013d0ce4d1c3dc01350f58659773ec03b3` and `ba3fecbe5115ac8cf70f56be99d7fd2a156c7d762d8d534b8e11366acb32cfea`, respectively.
+## Launch, status and stop
 
-## Continuation limits
-
-The current training CLI always starts a new run and has no checkpoint resume flag. Checkpoints persist the model, optimizer serialization and VecNormalize statistics. The experiment does not persist the active Gazebo sessions, the per-worker episode and seed cursor, or all RNG states. Exact continuation at the same rollout boundary is therefore unsupported. The current evaluator can reload saved checkpoints. To finish a directly comparable 150,000-decision run without a discontinuity, replay A from seed 0 with the original configuration and start B from seed 0. A checkpoint warm start would be a different experiment requiring a code change.
-
-## Exact commands
-
-Run from the checkout in Ubuntu 24.04 WSL. Use the existing images. The replay writes to a new directory and leaves the partial evidence in place.
+From the checkout in Ubuntu WSL with Docker Desktop running:
 
 ```bash
-cd /home/yavuz/projects/UAV-Avoidance
-old="$PWD/results/task13-9-2cCmiRhT"
-out=$(mktemp -d "$PWD/results/task13-9-resume-XXXXXXXX")
-scratch=$(mktemp -d)
-mkdir "$scratch/rl"
-bash tests/build-functional-ledger.sh "$scratch/libfunctional-ledger.so"
-docker run --rm --network none --pull never uav-avoidance-rl-cpu:task6.2 \
-  tar -C /opt/rl-venv/lib/python3.12 -cf - site-packages | tar -C "$scratch/rl" -xf -
-
-run() {
-  docker run --rm --init --network none --pull never --user "$(id -u):$(id -g)" \
-    -v "$PWD:/workspace:ro" -v "$out:/evidence" \
-    -v "$scratch/libfunctional-ledger.so:/plugin.so:ro" -v "$scratch/rl/site-packages:/rl:ro" \
-    -e PYTHONPATH=/workspace/src:/rl -e GZ_IP=127.0.0.1 \
-    -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
-    -w /workspace uav-avoidance-dev:task1 "$@"
-}
-
-# Optional replay of the persisted A checkpoints in a separate evidence copy.
-cp -a "$old/ppo-a" "$out/ppo-a-saved"
-run timeout --kill-after=15s 1800s /usr/bin/python3 -Bu tests/task13-9-ppo-smoke.py evaluate \
-  --workers 8 --scale 1.0 --output /evidence/ppo-a-saved
-
-# Restart A and start B with the original seed, rollout sizes and PPO configuration.
-run timeout --kill-after=15s 10800s /usr/bin/python3 -Bu tests/task13-9-ppo-smoke.py train \
-  --workers 8 --scale 1.0 --decisions 150000 --output /evidence/ppo-a
-run timeout --kill-after=15s 1800s /usr/bin/python3 -Bu tests/task13-9-ppo-smoke.py evaluate \
-  --workers 8 --scale 1.0 --output /evidence/ppo-a
-run timeout --kill-after=15s 10800s /usr/bin/python3 -Bu tests/task13-9-ppo-smoke.py train \
-  --workers 8 --scale 0.25 --decisions 150000 --output /evidence/ppo-b
-run timeout --kill-after=15s 1800s /usr/bin/python3 -Bu tests/task13-9-ppo-smoke.py evaluate \
-  --workers 8 --scale 0.25 --output /evidence/ppo-b
-
-run /usr/bin/python3 -Bu tests/task13-9-ppo-smoke.py chart \
-  --runs /evidence/ppo-a /evidence/ppo-b --output /evidence/learning-curves.png
+bash scripts/run_task13_9_smoke.sh
+bash scripts/status_task13_9.sh
+bash scripts/run_task13_9_smoke.sh --stop
 ```
 
-The runner fixes training seed 0, CPU, S1 train layouts, an MLP with two 64-unit layers per network, and 125 steps per worker per rollout with minibatches of 125. Each 25,000-decision checkpoint has a paired normalization file. Evaluation uses the fixed validation seeds 200000 through 200019. The test split remains sealed.
+The launcher runs a named, offline CPU container detached from the caller. Closing WSL terminals or the Codex session does not stop it. After an explicit stop, crash or reboot, start Docker Desktop and rerun the launch command. An already-running container is reused. Completed options are skipped. If both options finished but the chart was interrupted, the launcher can regenerate it on restart. Stopping targets only the Task 13.9 container. Docker terminates its simulator workers with it, including paused spare servers. Check the status command after stopping.
+
+Evidence is under `results/task13-9-detached/`. Start with `events.log`, `launcher.log`, and `ppo-a/train.log` or `ppo-b/train.log`. Each option writes `rollouts.jsonl`, `validation.jsonl`, `attempts.jsonl`, configuration, and checkpoint manifests there. An incomplete JSONL row may survive a crash. Readers skip malformed rows and a repeated step in rollout evidence selects the latest record for the chart. Inspect the attempt journal when calculating aggregate statistics after a restart.
+
+A uses scale 1.0 and B uses 0.25. Both train on S1 static training layouts with seed 0 and eight CPU workers. The networks are unchanged. Each experiment uses 125 steps per worker per rollout and minibatches of 125. Checkpoints are written at step 0 and every 5,000 decisions. The untrained policy and each 25,000-decision checkpoint are evaluated on 20 fixed validation seeds (200000–200019). Two validation workers are used while the training workers are paused between rollouts to limit memory use. The post-training replay fills any missing validation rows and runs the straight-line reference. The test split remains sealed.
+
+## Checkpoint recovery
+
+Each checkpoint contains the PPO model and optimizer, VecNormalize statistics, current timestep, per-worker seed and layout cursor, fault and restart counters, and Python, NumPy and PyTorch RNG states. Files are flushed in a temporary directory before publishing the directory by an atomic rename. A crash before the rename leaves the previous checkpoint available. Checksum validation precedes loading. The last three recovery checkpoints and every validation checkpoint are kept in the active directory. Older intermediate checkpoints are moved to `older-checkpoints/` so the history remains accessible. Only load checkpoint files produced by this local workflow.
+
+Restart resumes at the latest committed optimizer update. Work after that checkpoint may be repeated. Active Gazebo dynamics, partial episodes, and spare server state cannot be restored. Each worker advances to the next episode index from the saved cursor and starts that episode from its deterministic initial state. The running normalization statistics are restored, while each newly started episode resets its discounted return accumulator. Therefore subsequent observations, gradients, metric rows and timings can differ from an uninterrupted run, even though the saved weights, optimizer, RNG and timestep are restored. A resumed run is not evidence of bit-identical training.
+
+The offline kill/restart integration test uses a separate output directory and does not inspect either production run:
+
+```bash
+bash tests/task13-9-crash-resume.sh
+```
+
+Use the runtime directory shown in the launcher as the optional argument if running the test against an independently staged runtime.
+
+The crash test passed on the existing offline CPU image. The training container was killed with SIGKILL after the 1,000-decision checkpoint and exited 137. A fresh container loaded that checkpoint and finished at 2,000 decisions. The benchmark unit suite also passed all 94 tests. These checks verify recovery and existing benchmark behavior.
+
+## Runtime estimate
+
+Allow roughly one to two and a half hours for both options on this host. The stopped run logged approximately 95–108 decisions/s late in its first 24,000 decisions, with lower throughput early on and separate costs for checkpoint validation. The estimate is not a measured full-run duration. Full PPO and validation results have not been verified.
