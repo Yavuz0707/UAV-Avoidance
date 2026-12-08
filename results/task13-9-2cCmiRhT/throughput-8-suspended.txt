@@ -1,0 +1,10 @@
+N=8 0s 8 decisions, memory 4.52 GiB
+N=8 10s 352 decisions, memory 3.94 GiB
+N=8 20s 984 decisions, memory 3.95 GiB
+N=8 32s 2064 decisions, memory 3.97 GiB
+N=8 41s 2552 decisions, memory 3.91 GiB
+N=8 50s 3112 decisions, memory 3.97 GiB
+N=8 60s 3816 decisions, memory 3.90 GiB
+N=8 70s 4440 decisions, memory 3.98 GiB
+N=8 80s 4928 decisions, memory 3.88 GiB
+N=8 90s 5808 decisions, memory 3.88 GiB

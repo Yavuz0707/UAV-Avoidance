@@ -100,6 +100,7 @@ class GazeboEpisode:
         self._pid_file=pid_file
         self.control=self.ledger=self.paused=self.process=None
         self._log=None
+        self._suspended=False
         folder=Path(self._temp.name)
         world=folder/"functional.sdf"
         log_path=folder/"gazebo.log"
@@ -146,8 +147,29 @@ class GazeboEpisode:
             self.close()
             raise
 
+    def suspend_prepared(self):
+        """Hold preparation at its already verified boundary without burning CPU."""
+        if not self.is_alive() or not self._boundary.paused:
+            raise DataUnavailableError("Cannot suspend an unavailable or running prepared layout")
+        signal_group(self.process.pid,signal.SIGSTOP)
+        self._suspended=True
+
+    def resume_prepared(self):
+        if not self._suspended:
+            return
+        signal_group(self.process.pid,signal.SIGCONT)
+        self._suspended=False
+        previous=self._boundary
+        observed=self.control.pause()
+        if (observed.iterations,observed.timestamp)!=(previous.iterations,previous.timestamp):
+            raise DataUnavailableError("Prepared layout changed its verified paused boundary")
+        self._boundary=observed
+
+    def is_alive(self):
+        return self.process is not None and self.process.poll() is None
+
     def step(self, twist):
-        if self.process is None or self.process.poll() is not None:
+        if not self.is_alive():
             raise DataUnavailableError("Gazebo server exited before the decision")
         started=time.perf_counter()
         self.control.send_twist(*twist)
@@ -170,6 +192,9 @@ class GazeboEpisode:
             self.paused=None
         if self.process is not None:
             if self.process.poll() is None:
+                if self._suspended:
+                    signal_group(self.process.pid,signal.SIGCONT)
+                    self._suspended=False
                 signal_group(self.process.pid,signal.SIGINT)
                 try:
                     self.process.wait(timeout=4)

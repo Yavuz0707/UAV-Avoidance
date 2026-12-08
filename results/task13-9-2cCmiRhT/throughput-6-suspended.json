@@ -1,0 +1,92 @@
+{
+  "workers": 6,
+  "elapsed_s": 90.13728577400002,
+  "decisions": 4848,
+  "decisions_s": 53.784623736677894,
+  "episodes": 35,
+  "episodes_per_hour": 1397.8676961265294,
+  "outcomes": {
+    "flight_boundary": 23,
+    "timeout": 11,
+    "physical_collision": 1
+  },
+  "visible_reset_mean_s": 1.274417509999973,
+  "visible_reset_p95_s": 6.325945987000068,
+  "prefetch_hits": 35,
+  "prefetch_ready": 19,
+  "faults": 0,
+  "fault_reasons": [],
+  "restarts": 0,
+  "orphan_processes": 0,
+  "peak_rss_bytes": 3129221120,
+  "min_available_bytes": 5250859008,
+  "initial_available_bytes": 6986784768,
+  "memory": [
+    {
+      "elapsed_s": 0.07801610100000289,
+      "rss_bytes": 1931923456,
+      "available_bytes": 6138265600,
+      "total_bytes": 8141008896
+    },
+    {
+      "elapsed_s": 10.001672859999871,
+      "rss_bytes": 3117481984,
+      "available_bytes": 5450014720,
+      "total_bytes": 8141008896
+    },
+    {
+      "elapsed_s": 21.869525232999877,
+      "rss_bytes": 2924093440,
+      "available_bytes": 5491068928,
+      "total_bytes": 8141008896
+    },
+    {
+      "elapsed_s": 30.044230551000055,
+      "rss_bytes": 3129221120,
+      "available_bytes": 5350244352,
+      "total_bytes": 8141008896
+    },
+    {
+      "elapsed_s": 40.10482844099988,
+      "rss_bytes": 3113865216,
+      "available_bytes": 5368811520,
+      "total_bytes": 8141008896
+    },
+    {
+      "elapsed_s": 50.035840662000055,
+      "rss_bytes": 3127939072,
+      "available_bytes": 5334044672,
+      "total_bytes": 8141008896
+    },
+    {
+      "elapsed_s": 60.71890118800002,
+      "rss_bytes": 2926030848,
+      "available_bytes": 5368078336,
+      "total_bytes": 8141008896
+    },
+    {
+      "elapsed_s": 70.87060390800002,
+      "rss_bytes": 2922668032,
+      "available_bytes": 5285580800,
+      "total_bytes": 8141008896
+    },
+    {
+      "elapsed_s": 80.04391627299992,
+      "rss_bytes": 3088384000,
+      "available_bytes": 5250859008,
+      "total_bytes": 8141008896
+    },
+    {
+      "elapsed_s": 90.13396052300004,
+      "rss_bytes": 2920255488,
+      "available_bytes": 5322301440,
+      "total_bytes": 8141008896
+    }
+  ],
+  "profile_fault_fraction_limit": 0.005,
+  "sustained": true,
+  "headroom_met": true,
+  "first_minute_decisions_s": 50.7,
+  "last_minute_decisions_s": 58.9,
+  "wall_s": 98.31722304000004
+}

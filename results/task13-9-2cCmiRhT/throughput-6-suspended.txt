@@ -1,0 +1,32 @@
+N=6 0s 6 decisions, memory 5.72 GiB
+N=6 10s 234 decisions, memory 5.08 GiB
+N=6 22s 828 decisions, memory 5.11 GiB
+N=6 30s 1308 decisions, memory 4.98 GiB
+N=6 40s 2010 decisions, memory 5.00 GiB
+N=6 50s 2508 decisions, memory 4.97 GiB
+N=6 61s 3048 decisions, memory 5.00 GiB
+N=6 71s 3582 decisions, memory 4.92 GiB
+N=6 80s 4182 decisions, memory 4.89 GiB
+N=6 90s 4848 decisions, memory 4.96 GiB
+Process SpawnProcess-5:8:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/workspace/src/uav_avoidance/environment_remote.py", line 16, in _serve
+    episode=GazeboEpisode(spec,plugin,allow_sealed_test=allow_test,pid_file=pid_file)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/src/uav_avoidance/environment_session.py", line 134, in __init__
+    self.control.step(1000)
+  File "/workspace/src/uav_avoidance/adapters/x3_control.py", line 311, in step
+    after = self._light_boundary(before, target, deadline, clock_since=clock_since, state_since=state_since)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/src/uav_avoidance/adapters/x3_control.py", line 283, in _light_boundary
+    self._transport.clock.wait(reached, deadline, "boundary clock", since=clock_since)
+  File "/workspace/src/uav_avoidance/adapters/x3_control.py", line 61, in wait
+    self._condition.wait(remaining)
+  File "/usr/lib/python3.12/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

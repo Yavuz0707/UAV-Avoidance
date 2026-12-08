@@ -1,0 +1,6 @@
+2026-12-08T10:13:14+03:00
+{"decisions": 0, "target": 0, "ppo": {"file": "ppo-000000.zip", "sha256": "e5baa3e3caecebb5af2cd6a33c2d11013d0ce4d1c3dc01350f58659773ec03b3"}, "vecnormalize": {"file": "vecnormalize-000000.pkl", "sha256": "ba3fecbe5115ac8cf70f56be99d7fd2a156c7d762d8d534b8e11366acb32cfea"}}
+z=1.0 decisions=22000 fps=95.2 episodes=5
+z=1.0 decisions=23000 fps=108.1 episodes=2
+z=1.0 decisions=24000 fps=99.3 episodes=4
+7e59f3af9ee3 uav-avoidance-dev-1 Up 43 minutes

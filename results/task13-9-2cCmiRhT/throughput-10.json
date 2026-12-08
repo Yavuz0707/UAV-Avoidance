@@ -1,0 +1,40 @@
+{
+  "workers": 10,
+  "elapsed_s": 20.098765485,
+  "decisions": 190,
+  "decisions_s": 9.45331692843522,
+  "episodes": 4,
+  "episodes_per_hour": 716.4619145761429,
+  "outcomes": {
+    "flight_boundary": 4
+  },
+  "visible_reset_mean_s": 4.582578399750005,
+  "visible_reset_p95_s": 14.050468366000018,
+  "prefetch_hits": 3,
+  "prefetch_ready": 2,
+  "faults": 1,
+  "restarts": 0,
+  "orphan_processes": 0,
+  "peak_rss_bytes": 5948944384,
+  "min_available_bytes": 3685384192,
+  "initial_available_bytes": 6788489216,
+  "memory": [
+    {
+      "elapsed_s": 0.1325399149999953,
+      "rss_bytes": 4613353472,
+      "available_bytes": 4393209856,
+      "total_bytes": 8141008896
+    },
+    {
+      "elapsed_s": 20.09586249399996,
+      "rss_bytes": 5948944384,
+      "available_bytes": 3685384192,
+      "total_bytes": 8141008896
+    }
+  ],
+  "sustained": false,
+  "headroom_met": true,
+  "first_minute_decisions_s": 3.1666666666666665,
+  "last_minute_decisions_s": 3.1666666666666665,
+  "wall_s": 33.218735794
+}

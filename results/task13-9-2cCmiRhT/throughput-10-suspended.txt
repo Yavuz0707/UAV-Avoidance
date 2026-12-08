@@ -1,0 +1,26 @@
+N=10 0s 10 decisions, memory 3.93 GiB
+N=10 11s 120 decisions, memory 3.47 GiB
+N=10 21s 670 decisions, memory 3.45 GiB
+N=10 31s 1230 decisions, memory 3.44 GiB
+N=10 40s 1840 decisions, memory 3.40 GiB
+N=10 50s 2780 decisions, memory 3.36 GiB
+N=10 60s 3250 decisions, memory 3.38 GiB
+N=10 70s 3820 decisions, memory 3.42 GiB
+N=10 80s 4460 decisions, memory 3.30 GiB
+N=10 90s 5260 decisions, memory 3.31 GiB
+N=10 100s 6120 decisions, memory 3.40 GiB
+N=10 110s 7140 decisions, memory 3.31 GiB
+N=10 120s 7830 decisions, memory 3.32 GiB
+N=10 130s 8430 decisions, memory 3.30 GiB
+N=10 142s 8850 decisions, memory 3.35 GiB
+N=10 152s 9450 decisions, memory 3.35 GiB
+N=10 160s 10060 decisions, memory 3.30 GiB
+N=10 171s 10460 decisions, memory 3.38 GiB
+N=10 180s 10870 decisions, memory 3.37 GiB
+N=10 190s 11660 decisions, memory 3.29 GiB
+N=10 200s 12480 decisions, memory 3.28 GiB
+N=10 211s 13440 decisions, memory 3.28 GiB
+N=10 220s 13900 decisions, memory 3.26 GiB
+N=10 230s 14580 decisions, memory 3.31 GiB
+malloc(): unsorted double linked list corrupted
+N=10 246s 15370 decisions, memory 3.33 GiB

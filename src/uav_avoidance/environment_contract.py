@@ -105,13 +105,15 @@ def world_to_body(world, yaw, scale=0.5):
     return scale*(c*x+s*y),scale*(-s*x+c*y),scale*z,0.0
 
 
-def applied_action(proposed, previous, yaw, slew, action_filter):
+def applied_action(proposed, previous, yaw, slew, action_filter, *, z_scale=1.0):
     proposed=np.array(proposed,dtype=np.float32,copy=True)
     if proposed.shape!=(3,) or not np.isfinite(proposed).all() or np.any(np.abs(proposed)>1):
         raise ValueError("Expected three finite normalized action components in [-1, 1]")
     filtered=proposed if action_filter is None else np.asarray(action_filter(proposed.copy()),dtype=np.float32)
     if filtered.shape!=(3,) or not np.isfinite(filtered).all() or np.any(np.abs(filtered)>1):
         raise ValueError("Action filter must return three finite normalized components in [-1, 1]")
+    # Advisor-unconfirmed experimental scale. Apply before the slew limit.
+    filtered=np.multiply(filtered,(1.,1.,z_scale),dtype=np.float32)
     action=np.clip(filtered,previous-slew,previous+slew)
     return proposed,action,world_to_body(action,yaw)
 

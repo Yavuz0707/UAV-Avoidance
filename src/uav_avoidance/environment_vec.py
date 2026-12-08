@@ -13,6 +13,7 @@ from stable_baselines3.common.vec_env import VecEnv
 
 from .environment import FaultBudget, SimulationFault
 from .environment_session import signal_group
+from .environment_prefetch import PreparationSlots
 from .environment_worker import run_worker
 
 
@@ -40,6 +41,8 @@ class IsolatedVecEnv(VecEnv):
         self.metrics_last=[]
         self._ctx=mp.get_context("spawn")
         self._scratch=tempfile.TemporaryDirectory(prefix="task138-workers-")
+        self._preparation_slots=(PreparationSlots(tuple(Path(self._scratch.name)/f"prepare-{i}.lock"
+                                                        for i in range(min(n_workers,4)))) if config.prefetch else None)
         self._workers=[]
         self._closed=False
         self._pending=False
@@ -68,7 +71,7 @@ class IsolatedVecEnv(VecEnv):
     def _spawn(self,index):
         a,b=self._ctx.Pipe()
         path=Path(self._scratch.name)/f"{index}.pid"
-        child=self._ctx.Process(target=run_worker,args=(b,self.config,path),daemon=True)
+        child=self._ctx.Process(target=run_worker,args=(b,self.config,path,self._preparation_slots),daemon=not self.config.prefetch)
         child.start()
         b.close()
         return _Worker(child,a,path)
@@ -101,22 +104,27 @@ class IsolatedVecEnv(VecEnv):
             except (OSError,EOFError):
                 pass
         slot.process.join(timeout=0.8 if graceful else 0.0)
-        if slot.pid_file.is_file():
-            try:
-                pid=int(slot.pid_file.read_text(encoding="ascii"))
-            except (ValueError,FileNotFoundError):
-                pid=None
-            if pid:
-                signal_group(pid,signal.SIGINT)
-                time.sleep(.12)
-                signal_group(pid,signal.SIGKILL)
-            slot.pid_file.unlink(missing_ok=True)
         if slot.process.is_alive():
             slot.process.terminate()
             slot.process.join(timeout=1)
         if slot.process.is_alive():
             slot.process.kill()
             slot.process.join(timeout=2)
+        paths=(slot.pid_file,*slot.pid_file.parent.glob(f"{slot.pid_file.name}.*"))
+        groups=[]
+        for path in paths:
+            try:
+                pid=int(path.read_text(encoding="ascii"))
+            except (ValueError,FileNotFoundError):
+                continue
+            groups.append(pid)
+            signal_group(pid,signal.SIGCONT)
+            signal_group(pid,signal.SIGINT)
+            path.unlink(missing_ok=True)
+        if groups:
+            time.sleep(.12)
+            for pid in groups:
+                signal_group(pid,signal.SIGKILL)
         slot.pipe.close()
 
     def _restart(self,index):
@@ -124,16 +132,19 @@ class IsolatedVecEnv(VecEnv):
         self._workers[index]=self._spawn(index)
         self.restart_count+=1
 
-    def _next_seed(self,index):
-        self._episode_counts[index]+=1
+    def _episode_seed(self,index,offset):
         base=self._seed_base[index]
         if base is None:
             return None
-        return int(np.random.SeedSequence([base,self._episode_counts[index]]).generate_state(1)[0])
+        return int(np.random.SeedSequence([base,self._episode_counts[index]+offset]).generate_state(1)[0])
+
+    def _next_seed(self,index):
+        self._episode_counts[index]+=1
+        return self._episode_seed(index,0)
 
     def _reset_worker(self,index,seed,options):
         slot=self._workers[index]
-        self._send(slot,"reset",{"seed":seed,"options":options})
+        self._send(slot,"reset",{"seed":seed,"options":options,"prepare_seed":self._episode_seed(index,1)})
         return self._recv(slot,time.monotonic()+self.timeout)
 
     def reset(self):
@@ -146,7 +157,7 @@ class IsolatedVecEnv(VecEnv):
         failed=set()
         for i,slot in enumerate(self._workers):
             try:
-                self._send(slot,"reset",{"seed":self._seeds[i],"options":self._options[i]})
+                self._send(slot,"reset",{"seed":self._seeds[i],"options":self._options[i],"prepare_seed":self._episode_seed(i,1)})
             except _Disconnected:
                 failed.add(i)
         deadline=time.monotonic()+self.timeout
@@ -163,6 +174,8 @@ class IsolatedVecEnv(VecEnv):
                 obs,info,timing=self._reset_worker(i,self._seeds[i],self._options[i])
             observations.append(obs)
             metrics.append(timing)
+            if "prefetch_fault" in timing:
+                self.fault_budget.record(True)
             self.reset_infos[i]=info
         self.metrics_last=metrics
         self._last_obs=observations
@@ -181,10 +194,9 @@ class IsolatedVecEnv(VecEnv):
         # Sending an episode seed on every step does not advance the next
         # episode number. The worker uses it only when an episode ends.
         for i,(slot,action) in enumerate(zip(self._workers,actions,strict=True)):
-            seed=self._next_seed(i)
-            self._episode_counts[i]-=1
+            seed=self._episode_seed(i,1)
             try:
-                self._send(slot,"step",(action,seed))
+                self._send(slot,"step",(action,seed,self._episode_seed(i,2)))
             except _Disconnected as error:
                 self._faulted[i]=str(error)
         self._pending=True
@@ -216,6 +228,9 @@ class IsolatedVecEnv(VecEnv):
                         self.fault_budget.record(True)
                         self._restart(i)
                         obs,reset_info,timing=self._reset_worker(i,self._next_seed(i),None)
+            if "prefetch_fault" in timing:
+                self.fault_budget.record(True)
+                info["prefetch_fault"]=timing["prefetch_fault"]
             if done:
                 self.reset_infos[i]=reset_info
             observations.append(obs)

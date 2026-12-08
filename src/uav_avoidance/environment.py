@@ -1,8 +1,11 @@
 """Gymnasium interface for isolated, headless civilian simulation layouts."""
 
+from copy import deepcopy
 from dataclasses import dataclass, field
+from itertools import count
 import math
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import time
 
 import gymnasium as gym
@@ -10,6 +13,8 @@ import numpy as np
 
 from .environment_contract import RewardWeights, applied_action, end_flags, observation, cpa
 from .environment_contract import reward_terms
+from .environment_prefetch import PreparedServer
+from .environment_remote import RemoteEpisode
 from .environment_session import GazeboEpisode, episode_fault, measured_velocity
 from .errors import DataUnavailableError, ReadTimeoutError
 from .functional_detectors import EpisodeTracker
@@ -50,6 +55,8 @@ class EnvironmentConfig:
     cpa_eps: float=1e-12
     margin_m: float=0.15
     slew_delta: float=0.5
+    z_action_scale: float=1.0
+    prefetch: bool=False
     fault_fraction_limit: float=0.005
     reward: RewardWeights=field(default_factory=RewardWeights)
 
@@ -65,6 +72,10 @@ class EnvironmentConfig:
         cpa((0.,0.,0.),(0.,0.,0.),self.cpa_horizon_s,self.cpa_eps)
         if not math.isfinite(self.margin_m) or self.margin_m<0 or not 0<self.slew_delta<=2:
             raise ValueError("Invalid margin or normalized action slew limit")
+        if not math.isfinite(self.z_action_scale) or not 0<self.z_action_scale<=1:
+            raise ValueError("Vertical action scale must be finite and in (0, 1]")
+        if type(self.prefetch) is not bool:
+            raise ValueError("Prefetch must be an explicit Boolean")
         if not 0<=self.fault_fraction_limit<=1:
             raise ValueError("Fault fraction limit must be in [0, 1]")
 
@@ -83,14 +94,24 @@ class UAVAvoidanceEnv(gym.Env):
     # fixed 36-slot contract until a separate observation version exists.
     metadata={"render_modes":[],"render_fps":10,"threat_type_extension":False}
 
-    def __init__(self,config: EnvironmentConfig,*,action_filter=None,session_factory=GazeboEpisode,pid_file=None):
+    def __init__(self,config: EnvironmentConfig,*,action_filter=None,session_factory=GazeboEpisode,pid_file=None,
+                 preparation_slots=None):
         super().__init__()
         self.config=config
         self.observation_space=gym.spaces.Box(-np.inf,np.inf,(36,),dtype=np.float32)
         self.action_space=gym.spaces.Box(-1.,1.,(3,),dtype=np.float32)
         self.action_filter=action_filter
+        self._temporary_process_files=None
+        if config.prefetch and session_factory is GazeboEpisode:
+            session_factory=RemoteEpisode
+            if pid_file is None:
+                self._temporary_process_files=TemporaryDirectory(prefix="task139-client-")
+                pid_file=Path(self._temporary_process_files.name)/"session.pid"
         self._session_factory=session_factory
         self._pid_file=pid_file
+        self._session_serial=count()
+        self._preparation_slots=preparation_slots
+        self._prepared=PreparedServer(self._prepare_session) if config.prefetch else None
         self._session=None
         self._finished=True
         self.fault_budget=FaultBudget(config.fault_fraction_limit)
@@ -98,48 +119,100 @@ class UAVAvoidanceEnv(gym.Env):
         self.last_metrics={}
         self._last_observation=None
 
-    def reset(self, *, seed=None, options=None):
-        if self.fault_budget.exceeded:
-            raise SimulationFault(f"Fault threshold exceeded: {self.fault_budget.faults}/{self.fault_budget.episodes} episodes")
+    def _start_session(self,spec):
+        path=self._pid_file
+        if path is not None and self.config.prefetch:
+            path=path.with_name(f"{path.name}.{next(self._session_serial)}")
+        return self._session_factory(spec,self.config.plugin,allow_sealed_test=self.config.allow_sealed_test,
+                                     pid_file=path)
+
+    def _prepare_session(self,spec):
+        if self._preparation_slots is None:
+            session=self._start_session(spec)
+        else:
+            with self._preparation_slots.claim():
+                session=self._start_session(spec)
+        try:
+            session.suspend_prepared()
+        except BaseException:
+            session.close()
+            raise
+        return session
+
+    def _draw(self,options,rng):
         options={} if options is None else dict(options)
         unknown=set(options)-{"split","family","layout_seed"}
         if unknown:
             raise ValueError(f"Unknown reset options: {sorted(unknown)}")
         split=options.get("split",self.config.split)
         _check_split(split,self.config.allow_sealed_test)
-        super().reset(seed=seed)
         family=options.get("family")
         if family is None:
             w=self.config.family_weights
             probabilities=np.array(w,dtype=float)/sum(w) if w is not None else None
-            family=str(self.np_random.choice(self.config.families,p=probabilities))
+            family=str(rng.choice(self.config.families,p=probabilities))
         if family not in self.config.families:
             raise ValueError("Requested family is outside the configured set")
         limits=catalog()["seed_ranges"][split]
         layout_seed=options.get("layout_seed")
         if layout_seed is None:
-            layout_seed=int(self.np_random.integers(limits[0],limits[1]+1))
-        spec=generate(family,split,layout_seed,allow_test=self.config.allow_sealed_test)
+            layout_seed=int(rng.integers(limits[0],limits[1]+1))
+        return family,split,layout_seed
+
+    def prepare_next(self, *, seed=None, options=None):
+        if self._prepared is None:
+            return
+        # Draw from a disposable RNG with the same state reset would use.
+        rng=np.random.default_rng(seed) if seed is not None else deepcopy(self.np_random)
+        key=self._draw(options,rng)
+        self._prepared.prepare(key,generate(*key,allow_test=self.config.allow_sealed_test))
+
+    def reset(self, *, seed=None, options=None):
+        if self.fault_budget.exceeded:
+            raise SimulationFault(f"Fault threshold exceeded: {self.fault_budget.faults}/{self.fault_budget.episodes} episodes")
+        super().reset(seed=seed)
+        key=self._draw(options,self.np_random)
+        family,split,layout_seed=key
+        spec=generate(*key,allow_test=self.config.allow_sealed_test)
         started=time.perf_counter()
-        self.close()
+        self._close_active()
+        prefetch_fault=None
+        prefetched=ready=False
         self.layout_info={"layout_id":f"{family}/{split}/{layout_seed}","family":family,
                           "split":split,"layout_seed":layout_seed}
         self.layout=spec.layout
         try:
-            self._session=self._session_factory(spec,self.config.plugin,allow_sealed_test=self.config.allow_sealed_test,
-                                                pid_file=self._pid_file)
+            if self._prepared is not None:
+                self._session,prefetch_fault,ready=self._prepared.take(key)
+                if self._session is not None:
+                    try:
+                        if not self._session.is_alive():
+                            raise DataUnavailableError("Gazebo server exited before the prepared layout was handed off")
+                        self._session.resume_prepared()
+                    except SIM_ERRORS as error:
+                        self._session.close()
+                        self._session=None
+                        prefetch_fault=episode_fault(error)
+                prefetched=self._session is not None
+                if prefetch_fault is not None:
+                    self.fault_budget.record(True)
+            if self._session is None:
+                self._session=self._start_session(spec)
             self._tracker=EpisodeTracker(self.layout,self._session.detector_hover)
             self._tick=self._session.hover
             self._distance=math.dist(self.layout.goal,self._tick.position)
             self._action=np.zeros(3,dtype=np.float32)
             data,_,self._yaw=self._observe(self._tick,self._session.hover_velocity)
         except SIM_ERRORS as error:
-            self.close()
+            self._close_active()
             self.fault_budget.record(True)
             raise SimulationFault(episode_fault(error)) from error
         self._last_observation=data
         self._finished=False
-        self.last_metrics={"reset_wall_s":time.perf_counter()-started,"partition":self._session.partition}
+        self.last_metrics={"reset_wall_s":time.perf_counter()-started,"partition":self._session.partition,
+                           "prefetched":prefetched,"prefetch_ready":ready and prefetched}
+        if prefetch_fault is not None:
+            self.last_metrics["prefetch_fault"]=prefetch_fault
         return data.copy(),dict(self.layout_info)
 
     def _observe(self,tick,velocity):
@@ -149,7 +222,7 @@ class UAVAvoidanceEnv(gym.Env):
     def step(self,action):
         if self._finished or self._session is None:
             raise RuntimeError("Reset before stepping a finished episode")
-        proposed,applied,twist=applied_action(action,self._action,self._yaw,self.config.slew_delta,self.action_filter)
+        proposed,applied,twist=applied_action(action,self._action,self._yaw,self.config.slew_delta,self.action_filter,z_scale=self.config.z_action_scale)
         info=self.layout_info | {"proposed_action":proposed.tolist(),"applied_action":applied.tolist(),
                                 "body_twist_m_s":list(twist[:3])}
         self.last_metrics={}
@@ -161,7 +234,7 @@ class UAVAvoidanceEnv(gym.Env):
             obs,clearance,yaw=self._observe(tick,measured_velocity(self._tick,tick))
             obs_time=time.perf_counter()-before
         except SIM_ERRORS as error:
-            self.close()
+            self._close_active()
             self.fault_budget.record(True)
             return self._last_observation.copy(),0.0,False,True,info | {
                 "sim_fault":True,"fault_reason":episode_fault(error),"fault_abort":self.fault_budget.exceeded}
@@ -184,8 +257,19 @@ class UAVAvoidanceEnv(gym.Env):
             info["episode_outcome"]=self._tracker.outcome()
         return obs.copy(),sum(terms.values()),terminated,truncated,info
 
-    def close(self):
+    def _close_active(self):
         self._finished=True
         if self._session is not None:
             self._session.close()
             self._session=None
+
+    def close(self):
+        try:
+            self._close_active()
+        finally:
+            if self._prepared is not None:
+                self._prepared.close()
+                self._prepared=None
+            if self._temporary_process_files is not None:
+                self._temporary_process_files.cleanup()
+                self._temporary_process_files=None
