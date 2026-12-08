@@ -1,0 +1,6 @@
+diagnostics checkpoint=100000 strict=0/20 violations=0 faults=0
+diagnostics checkpoint=125000 strict=0/20 violations=0 faults=0
+diagnostics checkpoint=150000 strict=0/20 violations=0 faults=0
+diagnostics checkpoint=100000 strict=7/20 violations=0 faults=0
+diagnostics checkpoint=125000 strict=16/20 violations=2 faults=0
+diagnostics checkpoint=150000 strict=15/20 violations=5 faults=0

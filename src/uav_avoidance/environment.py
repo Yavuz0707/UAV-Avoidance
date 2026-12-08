@@ -59,9 +59,13 @@ class EnvironmentConfig:
     prefetch: bool=False
     fault_fraction_limit: float=0.005
     reward: RewardWeights=field(default_factory=RewardWeights)
+    goal_diagnostics_band: float | None = None
 
     def __post_init__(self):
         _check_split(self.split,self.allow_sealed_test)
+        band = self.goal_diagnostics_band
+        if band is not None and (not math.isfinite(band) or band < 1):
+            raise ValueError("The near-goal band must be at least one goal radius")
         known={item["id"] for item in catalog()["families"]}
         if not self.families or len(set(self.families))!=len(self.families) or set(self.families)-known:
             raise ValueError("Choose distinct configured scenario families")
@@ -198,7 +202,8 @@ class UAVAvoidanceEnv(gym.Env):
                     self.fault_budget.record(True)
             if self._session is None:
                 self._session=self._start_session(spec)
-            self._tracker=EpisodeTracker(self.layout,self._session.detector_hover)
+            self._tracker=EpisodeTracker(self.layout,self._session.detector_hover,
+                                         goal_band=self.config.goal_diagnostics_band)
             self._tick=self._session.hover
             self._distance=math.dist(self.layout.goal,self._tick.position)
             self._action=np.zeros(3,dtype=np.float32)
@@ -213,7 +218,10 @@ class UAVAvoidanceEnv(gym.Env):
                            "prefetched":prefetched,"prefetch_ready":ready and prefetched}
         if prefetch_fault is not None:
             self.last_metrics["prefetch_fault"]=prefetch_fault
-        return data.copy(),dict(self.layout_info)
+        reset_info = dict(self.layout_info)
+        if self._tracker.goal_diagnostics is not None:
+            reset_info["goal_diagnostics"] = self._tracker.goal_diagnostics.snapshot()
+        return data.copy(), reset_info
 
     def _observe(self,tick,velocity):
         return observation(self.layout,tick,velocity,horizon=self.config.cpa_horizon_s,
@@ -250,6 +258,8 @@ class UAVAvoidanceEnv(gym.Env):
         self.last_metrics={"observation_wall_s":obs_time,"step_wall_s":batch.wall_s}
         info.update({"reward_terms":terms,"simulation_time_ns":tick.time_ns,"iteration":tick.iteration,
                      "yaw_rad":yaw,"altitude_m":tick.position[2],"sim_fault":False})
+        if self._tracker.goal_diagnostics is not None:
+            info["goal_diagnostics"] = self._tracker.goal_diagnostics.snapshot()
         terminated,truncated=end_flags(kind)
         if terminated or truncated:
             self._finished=True

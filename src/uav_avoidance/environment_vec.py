@@ -31,10 +31,12 @@ class _Disconnected(Exception):
 class IsolatedVecEnv(VecEnv):
     """One Python process and one private Gazebo episode per vector index."""
 
-    def __init__(self,config,n_workers,*,seed=None,reply_timeout_s=25.0):
+    def __init__(self,config,n_workers,*,seed=None,reply_timeout_s=25.0,repeat_selected_layout=False):
         if type(n_workers) is not int or n_workers<1:
             raise ValueError("At least one worker is required")
         self.config=config
+        self._repeat_selected_layout = repeat_selected_layout
+        self._reset_layouts = [None] * n_workers
         self.timeout=reply_timeout_s
         self.fault_budget=FaultBudget(config.fault_fraction_limit)
         self.restart_count=0
@@ -170,7 +172,8 @@ class IsolatedVecEnv(VecEnv):
 
     def _reset_worker(self,index,seed,options):
         slot=self._workers[index]
-        self._send(slot,"reset",{"seed":seed,"options":options,"prepare_seed":self._episode_seed(index,1)})
+        self._send(slot,"reset",{"seed":seed,"options":options,"prepare_seed":self._episode_seed(index,1),
+                                      "prepare_options":self._reset_layouts[index]})
         return self._recv(slot,time.monotonic()+self.timeout)
 
     def reset(self):
@@ -183,10 +186,16 @@ class IsolatedVecEnv(VecEnv):
         reset_seeds = ([self._episode_seed(i, 0) for i in range(len(self._workers))]
                        if self._resume_pending else self._seeds)
         self._resume_pending=False
+        if self._repeat_selected_layout:
+            if any(not options or "layout_seed" not in options or "family" not in options
+                   for options in self._options):
+                raise ValueError("Pinned validation requires an explicit layout for each worker")
+            self._reset_layouts = [options.copy() for options in self._options]
         failed=set()
         for i,slot in enumerate(self._workers):
             try:
-                self._send(slot,"reset",{"seed":reset_seeds[i],"options":self._options[i],"prepare_seed":self._episode_seed(i,1)})
+                self._send(slot,"reset",{"seed":reset_seeds[i],"options":self._options[i],"prepare_seed":self._episode_seed(i,1),
+                                              "prepare_options":self._reset_layouts[i]})
             except _Disconnected:
                 failed.add(i)
         deadline=time.monotonic()+self.timeout
@@ -225,7 +234,7 @@ class IsolatedVecEnv(VecEnv):
         for i,(slot,action) in enumerate(zip(self._workers,actions,strict=True)):
             seed=self._episode_seed(i,1)
             try:
-                self._send(slot,"step",(action,seed,self._episode_seed(i,2)))
+                self._send(slot,"step",(action,seed,self._episode_seed(i,2),self._reset_layouts[i]))
             except _Disconnected as error:
                 self._faulted[i]=str(error)
         self._pending=True
@@ -244,7 +253,7 @@ class IsolatedVecEnv(VecEnv):
             except _Disconnected as error:
                 self.fault_budget.record(True)
                 self._restart(i)
-                obs,reset_info,timing=self._reset_worker(i,self._next_seed(i),None)
+                obs,reset_info,timing=self._reset_worker(i,self._next_seed(i),self._reset_layouts[i])
                 reward,done=0.0,True
                 info=self.reset_infos[i] | {"sim_fault":True,"fault_reason":str(error),
                                             "worker_restarted":True,"TimeLimit.truncated":True,
@@ -256,7 +265,7 @@ class IsolatedVecEnv(VecEnv):
                     if "reset_sim_fault" in info:
                         self.fault_budget.record(True)
                         self._restart(i)
-                        obs,reset_info,timing=self._reset_worker(i,self._next_seed(i),None)
+                        obs,reset_info,timing=self._reset_worker(i,self._next_seed(i),self._reset_layouts[i])
             if "prefetch_fault" in timing:
                 self.fault_budget.record(True)
                 info["prefetch_fault"]=timing["prefetch_fault"]
@@ -302,5 +311,6 @@ class IsolatedVecEnv(VecEnv):
         self._scratch.cleanup()
 
 
-def make_vec_env(config,n_workers=10,*,seed=None,reply_timeout_s=25.0):
-    return IsolatedVecEnv(config,n_workers,seed=seed,reply_timeout_s=reply_timeout_s)
+def make_vec_env(config,n_workers=10,*,seed=None,reply_timeout_s=25.0,repeat_selected_layout=False):
+    return IsolatedVecEnv(config,n_workers,seed=seed,reply_timeout_s=reply_timeout_s,
+                          repeat_selected_layout=repeat_selected_layout)

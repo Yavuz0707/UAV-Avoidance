@@ -23,10 +23,10 @@ TOTAL=150_000
 INTERVAL=25_000
 
 
-def layouts(split,scale,prefetch=True,*,fault_limit=.005):
+def layouts(split,scale,prefetch=True,*,fault_limit=.005,options=None):
     from uav_avoidance.environment import EnvironmentConfig
     return EnvironmentConfig(PLUGIN,split=split,families=(FAMILY,),prefetch=prefetch,
-                             z_action_scale=scale,fault_fraction_limit=fault_limit)
+                             z_action_scale=scale,fault_fraction_limit=fault_limit,**(options or {}))
 
 
 def _value(values,name):
@@ -50,12 +50,19 @@ def train(args):
     interval = args.checkpoint_every
     if min(total, interval) <= 0 or total % (n * steps) or interval % (n * steps):
         raise ValueError("The run and checkpoint period must contain complete vector rollouts")
+    tuning = getattr(args, "tuning", None)
+    seed = tuning["seed"] if tuning else 0
+    environment_options = args.environment_options if tuning else None
+    algorithm_options = args.algorithm_options if tuning else {}
     settings={"environment":"Gazebo functional v2","family":FAMILY,"split":"train","policy":"MlpPolicy",
-              "layers":[64,64],"seed":0,"total_decisions":total,"workers":n,"n_steps":steps,"batch_size":steps,
+              "layers":[64,64],"seed":seed,"total_decisions":total,"workers":n,"n_steps":steps,"batch_size":steps,
               "z_action_scale":args.scale,"prefetch":True,"torch":torch.__version__,"sb3":stable_baselines3.__version__,
               "normalization":{"observations":True,"reward":True},"evaluation_seeds":list(SEEDS),
               "checkpoints_every_decisions":interval,"validation_every_decisions":INTERVAL,
               "live_validation_workers":args.validation_workers,"tuning":False}
+    if tuning:
+        settings.update(tuning=tuning, evaluation_seeds=list(args.evaluation_seeds),
+                        evaluation_checkpoints=[100000, 150000])
     config = out / "configuration.json"
     existing = json.loads(config.read_text()) if config.exists() else None
     if existing is not None and any(existing.get(k) != v for k, v in settings.items()):
@@ -67,7 +74,7 @@ def train(args):
         raise ValueError("Resume target differs from the checkpoint")
     torch.set_num_threads(1)
     start = time.perf_counter()
-    training_vec = make_vec_env(layouts("train", args.scale), n, seed=0)
+    training_vec = make_vec_env(layouts("train", args.scale, options=environment_options), n, seed=seed)
     attempt = uuid4().hex
     if entry:
         try:
@@ -85,8 +92,8 @@ def train(args):
             if model.num_timesteps:
                 training_vec.resume_episode_cursor(state["cursor"])
         else:
-            model = PPO("MlpPolicy", wrapped, n_steps=steps, batch_size=steps, seed=0, device="cpu", verbose=0,
-                        policy_kwargs={"net_arch":{"pi":[64,64],"vf":[64,64]}})
+            model = PPO("MlpPolicy", wrapped, n_steps=steps, batch_size=steps, seed=seed, device="cpu", verbose=0,
+                        policy_kwargs={"net_arch":{"pi":[64,64],"vf":[64,64]}}, **algorithm_options)
         settings["ppo"] = {name: getattr(model, name) for name in
                            ("n_epochs", "gamma", "gae_lambda", "ent_coef", "vf_coef", "max_grad_norm")}
         settings["ppo"].update({"learning_rate":model.lr_schedule(1.0),"clip_range":model.clip_range(1.0)})
@@ -234,12 +241,18 @@ def train(args):
 
 
 
-def evaluate_group(folder, entry, workers, *, reference=False, scale=1.0):
+def evaluate_group(folder, entry, workers, *, reference=False, scale=1.0, seeds=SEEDS,
+                   diagnostics_band=None, environment_options=None, trace_sink=None):
     from stable_baselines3 import PPO
     from stable_baselines3.common.vec_env import VecNormalize
     from uav_avoidance.environment_vec import make_vec_env
 
-    raw=make_vec_env(layouts("validation",scale,fault_limit=1.0),workers,seed=99)
+    traced = diagnostics_band is not None
+    options = dict(environment_options or {})
+    if traced:
+        options["goal_diagnostics_band"] = diagnostics_band
+    raw = make_vec_env(layouts("validation",scale,fault_limit=1.0,options=options),workers,
+                       seed=99,repeat_selected_layout=traced)
     env=raw
     model=None
     if not reference:
@@ -254,8 +267,8 @@ def evaluate_group(folder, entry, workers, *, reference=False, scale=1.0):
     started=time.perf_counter()
     trials=[]
     with closing(env):
-        for begin in range(0,len(SEEDS),workers):
-            selected=list(SEEDS[begin:begin+workers])
+        for begin in range(0,len(seeds),workers):
+            selected=list(seeds[begin:begin+workers])
             options=[{"layout_seed":s,"family":FAMILY} for s in selected]
             raw.set_options(options+[options[-1]]*(workers-len(options)))
             obs=env.reset()
@@ -263,6 +276,10 @@ def evaluate_group(folder, entry, workers, *, reference=False, scale=1.0):
                 info=raw.reset_infos[slot]
                 if (info["split"],info["family"],info["layout_seed"])!=("validation",FAMILY,seed):
                     raise RuntimeError(f"Validation seed mismatch for seed {seed}")
+            if traced:
+                from task13_10_diagnostics import EpisodeTrace
+                traces = [EpisodeTrace(seed, raw.reset_infos[i]["goal_diagnostics"])
+                          for i, seed in enumerate(selected)]
             if reference:
                 cmd=np.zeros((workers,3),dtype=np.float32)
                 cmd[:,:2]=obs[:,:2]/np.linalg.norm(obs[:,:2],axis=1)[:,None]
@@ -271,14 +288,18 @@ def evaluate_group(folder, entry, workers, *, reference=False, scale=1.0):
             action_sum=np.zeros(workers)
             actions=np.zeros(workers)
             for step in range(300):
+                step_clock = time.perf_counter()
                 act=cmd if reference else model.predict(obs,deterministic=True)[0]
                 obs,rew,dones,info=env.step(act)
+                latency_s = time.perf_counter() - step_clock
                 rewards+=rew
                 for i in range(len(selected)):
                     if i in done_seen:
                         continue
                     action_sum[i]+=float(np.mean(np.abs(act[i])))
                     actions[i]+=1
+                    if traced:
+                        traces[i].observe(info[i], latency_s)
                     if dones[i]:
                         value=info[i].get("episode_outcome")
                         trials.append({"seed":selected[i],"outcome":value["outcome"] if value else "fault",
@@ -288,6 +309,8 @@ def evaluate_group(folder, entry, workers, *, reference=False, scale=1.0):
                                        "path_length_m":value["path_length_m"] if value else None,
                                        "decisions":value["decisions"] if value else None,
                                        "fault_reason":info[i].get("fault_reason")})
+                        if traced:
+                            traces[i].finish(trials[-1], value, trace_sink)
                         done_seen.add(i)
                 if len(done_seen)==len(selected):
                     break

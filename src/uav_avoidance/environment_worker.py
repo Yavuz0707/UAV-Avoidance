@@ -31,11 +31,12 @@ def run_worker(pipe,config,pid_file,preparation_slots):
 def dispatch(env,op,args):
     if op=="reset":
         prepare_seed=args.pop("prepare_seed",None)
+        prepare_options=args.pop("prepare_options",None)
         obs,info=env.reset(**args)
-        env.prepare_next(seed=prepare_seed)
+        env.prepare_next(seed=prepare_seed,options=prepare_options)
         return obs,info,env.last_metrics.copy()
     if op=="step":
-        action,reset_seed,prepare_seed=args
+        action,reset_seed,prepare_seed,reset_options=args
         obs,reward,terminated,truncated,info=env.step(action)
         done=terminated or truncated
         metrics=env.last_metrics.copy()
@@ -44,9 +45,9 @@ def dispatch(env,op,args):
         if done:
             info["terminal_observation"]=obs
             try:
-                obs,reset_info=env.reset(seed=reset_seed)
+                obs,reset_info=env.reset(seed=reset_seed,options=reset_options)
                 metrics.update(env.last_metrics)
-                env.prepare_next(seed=prepare_seed)
+                env.prepare_next(seed=prepare_seed,options=reset_options)
             except SimulationFault as error:
                 info["reset_sim_fault"]=str(error)
         return obs,reward,done,info,reset_info,metrics

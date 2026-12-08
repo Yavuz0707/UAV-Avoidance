@@ -6,6 +6,7 @@ from os import SEEK_CUR
 from pathlib import Path
 import time
 
+from .goal_diagnostics import GoalDiagnostics
 from .errors import DataUnavailableError, ReadTimeoutError
 from .functional_scenarios import BODY_RADIUS, Layout, Vec, Volume, interval
 
@@ -160,7 +161,7 @@ def obstacles(layout, tick):
 
 
 class EpisodeTracker:
-    def __init__(self, layout: Layout, hover: Tick):
+    def __init__(self, layout: Layout, hover: Tick, *, goal_band=None):
         self.layout = layout
         self.previous = hover
         self.start_ns = hover.time_ns
@@ -171,6 +172,11 @@ class EpisodeTracker:
         self.decisions = 0
         self.decision_timing = []
         self.event = None
+        self.goal_diagnostics = (
+            GoalDiagnostics(layout.goal, layout.goal_radius, goal_band * layout.goal_radius,
+                            hover.position, hover.time_ns)
+            if goal_band is not None else None
+        )
         self._sample_clearance(hover)
 
     def _sample_clearance(self, tick):
@@ -208,6 +214,10 @@ class EpisodeTracker:
                              default=None)
             fraction=(self.event.time_ns-self.previous.time_ns)/STEP_NS if self.event else 1.0
             self.path_length_m += math.dist(self.previous.position,tick.position)*fraction
+            if self.goal_diagnostics is not None:
+                position = point_at(self.previous.position, tick.position, fraction)
+                time_ns = self.event.time_ns if self.event else tick.time_ns
+                self.goal_diagnostics.consume(position, time_ns)
             self.previous=tick
             if self.event:
                 if self.event.kind=="restricted_zone":

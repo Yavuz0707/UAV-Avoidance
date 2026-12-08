@@ -1,0 +1,13 @@
+dbe2726febb8f7307e1110a43c5c0c765d1919ad26aa1c7f7f8d8baa69f6439a
+Logs: /home/yavuz/projects/UAV-Avoidance/results/task13-10-sweep
+2026-12-08T14:56:18+03:00
+Container: running (exit 0)
+Latest phase: 2026-12-08T11:56:06+00:00 replica C0 0
+Active replica: C0 seed=0
+Last timestep: 0 checkpoint: checkpoint-000000
+Faults: — training, — in latest evaluation
+Last evaluation row: none
+Completed replicas: 0. Estimated remaining: 10:59:46.
+Estimated finish: 2026-12-09T01:56+03:00
+Orphan Gazebo processes in Task 13.10 container: 0
+Opening replica C0, seed 0
