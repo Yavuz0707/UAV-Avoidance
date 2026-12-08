@@ -1,6 +1,6 @@
 # Task 13.9 prepared servers and PPO pipeline smoke
 
-**WIP.** Option A stopped after 24,000 logged decisions with a 0-decision checkpoint. Option B, checkpoint validation, and the learning curves were not run. [Resume notes](task13-9-resume-notes.md)
+Both detached options completed 150,000 decisions, all scheduled validation checkpoints and the straight-line reference. The original launcher exited during PNG rendering. The study is a pipeline smoke on one scenario family and one training seed per option. [Saved reports](../results/task13-9-detached/) · [Resume notes](task13-9-resume-notes.md)
 
 ## Protocol
 
@@ -10,7 +10,7 @@ The vector derives episode seeds from the base seed and episode index. The worke
 
 The first preparation prototype left warmed servers running while paused. The next prototype capped concurrent starts and suspended each verified spare. A long ten-worker run later logged native heap corruption and lost a worker. The failed run is retained. The final design also isolates every native Gazebo client in a distinct Python process, with at most four concurrent starts controlled by crash-releasing file locks. On resumption the controller verifies that the paused timestamp and iteration still match. The active 25-substep and contact-journal checks are still in force. Preparation and simulation use distinct Gazebo partitions. No test layout is generated or executed by the smoke and measurement commands.
 
-The learning check is a bounded pipeline smoke. Gymnasium and VecEnv supply S1 training layouts only. PPO uses separate 64×64 actor and critic networks, a CPU device, seed zero, and default hyperparameters apart from the rollout and minibatch sizes selected for the vector width. VecNormalize saves observation and discounted-reward statistics with each checkpoint. Validation replays the frozen snapshots from the 25,000-decision boundaries on the same 20 validation seeds with deterministic actions and updates disabled. Untrained weights and a straight-line reference use the same seeds. Replaying after checkpoint creation keeps validation out of the training rollout and its throughput measurement. The smoke provides no test-split or thesis outcome estimate. [Stable-Baselines3 PPO](https://stable-baselines3.readthedocs.io/en/master/modules/ppo.html) · [VecNormalize](https://stable-baselines3.readthedocs.io/en/master/guide/vec_envs.html)
+The learning check is a bounded pipeline smoke. Gymnasium and VecEnv supply S1 training layouts only. PPO uses separate 64×64 actor and critic networks, a CPU device, seed zero, and default hyperparameters apart from the rollout and minibatch sizes selected for the vector width. VecNormalize saves observation and discounted-reward statistics with each checkpoint. Validation replays the frozen snapshots from the 25,000-decision boundaries on the same 20 validation seeds with deterministic actions and updates disabled. Untrained weights and a straight-line reference use the same seeds. Inline validation runs between training rollouts with two separate workers. Rollout rates exclude those pauses. End-to-end rates include them. The smoke provides no test-split or thesis outcome estimate. [Stable-Baselines3 PPO](https://stable-baselines3.readthedocs.io/en/master/modules/ppo.html) · [VecNormalize](https://stable-baselines3.readthedocs.io/en/master/guide/vec_envs.html)
 
 ## Prepared-server measurements
 
@@ -44,11 +44,89 @@ A used scale 1.0 and B used 0.25. Random A also ended in 24 timeouts and one con
 
 Using the 0.37 m proxy, center heights above 1.67 m and 1.22 m would geometrically clear 1.30 m and 0.85 m tops, respectively, both within the allowed center heights. These are clearance calculations. A controlled overflight was not verified. No warmup climb was tried because increased start altitude could change which obstacles block a route, and the paired experiment held geometry and start height fixed.
 
+## PPO smoke measurements
+
+Each training row summarizes the preceding 25,000 decisions. Training outcomes are ordered as goal/contact/zone/boundary/timeout/fault. Returns and lengths are episode-weighted. Entropy and approximate KL are from the last rollout update in each interval.
+
+### Option A (z = 1.0)
+
+The train phase completed 150,000 decisions, including inline checkpoint validation, in 3041.31 s (49.32 decisions/s end to end), with 0 faults and 0 restarts.
+
+| Decisions | Mean training return | Outcomes | Lower boundary | Mean length | Entropy | Approx. KL |
+| ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| 25,000 | -8.778 | 0/1/0/78/55/0 | 41/134 | 179.4 | 4.003 | 0.01098 |
+| 50,000 | -7.264 | 0/0/0/8/76/0 | 0/84 | 292.5 | 3.594 | 0.00852 |
+| 75,000 | -3.677 | 0/0/0/0/85/0 | 0/85 | 300.0 | 3.039 | 0.01229 |
+| 100,000 | -1.458 | 0/0/0/0/80/0 | 0/80 | 300.0 | 2.613 | 0.01368 |
+| 125,000 | -0.977 | 0/0/0/0/88/0 | 0/88 | 300.0 | 2.366 | 0.01048 |
+| 150,000 | -0.525 | 0/0/0/0/80/0 | 0/80 | 300.0 | 2.099 | 0.00996 |
+
+| Validation checkpoint | Strict success | Contacts | Boundary (lower) | Timeouts | Faults | Mean return | Mean path (m) | Mean abs. action |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Untrained | 0/20 | 0/20 | 0/20 (0) | 20/20 | 0/20 | -2.850 | 0.202 | 0.008 |
+| 25,000 | 0/20 | 0/20 | 0/20 (0) | 20/20 | 0/20 | -0.524 | 11.450 | 0.468 |
+| 50,000 | 0/20 | 0/20 | 0/20 (0) | 20/20 | 0/20 | -1.243 | 17.637 | 0.820 |
+| 75,000 | 0/20 | 0/20 | 0/20 (0) | 20/20 | 0/20 | -1.115 | 19.701 | 0.926 |
+| 100,000 | 0/20 | 0/20 | 0/20 (0) | 20/20 | 0/20 | -0.251 | 19.717 | 0.933 |
+| 125,000 | 0/20 | 0/20 | 0/20 (0) | 20/20 | 0/20 | -0.324 | 19.692 | 0.949 |
+| 150,000 | 0/20 | 0/20 | 0/20 (0) | 20/20 | 0/20 | -0.023 | 19.727 | 0.948 |
+| Straight line | 8/20 | 12/20 | 0/20 (0) | 0/20 | 0/20 | 1.343 | 3.958 | 0.348 |
+
+Across 551 completed training episodes, outcomes were 0/1/0/86/464/0 and 41 hit the lower boundary. Action saturation was 69.23%. Mean absolute applied action change was 0.1837.
+
+Mean absolute reward components per decision were `action_change` 0.01934, `boundary` 0.00229, `collision` 0.00003, `goal` 0.00000, `progress` 0.03091, `safety_margin` 0.00036, `time` 0.01000, `zone` 0.00000.
+
+Rollout throughput ranged from 28.46 to 153.81 decisions/s with mean 102.98. Timed validation windows totaled 1543.28 s. Raw logs preserve each rollout's value loss, clip fraction and explained variance.
+
+### Option B (z = 0.25)
+
+The train phase completed 150,000 decisions, including inline checkpoint validation, in 2740.25 s (54.74 decisions/s end to end), with 0 faults and 0 restarts.
+
+| Decisions | Mean training return | Outcomes | Lower boundary | Mean length | Entropy | Approx. KL |
+| ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| 25,000 | -9.869 | 0/30/0/21/53/0 | 7/104 | 232.3 | 4.064 | 0.00927 |
+| 50,000 | -7.809 | 0/8/0/30/52/0 | 0/90 | 274.4 | 3.847 | 0.01016 |
+| 75,000 | -2.002 | 29/1/0/17/43/0 | 16/90 | 271.7 | 3.510 | 0.00711 |
+| 100,000 | 1.966 | 74/4/0/10/28/0 | 10/116 | 225.0 | 3.270 | 0.01176 |
+| 125,000 | 4.938 | 108/3/0/5/19/0 | 5/135 | 185.0 | 2.991 | 0.00983 |
+| 150,000 | 6.024 | 128/4/0/5/12/0 | 5/149 | 166.9 | 2.836 | 0.00718 |
+
+| Validation checkpoint | Strict success | Contacts | Boundary (lower) | Timeouts | Faults | Mean return | Mean path (m) | Mean abs. action |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Untrained | 0/20 | 0/20 | 0/20 (0) | 20/20 | 0/20 | -2.850 | 0.195 | 0.008 |
+| 25,000 | 0/20 | 5/20 | 15/20 (0) | 0/20 | 0/20 | -5.500 | 8.088 | 0.613 |
+| 50,000 | 0/20 | 0/20 | 20/20 (16) | 0/20 | 0/20 | -3.185 | 11.139 | 0.714 |
+| 75,000 | 0/20 | 0/20 | 20/20 (20) | 0/20 | 0/20 | -1.668 | 9.243 | 0.787 |
+| 100,000 | 7/20 | 0/20 | 0/20 (0) | 13/20 | 0/20 | 3.276 | 11.079 | 0.746 |
+| 125,000 | 16/20 | 0/20 | 2/20 (2) | 2/20 | 0/20 | 7.081 | 8.737 | 0.826 |
+| 150,000 | 15/20 | 0/20 | 5/20 (5) | 0/20 | 0/20 | 6.802 | 8.367 | 0.879 |
+| Straight line | 8/20 | 12/20 | 0/20 (0) | 0/20 | 0/20 | 1.343 | 3.958 | 0.348 |
+
+Across 684 completed training episodes, outcomes were 339/50/0/88/207/0 and 43 hit the lower boundary. Action saturation was 54.46%. Mean absolute applied action change was 0.2013.
+
+Mean absolute reward components per decision were `action_change` 0.02170, `boundary` 0.00235, `collision` 0.00167, `goal` 0.01130, `progress` 0.02908, `safety_margin` 0.00100, `time` 0.01000, `zone` 0.00000.
+
+Rollout throughput ranged from 78.36 to 148.07 decisions/s with mean 100.52. Timed validation windows totaled 1288.83 s. Raw logs preserve each rollout's value loss, clip fraction and explained variance.
+
+## Checkpoint and launcher audit
+
+Each run recorded 150 complete rollouts and eight validation groups of 20 episodes on seeds 200000–200019. The offline audit loaded 31 checkpoints per option, steps 0 through 150,000 in increments of 5,000. It verified all 186 model, VecNormalize, and resume-state file hashes, model timestep counters, optimizer state, seed cursors, and finite normalization data. Steps 5,000 through 150,000 had nonempty optimizer state. Both final snapshots held 36 observation dimensions and 13 optimizer state entries. Their observation and return running-stat counts were 150,008.0001 and 150,000.0001. The final discounted-return running mean and variance were −0.547285 and 1.778305 in A, and −0.303746 and 1.860921 in B. Both runs recorded zero training faults, zero worker restarts, and zero validation faults. [Checkpoint audit](../results/task13-9-detached/checkpoint-audit.json)
+
+Both options wrote completion markers after evaluation. The last phase message was **evaluate b** at 11:57:11 Istanbul time. The launcher redirected chart output to chart.log, which contains the traceback from importing Matplotlib. The shell's exit-on-error setting made the detached container exit with code 1 at 11:58:16, before logging **complete all**. No train or validation step was skipped or failed. The pip probe found no usable Matplotlib distribution with the original container's network disabled. Only the chart phase was replayed, in a disposable container, with a dependency-free export fallback. It produced CSV and text from the saved JSONL. The PNG remains unavailable. The original exited container and error log were preserved. [Original phase log](../results/task13-9-detached/launcher.log) · [Original chart error](../results/task13-9-detached/chart.log) · [Chart-only replay](../results/task13-9-detached/chart-only-replay.log) · [Learning curves CSV](../results/task13-9-detached/learning-curves.csv) · [Plain-text curves](../results/task13-9-detached/learning-curves.txt)
+
+## Goal proximity, paths and reward interpretation
+
+The validation export contains all 320 saved episodes. Exact closest goal distance and fraction of simulated time inside the 0.30 m goal radius are unavailable for every episode. The saved rows contain total path length, episode return, mean action, outcome and decision count. They omit position samples and timestamps relative to the goal. For strict successes, the swept detector certifies reaching the tolerance radius, which bounds the closest distance at 0.30 m or less along the detected segment. It terminates on the first eligible entry, so post-entry dwell is outside this experiment's protocol. Individual validation reward terms are unavailable. The smoke tables report decision-weighted mean absolute training terms. [Per-episode validation CSV](../results/task13-9-detached/validation-episodes.csv)
+
+A timed out on every validation seed at every checkpoint. At 150,000 decisions its mean path was 19.727 m, with a range of 19.492 to 19.833 m and a mean absolute proposed action of 0.948. The untrained A path averaged 0.202 m. Sustained movement late in A is established. An orbit around the goal or any specific trajectory shape is a hypothesis. At B's last checkpoint, 15 episodes ended at the goal and five at the lower boundary. Its mean path was 8.367 m, ranging from 7.800 to 9.107 m. The straight-line reference averaged 3.958 m across all 20 episodes and ended early in 12 collisions, so this aggregate cannot establish B's path efficiency. At 125,000 B reached 16 goals and at 150,000 it reached 15 on the same validation seeds.
+
+Progress was the largest mean absolute training term, about 49% of the sum in A and 38% in B. Action change was second at about 31% and 28%. The terminal goal bonus averaged 0.01130 per training decision in B and was zero in A. These run-wide averages dilute rare terminal penalties and do not establish what caused action saturation. One hypothesis is that the progress and action-change terms can favor sustained motion with little variation without producing a strict goal event. Another is that the small lower-altitude margin interacts with vertical requests even at scale 0.25, as seen in late B boundary outcomes. Before tuning in Task 13.10, measure time-resolved goal-relative trajectories, segment minimum distance, dwell under an explicit termination convention, per-term validation rewards, and action saturation by axis. Additional independent training seeds would be needed to assess variability. These 150,000-decision curves are descriptive and provide no thesis-level conclusion.
+
 ## Regression and artifact checks
 
-The offline Task 5 runner passed 152 Python tests, both read-only integration cases and all 15 Gazebo checks. The CPU benchmark suite ran 94 cases with 90 passing and four training-dependent CartPole cases intentionally skipped. Across the two suites, 242 tests passed, including six new tests. The retained detector probes matched expectations in 52/52 fixture and 15/15 validation trials. The v2 replay reproduced all six traces exactly across five resets, with 0.0 m maximum deviation for both X3 and obstacle poses.
+The offline Task 5 runner passed 152 Python tests, both read-only integration cases and all 15 Gazebo checks in 30 seconds. The full benchmark unit suite passed 94 tests, including its four bounded CartPole fixtures. The two suites passed 246 tests total. Of those, 242 were run in the earlier no-training pass, compared with 236 before Task 13.9. The prior crash test recovered the 1,000-decision checkpoint after SIGKILL and finished at 2,000 decisions. Neither completed S1 run was restarted or evaluated again. The retained detector probes matched expectations in 52/52 fixture and 15/15 validation trials. The v2 replay reproduced all six traces exactly across five resets, with 0.0 m maximum deviation for both X3 and obstacle poses.
 
-The initial PPO A attempt ran through the first 1,000 decisions, then was stopped once a record-writing error was identified. The writer printed JSON to stdout instead of writing to its open file. The original logs and artifacts are saved as the logging prototype. The corrected run reused the same seed and settings.
+The initial PPO A attempt ran through the first 1,000 decisions, then was stopped once a record-writing error was identified. The writer printed JSON to stdout instead of writing to its open file. The original logs and artifacts are saved as the logging prototype. A later aborted A attempt reached 24,000 without a nonzero checkpoint. Both aborted attempts are separate from the finished A and B, which each started at step zero. All 353 pre-existing result files and three catalogs still match their recorded hashes.
 
 ## Reproduction
 
@@ -84,15 +162,13 @@ run /usr/bin/python3 -Bu tests/task13-9-verification.py altitude --workers 10 \
     --scales 1.0 0.25 --output /evidence/altitude.json
 ```
 
-The smoke command uses the selected worker count and writes each policy run in its own evidence directory. The replay command verifies the checkpoint and VecNormalize checksums, freezes statistics, and evaluates the designated validation seeds.
+For future runs, the [detached launcher](task13-9-resume-notes.md) uses eight CPU workers with periodic checkpoints. To reproduce only the table export from the finished logs, point the runner at the saved evidence. It attempts the PNG after writing the tables.
 
-```bash
-# Set best to the worker count selected by the evidence in this report.
-run /usr/bin/python3 -Bu tests/task13-9-ppo-smoke.py train --workers "$best" --scale 1.0 --output /evidence/ppo-a
-run /usr/bin/python3 -Bu tests/task13-9-ppo-smoke.py evaluate --workers "$best" --scale 1.0 --output /evidence/ppo-a
-run /usr/bin/python3 -Bu tests/task13-9-ppo-smoke.py train --workers "$best" --scale 0.25 --output /evidence/ppo-b
-run /usr/bin/python3 -Bu tests/task13-9-ppo-smoke.py evaluate --workers "$best" --scale 0.25 --output /evidence/ppo-b
-run /usr/bin/python3 -Bu tests/task13-9-ppo-smoke.py chart --runs /evidence/ppo-a /evidence/ppo-b \
-    --output /evidence/learning-curves.png
-run bash tests/task5-checks.sh
-```
+~~~bash
+out="$PWD/results/task13-9-detached"
+docker run --rm --network none --pull never --user "$(id -u):$(id -g)" \
+  -v "$PWD:/workspace:ro" -v "$out:/evidence" -v "$out/runtime/site-packages:/rl:ro" \
+  -e PYTHONPATH=/workspace/src:/rl -w /workspace uav-avoidance-dev:task1 \
+  /usr/bin/python3 -Bu tests/task13-9-ppo-smoke.py chart \
+  --runs /evidence/ppo-a /evidence/ppo-b --output /evidence/learning-curves.png
+~~~

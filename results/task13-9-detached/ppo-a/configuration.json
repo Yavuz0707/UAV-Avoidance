@@ -1,0 +1,59 @@
+{
+  "environment": "Gazebo functional v2",
+  "family": "s1_static",
+  "split": "train",
+  "policy": "MlpPolicy",
+  "layers": [
+    64,
+    64
+  ],
+  "seed": 0,
+  "total_decisions": 150000,
+  "workers": 8,
+  "n_steps": 125,
+  "batch_size": 125,
+  "z_action_scale": 1.0,
+  "prefetch": true,
+  "torch": "2.15.0+cpu",
+  "sb3": "2.9.2",
+  "normalization": {
+    "observations": true,
+    "reward": true
+  },
+  "evaluation_seeds": [
+    200000,
+    200001,
+    200002,
+    200003,
+    200004,
+    200005,
+    200006,
+    200007,
+    200008,
+    200009,
+    200010,
+    200011,
+    200012,
+    200013,
+    200014,
+    200015,
+    200016,
+    200017,
+    200018,
+    200019
+  ],
+  "checkpoints_every_decisions": 5000,
+  "validation_every_decisions": 25000,
+  "live_validation_workers": 2,
+  "tuning": false,
+  "ppo": {
+    "n_epochs": 10,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "learning_rate": 0.0003,
+    "clip_range": 0.2
+  }
+}

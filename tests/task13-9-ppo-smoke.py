@@ -333,7 +333,16 @@ def evaluate(args):
 
 
 def chart(args):
-    import matplotlib
+    from task13_9_report import export_tables
+
+    export_tables(args.output, args.runs)
+    try:
+        import matplotlib
+    except ModuleNotFoundError as error:
+        if error.name != "matplotlib":
+            raise
+        print("PNG unavailable: matplotlib is missing. Wrote learning-curve CSV and text tables.")
+        return
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 

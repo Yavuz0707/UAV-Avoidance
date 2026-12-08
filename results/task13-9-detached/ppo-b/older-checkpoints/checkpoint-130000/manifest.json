@@ -1,0 +1,17 @@
+{
+  "decisions": 130000,
+  "target": 130000,
+  "validation": false,
+  "ppo": {
+    "file": "checkpoint-130000/ppo.zip",
+    "sha256": "98d7178799da56770151efc68b159f5c22397956dec208b0d5b9b67f3a19dcb2"
+  },
+  "vecnormalize": {
+    "file": "checkpoint-130000/vecnormalize.pkl",
+    "sha256": "abb093a0f7c98b9948ae8052aadd707568ef74655a7114f166c83e1b3bfdebfa"
+  },
+  "resume": {
+    "file": "checkpoint-130000/resume.pkl",
+    "sha256": "4074bfe6412547d088a54de39aca31dd8b999df86e2b49a884a65873759af238"
+  }
+}

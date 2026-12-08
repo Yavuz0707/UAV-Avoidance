@@ -1,0 +1,19 @@
+A: z = 1.0. B: z = 0.25. Validation columns are episode counts.
+Option  Checkpoint      Train return  Train lower  Success  Contact  Boundary  Timeout  Fault
+A       0                          —            —        0        0         0       20      0
+A       25000                 -8.778        0.306        0        0         0       20      0
+A       50000                 -7.264        0.000        0        0         0       20      0
+A       75000                 -3.677        0.000        0        0         0       20      0
+A       100000                -1.458        0.000        0        0         0       20      0
+A       125000                -0.977        0.000        0        0         0       20      0
+A       150000                -0.525        0.000        0        0         0       20      0
+A       straight                   —            —        8       12         0        0      0
+B       0                          —            —        0        0         0       20      0
+B       25000                 -9.869        0.067        0        5        15        0      0
+B       50000                 -7.809        0.000        0        0        20        0      0
+B       75000                 -2.002        0.178        0        0        20        0      0
+B       100000                 1.966        0.086        7        0         0       13      0
+B       125000                 4.938        0.037       16        0         2        2      0
+B       150000                 6.024        0.034       15        0         5        0      0
+B       straight                   —            —        8       12         0        0      0
+Per-episode minimum goal distance and time in the goal radius are blank when unrecorded.

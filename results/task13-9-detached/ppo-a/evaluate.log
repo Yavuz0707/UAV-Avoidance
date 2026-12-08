@@ -1,0 +1,2 @@
+Validation straight at checkpoint None, scale 1.0
+{'decisions': None, 'target': None, 'mode': 'straight', 'z_action_scale': 1.0, 'wall_s': 71.93539090000013, 'episodes': 20, 'valid': 20, 'counts': {'physical_collision': 12, 'goal': 8}, 'faults': 0, 'strict_success': 8, 'lower_boundary': 0, 'mean_return': 1.3431803904473782, 'mean_abs_proposed_action': 0.347772890329361, 'mean_path_length_m': 3.9580540551827617}

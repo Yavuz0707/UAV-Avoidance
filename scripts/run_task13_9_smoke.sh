@@ -47,7 +47,7 @@ if [[ $# != 0 ]]; then
     printf 'Usage: %s [--stop]\n' "$0" >&2
     exit 2
 fi
-if [[ -f "$out"/ppo-a/complete && -f "$out"/ppo-b/complete && -s "$out"/learning-curves.png ]]; then
+if [[ -f "$out"/ppo-a/complete && -f "$out"/ppo-b/complete && ( -s "$out"/learning-curves.png || -s "$out"/learning-curves.txt ) ]]; then
     printf 'Already finished. Logs: %s\n' "$out"
     exit
 fi
