@@ -17,6 +17,7 @@ from .environment_prefetch import PreparedServer
 from .environment_remote import RemoteEpisode
 from .environment_session import GazeboEpisode, episode_fault, measured_velocity
 from .errors import DataUnavailableError, ReadTimeoutError
+from .fault_journal import write_fault
 from .functional_detectors import EpisodeTracker
 from .functional_scenarios_v2 import catalog, generate
 
@@ -60,6 +61,7 @@ class EnvironmentConfig:
     fault_fraction_limit: float=0.005
     reward: RewardWeights=field(default_factory=RewardWeights)
     goal_diagnostics_band: float | None = None
+    fault_log: Path | None = None
 
     def __post_init__(self):
         _check_split(self.split,self.allow_sealed_test)
@@ -127,8 +129,10 @@ class UAVAvoidanceEnv(gym.Env):
         path=self._pid_file
         if path is not None and self.config.prefetch:
             path=path.with_name(f"{path.name}.{next(self._session_serial)}")
-        return self._session_factory(spec,self.config.plugin,allow_sealed_test=self.config.allow_sealed_test,
-                                     pid_file=path)
+        options = {"allow_sealed_test": self.config.allow_sealed_test, "pid_file": path}
+        if self.config.fault_log is not None and self._session_factory in (GazeboEpisode, RemoteEpisode):
+            options["fault_log"] = self.config.fault_log
+        return self._session_factory(spec, self.config.plugin, **options)
 
     def _prepare_session(self,spec):
         if self._preparation_slots is None:
@@ -199,6 +203,8 @@ class UAVAvoidanceEnv(gym.Env):
                         prefetch_fault=episode_fault(error)
                 prefetched=self._session is not None
                 if prefetch_fault is not None:
+                    write_fault(self.config.fault_log, "environment_prefetch", prefetch_fault,
+                                **self.layout_info)
                     self.fault_budget.record(True)
             if self._session is None:
                 self._session=self._start_session(spec)
@@ -209,6 +215,8 @@ class UAVAvoidanceEnv(gym.Env):
             self._action=np.zeros(3,dtype=np.float32)
             data,_,self._yaw=self._observe(self._tick,self._session.hover_velocity)
         except SIM_ERRORS as error:
+            write_fault(self.config.fault_log, "environment_reset", episode_fault(error),
+                        **self.layout_info)
             self._close_active()
             self.fault_budget.record(True)
             raise SimulationFault(episode_fault(error)) from error
@@ -242,6 +250,8 @@ class UAVAvoidanceEnv(gym.Env):
             obs,clearance,yaw=self._observe(tick,measured_velocity(self._tick,tick))
             obs_time=time.perf_counter()-before
         except SIM_ERRORS as error:
+            write_fault(self.config.fault_log, "environment_step", episode_fault(error),
+                        **self.layout_info)
             self._close_active()
             self.fault_budget.record(True)
             return self._last_observation.copy(),0.0,False,True,info | {

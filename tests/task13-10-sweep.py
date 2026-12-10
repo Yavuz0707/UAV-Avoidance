@@ -47,7 +47,8 @@ def replay(source, output, scope, scale, steps, band, *, settings=None):
         with tempfile.NamedTemporaryFile(dir=output, prefix=f".trace-{step:06d}-", delete=False) as handle:
             pending = Path(handle.name)
         row = evaluate(source, saved[step], WORKERS, scale=scale, seeds=seeds,
-                       diagnostics_band=band, environment_options=settings,
+                       diagnostics_band=band,
+                       environment_options=(settings or {}) | {"fault_log": output / "worker-faults.jsonl"},
                        trace_sink=partial(append_row, pending))
         trials = row["trials"]
         latency_count = sum(trial["diagnostics"]["latency_samples"] for trial in trials)

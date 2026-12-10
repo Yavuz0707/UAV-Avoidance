@@ -46,8 +46,17 @@ if active:
     print(f"{label} replica: {config} seed={seed}")
     print("Last timestep:", rollout.get("decisions", 0),
           "checkpoint:", checkpoints[-1].name if checkpoints else "none")
-    print("Faults:", rollout.get("run_faults", "—"), "training,",
+    summary_path = replica / "training-summary.json"
+    summary = json.loads(summary_path.read_text()) if summary_path.is_file() else {}
+    attempt = last(replica / "attempts.jsonl")
+    training_faults = (summary.get("faults") if summary.get("last_attempt") == attempt.get("attempt")
+                       and summary else rollout.get("run_faults"))
+    print("Faults:", training_faults if training_faults is not None else "—", "training,",
           validation.get("faults", "—"), "in latest evaluation")
+    fault = last(replica / "worker-faults.jsonl")
+    if fault:
+        print("Latest worker fault record:",
+              json.dumps({k: v for k, v in fault.items() if k != "gazebo_log_tail"}))
     print("Last evaluation row:",
           json.dumps({"replica": str(latest_path.parent.relative_to(folder)),
                       **{k: v for k, v in validation.items() if k != "trials"}})

@@ -15,6 +15,7 @@ from .environment import FaultBudget, SimulationFault
 from .environment_session import signal_group
 from .environment_prefetch import PreparationSlots
 from .environment_worker import run_worker
+from .fault_journal import write_fault
 
 
 @dataclass(slots=True)
@@ -39,6 +40,7 @@ class IsolatedVecEnv(VecEnv):
         self._reset_layouts = [None] * n_workers
         self.timeout=reply_timeout_s
         self.fault_budget=FaultBudget(config.fault_fraction_limit)
+        self._last_fault = None
         self.restart_count=0
         self.metrics_last=[]
         self._ctx=mp.get_context("spawn")
@@ -155,6 +157,25 @@ class IsolatedVecEnv(VecEnv):
                 signal_group(pid,signal.SIGKILL)
         slot.pipe.close()
 
+    def _count_fault(self, index, stage, reason, layout):
+        self.fault_budget.record(True)
+        self._last_fault = {"worker": index, "origin": stage, "layout_id": layout.get("layout_id"),
+                            "reason": str(reason)}
+        write_fault(self.config.fault_log, stage, reason, worker=index,
+                    worker_pid=self._workers[index].process.pid, layout_id=layout.get("layout_id"),
+                    faults=self.fault_budget.faults, episodes=self.fault_budget.episodes)
+
+    def _check_fault_budget(self):
+        if not self.fault_budget.exceeded:
+            return
+        message = f"Fault threshold exceeded: {self.fault_budget.faults}/{self.fault_budget.episodes} episodes"
+        if self._last_fault is not None:
+            last = self._last_fault
+            message += (f"; last fault in {last['origin']} on worker {last['worker']} "
+                        f"({last['layout_id']}): {last['reason']}")
+        write_fault(self.config.fault_log, "fault_budget", message, triggering_fault=self._last_fault)
+        raise SimulationFault(message)
+
     def _restart(self,index):
         self._stop_worker(self._workers[index],graceful=False)
         self._workers[index]=self._spawn(index)
@@ -206,14 +227,14 @@ class IsolatedVecEnv(VecEnv):
                 if i in failed:
                     raise _Disconnected("worker unavailable at reset")
                 obs,info,timing=self._recv(slot,deadline)
-            except (_Disconnected,SimulationFault):
-                self.fault_budget.record(True)
+            except (_Disconnected,SimulationFault) as error:
+                self._count_fault(i, "vector_reset", error, self.reset_infos[i])
                 self._restart(i)
                 obs,info,timing=self._reset_worker(i,reset_seeds[i],self._options[i])
             observations.append(obs)
             metrics.append(timing)
             if "prefetch_fault" in timing:
-                self.fault_budget.record(True)
+                self._count_fault(i, "vector_prefetch", timing["prefetch_fault"], info)
             self.reset_infos[i]=info
         self.metrics_last=metrics
         self._last_obs=observations
@@ -224,8 +245,7 @@ class IsolatedVecEnv(VecEnv):
     def step_async(self,actions):
         if self._pending or not self._last_obs:
             raise RuntimeError("Reset the vector and wait for any previous step")
-        if self.fault_budget.exceeded:
-            raise SimulationFault(f"Fault threshold exceeded: {self.fault_budget.faults}/{self.fault_budget.episodes} episodes")
+        self._check_fault_budget()
         if len(actions)!=len(self._workers):
             raise ValueError("Expected one action per worker")
         self._faulted={}
@@ -251,7 +271,7 @@ class IsolatedVecEnv(VecEnv):
                     raise _Disconnected(self._faulted[i])
                 obs,reward,done,info,reset_info,timing=self._recv(slot,deadline)
             except _Disconnected as error:
-                self.fault_budget.record(True)
+                self._count_fault(i, "vector_disconnected", error, self.reset_infos[i])
                 self._restart(i)
                 obs,reset_info,timing=self._reset_worker(i,self._next_seed(i),self._reset_layouts[i])
                 reward,done=0.0,True
@@ -261,13 +281,16 @@ class IsolatedVecEnv(VecEnv):
             else:
                 if done:
                     self._episode_counts[i]+=1
-                    self.fault_budget.record(info.get("sim_fault",False))
+                    if info.get("sim_fault", False):
+                        self._count_fault(i, "vector_step", info["fault_reason"], info)
+                    else:
+                        self.fault_budget.record(False)
                     if "reset_sim_fault" in info:
-                        self.fault_budget.record(True)
+                        self._count_fault(i, "vector_autoreset", info["reset_sim_fault"], info)
                         self._restart(i)
                         obs,reset_info,timing=self._reset_worker(i,self._next_seed(i),self._reset_layouts[i])
             if "prefetch_fault" in timing:
-                self.fault_budget.record(True)
+                self._count_fault(i, "vector_prefetch", timing["prefetch_fault"], reset_info or info)
                 info["prefetch_fault"]=timing["prefetch_fault"]
             if done:
                 self.reset_infos[i]=reset_info

@@ -52,7 +52,8 @@ def train(args):
         raise ValueError("The run and checkpoint period must contain complete vector rollouts")
     tuning = getattr(args, "tuning", None)
     seed = tuning["seed"] if tuning else 0
-    environment_options = args.environment_options if tuning else None
+    environment_options = (args.environment_options | {"fault_log": out / "worker-faults.jsonl"}
+                           if tuning else None)
     algorithm_options = args.algorithm_options if tuning else {}
     settings={"environment":"Gazebo functional v2","family":FAMILY,"split":"train","policy":"MlpPolicy",
               "layers":[64,64],"seed":seed,"total_decisions":total,"workers":n,"n_steps":steps,"batch_size":steps,

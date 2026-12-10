@@ -8,12 +8,13 @@ from .environment_session import GazeboEpisode, signal_group
 from .errors import DataUnavailableError, ReadTimeoutError
 
 
-def _serve(pipe,spec,plugin,allow_test,pid_file,client_file):
+def _serve(pipe,spec,plugin,allow_test,pid_file,client_file,fault_log):
     os.setsid()
     client_file.write_text(str(os.getpid()),encoding="ascii")
     episode=None
+    method="startup"
     try:
-        episode=GazeboEpisode(spec,plugin,allow_sealed_test=allow_test,pid_file=pid_file)
+        episode=GazeboEpisode(spec,plugin,allow_sealed_test=allow_test,pid_file=pid_file,fault_log=fault_log)
         pipe.send(("ok",(episode.partition,episode.hover,episode.detector_hover,
                          episode.hover_velocity,episode.startup_wall_s)))
         while True:
@@ -26,9 +27,13 @@ def _serve(pipe,spec,plugin,allow_test,pid_file,client_file):
         pass
     except Exception as error:
         try:
-            pipe.send(("error",f"{type(error).__name__}: {error}"))
-        except (BrokenPipeError,EOFError,OSError):
-            pass
+            if episode is not None:
+                episode.record_failure(method, error)
+        finally:
+            try:
+                pipe.send(("error",f"{type(error).__name__}: {error}"))
+            except (BrokenPipeError,EOFError,OSError):
+                pass
     finally:
         if episode is not None:
             episode.close()
@@ -39,14 +44,14 @@ def _serve(pipe,spec,plugin,allow_test,pid_file,client_file):
 class RemoteEpisode:
     """Carry tick evidence over a pipe with no shared native-client threads."""
 
-    def __init__(self,spec,plugin,*,allow_sealed_test=False,pid_file):
+    def __init__(self,spec,plugin,*,allow_sealed_test=False,pid_file,fault_log=None):
         ctx=mp.get_context("spawn")
         own,peer=ctx.Pipe()
         self._pipe=own
         self._pid_file=pid_file
         self._client_file=pid_file.with_name(pid_file.name+".client")
         self._child=ctx.Process(target=_serve,
-                                args=(peer,spec,plugin,allow_sealed_test,pid_file,self._client_file),
+                                args=(peer,spec,plugin,allow_sealed_test,pid_file,self._client_file,fault_log),
                                 daemon=True)
         self._child.start()
         peer.close()

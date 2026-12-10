@@ -13,6 +13,7 @@ from xml.etree import ElementTree as ET
 
 from .adapters.x3_control import X3Control
 from .errors import DataUnavailableError, ReadTimeoutError
+from .fault_journal import write_fault
 from .functional_detectors import Ledger, Tick
 from .functional_scenarios import ROOT
 from .functional_scenarios_v2 import materialize
@@ -92,12 +93,14 @@ class GazeboEpisode:
     SETTLE_S=0.025
     STEPS=25
 
-    def __init__(self, spec, plugin, *, allow_sealed_test=False, verification="light", pid_file=None):
+    def __init__(self, spec, plugin, *, allow_sealed_test=False, verification="light", pid_file=None, fault_log=None):
         if spec.layout.split=="test" and not allow_sealed_test:
             raise PermissionError("Sealed test simulations require explicit opt-in")
         self.partition=f"task138-{uuid4().hex}"
         self._temp=tempfile.TemporaryDirectory(prefix="task138-world-")
         self._pid_file=pid_file
+        self._fault_log = fault_log
+        self._layout = spec.layout
         self.control=self.ledger=self.paused=self.process=None
         self._log=None
         self._suspended=False
@@ -143,9 +146,24 @@ class GazeboEpisode:
                 raise DataUnavailableError("Fresh layout did not reach a valid hover")
             self.startup_wall_s=time.perf_counter()-started
             self._boundary=end
-        except BaseException:
-            self.close()
+        except BaseException as error:
+            try:
+                if isinstance(error, Exception):
+                    self.record_failure("startup", error)
+            finally:
+                self.close()
             raise
+
+    def record_failure(self, operation, error):
+        if self._fault_log is None:
+            return
+        with self._log_path.open("rb") as stream:
+            stream.seek(max(0, self._log_path.stat().st_size - 4096))
+            tail = stream.read(4096).decode("utf-8", errors="replace")
+        exit_code = self.process.poll() if self.process is not None else None
+        write_fault(self._fault_log, "gazebo_" + operation, episode_fault(error),
+                    partition=self.partition, family=self._layout.family, split=self._layout.split,
+                    layout_seed=self._layout.seed, gazebo_exit_code=exit_code, gazebo_log_tail=tail)
 
     def suspend_prepared(self):
         """Hold preparation at its already verified boundary without burning CPU."""

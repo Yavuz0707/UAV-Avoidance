@@ -68,3 +68,14 @@ docker run --rm --init --pull never --network none --user "$(id -u):$(id -g)" \
   -w /workspace uav-avoidance-dev:task1 /usr/bin/python3 -Bu tests/task13-10-sweep.py \
   diagnose --saved /saved --output /evidence --near-goal-multiplier 2
 ~~~
+
+## December 8–9 fault-threshold incidents
+
+| Replica | Failure time (UTC) | Evidence |
+| --- | --- | --- |
+| C1 seed 0 | December 8, 12:55:18 | The first replica log reports one fault in four tracked episodes after the 2,000-decision row. The same replica completed on a later attempt. |
+| C2 seed 1 | December 9, 08:07:20 | The last full rollout was at 1,000 decisions. The failed-attempt summary recorded 1,960 actual decisions, one fault, and zero worker restarts. The replica log reports one fault in three tracked episodes. |
+
+The original worker protocol returned fault details through its pipe. The trainer kept periodic rollout totals, and the vector raised the budget exception before the next rollout could be written. Gazebo logs were kept in temporary directories. The stopped container retained a world directory timestamped 08:07:16 UTC during the second incident, with empty Gazebo, paused-pose and active-tick files. No surviving exception or process exit status tied that directory to the counted fault. The original simulator error is **not verified for either incident**. [Incident transcripts and recovered log index](../results/task13-10-incidents/)
+
+The sweep now appends fault reasons, operation, worker or partition identity, layout identity, and any available Gazebo log tail to each replica's worker-faults.jsonl before cleanup or recovery. The budget exception also names the latest counted fault. The fault ceiling and registered experiment settings are unchanged. The status command reports the failed attempt's fault count and the latest captured fault when available.
