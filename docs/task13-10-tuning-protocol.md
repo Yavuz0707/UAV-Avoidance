@@ -33,3 +33,29 @@ Task 13.9 train phases took 45.7–50.7 minutes with inline validation. After su
 Run C0 through C5 in order, seed 0 then seed 1, with one replica active at a time. Stop training each replica at exactly 150,000 decisions. Save an atomic checkpoint every 5,000 decisions and retain both evaluation snapshots. Evaluate the 100,000- and 150,000-decision snapshots after training, in their own eight-worker batch sessions. This avoids concurrent training and validation workers sharing memory and leaves the training episode stream uninterrupted between progress checkpoints.
 
 The existing simulator fault ceiling is 0.5% of tracked training episodes. A fatal simulator, checkpoint or runner error stops the launcher and leaves the partial replica and any completed runs on disk. Resume an infrastructure interruption from the last committed checkpoint. A fault threshold or unusable required result remains a failed or incomplete record until reviewed. Finish when all twelve scheduled replicas have complete records. Do not extend training, add candidates, rerank on confirmation, or rerun a replica because of its observed score. At most one adaptive second round of up to four configurations may be proposed later. It requires a separate protocol update with reasons written before launch. This launcher does not implement it.
+
+## Post-hoc amendment for round two
+
+Approved on December 10, 2026, after reviewing round-one data. This amendment supersedes the original stop-on-first-failure scheduler and activates one adaptive round. The original round-one ranking stays on record. The proposed worse-seed tie-break was rejected and will not be applied.
+
+### Fault accounting and retry
+
+The existing 0.5% threshold is enforced only after **50 finished episode records in the current attempt**. The denominator includes valid endings and simulator-fault truncations. Standalone reset, server-start or prefetch failures do not add an episode to the denominator. Count their faults as infrastructure and preserve their reasons, even during the initial 50-episode window. A resumed training attempt opens a new budget window. The cumulative checkpoint counts and append-only fault journal remain separate from that window.
+
+A terminal simulator fault is excluded from algorithm outcome counts and reported separately. A failed prepared-server startup used for an assigned layout can fall back to a fresh same-layout startup. Its journal records a non-scored **startup_retry** and the vector counts the underlying fault once. An unused failed preparation is recorded separately as non-scored **startup_not_retried**. These labels describe whether a new startup was attempted and do not imply that any retry succeeded. The layout 200031 incident is historical and was not retroactively reclassified.
+
+The launcher retries a failed replica once from its latest available checkpoint. On a second failure, it writes **failed_twice** to the events log, keeps partial evidence, and advances to the next replica. Returned failures are persisted across launcher restarts. Exports enumerate failed and incomplete replicas and leave missing scores empty. Finished replicas are skipped on resume. These are operational changes. The trial metrics and other training settings remain comparable to the original experiment, with the documented caveat that a resumed episode stream can differ.
+
+### Original and amended rankings
+
+Report the original **ungated** registered ranking alongside the amended ranking, using each config's pooled applicable training seeds and showing the underlying seed-level results. Keep the round-one-only ranking available as its own historical result.
+
+For the amended ranking, a replica with a valid final TUNING timeout rate of **50% or higher** is flagged **non-solving** and excluded from the ranked sample. Missing or infrastructure-invalid replicas remain incomplete under the original rule. A config without a passing seed is ineligible. Report the number passing out of the planned pool, separately identifying non-solving and incomplete replicas. Rank gate-passing replicas using the original priority: lower mean violations, higher mean strict success, then lower mean decision latency. Retain the existing tie rule using the larger of the two within-config seed ranges for each metric. A single passing seed has observed range zero and must be identified as a single-seed estimate. Report shared ranks where every criterion ties. No selection is authorized in this launch.
+
+### Approved round-two allocation
+
+Run **C0, C2, C3 and C7** with fresh training seeds **2, 3 and 4**, 150,000 decisions each, sequentially on eight CPU workers. C0 is the baseline, C2 changes progress weight to 2, C3 changes normalized slew limit to 0.25, and C7 changes the vertical scale to 0.50. All reward, slew and vertical-scale choices are **advisor-unconfirmed**. C6 and C8 are dropped for budget. C1, C4 and C5 are outside the round-two allocation.
+
+Save checkpoints every 5,000 decisions and replay the 100k and 150k snapshots on all 50 TUNING seeds 200000–200049. Reserve **11 hours** at the 55-minute planning rate for **12 replicas, 1.8 million decisions, and 1,200 scored episodes**. Round one took about 6 h 12 min for successful attempts. Keep the planning reserve for slower runs and possible retries. Use round-one seeds 0 and 1 with fresh seeds 2–4 when pooling C0, C2 and C3. C7 has only seeds 2–4. C1, C4 and C5 retain two original seeds when included in cross-round reporting. Never substitute confirmation data for missing tuning data.
+
+Launch or resume with **bash scripts/run_task13_10_sweep.sh --round 2**. Inspect progress with **bash scripts/status_task13_10.sh --round 2**. Outputs go to **results/task13-10-sweep-r2/**. The confirmation subset and sealed test split remain closed. No confirmation, selection or further adaptive round is authorized.
