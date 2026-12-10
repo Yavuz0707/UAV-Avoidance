@@ -9,6 +9,7 @@ TUNING_SEEDS = tuple(range(200000, 200050))
 # Reserved for a later, separately authorized confirmation workflow.
 CONFIRMATION_SEEDS = tuple(range(200050, 200100))
 TRAIN_SEEDS = (0, 1)
+ROUND_TWO_SEEDS = (2, 3, 4)
 TUNING_CHECKPOINTS = (100_000, 150_000)
 DIAGNOSTIC_CHECKPOINTS = (100_000, 125_000, 150_000)
 DECISIONS = 150_000
@@ -28,11 +29,17 @@ CHANGES = {
     "C8": {"z_action_scale": 0.10},
 }
 ADMITTED = ("C0", "C1", "C2", "C3", "C4", "C5")
+ROUND_TWO = ("C0", "C2", "C3", "C7")
 
 
-def configuration(identifier):
-    if identifier not in ADMITTED:
-        raise ValueError(f"{identifier} is outside the pre-registered round-one budget")
+def round_plan(round_number):
+    configs, seeds = {1: (ADMITTED, TRAIN_SEEDS), 2: (ROUND_TWO, ROUND_TWO_SEEDS)}[round_number]
+    return {"configs": list(configs), "seeds": list(seeds), "estimate_s": ESTIMATE_S}
+
+
+def configuration(identifier, round_number=1):
+    if identifier not in round_plan(round_number)["configs"]:
+        raise ValueError(f"{identifier} is outside the registered round {round_number} budget")
     change = CHANGES[identifier]
     weight = RewardWeights()
     weights = replace(weight, **{key: value for key, value in change.items() if key in asdict(weight)})

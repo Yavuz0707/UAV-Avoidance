@@ -1,4 +1,6 @@
+import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from threading import Event
 import unittest
 
@@ -59,13 +61,17 @@ class PrefetchTests(unittest.TestCase):
             if len(seen)==1:
                 raise DataUnavailableError("synthetic preparation fault")
             return StubSession(spec)
-        with UAVAvoidanceEnv(configuration(prefetch=True),session_factory=create) as env:
+        fault_log = Path(self.enterContext(TemporaryDirectory())) / "worker-faults.jsonl"
+        with UAVAvoidanceEnv(configuration(prefetch=True, fault_log=fault_log),session_factory=create) as env:
             env.prepare_next(seed=7)
             _,info=env.reset(seed=7)
             self.assertEqual(seen,[info["layout_seed"]]*2)
             self.assertIn("preparation fault",env.last_metrics["prefetch_fault"])
             self.assertFalse(env.last_metrics["prefetched"])
             self.assertEqual(env.fault_budget.faults,1)
+        entries = [json.loads(line) for line in fault_log.read_text().splitlines()]
+        self.assertEqual([row["stage"] for row in entries], ["environment_prefetch", "startup_retry"])
+        self.assertFalse(entries[-1]["scored"])
 
     def test_dead_prepared_server_is_replaced(self):
         sessions=[]

@@ -7,14 +7,18 @@ from functools import partial
 import json
 from pathlib import Path
 import runpy
+import subprocess
+import sys
 import tempfile
 import time
 
 from task13_9_checkpoint import append_row, checkpoints, read_rows, sync_directory, write_json
 from task13_10_protocol import (
-    ADMITTED, DECISIONS, DIAGNOSTIC_CHECKPOINTS, ESTIMATE_S, TRAIN_SEEDS,
-    TUNING_CHECKPOINTS, TUNING_SEEDS, WORKERS, configuration, validation_seeds,
+    DECISIONS, DIAGNOSTIC_CHECKPOINTS,
+    TUNING_CHECKPOINTS, TUNING_SEEDS, WORKERS, configuration, round_plan, validation_seeds,
 )
+
+from task13_10_schedule import schedule
 
 
 def smoke_runner():
@@ -68,7 +72,9 @@ def replay(source, output, scope, scale, steps, band, *, settings=None):
 
 
 def run_one(args):
-    config = configuration(args.config)
+    config = configuration(args.config, args.round_number)
+    if args.seed not in round_plan(args.round_number)["seeds"]:
+        raise ValueError("Training seed is outside the registered round")
     settings = environment_options(config)
     source = args.output
     print(f"Opening replica {args.config}, seed {args.seed}", flush=True)
@@ -93,14 +99,27 @@ def run_one(args):
 def export(args):
     output = args.output
     header = ("config", "seed", "checkpoint", "episodes", "faults", "violations", "strict_success",
-              "mean_decision_latency_s")
+              "mean_decision_latency_s", "replica_status", "training_infrastructure_faults",
+              "validation_infrastructure_faults", "startup_retries", "startup_not_retried")
     rows = []
-    for config in ADMITTED:
-        for seed in TRAIN_SEEDS:
+    plan = round_plan(args.round_number)
+    for config in plan["configs"]:
+        for seed in plan["seeds"]:
             source = output / config / f"seed-{seed}"
-            for entry in read_rows(source / "validation.jsonl"):
-                rows.append((config, seed, entry["decisions"], entry["episodes"], entry["faults"],
-                             entry["violation_count"], entry["strict_success"], entry["mean_decision_latency_s"]))
+            journal = read_rows(source / "worker-faults.jsonl")
+            state = next((name for name in ("complete", "failed_twice")
+                          if (source / f"{name}.json").is_file()), "incomplete")
+            training_faults = sum(row["stage"].startswith("vector_") and
+                                  row.get("split") == "train"
+                                  for row in journal)
+            retry = sum(row["stage"] == "startup_retry" for row in journal)
+            unused = sum(row["stage"] == "startup_not_retried" for row in journal)
+            entries = read_rows(source / "validation.jsonl") or [{}]
+            for entry in entries:
+                rows.append((config, seed, entry.get("decisions"), entry.get("episodes"),
+                             entry.get("faults"), entry.get("violation_count"), entry.get("strict_success"),
+                             entry.get("mean_decision_latency_s"), state, training_faults,
+                             entry.get("infrastructure_faults"), retry, unused))
     with (output / "tuning-observations.csv").open("w", newline="") as handle:
         writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(header)
@@ -117,9 +136,9 @@ def export(args):
         print(f"PNG unavailable ({error}). CSV and text tables were written.")
         return
     chart, axes = plt.subplots(2, 1, figsize=(9, 6), layout="constrained")
-    for config in ADMITTED:
-        for seed in TRAIN_SEEDS:
-            points = [row for row in rows if row[:2] == (config, seed)]
+    for config in plan["configs"]:
+        for seed in plan["seeds"]:
+            points = [row for row in rows if row[:2] == (config, seed) and row[3]]
             label = f"{config} seed {seed}"
             for axis, index in zip(axes, (5, 6), strict=True):
                 axis.plot([row[2] for row in points], [row[index] / row[3] for row in points],
@@ -130,6 +149,18 @@ def export(args):
     chart.savefig(output / "tuning-observations.png", dpi=150)
 
 
+def run_schedule(args):
+    def invoke(config, seed, output):
+        with (output / "replica.log").open("ab") as log:
+            return subprocess.run(
+                [sys.executable, "-Bu", str(Path(__file__).resolve()), "one",
+                 "--round", str(args.round_number), "--config", config, "--seed", str(seed),
+                 "--output", str(output)], stdout=log, stderr=subprocess.STDOUT, check=False,
+            ).returncode
+
+    schedule(args.output, round_plan(args.round_number), invoke)
+
+
 def main():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="phase", required=True)
@@ -138,12 +169,16 @@ def main():
     diagnostic.add_argument("--output", type=Path, required=True)
     diagnostic.add_argument("--near-goal-multiplier", type=float, default=2.0)
     run = sub.add_parser("one")
-    run.add_argument("--config", choices=ADMITTED, required=True)
-    run.add_argument("--seed", choices=TRAIN_SEEDS, type=int, required=True)
+    run.add_argument("--config", required=True)
+    run.add_argument("--seed", type=int, required=True)
     run.add_argument("--output", type=Path, required=True)
     report = sub.add_parser("export")
     report.add_argument("--output", type=Path, required=True)
-    sub.add_parser("plan")
+    launcher = sub.add_parser("schedule")
+    launcher.add_argument("--output", type=Path, required=True)
+    plan = sub.add_parser("plan")
+    for command in (run, report, launcher, plan):
+        command.add_argument("--round", dest="round_number", type=int, choices=(1, 2), default=1)
     args = parser.parse_args()
     if args.phase == "diagnose":
         for option, scale in (("a", 1.0), ("b", 0.25)):
@@ -153,8 +188,10 @@ def main():
         run_one(args)
     elif args.phase == "export":
         export(args)
+    elif args.phase == "schedule":
+        run_schedule(args)
     else:
-        print(json.dumps({"configs": ADMITTED, "seeds": TRAIN_SEEDS, "estimate_s": ESTIMATE_S}))
+        print(json.dumps(round_plan(args.round_number)))
 
 
 if __name__ == "__main__":

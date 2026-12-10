@@ -97,6 +97,7 @@ class IsolatedVecEnv(VecEnv):
         self.fault_budget.faults = cursor["faults"]
         self.fault_budget.episodes = cursor["episodes"]
         self.restart_count = cursor["restarts"]
+        self.fault_budget.begin_attempt()
 
     def _spawn(self,index):
         a,b=self._ctx.Pipe()
@@ -158,17 +159,19 @@ class IsolatedVecEnv(VecEnv):
         slot.pipe.close()
 
     def _count_fault(self, index, stage, reason, layout):
-        self.fault_budget.record(True)
+        self.fault_budget.record(True, episode=stage in ("vector_step", "vector_disconnected"))
         self._last_fault = {"worker": index, "origin": stage, "layout_id": layout.get("layout_id"),
                             "reason": str(reason)}
         write_fault(self.config.fault_log, stage, reason, worker=index,
                     worker_pid=self._workers[index].process.pid, layout_id=layout.get("layout_id"),
+                    split=self.config.split, scored=False,
                     faults=self.fault_budget.faults, episodes=self.fault_budget.episodes)
 
     def _check_fault_budget(self):
         if not self.fault_budget.exceeded:
             return
-        message = f"Fault threshold exceeded: {self.fault_budget.faults}/{self.fault_budget.episodes} episodes"
+        message = (f"Fault threshold exceeded: {self.fault_budget.attempt_faults}/"
+                   f"{self.fault_budget.attempt_episodes} episodes in this attempt")
         if self._last_fault is not None:
             last = self._last_fault
             message += (f"; last fault in {last['origin']} on worker {last['worker']} "

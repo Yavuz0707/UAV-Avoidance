@@ -34,14 +34,26 @@ class FaultBudget:
         self.limit=limit
         self.episodes=0
         self.faults=0
+        self.begin_attempt()
 
-    def record(self,fault):
-        self.episodes+=1
+    def begin_attempt(self):
+        self._baseline = self.episodes, self.faults
+
+    def record(self, fault, *, episode=True):
+        self.episodes+=int(episode)
         self.faults+=int(fault)
 
     @property
+    def attempt_episodes(self):
+        return self.episodes - self._baseline[0]
+
+    @property
+    def attempt_faults(self):
+        return self.faults - self._baseline[1]
+
+    @property
     def exceeded(self):
-        return bool(self.episodes) and self.faults/self.episodes>self.limit
+        return self.attempt_episodes >= 50 and self.attempt_faults / self.attempt_episodes > self.limit
 
 
 @dataclass(frozen=True,slots=True)
@@ -117,7 +129,7 @@ class UAVAvoidanceEnv(gym.Env):
         self._pid_file=pid_file
         self._session_serial=count()
         self._preparation_slots=preparation_slots
-        self._prepared=PreparedServer(self._prepare_session) if config.prefetch else None
+        self._prepared=PreparedServer(self._prepare_session, fault_log=config.fault_log) if config.prefetch else None
         self._session=None
         self._finished=True
         self.fault_budget=FaultBudget(config.fault_fraction_limit)
@@ -205,8 +217,11 @@ class UAVAvoidanceEnv(gym.Env):
                 if prefetch_fault is not None:
                     write_fault(self.config.fault_log, "environment_prefetch", prefetch_fault,
                                 **self.layout_info)
-                    self.fault_budget.record(True)
+                    self.fault_budget.record(True, episode=False)
             if self._session is None:
+                if prefetch_fault is not None:
+                    write_fault(self.config.fault_log, "startup_retry", prefetch_fault,
+                                scored=False, **self.layout_info)
                 self._session=self._start_session(spec)
             self._tracker=EpisodeTracker(self.layout,self._session.detector_hover,
                                          goal_band=self.config.goal_diagnostics_band)
@@ -218,7 +233,7 @@ class UAVAvoidanceEnv(gym.Env):
             write_fault(self.config.fault_log, "environment_reset", episode_fault(error),
                         **self.layout_info)
             self._close_active()
-            self.fault_budget.record(True)
+            self.fault_budget.record(True, episode=False)
             raise SimulationFault(episode_fault(error)) from error
         self._last_observation=data
         self._finished=False

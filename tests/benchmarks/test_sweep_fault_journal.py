@@ -21,15 +21,19 @@ class SweepFaultJournalTests(unittest.TestCase):
     def test_threshold_keeps_the_original_fault_and_worker(self):
         # Exercise accounting without starting a new simulator or training run.
         vector = IsolatedVecEnv.__new__(IsolatedVecEnv)
-        vector.config = SimpleNamespace(fault_log=self.log)
+        vector.config = SimpleNamespace(fault_log=self.log, split="train")
         vector.fault_budget = FaultBudget(.005)
         vector._workers = [SimpleNamespace(process=SimpleNamespace(pid=1234))]
         vector._last_fault = None
-        vector.fault_budget.record(False)
-        vector.fault_budget.record(False)
+        for _ in range(49):
+            vector.fault_budget.record(False)
         vector._count_fault(0, "vector_prefetch", "synthetic prepared-server timeout",
                             {"layout_id": "s1_static/train/100000"})
-        with self.assertRaisesRegex(SimulationFault, "1/3 episodes.*synthetic prepared-server timeout"):
+        self.assertFalse(vector.fault_budget.exceeded)
+        self.assertEqual(vector.fault_budget.faults, 1)
+        vector._check_fault_budget()
+        vector.fault_budget.record(False)
+        with self.assertRaisesRegex(SimulationFault, "1/50 episodes.*synthetic prepared-server timeout"):
             vector._check_fault_budget()
         first, abort = self.rows()
         self.assertEqual(first["worker_pid"], 1234)

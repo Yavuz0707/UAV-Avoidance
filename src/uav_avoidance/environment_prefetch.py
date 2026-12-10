@@ -7,10 +7,13 @@ import fcntl
 from pathlib import Path
 import time
 
+from .fault_journal import write_fault
+
 
 class PreparedServer:
-    def __init__(self, create):
+    def __init__(self, create, *, fault_log=None):
         self._create = create
+        self._fault_log = fault_log
         self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="gazebo-prepare")
         self._future = None
         self._key = None
@@ -41,12 +44,15 @@ class PreparedServer:
         if self._future is None:
             return
         future, self._future = self._future, None
-        self._key = None
+        key, self._key = self._key, None
         if future.cancel():
             return
         try:
             session = future.result()
-        except Exception:
+        except Exception as error:
+            family, split, seed = key
+            write_fault(self._fault_log, "startup_not_retried", f"{type(error).__name__}: {error}",
+                        scored=False, family=family, split=split, layout_seed=seed)
             return
         session.close()
 

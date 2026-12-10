@@ -1,40 +1,22 @@
 #!/usr/bin/env bash
 # Run in Ubuntu WSL with the existing Task 13.9 offline runtime.
 set -euo pipefail
+round=1
+if [[ ${1:-} == --round ]]; then
+    round=${2:-}
+    [[ "$round" == 1 || "$round" == 2 ]] || exit 2
+    shift 2
+fi
 if [[ ${1:-} == --inside ]]; then
     cd /workspace
     exec >>/evidence/launcher.log 2>&1
-    phase() {
-        printf '%s %s\n' "$(date -Iseconds)" "$*" >>/evidence/events.log
-    }
     runner=(/usr/bin/python3 -Bu tests/task13-10-sweep.py)
-    "${runner[@]}" plan >/evidence/plan.tmp
-    mv -T /evidence/plan.tmp /evidence/plan.json
-    configs=$(/usr/bin/python3 -c 'import json; print(*json.load(open("/evidence/plan.json"))["configs"])')
-    seeds=$(/usr/bin/python3 -c 'import json; print(*json.load(open("/evidence/plan.json"))["seeds"])')
-    for config in $configs; do
-        for seed in $seeds; do
-            out="/evidence/$config/seed-$seed"
-            if [[ -s "$out/complete.json" ]]; then
-                phase "skip $config $seed"
-                continue
-            fi
-            mkdir -p "$out"
-            phase "replica $config $seed"
-            if "${runner[@]}" one --config "$config" --seed "$seed" --output "$out" >>"$out/replica.log" 2>&1; then
-                phase "done $config $seed"
-            else
-                status=$?
-                phase "failed $config $seed $status"
-                exit "$status"
-            fi
-        done
-    done
-    if "${runner[@]}" export --output /evidence >>/evidence/export.log 2>&1; then
-        phase "complete"
+    "${runner[@]}" schedule --round "$round" --output /evidence
+    if "${runner[@]}" export --round "$round" --output /evidence >>/evidence/export.log 2>&1; then
+        printf '%s complete\n' "$(date -Iseconds)" >>/evidence/events.log
     else
         status=$?
-        phase "export_failed $status"
+        printf '%s export_failed %s\n' "$(date -Iseconds)" "$status" >>/evidence/events.log
         exit "$status"
     fi
     exit
@@ -43,7 +25,8 @@ fi
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
 cd "$root"
 name=uav-task13-10-sweep
-out="$root/results/task13-10-sweep"
+if [[ "$round" == 2 ]]; then name="$name-r2"; fi
+out="$root/results/${name#uav-}"
 runtime="$root/results/task13-9-detached/runtime"
 if [[ ${1:-} == --stop ]]; then
     if [[ $(docker inspect --format '{{.State.Running}}' "$name" 2>/dev/null || :) == true ]]; then
@@ -52,7 +35,7 @@ if [[ ${1:-} == --stop ]]; then
     exit
 fi
 if [[ $# != 0 ]]; then
-    printf 'Usage: %s [--stop]\n' "$0" >&2
+    printf 'Usage: %s [--round {1,2}] [--stop]\n' "$0" >&2
     exit 2
 fi
 mkdir -p "$out"
@@ -74,6 +57,6 @@ else
         -v "$runtime/libfunctional-ledger.so:/plugin.so:ro" -v "$runtime/site-packages:/rl:ro" \
         -e PYTHONPATH=/workspace/src:/rl -e GZ_IP=127.0.0.1 -e OMP_NUM_THREADS=1 \
         -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 -w /workspace uav-avoidance-dev:task1 \
-        bash scripts/run_task13_10_sweep.sh --inside
+        bash scripts/run_task13_10_sweep.sh --round "$round" --inside
 fi
 printf 'Logs: %s\n' "$out"

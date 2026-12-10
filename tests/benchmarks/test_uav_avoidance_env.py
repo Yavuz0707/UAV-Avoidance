@@ -155,6 +155,8 @@ class EnvironmentTests(unittest.TestCase):
     def test_fault_truncates_without_outcome_or_reward_and_points_at_abort(self):
         config=EnvironmentConfig(Path("/plugin.so"),split="validation",families=("s1_static",))
         with UAVAvoidanceEnv(config,session_factory=FaultSession) as env:
+            for _ in range(49):
+                env.fault_budget.record(False)
             initial,_=env.reset(seed=42)
             obs,reward,terminated,truncated,info=env.step(np.zeros(3,dtype=np.float32))
             np.testing.assert_array_equal(initial,obs)

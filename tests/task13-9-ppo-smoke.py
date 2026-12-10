@@ -144,6 +144,7 @@ def train(args):
                 self.samples=0
                 self.saturation=0
                 self.action_change=0.
+                self.episode_faults=0
                 self.prefetch_faults=0
                 self.max_altitude=None
                 self.min_altitude=None
@@ -179,12 +180,14 @@ def train(args):
                         self.min_altitude=alt if self.min_altitude is None else min(self.min_altitude,alt)
                     if done:
                         record=info.get("episode_outcome")
-                        self.outcomes[record["outcome"] if record else "fault"]+=1
                         if record:
+                            self.outcomes[record["outcome"]]+=1
                             self.z_min+=record["terminal"]["identifier"]=="z_min"
                             self.goals+=bool(record["safe_success_strict"])
                             self.returns.append(float(self.episode_returns[k]))
                             self.lengths.append(record["decisions"])
+                        else:
+                            self.episode_faults+=1
                         self.episode_returns[k]=0.
                         self.prev[k]=0.
                 return True
@@ -198,7 +201,8 @@ def train(args):
                 wall=time.perf_counter()-self.started
                 values=self.model.logger.name_to_value
                 row={"attempt":attempt,"decisions":current,"rollout_decisions":executed,"elapsed_s":wall,"fps":executed/wall,
-                     "episodes":self.outcomes.total(),"outcomes":dict(self.outcomes),"lower_boundary":self.z_min,
+                     "episodes":self.outcomes.total(),"outcomes":dict(self.outcomes),"episode_faults":self.episode_faults,
+                     "lower_boundary":self.z_min,
                      "lower_boundary_fraction":self.z_min/len(self.lengths) if self.lengths else None,
                      "strict_goals":self.goals,"mean_episode_return":float(np.mean(self.returns)) if self.returns else None,
                      "mean_episode_length":float(np.mean(self.lengths)) if self.lengths else None,
@@ -318,10 +322,12 @@ def evaluate_group(folder, entry, workers, *, reference=False, scale=1.0, seeds=
             if len(done_seen)!=len(selected):
                 raise RuntimeError(f"Some validation cases did not end for group {selected}")
     counts=Counter(t["outcome"] for t in trials)
-    valid=len(trials)-counts["fault"]
+    fault_count = counts.pop("fault", 0)
+    valid=len(trials)-fault_count
     return {"decisions":entry["decisions"] if entry else None,"target":entry["target"] if entry else None,
             "mode":"straight" if reference else "ppo","z_action_scale":scale,"wall_s":time.perf_counter()-started,
-            "episodes":len(trials),"valid":valid,"counts":dict(counts),"faults":counts["fault"],
+            "episodes":len(trials),"valid":valid,"counts":dict(counts),"faults":fault_count,
+            "infrastructure_faults":raw.fault_budget.faults,
             "strict_success":sum(t["strict_success"] for t in trials),
             "lower_boundary":sum(t["lower_boundary"] for t in trials),
             "mean_return":float(np.mean([t["return"] for t in trials if t["outcome"]!="fault"])) if valid else None,

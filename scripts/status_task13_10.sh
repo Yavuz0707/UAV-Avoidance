@@ -2,13 +2,18 @@
 set -euo pipefail
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
 name=uav-task13-10-sweep
+case "${*:-}" in
+    ""|"--round 1") ;;
+    "--round 2") name="$name-r2" ;;
+    *) printf 'Usage: %s [--round {1,2}]\n' "$0" >&2; exit 2 ;;
+esac
 if ! docker info >/dev/null 2>&1; then
     state=unavailable
 else
     state=$(docker inspect --format '{{.State.Status}} (exit {{.State.ExitCode}})' "$name" 2>/dev/null || printf 'absent')
 fi
 printf 'Container: %s\n' "$state"
-python3 - "$root/results/task13-10-sweep" "$state" <<'PY'
+python3 - "$root/results/${name#uav-}" "$state" <<'PY'
 from datetime import datetime, timedelta
 import json
 from pathlib import Path
@@ -20,6 +25,7 @@ lines = events.read_text().splitlines() if events.is_file() else []
 active = next((line.split() for line in reversed(lines) if " replica " in line), None)
 print("Latest phase:", lines[-1] if lines else "none")
 completed = len(list(folder.glob("C*/seed-*/complete.json")))
+failed = len(list(folder.glob("C*/seed-*/failed_twice.json")))
 if active:
     started, _, config, seed = active
     replica = folder / config / f"seed-{seed}"
@@ -65,7 +71,7 @@ if active:
 plan_path = folder / "plan.json"
 if plan_path.is_file():
     plan = json.loads(plan_path.read_text())
-    remaining_replicas = len(plan["configs"]) * len(plan["seeds"]) - completed
+    remaining_replicas = len(plan["configs"]) * len(plan["seeds"]) - completed - failed
     remaining_s = remaining_replicas * plan["estimate_s"]
     now = datetime.now().astimezone()
     if active and state.startswith("running") and remaining_replicas:
@@ -73,7 +79,7 @@ if plan_path.is_file():
             elapsed_s = (now - datetime.fromisoformat(started)).total_seconds()
             remaining_s -= min(elapsed_s, plan["estimate_s"])
     remaining = timedelta(seconds=max(0, round(remaining_s)))
-    print(f"Completed replicas: {completed}. Estimated remaining: {remaining}.")
+    print(f"Completed replicas: {completed}. Failed twice: {failed}. Estimated remaining: {remaining}.")
     if state.startswith("running"):
         print("Estimated finish:", (now + remaining).isoformat(timespec="minutes"))
 PY
