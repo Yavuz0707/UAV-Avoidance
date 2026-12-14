@@ -25,8 +25,9 @@ INTERVAL=25_000
 
 def layouts(split,scale,prefetch=True,*,fault_limit=.005,options=None):
     from uav_avoidance.environment import EnvironmentConfig
-    return EnvironmentConfig(PLUGIN,split=split,families=(FAMILY,),prefetch=prefetch,
-                             z_action_scale=scale,fault_fraction_limit=fault_limit,**(options or {}))
+    settings = {"families": (FAMILY,)} | (options or {})
+    return EnvironmentConfig(PLUGIN,split=split,prefetch=prefetch,
+                             z_action_scale=scale,fault_fraction_limit=fault_limit,**settings)
 
 
 def _value(values,name):
@@ -50,11 +51,19 @@ def train(args):
     interval = args.checkpoint_every
     if min(total, interval) <= 0 or total % (n * steps) or interval % (n * steps):
         raise ValueError("The run and checkpoint period must contain complete vector rollouts")
+    curriculum = getattr(args, "curriculum", None)
+    segment_end = getattr(args, "segment_end", total)
+    if not 0 < segment_end <= total or segment_end % interval:
+        raise ValueError("Training segment must end at a checkpoint boundary")
     tuning = getattr(args, "tuning", None)
     seed = tuning["seed"] if tuning else 0
-    environment_options = (args.environment_options | {"fault_log": out / "worker-faults.jsonl"}
-                           if tuning else None)
+    environment_options = dict(args.environment_options) if tuning or curriculum else {}
+    if tuning or curriculum:
+        environment_options["fault_log"] = out / "worker-faults.jsonl"
+    families = environment_options.get("families", (FAMILY,))
     algorithm_options = args.algorithm_options if tuning else {}
+    if curriculum:
+        seed = curriculum["training_seed"]
     settings={"environment":"Gazebo functional v2","family":FAMILY,"split":"train","policy":"MlpPolicy",
               "layers":[64,64],"seed":seed,"total_decisions":total,"workers":n,"n_steps":steps,"batch_size":steps,
               "z_action_scale":args.scale,"prefetch":True,"torch":torch.__version__,"sb3":stable_baselines3.__version__,
@@ -64,6 +73,9 @@ def train(args):
     if tuning:
         settings.update(tuning=tuning, evaluation_seeds=list(args.evaluation_seeds),
                         evaluation_checkpoints=[100000, 150000])
+    if curriculum:
+        settings.update(curriculum=curriculum, evaluation_seeds=list(args.evaluation_seeds),
+                        evaluation_checkpoints=[step for step in (50000, 100000) if step <= total])
     config = out / "configuration.json"
     existing = json.loads(config.read_text()) if config.exists() else None
     if existing is not None and any(existing.get(k) != v for k, v in settings.items()):
@@ -71,27 +83,37 @@ def train(args):
     saved = checkpoints(out)
     entry = saved[-1] if saved else None
     state = load_state(out, entry) if entry else None
-    if state and state["target"] != total:
-        raise ValueError("Resume target differs from the checkpoint")
+    if state and (state["target"] != total or state.get("curriculum") != curriculum):
+        raise ValueError("Resume target or curriculum differs from the checkpoint")
+    if entry and entry["decisions"] > segment_end:
+        raise ValueError("Latest checkpoint is beyond the requested segment")
+    input_folder, input_entry = out, entry
+    if curriculum and entry is None:
+        input_folder, input_entry = args.initial_checkpoint
+        state = load_state(input_folder, input_entry)
     torch.set_num_threads(1)
     start = time.perf_counter()
     training_vec = make_vec_env(layouts("train", args.scale, options=environment_options), n, seed=seed)
     attempt = uuid4().hex
-    if entry:
+    if input_entry:
         try:
-            wrapped = VecNormalize.load(verified(out, entry, "vecnormalize"), training_vec)
+            wrapped = VecNormalize.load(verified(input_folder, input_entry, "vecnormalize"), training_vec)
         except BaseException:
             training_vec.close()
             raise
     else:
         wrapped = VecNormalize(training_vec, norm_obs=True, norm_reward=True)
     with closing(wrapped):
-        if entry:
-            model = PPO.load(verified(out, entry, "ppo"), env=wrapped, device="cpu")
+        if input_entry:
+            model = PPO.load(verified(input_folder, input_entry, "ppo"), env=wrapped, device="cpu")
             if model.num_timesteps != state["decisions"]:
                 raise ValueError("PPO model and resume state disagree on timestep")
-            if model.num_timesteps:
+            if model.num_timesteps or curriculum:
                 training_vec.resume_episode_cursor(state["cursor"])
+            if curriculum and entry is None:
+                model.num_timesteps = 0
+                # Persist the already-adopted cursor and RNG before the new stage takes its first action.
+                restore_rng(torch, state["rng"])
         else:
             model = PPO("MlpPolicy", wrapped, n_steps=steps, batch_size=steps, seed=seed, device="cpu", verbose=0,
                         policy_kwargs={"net_arch":{"pi":[64,64],"vf":[64,64]}}, **algorithm_options)
@@ -100,12 +122,13 @@ def train(args):
         settings["ppo"].update({"learning_rate":model.lr_schedule(1.0),"clip_range":model.clip_range(1.0)})
         write(config, settings)
         if entry is None:
-            entry = save_checkpoint(model, wrapped, training_vec, out, torch, total, INTERVAL)
+            entry = save_checkpoint(model, wrapped, training_vec, out, torch, total, INTERVAL,
+                                    curriculum=curriculum, initial_cursor=state["cursor"] if curriculum else None)
         start_step = model.num_timesteps
         append(out / "attempts.jsonl", {"attempt": attempt, "start_decisions": start_step,
                                         "restarted_episodes": n if start_step else 0})
-        if start_step == total:
-            write(out / "training-summary.json", {"actual_decisions": total, "complete": True,
+        if start_step == segment_end:
+            write(out / "training-summary.json", {"actual_decisions": start_step, "complete": start_step == total,
                    "last_attempt": attempt, "last_attempt_wall_s": time.perf_counter() - start,
                    "faults": training_vec.fault_budget.faults, "restarts": training_vec.restart_count})
             return
@@ -145,6 +168,7 @@ def train(args):
                 self.saturation=0
                 self.action_change=0.
                 self.episode_faults=0
+                self.family_decisions = Counter()
                 self.prefetch_faults=0
                 self.max_altitude=None
                 self.min_altitude=None
@@ -162,9 +186,10 @@ def train(args):
             def _on_step(self):
                 dones=self.locals["dones"]
                 for k,(info,done) in enumerate(zip(self.locals["infos"],dones,strict=True)):
-                    if info.get("split")!="train" or info.get("family")!=FAMILY:
+                    if info.get("split")!="train" or info.get("family") not in families:
                         raise RuntimeError("PPO received an out-of-scope rollout layout")
                     self.prefetch_faults+=int("prefetch_fault" in info)
+                    self.family_decisions[info["family"]] += 1
                     if "reward_terms" in info:
                         pieces=info["reward_terms"]
                         self.samples+=1
@@ -213,6 +238,8 @@ def train(args):
                      "min_altitude_m":self.min_altitude,"max_altitude_m":self.max_altitude,
                      "prefetch_faults":self.prefetch_faults,"run_faults":training_vec.fault_budget.faults,
                      "run_restarts":training_vec.restart_count}
+                if curriculum:
+                    row["family_decisions"] = dict(self.family_decisions)
                 for label in ("entropy_loss","value_loss","approx_kl","clip_fraction","explained_variance"):
                     row[label]=_value(values,label)
                 row["entropy"]=-row["entropy_loss"] if row["entropy_loss"] is not None else None
@@ -221,8 +248,9 @@ def train(args):
 
             def checkpoint(self):
                 current = self.num_timesteps
-                if current == total or current % interval == 0 or current % INTERVAL == 0:
-                    snapshot = save_checkpoint(model, wrapped, training_vec, out, torch, total, INTERVAL)
+                if current == segment_end or current % interval == 0 or current % INTERVAL == 0:
+                    snapshot = save_checkpoint(model, wrapped, training_vec, out, torch, total, INTERVAL,
+                                    curriculum=curriculum)
                     validate_snapshot(snapshot)
 
             def _on_training_end(self):
@@ -233,11 +261,11 @@ def train(args):
         callback = Health()
         complete = False
         try:
-            model.learn(total_timesteps=total - start_step, reset_num_timesteps=not bool(start_step),
+            model.learn(total_timesteps=segment_end - start_step, reset_num_timesteps=not bool(start_step),
                         callback=callback, progress_bar=False)
-            if model.num_timesteps != total:
+            if model.num_timesteps != segment_end:
                 raise RuntimeError(f"Training ended at {model.num_timesteps} decisions")
-            complete = True
+            complete = segment_end == total
         finally:
             write(out / "training-summary.json",
                   {"actual_decisions": model.num_timesteps, "complete": complete,
@@ -247,13 +275,13 @@ def train(args):
 
 
 def evaluate_group(folder, entry, workers, *, reference=False, scale=1.0, seeds=SEEDS,
-                   diagnostics_band=None, environment_options=None, trace_sink=None):
+                   diagnostics_band=None, environment_options=None, trace_sink=None, family=FAMILY):
     from stable_baselines3 import PPO
     from stable_baselines3.common.vec_env import VecNormalize
     from uav_avoidance.environment_vec import make_vec_env
 
     traced = diagnostics_band is not None
-    options = dict(environment_options or {})
+    options = {"families": (family,)} | (environment_options or {})
     if traced:
         options["goal_diagnostics_band"] = diagnostics_band
     raw = make_vec_env(layouts("validation",scale,fault_limit=1.0,options=options),workers,
@@ -274,12 +302,12 @@ def evaluate_group(folder, entry, workers, *, reference=False, scale=1.0, seeds=
     with closing(env):
         for begin in range(0,len(seeds),workers):
             selected=list(seeds[begin:begin+workers])
-            options=[{"layout_seed":s,"family":FAMILY} for s in selected]
+            options=[{"layout_seed":s,"family":family} for s in selected]
             raw.set_options(options+[options[-1]]*(workers-len(options)))
             obs=env.reset()
             for slot,seed in enumerate(selected):
                 info=raw.reset_infos[slot]
-                if (info["split"],info["family"],info["layout_seed"])!=("validation",FAMILY,seed):
+                if (info["split"],info["family"],info["layout_seed"])!=("validation",family,seed):
                     raise RuntimeError(f"Validation seed mismatch for seed {seed}")
             if traced:
                 from task13_10_diagnostics import EpisodeTrace

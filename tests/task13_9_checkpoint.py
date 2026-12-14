@@ -77,20 +77,24 @@ def verified(folder, entry, kind):
     return path
 
 
-def save_checkpoint(model, env, raw, folder, torch, total, validation_interval):
+def save_checkpoint(model, env, raw, folder, torch, total, validation_interval, *, curriculum=None, initial_cursor=None):
     decisions = model.num_timesteps
     target = folder / f"checkpoint-{decisions:06d}"
     stage = Path(tempfile.mkdtemp(prefix=".pending-checkpoint-", dir=folder))
     model.save(stage / "ppo.zip")
     env.save(stage / "vecnormalize.pkl")
     state = {
-        "decisions": decisions, "target": total, "cursor": raw.episode_cursor(),
+        "decisions": decisions, "target": total, "cursor": raw.episode_cursor() if initial_cursor is None else initial_cursor,
         "rng": rng_state(torch), "normalization_returns": env.returns.copy(),
     }
+    if curriculum is not None:
+        state["curriculum"] = curriculum
     with (stage / "resume.pkl").open("wb") as stream:
         pickle.dump(state, stream)
     row = {"decisions": decisions, "target": decisions,
            "validation": decisions % validation_interval == 0 or decisions == total}
+    if curriculum is not None:
+        row["curriculum"] = curriculum
     for key, name in (("ppo", "ppo.zip"), ("vecnormalize", "vecnormalize.pkl"), ("resume", "resume.pkl")):
         with (stage / name).open("rb") as handle:
             row[key] = {"file": f"{target.name}/{name}", "sha256": sha256(handle.read()).hexdigest()}
