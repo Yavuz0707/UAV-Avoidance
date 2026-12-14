@@ -1,0 +1,150 @@
+0 {'goal': 45, 'flight_boundary': 5} 0 153.42576363299986
+Process SpawnProcess-10:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/workspace/src/uav_avoidance/environment_worker.py", line 10, in run_worker
+    env=UAVAvoidanceEnv(replace(config,fault_fraction_limit=1.0),pid_file=pid_file,preparation_slots=preparation_slots)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/dataclasses.py", line 1574, in replace
+    changes[f.name] = getattr(obj, f.name)
+                      ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'EnvironmentConfig' object has no attribute 'retry_startup'
+Process SpawnProcess-14:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/workspace/src/uav_avoidance/environment_worker.py", line 10, in run_worker
+    env=UAVAvoidanceEnv(replace(config,fault_fraction_limit=1.0),pid_file=pid_file,preparation_slots=preparation_slots)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/dataclasses.py", line 1574, in replace
+    changes[f.name] = getattr(obj, f.name)
+                      ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'EnvironmentConfig' object has no attribute 'retry_startup'
+Process SpawnProcess-12:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/workspace/src/uav_avoidance/environment_worker.py", line 10, in run_worker
+    env=UAVAvoidanceEnv(replace(config,fault_fraction_limit=1.0),pid_file=pid_file,preparation_slots=preparation_slots)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/dataclasses.py", line 1574, in replace
+    changes[f.name] = getattr(obj, f.name)
+                      ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'EnvironmentConfig' object has no attribute 'retry_startup'
+Process SpawnProcess-11:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/workspace/src/uav_avoidance/environment_worker.py", line 10, in run_worker
+    env=UAVAvoidanceEnv(replace(config,fault_fraction_limit=1.0),pid_file=pid_file,preparation_slots=preparation_slots)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/dataclasses.py", line 1574, in replace
+    changes[f.name] = getattr(obj, f.name)
+                      ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'EnvironmentConfig' object has no attribute 'retry_startup'
+Process SpawnProcess-13:
+Process SpawnProcess-15:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/workspace/src/uav_avoidance/environment_worker.py", line 10, in run_worker
+    env=UAVAvoidanceEnv(replace(config,fault_fraction_limit=1.0),pid_file=pid_file,preparation_slots=preparation_slots)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/dataclasses.py", line 1574, in replace
+    changes[f.name] = getattr(obj, f.name)
+                      ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'EnvironmentConfig' object has no attribute 'retry_startup'
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/workspace/src/uav_avoidance/environment_worker.py", line 10, in run_worker
+    env=UAVAvoidanceEnv(replace(config,fault_fraction_limit=1.0),pid_file=pid_file,preparation_slots=preparation_slots)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/dataclasses.py", line 1574, in replace
+    changes[f.name] = getattr(obj, f.name)
+                      ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'EnvironmentConfig' object has no attribute 'retry_startup'
+Process SpawnProcess-9:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/workspace/src/uav_avoidance/environment_worker.py", line 10, in run_worker
+    env=UAVAvoidanceEnv(replace(config,fault_fraction_limit=1.0),pid_file=pid_file,preparation_slots=preparation_slots)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/dataclasses.py", line 1574, in replace
+    changes[f.name] = getattr(obj, f.name)
+                      ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'EnvironmentConfig' object has no attribute 'retry_startup'
+Process SpawnProcess-16:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/workspace/src/uav_avoidance/environment_worker.py", line 10, in run_worker
+    env=UAVAvoidanceEnv(replace(config,fault_fraction_limit=1.0),pid_file=pid_file,preparation_slots=preparation_slots)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/dataclasses.py", line 1574, in replace
+    changes[f.name] = getattr(obj, f.name)
+                      ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'EnvironmentConfig' object has no attribute 'retry_startup'
+Traceback (most recent call last):
+  File "/workspace/src/uav_avoidance/environment_vec.py", line 121, in _recv
+    raise _Disconnected("worker reply timed out")
+          ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 395, in _recv
+    chunk = read(handle, remaining)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/tests/task13-11-confirm.py", line 45, in <module>
+    main()
+  File "/workspace/tests/task13-11-confirm.py", line 33, in main
+    row = evaluate(source, entry, 8, scale=config["z_action_scale"], seeds=tuple(range(200050, 200100)),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tests/task13-9-ppo-smoke.py", line 259, in evaluate_group
+    raw = make_vec_env(layouts("validation",scale,fault_limit=1.0,options=options),workers,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/src/uav_avoidance/environment_vec.py", line 341, in make_vec_env
+    self._stop_worker(slot,graceful=not self._pending)
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/src/uav_avoidance/environment_vec.py", line 60, in __init__
+    self._workers.append(self._spawn(index))
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/rl/stable_baselines3/common/vec_env/base_vec_env.py", line 76, in __init__
+    render_modes = self.get_attr("render_mode")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/src/uav_avoidance/environment_vec.py", line 317, in get_attr
+    self._send(slot,operation,value)
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/src/uav_avoidance/environment_vec.py", line 314, in _query
+    def _query(self,operation,value,indices=None):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/src/uav_avoidance/environment_vec.py", line 123, in _recv
+    except (EOFError,OSError) as error:
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+uav_avoidance.environment_vec._Disconnected: worker connection closed

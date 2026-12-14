@@ -73,6 +73,46 @@ class PrefetchTests(unittest.TestCase):
         self.assertEqual([row["stage"] for row in entries], ["environment_prefetch", "startup_retry"])
         self.assertFalse(entries[-1]["scored"])
 
+    def test_fresh_startup_retries_once_without_redrawing(self):
+        seen = []
+        fault_log = Path(self.enterContext(TemporaryDirectory())) / "worker-faults.jsonl"
+
+        def create(spec, *args, **kwargs):
+            seen.append(spec.layout.seed)
+            if len(seen) == 1:
+                raise DataUnavailableError("synthetic fresh failure")
+            return StubSession(spec)
+
+        with UAVAvoidanceEnv(configuration(retry_startup=True, fault_log=fault_log),
+                             session_factory=create) as retry, \
+                UAVAvoidanceEnv(configuration(), session_factory=lambda spec, *a, **k: StubSession(spec)) as baseline:
+            retry_observation, retry_info = retry.reset(seed=123)
+            baseline_observation, baseline_info = baseline.reset(seed=123)
+            self.assertEqual(seen, [retry_info["layout_seed"]] * 2)
+            self.assertEqual(retry_info, baseline_info)
+            self.assertEqual(retry.np_random.bit_generator.state, baseline.np_random.bit_generator.state)
+            self.assertEqual((retry.fault_budget.episodes, retry.fault_budget.faults), (0, 1))
+            np.testing.assert_array_equal(retry_observation, baseline_observation)
+        event, = map(json.loads, fault_log.read_text().splitlines())
+        self.assertEqual(event["stage"], "startup_retry")
+        self.assertFalse(event["scored"])
+
+    def test_failed_retry_terminates_startup_after_two_attempts(self):
+        from uav_avoidance.environment import SimulationFault
+
+        attempts = []
+
+        def fail(spec, *args, **kwargs):
+            attempts.append(spec.layout.seed)
+            raise DataUnavailableError("synthetic permanent failure")
+
+        with UAVAvoidanceEnv(configuration(retry_startup=True), session_factory=fail) as env:
+            with self.assertRaisesRegex(SimulationFault, "permanent failure"):
+                env.reset(seed=123)
+            self.assertEqual(len(attempts), 2)
+            self.assertEqual(attempts[0], attempts[1])
+            self.assertEqual((env.fault_budget.episodes, env.fault_budget.faults), (0, 2))
+
     def test_dead_prepared_server_is_replaced(self):
         sessions=[]
         def create(spec,*args,**kw):

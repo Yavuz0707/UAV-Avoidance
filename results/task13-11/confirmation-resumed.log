@@ -1,0 +1,7 @@
+docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: error mounting "/run/desktop/mnt/host/wsl/docker-desktop-bind-mounts/Ubuntu-24.04/ae191cfba5296b1dd9bfe62bd5901e2dd32386ed2e59c906ebe01a430f8f4ba8" to rootfs at "/workspace/results": create mountpoint for /workspace/results mount: make mountpoint "/workspace/results": mkdirat /var/lib/docker/rootfs/overlayfs/54c111266a47f181eaeac08c7450712c65b4dfdca32f8e643c8860e91b5bd54b/workspace/results: read-only file system
+
+Run 'docker run --help' for more information
+1 {'goal': 45, 'flight_boundary': 5} 0 155.7960022820007
+2 {'goal': 46, 'timeout': 3, 'physical_collision': 1} 0 170.84744145500008
+3 {'goal': 34, 'flight_boundary': 15, 'physical_collision': 1} 0 154.16568518900021
+4 {'goal': 38, 'timeout': 12} 0 180.33622493200073

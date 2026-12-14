@@ -39,6 +39,7 @@ class IsolatedVecEnv(VecEnv):
         self._repeat_selected_layout = repeat_selected_layout
         self._reset_layouts = [None] * n_workers
         self.timeout=reply_timeout_s
+        self._reset_reply_timeout = reply_timeout_s + (22 if config.retry_startup else 0)
         self.fault_budget=FaultBudget(config.fault_fraction_limit)
         self._last_fault = None
         self.restart_count=0
@@ -198,7 +199,7 @@ class IsolatedVecEnv(VecEnv):
         slot=self._workers[index]
         self._send(slot,"reset",{"seed":seed,"options":options,"prepare_seed":self._episode_seed(index,1),
                                       "prepare_options":self._reset_layouts[index]})
-        return self._recv(slot,time.monotonic()+self.timeout)
+        return self._recv(slot,time.monotonic()+self._reset_reply_timeout)
 
     def reset(self):
         if self._pending:
@@ -222,7 +223,7 @@ class IsolatedVecEnv(VecEnv):
                                               "prepare_options":self._reset_layouts[i]})
             except _Disconnected:
                 failed.add(i)
-        deadline=time.monotonic()+self.timeout
+        deadline=time.monotonic()+self._reset_reply_timeout
         observations=[]
         metrics=[]
         for i,slot in enumerate(self._workers):
@@ -238,6 +239,8 @@ class IsolatedVecEnv(VecEnv):
             metrics.append(timing)
             if "prefetch_fault" in timing:
                 self._count_fault(i, "vector_prefetch", timing["prefetch_fault"], info)
+            if "startup_retry" in timing:
+                self._count_fault(i, "vector_startup_retry", timing["startup_retry"], info)
             self.reset_infos[i]=info
         self.metrics_last=metrics
         self._last_obs=observations
@@ -266,7 +269,7 @@ class IsolatedVecEnv(VecEnv):
         if not self._pending:
             raise RuntimeError("No vector step is pending")
         self._pending=False
-        deadline=time.monotonic()+self.timeout
+        deadline=time.monotonic()+self._reset_reply_timeout
         observations,rewards,dones,infos,metrics=[],[],[],[],[]
         for i,slot in enumerate(self._workers):
             try:
@@ -295,6 +298,8 @@ class IsolatedVecEnv(VecEnv):
             if "prefetch_fault" in timing:
                 self._count_fault(i, "vector_prefetch", timing["prefetch_fault"], reset_info or info)
                 info["prefetch_fault"]=timing["prefetch_fault"]
+            if "startup_retry" in timing:
+                self._count_fault(i, "vector_startup_retry", timing["startup_retry"], reset_info or info)
             if done:
                 self.reset_infos[i]=reset_info
             observations.append(obs)

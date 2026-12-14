@@ -20,6 +20,7 @@ from .errors import DataUnavailableError, ReadTimeoutError
 from .fault_journal import write_fault
 from .functional_detectors import EpisodeTracker
 from .functional_scenarios_v2 import catalog, generate
+from .startup_telemetry import measured_start
 
 DEFAULT_FAMILIES=tuple(item["id"] for item in catalog()["families"] if item["main_comparison"])
 SIM_ERRORS=(DataUnavailableError, ReadTimeoutError, OSError)
@@ -74,6 +75,8 @@ class EnvironmentConfig:
     reward: RewardWeights=field(default_factory=RewardWeights)
     goal_diagnostics_band: float | None = None
     fault_log: Path | None = None
+    retry_startup: bool = False
+    startup_telemetry: Path | None = None
 
     def __post_init__(self):
         _check_split(self.split,self.allow_sealed_test)
@@ -92,8 +95,8 @@ class EnvironmentConfig:
             raise ValueError("Invalid margin or normalized action slew limit")
         if not math.isfinite(self.z_action_scale) or not 0<self.z_action_scale<=1:
             raise ValueError("Vertical action scale must be finite and in (0, 1]")
-        if type(self.prefetch) is not bool:
-            raise ValueError("Prefetch must be an explicit Boolean")
+        if type(self.prefetch) is not bool or type(self.retry_startup) is not bool:
+            raise ValueError("Prefetch and startup retry must be explicit Booleans")
         if not 0<=self.fault_fraction_limit<=1:
             raise ValueError("Fault fraction limit must be in [0, 1]")
 
@@ -137,7 +140,10 @@ class UAVAvoidanceEnv(gym.Env):
         self.last_metrics={}
         self._last_observation=None
 
-    def _start_session(self,spec):
+    def _start_session(self, spec):
+        return measured_start(self._open_session, spec, self.config.startup_telemetry)
+
+    def _open_session(self,spec):
         path=self._pid_file
         if path is not None and self.config.prefetch:
             path=path.with_name(f"{path.name}.{next(self._session_serial)}")
@@ -197,6 +203,7 @@ class UAVAvoidanceEnv(gym.Env):
         started=time.perf_counter()
         self._close_active()
         prefetch_fault=None
+        initial_startup_fault=None
         prefetched=ready=False
         self.layout_info={"layout_id":f"{family}/{split}/{layout_seed}","family":family,
                           "split":split,"layout_seed":layout_seed}
@@ -222,7 +229,16 @@ class UAVAvoidanceEnv(gym.Env):
                 if prefetch_fault is not None:
                     write_fault(self.config.fault_log, "startup_retry", prefetch_fault,
                                 scored=False, **self.layout_info)
-                self._session=self._start_session(spec)
+                try:
+                    self._session=self._start_session(spec)
+                except SIM_ERRORS as error:
+                    if not self.config.retry_startup or prefetch_fault is not None:
+                        raise
+                    initial_startup_fault = episode_fault(error)
+                    write_fault(self.config.fault_log, "startup_retry", initial_startup_fault,
+                                scored=False, **self.layout_info)
+                    self.fault_budget.record(True, episode=False)
+                    self._session=self._start_session(spec)
             self._tracker=EpisodeTracker(self.layout,self._session.detector_hover,
                                          goal_band=self.config.goal_diagnostics_band)
             self._tick=self._session.hover
@@ -241,6 +257,8 @@ class UAVAvoidanceEnv(gym.Env):
                            "prefetched":prefetched,"prefetch_ready":ready and prefetched}
         if prefetch_fault is not None:
             self.last_metrics["prefetch_fault"]=prefetch_fault
+        if initial_startup_fault is not None:
+            self.last_metrics["startup_retry"]=initial_startup_fault
         reset_info = dict(self.layout_info)
         if self._tracker.goal_diagnostics is not None:
             reset_info["goal_diagnostics"] = self._tracker.goal_diagnostics.snapshot()

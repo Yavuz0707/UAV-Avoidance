@@ -1,0 +1,147 @@
+[
+  {
+    "tuning": {
+      "round": "1",
+      "config": "C2",
+      "seed": "0",
+      "step": "150000",
+      "valid": "50",
+      "faults": "0",
+      "viol": "7",
+      "success": "43",
+      "timeout": "0",
+      "lower": "6",
+      "upper": "0",
+      "lateral": "0",
+      "latency": "72.23466574451545"
+    },
+    "confirmation": {
+      "seed": 0,
+      "violations": 5,
+      "success": 45,
+      "timeouts": 0,
+      "lower": 5,
+      "valid": 50,
+      "faults": 0,
+      "infrastructure_faults": 0,
+      "wall_s": 153.42576363299986,
+      "latency_ms": 64.1872486019486
+    }
+  },
+  {
+    "tuning": {
+      "round": "1",
+      "config": "C2",
+      "seed": "1",
+      "step": "150000",
+      "valid": "50",
+      "faults": "0",
+      "viol": "3",
+      "success": "45",
+      "timeout": "2",
+      "lower": "2",
+      "upper": "0",
+      "lateral": "0",
+      "latency": "62.43400365733641"
+    },
+    "confirmation": {
+      "seed": 1,
+      "violations": 5,
+      "success": 45,
+      "timeouts": 0,
+      "lower": 5,
+      "valid": 50,
+      "faults": 0,
+      "infrastructure_faults": 0,
+      "wall_s": 155.7960022820007,
+      "latency_ms": 63.9974850363445
+    }
+  },
+  {
+    "tuning": {
+      "round": "2",
+      "config": "C2",
+      "seed": "2",
+      "step": "150000",
+      "valid": "50",
+      "faults": "0",
+      "viol": "1",
+      "success": "48",
+      "timeout": "1",
+      "lower": "0",
+      "upper": "0",
+      "lateral": "0",
+      "latency": "63.74463052298293"
+    },
+    "confirmation": {
+      "seed": 2,
+      "violations": 1,
+      "success": 46,
+      "timeouts": 3,
+      "lower": 0,
+      "valid": 50,
+      "faults": 0,
+      "infrastructure_faults": 0,
+      "wall_s": 170.84744145500008,
+      "latency_ms": 64.22752388189768
+    }
+  },
+  {
+    "tuning": {
+      "round": "2",
+      "config": "C2",
+      "seed": "3",
+      "step": "150000",
+      "valid": "50",
+      "faults": "0",
+      "viol": "16",
+      "success": "34",
+      "timeout": "0",
+      "lower": "11",
+      "upper": "0",
+      "lateral": "4",
+      "latency": "68.64423116531816"
+    },
+    "confirmation": {
+      "seed": 3,
+      "violations": 16,
+      "success": 34,
+      "timeouts": 0,
+      "lower": 13,
+      "valid": 50,
+      "faults": 0,
+      "infrastructure_faults": 1,
+      "wall_s": 154.16568518900021,
+      "latency_ms": 65.42922897678868
+    }
+  },
+  {
+    "tuning": {
+      "round": "2",
+      "config": "C2",
+      "seed": "4",
+      "step": "150000",
+      "valid": "50",
+      "faults": "0",
+      "viol": "1",
+      "success": "35",
+      "timeout": "14",
+      "lower": "0",
+      "upper": "0",
+      "lateral": "0",
+      "latency": "60.50494622228118"
+    },
+    "confirmation": {
+      "seed": 4,
+      "violations": 0,
+      "success": 38,
+      "timeouts": 12,
+      "lower": 0,
+      "valid": 50,
+      "faults": 0,
+      "infrastructure_faults": 0,
+      "wall_s": 180.33622493200073,
+      "latency_ms": 60.88874078817552
+    }
+  }
+]

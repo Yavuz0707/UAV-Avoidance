@@ -1,0 +1,3026 @@
+{
+  "decisions": 150000,
+  "target": 150000,
+  "mode": "ppo",
+  "z_action_scale": 0.25,
+  "wall_s": 153.42576363299986,
+  "episodes": 50,
+  "valid": 50,
+  "counts": {
+    "goal": 45,
+    "flight_boundary": 5
+  },
+  "faults": 0,
+  "infrastructure_faults": 0,
+  "strict_success": 45,
+  "lower_boundary": 5,
+  "mean_return": 13.766642421348733,
+  "mean_abs_proposed_action": 0.7989141161681832,
+  "mean_path_length_m": 9.17812840497918,
+  "trials": [
+    {
+      "seed": 200050,
+      "outcome": "flight_boundary",
+      "strict_success": false,
+      "lower_boundary": true,
+      "return": 3.041886800318025,
+      "mean_abs_proposed_action": 0.7484073680694973,
+      "path_length_m": 10.89493529431695,
+      "decisions": 214,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 21369717890,
+        "goal_distance_m": 1.036865173587746,
+        "minimum_goal_distance_m": 0.37437681483459695,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 2.7318439124850102,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.12783715379618474,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.36999999997283944,
+        "minimum_altitude_m": 0.36999999997283944,
+        "maximum_altitude_m": 0.9079442300905021,
+        "complete": true,
+        "saturation_xyz": [
+          0.6728971962616822,
+          0.6869158878504673,
+          0.32710280373831774
+        ],
+        "reward_sums": {
+          "progress": 10.656102243480543,
+          "goal": 0.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -4.0,
+          "safety_margin": -0.0,
+          "action_change": -1.474215373047627,
+          "time": -2.1399999999999983
+        },
+        "absolute_reward_sums": {
+          "progress": 13.781792963432935,
+          "goal": 0.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 4.0,
+          "safety_margin": 0.0,
+          "action_change": 1.474215373047627,
+          "time": 2.1399999999999983
+        },
+        "terminal": {
+          "kind": "flight_boundary",
+          "time_ns": 27969717890,
+          "identifier": "z_min",
+          "depth_m": 0.00015122716084015053,
+          "pairs": []
+        },
+        "latency_samples": 214,
+        "latency_sum_s": 15.300873808001597
+      }
+    },
+    {
+      "seed": 200051,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 14.713739647049806,
+      "mean_abs_proposed_action": 0.8346305172654647,
+      "path_length_m": 8.880903228683538,
+      "decisions": 158,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 15767168128,
+        "goal_distance_m": 0.3000000001473563,
+        "minimum_goal_distance_m": 0.3000000001473563,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.7629421787331045,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.04838802837259278,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.6074219113721726,
+        "minimum_altitude_m": 0.45439549900573634,
+        "maximum_altitude_m": 0.9001277503740686,
+        "complete": true,
+        "saturation_xyz": [
+          0.8924050632911392,
+          0.7848101265822784,
+          0.4177215189873418
+        ],
+        "reward_sums": {
+          "progress": 12.267155065513656,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.973415579972789,
+          "time": -1.5800000000000012
+        },
+        "absolute_reward_sums": {
+          "progress": 12.369705522394735,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.973415579972789,
+          "time": 1.5800000000000012
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 22367168128,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 158,
+        "latency_sum_s": 9.535681831001057
+      }
+    },
+    {
+      "seed": 200052,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 15.060107558849268,
+      "mean_abs_proposed_action": 0.7837221585214138,
+      "path_length_m": 9.458427884728039,
+      "decisions": 176,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 17540472966,
+        "goal_distance_m": 0.2999999999300089,
+        "minimum_goal_distance_m": 0.2999999999300089,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 1.796452650647566,
+        "inside_goal_s": 4.2536061389523636e-10,
+        "near_goal_fraction": 0.10241757187105294,
+        "inside_goal_fraction": 2.425023628038676e-11,
+        "altitude_m": 0.5797295035548853,
+        "minimum_altitude_m": 0.4543954990057359,
+        "maximum_altitude_m": 0.9262883791627375,
+        "complete": true,
+        "saturation_xyz": [
+          0.7670454545454546,
+          0.6363636363636364,
+          0.3806818181818182
+        ],
+        "reward_sums": {
+          "progress": 12.89565805845521,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -1.0755505291395826,
+          "time": -1.7600000000000013
+        },
+        "absolute_reward_sums": {
+          "progress": 12.896327728584088,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 1.0755505291395826,
+          "time": 1.7600000000000013
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 24140472966,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 176,
+        "latency_sum_s": 11.661912155000664
+      }
+    },
+    {
+      "seed": 200053,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 15.155320737278089,
+      "mean_abs_proposed_action": 0.8350928129688386,
+      "path_length_m": 8.728238565312406,
+      "decisions": 155,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 15468724359,
+        "goal_distance_m": 0.30000000017143524,
+        "minimum_goal_distance_m": 0.30000000017143524,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 1.194694023180997,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.07723287295412315,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.5816367195206512,
+        "minimum_altitude_m": 0.45439549900573634,
+        "maximum_altitude_m": 0.9127091692302128,
+        "complete": true,
+        "saturation_xyz": [
+          0.8709677419354839,
+          0.7935483870967742,
+          0.4064516129032258
+        ],
+        "reward_sums": {
+          "progress": 12.668278705377496,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.962958067841828,
+          "time": -1.5500000000000012
+        },
+        "absolute_reward_sums": {
+          "progress": 12.668278705377496,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.962958067841828,
+          "time": 1.5500000000000012
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 22068724359,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 155,
+        "latency_sum_s": 8.876048419001563
+      }
+    },
+    {
+      "seed": 200054,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 14.88525077281156,
+      "mean_abs_proposed_action": 0.8300089465578397,
+      "path_length_m": 8.405702010928831,
+      "decisions": 150,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 14973801652,
+        "goal_distance_m": 0.29999999995088955,
+        "minimum_goal_distance_m": 0.29999999995088955,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 1.0914494919118323,
+        "inside_goal_s": 2.5110146542874643e-10,
+        "near_goal_fraction": 0.07289060702670995,
+        "inside_goal_fraction": 1.676938637658578e-11,
+        "altitude_m": 0.6431939114023619,
+        "minimum_altitude_m": 0.4543954990057361,
+        "maximum_altitude_m": 0.933958978109768,
+        "complete": true,
+        "saturation_xyz": [
+          0.8066666666666666,
+          0.7866666666666666,
+          0.41333333333333333
+        ],
+        "reward_sums": {
+          "progress": 12.253748911774963,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.8684982565697283,
+          "time": -1.500000000000001
+        },
+        "absolute_reward_sums": {
+          "progress": 12.253748911774963,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.8684982565697283,
+          "time": 1.500000000000001
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 21573801652,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 150,
+        "latency_sum_s": 8.541306183001325
+      }
+    },
+    {
+      "seed": 200055,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 15.329518961094436,
+      "mean_abs_proposed_action": 0.8260807719245646,
+      "path_length_m": 8.892287919689268,
+      "decisions": 159,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 15866647471,
+        "goal_distance_m": 0.3000000000468054,
+        "minimum_goal_distance_m": 0.3000000000468054,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.8035273401883954,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.05064254069153734,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.5407647597092711,
+        "minimum_altitude_m": 0.4543954990057361,
+        "maximum_altitude_m": 0.9164163886501118,
+        "complete": true,
+        "saturation_xyz": [
+          0.8427672955974843,
+          0.7987421383647799,
+          0.4025157232704403
+        ],
+        "reward_sums": {
+          "progress": 12.894041853380271,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.974522672314197,
+          "time": -1.5900000000000012
+        },
+        "absolute_reward_sums": {
+          "progress": 12.894041853380271,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.974522672314197,
+          "time": 1.5900000000000012
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 22466647471,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 159,
+        "latency_sum_s": 9.673190631001034
+      }
+    },
+    {
+      "seed": 200056,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 14.629428528947756,
+      "mean_abs_proposed_action": 0.7226358320053459,
+      "path_length_m": 9.680083520552104,
+      "decisions": 197,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 19678158105,
+        "goal_distance_m": 0.300000000009695,
+        "minimum_goal_distance_m": 0.300000000009695,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 2.3745414967696314,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.1206688900505524,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.45893224161741797,
+        "minimum_altitude_m": 0.45439549900573645,
+        "maximum_altitude_m": 1.0598628874047011,
+        "complete": true,
+        "saturation_xyz": [
+          0.6700507614213198,
+          0.583756345177665,
+          0.3350253807106599
+        ],
+        "reward_sums": {
+          "progress": 13.211474545602421,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.75,
+          "action_change": -0.8620460431091487,
+          "time": -1.9700000000000015
+        },
+        "absolute_reward_sums": {
+          "progress": 13.211474545602421,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.75,
+          "action_change": 0.8620460431091487,
+          "time": 1.9700000000000015
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 26278158105,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 197,
+        "latency_sum_s": 13.873181021000619
+      }
+    },
+    {
+      "seed": 200057,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 14.480070399586111,
+      "mean_abs_proposed_action": 0.7973106375246337,
+      "path_length_m": 8.810806249267346,
+      "decisions": 165,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 16433518585,
+        "goal_distance_m": 0.2999999999628559,
+        "minimum_goal_distance_m": 0.299999999962856,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 2.78897817565882,
+        "inside_goal_s": 3.12033891943031e-10,
+        "near_goal_fraction": 0.16971278312877633,
+        "inside_goal_fraction": 1.898764956080956e-11,
+        "altitude_m": 0.49381247153922564,
+        "minimum_altitude_m": 0.4543954990057359,
+        "maximum_altitude_m": 0.853393512969987,
+        "complete": true,
+        "saturation_xyz": [
+          0.7818181818181819,
+          0.6787878787878788,
+          0.3939393939393939
+        ],
+        "reward_sums": {
+          "progress": 12.346662632454914,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -1.2165920678526165,
+          "time": -1.6500000000000012
+        },
+        "absolute_reward_sums": {
+          "progress": 12.98832913219197,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 1.2165920678526165,
+          "time": 1.6500000000000012
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 23033518585,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 165,
+        "latency_sum_s": 10.759217764000823
+      }
+    },
+    {
+      "seed": 200058,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 13.698812331655063,
+      "mean_abs_proposed_action": 0.7735441154903836,
+      "path_length_m": 9.51619060735156,
+      "decisions": 180,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 17996008161,
+        "goal_distance_m": 0.3000000000057262,
+        "minimum_goal_distance_m": 0.3000000000057262,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 1.417135377663172,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.07874720687970753,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.532230829422387,
+        "minimum_altitude_m": 0.45439549900573645,
+        "maximum_altitude_m": 1.039793283571594,
+        "complete": true,
+        "saturation_xyz": [
+          0.7277777777777777,
+          0.6722222222222223,
+          0.36666666666666664
+        ],
+        "reward_sums": {
+          "progress": 12.371036242638656,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -1.05,
+          "action_change": -0.8222239990718662,
+          "time": -1.8000000000000014
+        },
+        "absolute_reward_sums": {
+          "progress": 12.371527840110478,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 1.05,
+          "action_change": 0.8222239990718662,
+          "time": 1.8000000000000014
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 24596008161,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 180,
+        "latency_sum_s": 12.205267014000128
+      }
+    },
+    {
+      "seed": 200059,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 14.737924397923052,
+      "mean_abs_proposed_action": 0.8445862535801199,
+      "path_length_m": 8.07329017878196,
+      "decisions": 144,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 14391555886,
+        "goal_distance_m": 0.29999999993153004,
+        "minimum_goal_distance_m": 0.29999999993153004,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.6693674513521493,
+        "inside_goal_s": 1.7902500067225448e-10,
+        "near_goal_fraction": 0.04651112476332771,
+        "inside_goal_fraction": 1.2439586246988671e-11,
+        "altitude_m": 0.6198486561577424,
+        "minimum_altitude_m": 0.45439549900573617,
+        "maximum_altitude_m": 0.8604311004589624,
+        "complete": true,
+        "saturation_xyz": [
+          0.9097222222222222,
+          0.7638888888888888,
+          0.4444444444444444
+        ],
+        "reward_sums": {
+          "progress": 12.13728850969,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.9593640373088417,
+          "time": -1.440000000000001
+        },
+        "absolute_reward_sums": {
+          "progress": 12.13728850969,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.9593640373088417,
+          "time": 1.440000000000001
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 20991555886,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 144,
+        "latency_sum_s": 7.895803071999126
+      }
+    },
+    {
+      "seed": 200060,
+      "outcome": "flight_boundary",
+      "strict_success": false,
+      "lower_boundary": true,
+      "return": 3.5013282308354974,
+      "mean_abs_proposed_action": 0.7151598247563895,
+      "path_length_m": 10.394454540912646,
+      "decisions": 213,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 21241562464,
+        "goal_distance_m": 0.8977172311674796,
+        "minimum_goal_distance_m": 0.3033299333052551,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 3.64818370090183,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.17174742710592675,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.36999999998325306,
+        "minimum_altitude_m": 0.36999999998325306,
+        "maximum_altitude_m": 0.9202414336195075,
+        "complete": true,
+        "saturation_xyz": [
+          0.647887323943662,
+          0.6103286384976526,
+          0.3145539906103286
+        ],
+        "reward_sums": {
+          "progress": 10.947053753528094,
+          "goal": 0.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -4.0,
+          "safety_margin": -0.0,
+          "action_change": -1.3157254145946355,
+          "time": -2.1299999999999986
+        },
+        "absolute_reward_sums": {
+          "progress": 13.508660583022285,
+          "goal": 0.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 4.0,
+          "safety_margin": 0.0,
+          "action_change": 1.3157254145946355,
+          "time": 2.1299999999999986
+        },
+        "terminal": {
+          "kind": "flight_boundary",
+          "time_ns": 27841562464,
+          "identifier": "z_min",
+          "depth_m": 0.00014347685745441652,
+          "pairs": []
+        },
+        "latency_samples": 213,
+        "latency_sum_s": 14.956931816001543
+      }
+    },
+    {
+      "seed": 200061,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 14.507650931140233,
+      "mean_abs_proposed_action": 0.8175700269405197,
+      "path_length_m": 8.822924583076642,
+      "decisions": 159,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 15853632314,
+        "goal_distance_m": 0.3000000000056205,
+        "minimum_goal_distance_m": 0.3000000000056205,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.6580025728526856,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.04150484632292233,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.5391689449936601,
+        "minimum_altitude_m": 0.4543954990057361,
+        "maximum_altitude_m": 0.9211033484574181,
+        "complete": true,
+        "saturation_xyz": [
+          0.8238993710691824,
+          0.8050314465408805,
+          0.389937106918239
+        ],
+        "reward_sums": {
+          "progress": 12.083561312419233,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.9859104133211077,
+          "time": -1.5900000000000012
+        },
+        "absolute_reward_sums": {
+          "progress": 12.261293403191877,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.9859104133211077,
+          "time": 1.5900000000000012
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 22453632314,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 159,
+        "latency_sum_s": 9.683449729999666
+      }
+    },
+    {
+      "seed": 200062,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 15.078657507780008,
+      "mean_abs_proposed_action": 0.8307370063968194,
+      "path_length_m": 8.774203344784748,
+      "decisions": 156,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 15583188873,
+        "goal_distance_m": 0.3000000001886635,
+        "minimum_goal_distance_m": 0.3000000001886635,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.6670608239012406,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.042806438998953186,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.5825943235318088,
+        "minimum_altitude_m": 0.4543954990057365,
+        "maximum_altitude_m": 0.9046215893761934,
+        "complete": true,
+        "saturation_xyz": [
+          0.9038461538461539,
+          0.7564102564102564,
+          0.40384615384615385
+        ],
+        "reward_sums": {
+          "progress": 12.595271818689428,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.9566140331327916,
+          "time": -1.5600000000000012
+        },
+        "absolute_reward_sums": {
+          "progress": 12.595271818689428,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.9566140331327916,
+          "time": 1.5600000000000012
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 22183188873,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 156,
+        "latency_sum_s": 8.97174520399949
+      }
+    },
+    {
+      "seed": 200063,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 15.247675453458214,
+      "mean_abs_proposed_action": 0.7920627398623361,
+      "path_length_m": 9.700416107967072,
+      "decisions": 180,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 17909657475,
+        "goal_distance_m": 0.3000000000121324,
+        "minimum_goal_distance_m": 0.3000000000121324,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 2.0905605252677932,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.11672811320852987,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.5558643920262378,
+        "minimum_altitude_m": 0.45439549900573606,
+        "maximum_altitude_m": 0.9291205810852063,
+        "complete": true,
+        "saturation_xyz": [
+          0.7722222222222223,
+          0.6722222222222223,
+          0.40555555555555556
+        ],
+        "reward_sums": {
+          "progress": 13.19311564948695,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -1.1454402443487197,
+          "time": -1.8000000000000014
+        },
+        "absolute_reward_sums": {
+          "progress": 13.31649428605286,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 1.1454402443487197,
+          "time": 1.8000000000000014
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 24509657475,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 180,
+        "latency_sum_s": 12.205267014000128
+      }
+    },
+    {
+      "seed": 200064,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 15.131377970334142,
+      "mean_abs_proposed_action": 0.8278619150320689,
+      "path_length_m": 9.111633630826315,
+      "decisions": 162,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 16125640125,
+        "goal_distance_m": 0.30000000009096645,
+        "minimum_goal_distance_m": 0.30000000009096645,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.6694937465210475,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.041517343890312544,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.5669986843891327,
+        "minimum_altitude_m": 0.4543954990057362,
+        "maximum_altitude_m": 0.9237396709034363,
+        "complete": true,
+        "saturation_xyz": [
+          0.8950617283950617,
+          0.7592592592592593,
+          0.3888888888888889
+        ],
+        "reward_sums": {
+          "progress": 12.69739341456191,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.9460155887994918,
+          "time": -1.6200000000000012
+        },
+        "absolute_reward_sums": {
+          "progress": 12.831869995795797,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.9460155887994918,
+          "time": 1.6200000000000012
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 22725640125,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 162,
+        "latency_sum_s": 10.379243548999511
+      }
+    },
+    {
+      "seed": 200065,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 15.404196377668995,
+      "mean_abs_proposed_action": 0.8324276218075811,
+      "path_length_m": 9.115427367666442,
+      "decisions": 162,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 16161597546,
+        "goal_distance_m": 0.29999999983526815,
+        "minimum_goal_distance_m": 0.29999999983526815,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.6986609363856197,
+        "inside_goal_s": 4.0919066188166653e-10,
+        "near_goal_fraction": 0.04322969523260641,
+        "inside_goal_fraction": 2.5318701367052746e-11,
+        "altitude_m": 0.5623373838765419,
+        "minimum_altitude_m": 0.4543954990057359,
+        "maximum_altitude_m": 0.9248858072292306,
+        "complete": true,
+        "saturation_xyz": [
+          0.8641975308641975,
+          0.7962962962962963,
+          0.4012345679012346
+        ],
+        "reward_sums": {
+          "progress": 12.996846373628234,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.9726499607320875,
+          "time": -1.6200000000000012
+        },
+        "absolute_reward_sums": {
+          "progress": 12.996868276898368,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.9726499607320875,
+          "time": 1.6200000000000012
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 22761597546,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 162,
+        "latency_sum_s": 10.379243548999511
+      }
+    },
+    {
+      "seed": 200066,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 14.88984524924308,
+      "mean_abs_proposed_action": 0.8523301051495826,
+      "path_length_m": 8.249149731192892,
+      "decisions": 146,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 14588713219,
+        "goal_distance_m": 0.30000000013287204,
+        "minimum_goal_distance_m": 0.30000000013287204,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.6684878952277873,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.04582226582925519,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.6186149948558297,
+        "minimum_altitude_m": 0.4543954990057361,
+        "maximum_altitude_m": 0.8682498575908753,
+        "complete": true,
+        "saturation_xyz": [
+          0.9315068493150684,
+          0.773972602739726,
+          0.4520547945205479
+        ],
+        "reward_sums": {
+          "progress": 12.313847588493715,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.9640022465027868,
+          "time": -1.460000000000001
+        },
+        "absolute_reward_sums": {
+          "progress": 12.313847588493715,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.9640022465027868,
+          "time": 1.460000000000001
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 21188713219,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 146,
+        "latency_sum_s": 8.419075252999846
+      }
+    },
+    {
+      "seed": 200067,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 14.367701034119818,
+      "mean_abs_proposed_action": 0.7536739364500445,
+      "path_length_m": 9.889044253492866,
+      "decisions": 191,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 19014658348,
+        "goal_distance_m": 0.29999999994913407,
+        "minimum_goal_distance_m": 0.29999999994913407,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 3.016657246120187,
+        "inside_goal_s": 3.111497543841324e-10,
+        "near_goal_fraction": 0.15864903754305346,
+        "inside_goal_fraction": 1.6363678415334755e-11,
+        "altitude_m": 0.44038160093104,
+        "minimum_altitude_m": 0.44038160093104,
+        "maximum_altitude_m": 1.0712918329901806,
+        "complete": true,
+        "saturation_xyz": [
+          0.6858638743455497,
+          0.6335078534031413,
+          0.3403141361256545
+        ],
+        "reward_sums": {
+          "progress": 12.731771116031512,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.6,
+          "action_change": -0.854070081235841,
+          "time": -1.9100000000000015
+        },
+        "absolute_reward_sums": {
+          "progress": 12.803120504421154,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.6,
+          "action_change": 0.854070081235841,
+          "time": 1.9100000000000015
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 25614658348,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 191,
+        "latency_sum_s": 14.467311473998052
+      }
+    },
+    {
+      "seed": 200068,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 14.593512418214232,
+      "mean_abs_proposed_action": 0.792506740656164,
+      "path_length_m": 9.748616906528207,
+      "decisions": 180,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 17900999282,
+        "goal_distance_m": 0.2999999999887392,
+        "minimum_goal_distance_m": 0.2999999999887392,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 1.0136275471947631,
+        "inside_goal_s": 4.7699874183763316e-11,
+        "near_goal_fraction": 0.05662407618852857,
+        "inside_goal_fraction": 2.6646486842623913e-12,
+        "altitude_m": 0.5601031359728584,
+        "minimum_altitude_m": 0.45439549900573634,
+        "maximum_altitude_m": 1.0591799434352795,
+        "complete": true,
+        "saturation_xyz": [
+          0.7722222222222223,
+          0.6833333333333333,
+          0.38333333333333336
+        ],
+        "reward_sums": {
+          "progress": 13.287051590180845,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -1.05,
+          "action_change": -0.8435393667314204,
+          "time": -1.8000000000000014
+        },
+        "absolute_reward_sums": {
+          "progress": 13.287051590180845,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 1.05,
+          "action_change": 0.8435393667314204,
+          "time": 1.8000000000000014
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 24500999282,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 180,
+        "latency_sum_s": 11.978356135998638
+      }
+    },
+    {
+      "seed": 200069,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 13.567162913444918,
+      "mean_abs_proposed_action": 0.7791436260840932,
+      "path_length_m": 9.801744968613598,
+      "decisions": 183,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 18248691708,
+        "goal_distance_m": 0.30000000004651567,
+        "minimum_goal_distance_m": 0.30000000004651567,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 1.1876068015862737,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.06507901062658873,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.5386736925958447,
+        "minimum_altitude_m": 0.45439549900573617,
+        "maximum_altitude_m": 1.0479815315124428,
+        "complete": true,
+        "saturation_xyz": [
+          0.7650273224043715,
+          0.6612021857923497,
+          0.37158469945355194
+        ],
+        "reward_sums": {
+          "progress": 12.736633239136289,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -1.4999999999999998,
+          "action_change": -0.839470526389778,
+          "time": -1.8300000000000014
+        },
+        "absolute_reward_sums": {
+          "progress": 12.736633239136289,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 1.4999999999999998,
+          "action_change": 0.839470526389778,
+          "time": 1.8300000000000014
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 24848691708,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 183,
+        "latency_sum_s": 13.096363315998133
+      }
+    },
+    {
+      "seed": 200070,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 15.30787442624569,
+      "mean_abs_proposed_action": 0.7689578085314503,
+      "path_length_m": 9.591739078230786,
+      "decisions": 181,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 18026116282,
+        "goal_distance_m": 0.2999999998282137,
+        "minimum_goal_distance_m": 0.2999999998282137,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 2.467298079444745,
+        "inside_goal_s": 4.4414866437250566e-10,
+        "near_goal_fraction": 0.1368735251036003,
+        "inside_goal_fraction": 2.4639176704746483e-11,
+        "altitude_m": 0.470579874542147,
+        "minimum_altitude_m": 0.45439549900573634,
+        "maximum_altitude_m": 0.9305655536424766,
+        "complete": true,
+        "saturation_xyz": [
+          0.7403314917127072,
+          0.6961325966850829,
+          0.3425414364640884
+        ],
+        "reward_sums": {
+          "progress": 13.232283117920304,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -1.1144087132997809,
+          "time": -1.8100000000000014
+        },
+        "absolute_reward_sums": {
+          "progress": 13.320855925610271,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 1.1144087132997809,
+          "time": 1.8100000000000014
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 24626116282,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 181,
+        "latency_sum_s": 12.11967882999852
+      }
+    },
+    {
+      "seed": 200071,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 15.4680543593131,
+      "mean_abs_proposed_action": 0.8333844529464841,
+      "path_length_m": 9.037952009375747,
+      "decisions": 160,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 15993260153,
+        "goal_distance_m": 0.2999999999692236,
+        "minimum_goal_distance_m": 0.2999999999692236,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.7843231295666533,
+        "inside_goal_s": 7.179816271809614e-11,
+        "near_goal_fraction": 0.04904085358853684,
+        "inside_goal_fraction": 4.4892762345661155e-12,
+        "altitude_m": 0.567982360928894,
+        "minimum_altitude_m": 0.4543954990057364,
+        "maximum_altitude_m": 0.9337709281060785,
+        "complete": true,
+        "saturation_xyz": [
+          0.86875,
+          0.8,
+          0.4
+        ],
+        "reward_sums": {
+          "progress": 13.034384471540982,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.9663302656728776,
+          "time": -1.6000000000000012
+        },
+        "absolute_reward_sums": {
+          "progress": 13.034384471540982,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.9663302656728776,
+          "time": 1.6000000000000012
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 22593260153,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 160,
+        "latency_sum_s": 10.016322988999491
+      }
+    },
+    {
+      "seed": 200072,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 15.20217457297258,
+      "mean_abs_proposed_action": 0.8191550782398332,
+      "path_length_m": 8.709632043202552,
+      "decisions": 158,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 15744579505,
+        "goal_distance_m": 0.30000000012773187,
+        "minimum_goal_distance_m": 0.30000000012773187,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 1.1271119484867576,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.07158730076778622,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.5499239272205128,
+        "minimum_altitude_m": 0.4543954990057365,
+        "maximum_altitude_m": 0.9391157745536206,
+        "complete": true,
+        "saturation_xyz": [
+          0.7658227848101266,
+          0.7658227848101266,
+          0.43037974683544306
+        ],
+        "reward_sums": {
+          "progress": 12.743891891998723,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.9617174838203936,
+          "time": -1.5800000000000012
+        },
+        "absolute_reward_sums": {
+          "progress": 12.743891891998723,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.9617174838203936,
+          "time": 1.5800000000000012
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 22344579505,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 158,
+        "latency_sum_s": 9.234545360999618
+      }
+    },
+    {
+      "seed": 200073,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 14.85640979965683,
+      "mean_abs_proposed_action": 0.8020681574300754,
+      "path_length_m": 8.9736415449844,
+      "decisions": 163,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 16217364782,
+        "goal_distance_m": 0.3000000000221832,
+        "minimum_goal_distance_m": 0.3000000000221832,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.8617871771559622,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.05313977879516395,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.6422392781666154,
+        "minimum_altitude_m": 0.45439549900573617,
+        "maximum_altitude_m": 0.9161395098967856,
+        "complete": true,
+        "saturation_xyz": [
+          0.8343558282208589,
+          0.6993865030674846,
+          0.39263803680981596
+        ],
+        "reward_sums": {
+          "progress": 12.480775536131608,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.9943658885080368,
+          "time": -1.6300000000000012
+        },
+        "absolute_reward_sums": {
+          "progress": 12.509510485670896,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.9943658885080368,
+          "time": 1.6300000000000012
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 22817364782,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 163,
+        "latency_sum_s": 10.260836878999271
+      }
+    },
+    {
+      "seed": 200074,
+      "outcome": "flight_boundary",
+      "strict_success": false,
+      "lower_boundary": true,
+      "return": 2.9962544738082215,
+      "mean_abs_proposed_action": 0.7144684054748675,
+      "path_length_m": 10.984247350877483,
+      "decisions": 226,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 22534911145,
+        "goal_distance_m": 1.0435752828449474,
+        "minimum_goal_distance_m": 0.5073302112910193,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 2.4065826328453226,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.10679352660235762,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.37000000002042954,
+        "minimum_altitude_m": 0.37000000002042954,
+        "maximum_altitude_m": 0.9314904300055359,
+        "complete": true,
+        "saturation_xyz": [
+          0.588495575221239,
+          0.5619469026548672,
+          0.28761061946902655
+        ],
+        "reward_sums": {
+          "progress": 10.897084079049552,
+          "goal": 0.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -4.0,
+          "safety_margin": -0.0,
+          "action_change": -1.6408296345965931,
+          "time": -2.259999999999996
+        },
+        "absolute_reward_sums": {
+          "progress": 13.729382544541036,
+          "goal": 0.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 4.0,
+          "safety_margin": 0.0,
+          "action_change": 1.6408296345965931,
+          "time": 2.259999999999996
+        },
+        "terminal": {
+          "kind": "flight_boundary",
+          "time_ns": 29134911145,
+          "identifier": "z_min",
+          "depth_m": 6.712944805736809e-05,
+          "pairs": []
+        },
+        "latency_samples": 226,
+        "latency_sum_s": 15.420217842999136
+      }
+    },
+    {
+      "seed": 200075,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 15.147747169132344,
+      "mean_abs_proposed_action": 0.8363748137132231,
+      "path_length_m": 9.3784354669203,
+      "decisions": 166,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 16561404180,
+        "goal_distance_m": 0.3000000000277798,
+        "minimum_goal_distance_m": 0.3000000000277798,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.7519859300692783,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.045405928259235215,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.5929991813013316,
+        "minimum_altitude_m": 0.45439549900573617,
+        "maximum_altitude_m": 0.943080357254961,
+        "complete": true,
+        "saturation_xyz": [
+          0.8855421686746988,
+          0.7891566265060241,
+          0.42168674698795183
+        ],
+        "reward_sums": {
+          "progress": 12.800059629887851,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.9923124727793039,
+          "time": -1.6600000000000013
+        },
+        "absolute_reward_sums": {
+          "progress": 13.02219812768563,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.9923124727793039,
+          "time": 1.6600000000000013
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 23161404180,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 166,
+        "latency_sum_s": 10.232491316999585
+      }
+    },
+    {
+      "seed": 200076,
+      "outcome": "flight_boundary",
+      "strict_success": false,
+      "lower_boundary": true,
+      "return": 5.156531733227894,
+      "mean_abs_proposed_action": 0.7751422815024853,
+      "path_length_m": 9.485229360766441,
+      "decisions": 180,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 17966421223,
+        "goal_distance_m": 0.5291757117617993,
+        "minimum_goal_distance_m": 0.31531897797399416,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 3.661143294703158,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.203776993161904,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.3699999999776284,
+        "minimum_altitude_m": 0.3699999999776284,
+        "maximum_altitude_m": 0.8598944490661875,
+        "complete": true,
+        "saturation_xyz": [
+          0.75,
+          0.6888888888888889,
+          0.36666666666666664
+        ],
+        "reward_sums": {
+          "progress": 12.15294490428358,
+          "goal": 0.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -4.0,
+          "safety_margin": -0.0,
+          "action_change": -1.1964129837928343,
+          "time": -1.8000000000000014
+        },
+        "absolute_reward_sums": {
+          "progress": 14.1022215352308,
+          "goal": 0.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 4.0,
+          "safety_margin": 0.0,
+          "action_change": 1.1964129837928343,
+          "time": 1.8000000000000014
+        },
+        "terminal": {
+          "kind": "flight_boundary",
+          "time_ns": 24566421223,
+          "identifier": "z_min",
+          "depth_m": 9.027379563825155e-05,
+          "pairs": []
+        },
+        "latency_samples": 180,
+        "latency_sum_s": 12.071812283998952
+      }
+    },
+    {
+      "seed": 200077,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 15.078349557079491,
+      "mean_abs_proposed_action": 0.8199683297548862,
+      "path_length_m": 8.311822601605371,
+      "decisions": 151,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 15044163963,
+        "goal_distance_m": 0.30000000004058514,
+        "minimum_goal_distance_m": 0.30000000004058514,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.9684127117019214,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.06437132127007258,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.6832130092342994,
+        "minimum_altitude_m": 0.4543954990057364,
+        "maximum_altitude_m": 0.8733668726353894,
+        "complete": true,
+        "saturation_xyz": [
+          0.847682119205298,
+          0.6754966887417219,
+          0.4105960264900662
+        ],
+        "reward_sums": {
+          "progress": 12.694472602158408,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -1.106123001896776,
+          "time": -1.5100000000000011
+        },
+        "absolute_reward_sums": {
+          "progress": 12.694472602158408,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 1.106123001896776,
+          "time": 1.5100000000000011
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 21644163963,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 151,
+        "latency_sum_s": 8.608566569999311
+      }
+    },
+    {
+      "seed": 200078,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 14.185420392081141,
+      "mean_abs_proposed_action": 0.7746149114436574,
+      "path_length_m": 9.479157325319694,
+      "decisions": 180,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 17992997330,
+        "goal_distance_m": 0.29999999996954285,
+        "minimum_goal_distance_m": 0.29999999996954285,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 1.8352579621124399,
+        "inside_goal_s": 1.8728380360698793e-10,
+        "near_goal_fraction": 0.10199845686924469,
+        "inside_goal_fraction": 1.0408705129674353e-11,
+        "altitude_m": 0.5390540600922179,
+        "minimum_altitude_m": 0.45439549900573617,
+        "maximum_altitude_m": 1.06070648030143,
+        "complete": true,
+        "saturation_xyz": [
+          0.7333333333333333,
+          0.6833333333333333,
+          0.34444444444444444
+        ],
+        "reward_sums": {
+          "progress": 12.677851248986357,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.9,
+          "action_change": -0.7924307764566036,
+          "time": -1.8000000000000014
+        },
+        "absolute_reward_sums": {
+          "progress": 12.677851248986357,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.9,
+          "action_change": 0.7924307764566036,
+          "time": 1.8000000000000014
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 24592997330,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 180,
+        "latency_sum_s": 12.071812283998952
+      }
+    },
+    {
+      "seed": 200079,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 15.585838350467384,
+      "mean_abs_proposed_action": 0.788814744901383,
+      "path_length_m": 9.482449047966623,
+      "decisions": 174,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 17338698850,
+        "goal_distance_m": 0.29999999990828924,
+        "minimum_goal_distance_m": 0.29999999990828924,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 1.167970155773291,
+        "inside_goal_s": 4.885613955792678e-10,
+        "near_goal_fraction": 0.06736204174705365,
+        "inside_goal_fraction": 2.817751203858459e-11,
+        "altitude_m": 0.5579328337964381,
+        "minimum_altitude_m": 0.4543954990057361,
+        "maximum_altitude_m": 1.005928861773102,
+        "complete": true,
+        "saturation_xyz": [
+          0.7931034482758621,
+          0.6839080459770115,
+          0.3620689655172414
+        ],
+        "reward_sums": {
+          "progress": 13.103316570885786,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.7774782799184321,
+          "time": -1.7400000000000013
+        },
+        "absolute_reward_sums": {
+          "progress": 13.103316570885786,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.7774782799184321,
+          "time": 1.7400000000000013
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 23938698850,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 174,
+        "latency_sum_s": 11.083340298999246
+      }
+    },
+    {
+      "seed": 200080,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 15.0720561563503,
+      "mean_abs_proposed_action": 0.8213942173538329,
+      "path_length_m": 8.802464685261338,
+      "decisions": 158,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 15706825305,
+        "goal_distance_m": 0.30000000012690814,
+        "minimum_goal_distance_m": 0.3000000001269082,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.683855550600827,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.04353875065912481,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.5631564601670314,
+        "minimum_altitude_m": 0.4543954990057365,
+        "maximum_altitude_m": 0.9168178521643664,
+        "complete": true,
+        "saturation_xyz": [
+          0.8607594936708861,
+          0.7531645569620253,
+          0.3860759493670886
+        ],
+        "reward_sums": {
+          "progress": 12.609054086737933,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.956998173845932,
+          "time": -1.5800000000000012
+        },
+        "absolute_reward_sums": {
+          "progress": 12.615353129831414,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.956998173845932,
+          "time": 1.5800000000000012
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 22306825305,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 158,
+        "latency_sum_s": 9.038454859000012
+      }
+    },
+    {
+      "seed": 200081,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 14.955552867089864,
+      "mean_abs_proposed_action": 0.8334087787926951,
+      "path_length_m": 8.888669907944253,
+      "decisions": 158,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 15788277282,
+        "goal_distance_m": 0.29999999984793596,
+        "minimum_goal_distance_m": 0.29999999984793596,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.7131127458233966,
+        "inside_goal_s": 4.419750790698345e-10,
+        "near_goal_fraction": 0.04516722965313047,
+        "inside_goal_fraction": 2.7993876163659998e-11,
+        "altitude_m": 0.6338168938977867,
+        "minimum_altitude_m": 0.45439549900573617,
+        "maximum_altitude_m": 0.904222554330153,
+        "complete": true,
+        "saturation_xyz": [
+          0.879746835443038,
+          0.7658227848101266,
+          0.4177215189873418
+        ],
+        "reward_sums": {
+          "progress": 12.501581205713979,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.9660285532474522,
+          "time": -1.5800000000000012
+        },
+        "absolute_reward_sums": {
+          "progress": 12.511272793655671,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.9660285532474522,
+          "time": 1.5800000000000012
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 22388277282,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 158,
+        "latency_sum_s": 9.038454859000012
+      }
+    },
+    {
+      "seed": 200082,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 15.334287031088024,
+      "mean_abs_proposed_action": 0.8130021745508368,
+      "path_length_m": 9.215037082111683,
+      "decisions": 165,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 16480489172,
+        "goal_distance_m": 0.3000000000499477,
+        "minimum_goal_distance_m": 0.3000000000499477,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.7733318285345371,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.04692408219583745,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.5888857928069986,
+        "minimum_altitude_m": 0.4543954990057365,
+        "maximum_altitude_m": 0.9288383363525736,
+        "complete": true,
+        "saturation_xyz": [
+          0.8606060606060606,
+          0.7575757575757576,
+          0.37575757575757573
+        ],
+        "reward_sums": {
+          "progress": 12.965887558076453,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.9816002998501063,
+          "time": -1.6500000000000012
+        },
+        "absolute_reward_sums": {
+          "progress": 12.968120317799862,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.9816002998501063,
+          "time": 1.6500000000000012
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 23080489172,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 165,
+        "latency_sum_s": 10.954954829001963
+      }
+    },
+    {
+      "seed": 200083,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 15.402878816239536,
+      "mean_abs_proposed_action": 0.839706828135141,
+      "path_length_m": 9.145188223034568,
+      "decisions": 161,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 16097191871,
+        "goal_distance_m": 0.30000000012042416,
+        "minimum_goal_distance_m": 0.30000000012042416,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.6801908594659286,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.04225524954394877,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.5864331361737278,
+        "minimum_altitude_m": 0.45439549900573617,
+        "maximum_altitude_m": 0.9216861018192195,
+        "complete": true,
+        "saturation_xyz": [
+          0.9130434782608695,
+          0.782608695652174,
+          0.40993788819875776
+        ],
+        "reward_sums": {
+          "progress": 12.975905784966528,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.9630267722532151,
+          "time": -1.6100000000000012
+        },
+        "absolute_reward_sums": {
+          "progress": 12.992008776942509,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.9630267722532151,
+          "time": 1.6100000000000012
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 22697191871,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 161,
+        "latency_sum_s": 9.666186021001977
+      }
+    },
+    {
+      "seed": 200084,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 15.132097051478922,
+      "mean_abs_proposed_action": 0.8347225682235059,
+      "path_length_m": 9.123593875482019,
+      "decisions": 162,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 16146625688,
+        "goal_distance_m": 0.2999999999412381,
+        "minimum_goal_distance_m": 0.29999999994123816,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.6525028515510013,
+        "inside_goal_s": 1.2695519459998649e-10,
+        "near_goal_fraction": 0.04041109666869496,
+        "inside_goal_fraction": 7.86264554917739e-12,
+        "altitude_m": 0.5613466033443895,
+        "minimum_altitude_m": 0.45439549900573634,
+        "maximum_altitude_m": 0.9233342510232798,
+        "complete": true,
+        "saturation_xyz": [
+          0.8827160493827161,
+          0.7777777777777778,
+          0.4012345679012346
+        ],
+        "reward_sums": {
+          "progress": 12.712926402803964,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.9608294570352884,
+          "time": -1.6200000000000012
+        },
+        "absolute_reward_sums": {
+          "progress": 12.84981435468645,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.9608294570352884,
+          "time": 1.6200000000000012
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 22746625688,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 162,
+        "latency_sum_s": 10.085275450001973
+      }
+    },
+    {
+      "seed": 200085,
+      "outcome": "flight_boundary",
+      "strict_success": false,
+      "lower_boundary": true,
+      "return": 3.508913072757423,
+      "mean_abs_proposed_action": 0.7401069769305046,
+      "path_length_m": 10.793778172188775,
+      "decisions": 214,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 21329030438,
+        "goal_distance_m": 0.9146958755101634,
+        "minimum_goal_distance_m": 0.3017244720486754,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 3.3785318784389857,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.1584006309269343,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.369999999992589,
+        "minimum_altitude_m": 0.369999999992589,
+        "maximum_altitude_m": 0.9149511100557354,
+        "complete": true,
+        "saturation_xyz": [
+          0.6542056074766355,
+          0.6635514018691588,
+          0.3364485981308411
+        ],
+        "reward_sums": {
+          "progress": 11.117068245204914,
+          "goal": 0.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -4.0,
+          "safety_margin": -0.0,
+          "action_change": -1.46815492156893,
+          "time": -2.1399999999999983
+        },
+        "absolute_reward_sums": {
+          "progress": 13.766119719040132,
+          "goal": 0.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 4.0,
+          "safety_margin": 0.0,
+          "action_change": 1.46815492156893,
+          "time": 2.1399999999999983
+        },
+        "terminal": {
+          "kind": "flight_boundary",
+          "time_ns": 27929030438,
+          "identifier": "z_min",
+          "depth_m": 9.900046531741147e-05,
+          "pairs": []
+        },
+        "latency_samples": 214,
+        "latency_sum_s": 16.29894761000105
+      }
+    },
+    {
+      "seed": 200086,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 15.316649700282142,
+      "mean_abs_proposed_action": 0.7966246666004939,
+      "path_length_m": 8.57199696407213,
+      "decisions": 161,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 16032203444,
+        "goal_distance_m": 0.299999999818154,
+        "minimum_goal_distance_m": 0.299999999818154,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 1.1388917154204496,
+        "inside_goal_s": 3.6470739857941224e-10,
+        "near_goal_fraction": 0.07103775344409544,
+        "inside_goal_fraction": 2.2748426306672325e-11,
+        "altitude_m": 0.5677122290994159,
+        "minimum_altitude_m": 0.4543954990057359,
+        "maximum_altitude_m": 0.8696391441332757,
+        "complete": true,
+        "saturation_xyz": [
+          0.7950310559006211,
+          0.6211180124223602,
+          0.40993788819875776
+        ],
+        "reward_sums": {
+          "progress": 13.174195316650454,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -1.2475455060135574,
+          "time": -1.6100000000000012
+        },
+        "absolute_reward_sums": {
+          "progress": 13.174195316650454,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 1.2475455060135574,
+          "time": 1.6100000000000012
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 22632203444,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 161,
+        "latency_sum_s": 9.666186021001977
+      }
+    },
+    {
+      "seed": 200087,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 14.782047158820205,
+      "mean_abs_proposed_action": 0.742944704460316,
+      "path_length_m": 9.31237129502463,
+      "decisions": 183,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 18230802021,
+        "goal_distance_m": 0.3000000000475482,
+        "minimum_goal_distance_m": 0.3000000000475482,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 2.4126582800369825,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.1323396676272305,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.47742074779777804,
+        "minimum_altitude_m": 0.4543954990057359,
+        "maximum_altitude_m": 1.0190549227630168,
+        "complete": true,
+        "saturation_xyz": [
+          0.726775956284153,
+          0.6120218579234973,
+          0.33879781420765026
+        ],
+        "reward_sums": {
+          "progress": 12.490800882143994,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.8787538738921286,
+          "time": -1.8300000000000014
+        },
+        "absolute_reward_sums": {
+          "progress": 12.490800882143994,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.8787538738921286,
+          "time": 1.8300000000000014
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 24830802021,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 183,
+        "latency_sum_s": 13.494822490001752
+      }
+    },
+    {
+      "seed": 200088,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 14.775088895810768,
+      "mean_abs_proposed_action": 0.8569975643322385,
+      "path_length_m": 8.198605127159714,
+      "decisions": 145,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 14486737070,
+        "goal_distance_m": 0.3000000000596387,
+        "minimum_goal_distance_m": 0.3000000000596387,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.6426334134346661,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.04436012128400326,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.6446076930381162,
+        "minimum_altitude_m": 0.4543954990057361,
+        "maximum_altitude_m": 0.8615189950044595,
+        "complete": true,
+        "saturation_xyz": [
+          0.9310344827586207,
+          0.7793103448275862,
+          0.4689655172413793
+        ],
+        "reward_sums": {
+          "progress": 12.185377831149996,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.960289120860398,
+          "time": -1.450000000000001
+        },
+        "absolute_reward_sums": {
+          "progress": 12.185377831149996,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.960289120860398,
+          "time": 1.450000000000001
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 21086737070,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 145,
+        "latency_sum_s": 8.224813174001156
+      }
+    },
+    {
+      "seed": 200089,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 14.457367318216711,
+      "mean_abs_proposed_action": 0.7761359613830761,
+      "path_length_m": 9.375921207794148,
+      "decisions": 177,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 17605044301,
+        "goal_distance_m": 0.29999999999595667,
+        "minimum_goal_distance_m": 0.29999999999595667,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 1.7305500789777544,
+        "inside_goal_s": 3.093928633006726e-11,
+        "near_goal_fraction": 0.09829853588493702,
+        "inside_goal_fraction": 1.7574103081529793e-12,
+        "altitude_m": 0.5388873532322598,
+        "minimum_altitude_m": 0.4543954990057364,
+        "maximum_altitude_m": 1.0299549978283706,
+        "complete": true,
+        "saturation_xyz": [
+          0.7288135593220338,
+          0.6949152542372882,
+          0.3333333333333333
+        ],
+        "reward_sums": {
+          "progress": 12.850141374401208,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.9,
+          "action_change": -0.7227740082656968,
+          "time": -1.7700000000000014
+        },
+        "absolute_reward_sums": {
+          "progress": 12.850141374401208,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.9,
+          "action_change": 0.7227740082656968,
+          "time": 1.7700000000000014
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 24205044301,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 177,
+        "latency_sum_s": 12.456978833001813
+      }
+    },
+    {
+      "seed": 200090,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 14.816249287454411,
+      "mean_abs_proposed_action": 0.8227039286808938,
+      "path_length_m": 8.940774076783324,
+      "decisions": 161,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 16036694066,
+        "goal_distance_m": 0.29999999980900577,
+        "minimum_goal_distance_m": 0.29999999980900577,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.720986349351971,
+        "inside_goal_s": 4.146502595419861e-10,
+        "near_goal_fraction": 0.044958539857698064,
+        "inside_goal_fraction": 2.5856342824491597e-11,
+        "altitude_m": 0.5440477199960071,
+        "minimum_altitude_m": 0.4543954990057365,
+        "maximum_altitude_m": 0.9384739867471141,
+        "complete": true,
+        "saturation_xyz": [
+          0.7888198757763976,
+          0.8136645962732919,
+          0.4161490683229814
+        ],
+        "reward_sums": {
+          "progress": 12.412631846808123,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.9863825701177122,
+          "time": -1.6100000000000012
+        },
+        "absolute_reward_sums": {
+          "progress": 12.521209295069506,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.9863825701177122,
+          "time": 1.6100000000000012
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 22636694066,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 161,
+        "latency_sum_s": 10.116150338998068
+      }
+    },
+    {
+      "seed": 200091,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 14.654579554160591,
+      "mean_abs_proposed_action": 0.8170978488860192,
+      "path_length_m": 8.548511326251488,
+      "decisions": 154,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 15391808458,
+        "goal_distance_m": 0.30000000009282574,
+        "minimum_goal_distance_m": 0.3000000000928258,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.6766454518432296,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.04396140022724479,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.6294827792728593,
+        "minimum_altitude_m": 0.45439549900573617,
+        "maximum_altitude_m": 0.9058309689342025,
+        "complete": true,
+        "saturation_xyz": [
+          0.8636363636363636,
+          0.7207792207792207,
+          0.38961038961038963
+        ],
+        "reward_sums": {
+          "progress": 12.18249059159397,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.9879108455963432,
+          "time": -1.5400000000000011
+        },
+        "absolute_reward_sums": {
+          "progress": 12.18249059159397,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.9879108455963432,
+          "time": 1.5400000000000011
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 21991808458,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 154,
+        "latency_sum_s": 8.497526130998722
+      }
+    },
+    {
+      "seed": 200092,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 14.821808584965765,
+      "mean_abs_proposed_action": 0.8292581724002958,
+      "path_length_m": 8.9185694708477,
+      "decisions": 160,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 15900024866,
+        "goal_distance_m": 0.2999999997854859,
+        "minimum_goal_distance_m": 0.2999999997854859,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 1.589539133374656,
+        "inside_goal_s": 4.988494281496969e-10,
+        "near_goal_fraction": 0.09997085833328885,
+        "inside_goal_fraction": 3.137412880506981e-11,
+        "altitude_m": 0.5494432121430604,
+        "minimum_altitude_m": 0.45439549900573617,
+        "maximum_altitude_m": 0.9247411781167765,
+        "complete": true,
+        "saturation_xyz": [
+          0.83125,
+          0.80625,
+          0.4125
+        ],
+        "reward_sums": {
+          "progress": 12.407176601070962,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.9853679597843439,
+          "time": -1.6000000000000012
+        },
+        "absolute_reward_sums": {
+          "progress": 12.578419349126001,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.9853679597843439,
+          "time": 1.6000000000000012
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 22500024866,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 160,
+        "latency_sum_s": 9.550334713998382
+      }
+    },
+    {
+      "seed": 200093,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 14.89237427484477,
+      "mean_abs_proposed_action": 0.8228225813636297,
+      "path_length_m": 8.827861078538907,
+      "decisions": 158,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 15732413482,
+        "goal_distance_m": 0.2999999999337017,
+        "minimum_goal_distance_m": 0.2999999999337017,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.6571706294396064,
+        "inside_goal_s": 1.4376282406783502e-10,
+        "near_goal_fraction": 0.041771761859138654,
+        "inside_goal_fraction": 9.138001885872061e-12,
+        "altitude_m": 0.567641218806597,
+        "minimum_altitude_m": 0.4543954990057361,
+        "maximum_altitude_m": 0.9118730512696579,
+        "complete": true,
+        "saturation_xyz": [
+          0.8924050632911392,
+          0.740506329113924,
+          0.36075949367088606
+        ],
+        "reward_sums": {
+          "progress": 12.43605700607746,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.9636827350128443,
+          "time": -1.5800000000000012
+        },
+        "absolute_reward_sums": {
+          "progress": 12.53067946100637,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.9636827350128443,
+          "time": 1.5800000000000012
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 22332413482,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 158,
+        "latency_sum_s": 9.36269473899847
+      }
+    },
+    {
+      "seed": 200094,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 15.341974942944944,
+      "mean_abs_proposed_action": 0.8090744275285537,
+      "path_length_m": 9.211125330147055,
+      "decisions": 166,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 16515199356,
+        "goal_distance_m": 0.2999999998651366,
+        "minimum_goal_distance_m": 0.2999999998651366,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.7442372582010555,
+        "inside_goal_s": 4.20157821411749e-10,
+        "near_goal_fraction": 0.04506377683722436,
+        "inside_goal_fraction": 2.5440675123252745e-11,
+        "altitude_m": 0.6111023340842621,
+        "minimum_altitude_m": 0.4543954990057364,
+        "maximum_altitude_m": 0.9331247002341502,
+        "complete": true,
+        "saturation_xyz": [
+          0.8493975903614458,
+          0.7409638554216867,
+          0.3855421686746988
+        ],
+        "reward_sums": {
+          "progress": 12.983761087845556,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.9817862873431298,
+          "time": -1.6600000000000013
+        },
+        "absolute_reward_sums": {
+          "progress": 12.987807259590111,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.9817862873431298,
+          "time": 1.6600000000000013
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 23115199356,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 166,
+        "latency_sum_s": 11.218713138997373
+      }
+    },
+    {
+      "seed": 200095,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 14.845572240650654,
+      "mean_abs_proposed_action": 0.8034528664968632,
+      "path_length_m": 8.946520840974562,
+      "decisions": 162,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 16159470969,
+        "goal_distance_m": 0.3000000000037534,
+        "minimum_goal_distance_m": 0.3000000000037534,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.7417446942290943,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.04590154564168853,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.6310364983537919,
+        "minimum_altitude_m": 0.45439549900573617,
+        "maximum_altitude_m": 0.921315573474225,
+        "complete": true,
+        "saturation_xyz": [
+          0.8395061728395061,
+          0.6975308641975309,
+          0.3888888888888889
+        ],
+        "reward_sums": {
+          "progress": 12.458525937634018,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.9929537315387279,
+          "time": -1.6200000000000012
+        },
+        "absolute_reward_sums": {
+          "progress": 12.493620113878524,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.9929537315387279,
+          "time": 1.6200000000000012
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 22759470969,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 162,
+        "latency_sum_s": 10.26586477499768
+      }
+    },
+    {
+      "seed": 200096,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 14.826570008488488,
+      "mean_abs_proposed_action": 0.635881303856362,
+      "path_length_m": 9.565783283245592,
+      "decisions": 219,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 21823229922,
+        "goal_distance_m": 0.30000000002281896,
+        "minimum_goal_distance_m": 0.30000000002281896,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 3.9297645600917543,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.18007254536278144,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.4178751658220639,
+        "minimum_altitude_m": 0.4178751658220639,
+        "maximum_altitude_m": 1.003761549937359,
+        "complete": true,
+        "saturation_xyz": [
+          0.5844748858447488,
+          0.4885844748858447,
+          0.2465753424657534
+        ],
+        "reward_sums": {
+          "progress": 12.982071840006542,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.9655016914475709,
+          "time": -2.1899999999999973
+        },
+        "absolute_reward_sums": {
+          "progress": 12.991545353585389,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.9655016914475709,
+          "time": 2.1899999999999973
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 28423229922,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 219,
+        "latency_sum_s": 15.226073402996008
+      }
+    },
+    {
+      "seed": 200097,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 15.25679991627112,
+      "mean_abs_proposed_action": 0.8309692436535108,
+      "path_length_m": 8.542824260199914,
+      "decisions": 152,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 15173470715,
+        "goal_distance_m": 0.3000000000391045,
+        "minimum_goal_distance_m": 0.3000000000391045,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.8418987060209535,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.05548491323008123,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.6673222223358226,
+        "minimum_altitude_m": 0.4543954990057361,
+        "maximum_altitude_m": 0.8680636660346222,
+        "complete": true,
+        "saturation_xyz": [
+          0.868421052631579,
+          0.7236842105263158,
+          0.4276315789473684
+        ],
+        "reward_sums": {
+          "progress": 12.82381846899968,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -1.0470187368220643,
+          "time": -1.5200000000000011
+        },
+        "absolute_reward_sums": {
+          "progress": 12.82381846899968,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 1.0470187368220643,
+          "time": 1.5200000000000011
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 21773470715,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 152,
+        "latency_sum_s": 8.30912578699872
+      }
+    },
+    {
+      "seed": 200098,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 13.810158660140587,
+      "mean_abs_proposed_action": 0.7465425315002601,
+      "path_length_m": 9.176045911573482,
+      "decisions": 180,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 17949385972,
+        "goal_distance_m": 0.2999999999859597,
+        "minimum_goal_distance_m": 0.2999999999859597,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 2.357371533235099,
+        "inside_goal_s": 1.8290414135299216e-10,
+        "near_goal_fraction": 0.13133438307652762,
+        "inside_goal_fraction": 1.0189994333973987e-11,
+        "altitude_m": 0.4997222425948143,
+        "minimum_altitude_m": 0.4543954990057361,
+        "maximum_altitude_m": 1.0143957633892748,
+        "complete": true,
+        "saturation_xyz": [
+          0.7111111111111111,
+          0.6,
+          0.3111111111111111
+        ],
+        "reward_sums": {
+          "progress": 12.430258643666194,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -1.2,
+          "action_change": -0.6201000730972738,
+          "time": -1.8000000000000014
+        },
+        "absolute_reward_sums": {
+          "progress": 12.430258643666194,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 1.2,
+          "action_change": 0.6201000730972738,
+          "time": 1.8000000000000014
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 24549385972,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 180,
+        "latency_sum_s": 11.693403074999878
+      }
+    },
+    {
+      "seed": 200099,
+      "outcome": "goal",
+      "strict_success": true,
+      "lower_boundary": false,
+      "return": 15.323272473644465,
+      "mean_abs_proposed_action": 0.8504165222980832,
+      "path_length_m": 8.417991406400862,
+      "decisions": 149,
+      "fault_reason": null,
+      "diagnostics": {
+        "elapsed_sim_ns": 14897536193,
+        "goal_distance_m": 0.30000000003897964,
+        "minimum_goal_distance_m": 0.30000000003897964,
+        "goal_radius_m": 0.3,
+        "near_goal_radius_m": 0.6,
+        "near_goal_s": 0.7712713835366352,
+        "inside_goal_s": 0.0,
+        "near_goal_fraction": 0.051771740880148846,
+        "inside_goal_fraction": 0.0,
+        "altitude_m": 0.6072964473295775,
+        "minimum_altitude_m": 0.45439549900573617,
+        "maximum_altitude_m": 0.8656418518021087,
+        "complete": true,
+        "saturation_xyz": [
+          0.912751677852349,
+          0.7785234899328859,
+          0.4563758389261745
+        ],
+        "reward_sums": {
+          "progress": 12.782188797095438,
+          "goal": 5.0,
+          "collision": -0.0,
+          "zone": -0.0,
+          "boundary": -0.0,
+          "safety_margin": -0.0,
+          "action_change": -0.9689161088783297,
+          "time": -1.490000000000001
+        },
+        "absolute_reward_sums": {
+          "progress": 12.782188797095438,
+          "goal": 5.0,
+          "collision": 0.0,
+          "zone": 0.0,
+          "boundary": 0.0,
+          "safety_margin": 0.0,
+          "action_change": 0.9689161088783297,
+          "time": 1.490000000000001
+        },
+        "terminal": {
+          "kind": "goal",
+          "time_ns": 21497536193,
+          "identifier": "destination",
+          "depth_m": null,
+          "pairs": []
+        },
+        "latency_samples": 149,
+        "latency_sum_s": 9.346180753998851
+      }
+    }
+  ],
+  "training_seed": 0,
+  "configuration": "C2",
+  "subset": "confirmation",
+  "model_sha256": "c387b7eb4e094267cd839abe23705e64c78e4be6b836f230ce94ad91a2a6a271"
+}
