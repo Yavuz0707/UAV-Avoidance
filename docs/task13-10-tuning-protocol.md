@@ -59,3 +59,11 @@ Run **C0, C2, C3 and C7** with fresh training seeds **2, 3 and 4**, 150,000 deci
 Save checkpoints every 5,000 decisions and replay the 100k and 150k snapshots on all 50 TUNING seeds 200000–200049. Reserve **11 hours** at the 55-minute planning rate for **12 replicas, 1.8 million decisions, and 1,200 scored episodes**. Round one took about 6 h 12 min for successful attempts. Keep the planning reserve for slower runs and possible retries. Use round-one seeds 0 and 1 with fresh seeds 2–4 when pooling C0, C2 and C3. C7 has only seeds 2–4. C1, C4 and C5 retain two original seeds when included in cross-round reporting. Never substitute confirmation data for missing tuning data.
 
 Launch or resume with **bash scripts/run_task13_10_sweep.sh --round 2**. Inspect progress with **bash scripts/status_task13_10.sh --round 2**. Outputs go to **results/task13-10-sweep-r2/**. The confirmation subset and sealed test split remain closed. No confirmation, selection or further adaptive round is authorized.
+
+## Approved post-hoc tie-break for Task 13.11
+
+Approved on December 14, 2026, after both tuning rounds and before any confirmation evaluation. Advisor-unconfirmed.
+
+First prefer the higher gate-pass fraction among tied configurations. For any remaining tie, compare common passing training seeds and count per-seed wins on the same ordered criteria, starting with violations. Keep a shared rank if paired wins still tie.
+
+The ordered criteria are lower violations, higher strict success, then lower decision latency. Apply the tie-break to the saved 150k TUNING results. Evaluate the selected configuration's final checkpoints for all its training seeds once on confirmation seeds 200050–200099 with deterministic actions and frozen normalization. Keep the selected configuration fixed after confirmation.
