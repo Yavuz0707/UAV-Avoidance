@@ -1,0 +1,320 @@
+{
+  "C0/seed-2": {
+    "checkpoints": 31,
+    "train": {
+      "actual_decisions": 150000,
+      "complete": true,
+      "last_attempt": "c89cd70440bd4086af03bf877017002a",
+      "last_attempt_wall_s": 1504.765708789,
+      "faults": 0,
+      "restarts": 0
+    },
+    "attempts": [
+      {
+        "attempt": "c89cd70440bd4086af03bf877017002a",
+        "start_decisions": 0,
+        "restarted_episodes": 0
+      }
+    ],
+    "final_vecnormalize": {
+      "obs_count": 150008.0001,
+      "return_count": 150000.0001,
+      "discounted_return_mean": -0.29877203425703774,
+      "discounted_return_variance": 1.7535348349366124
+    }
+  },
+  "C0/seed-3": {
+    "checkpoints": 31,
+    "train": {
+      "actual_decisions": 150000,
+      "complete": true,
+      "last_attempt": "9c828a8034a74bab9a96201248ad6e76",
+      "last_attempt_wall_s": 1514.314527894,
+      "faults": 0,
+      "restarts": 0
+    },
+    "attempts": [
+      {
+        "attempt": "9c828a8034a74bab9a96201248ad6e76",
+        "start_decisions": 0,
+        "restarted_episodes": 0
+      }
+    ],
+    "final_vecnormalize": {
+      "obs_count": 150008.0001,
+      "return_count": 150000.0001,
+      "discounted_return_mean": -0.4758946380447902,
+      "discounted_return_variance": 1.9240546348185799
+    }
+  },
+  "C0/seed-4": {
+    "checkpoints": 31,
+    "train": {
+      "actual_decisions": 150000,
+      "complete": true,
+      "last_attempt": "4fb823fce05a4919ba978805e9b5c91a",
+      "last_attempt_wall_s": 1543.7646617249993,
+      "faults": 0,
+      "restarts": 0
+    },
+    "attempts": [
+      {
+        "attempt": "4fb823fce05a4919ba978805e9b5c91a",
+        "start_decisions": 0,
+        "restarted_episodes": 0
+      }
+    ],
+    "final_vecnormalize": {
+      "obs_count": 150008.0001,
+      "return_count": 150000.0001,
+      "discounted_return_mean": -0.30646988810455295,
+      "discounted_return_variance": 1.724025506538977
+    }
+  },
+  "C2/seed-2": {
+    "checkpoints": 31,
+    "train": {
+      "actual_decisions": 150000,
+      "complete": true,
+      "last_attempt": "e4e35f287d4f4031be7624272ad52ba6",
+      "last_attempt_wall_s": 1452.4929794939999,
+      "faults": 1,
+      "restarts": 0
+    },
+    "attempts": [
+      {
+        "attempt": "088288608fc145a2b177e5d198be1ba7",
+        "start_decisions": 0,
+        "restarted_episodes": 0
+      },
+      {
+        "attempt": "e4e35f287d4f4031be7624272ad52ba6",
+        "start_decisions": 10000,
+        "restarted_episodes": 8
+      }
+    ],
+    "final_vecnormalize": {
+      "obs_count": 150016.0001,
+      "return_count": 150000.0001,
+      "discounted_return_mean": 1.3569771376484936,
+      "discounted_return_variance": 3.8274374423213366
+    }
+  },
+  "C2/seed-3": {
+    "checkpoints": 31,
+    "train": {
+      "actual_decisions": 150000,
+      "complete": true,
+      "last_attempt": "3809616b28a74a39bea7278c6e01d24a",
+      "last_attempt_wall_s": 1484.6371936670002,
+      "faults": 0,
+      "restarts": 0
+    },
+    "attempts": [
+      {
+        "attempt": "3809616b28a74a39bea7278c6e01d24a",
+        "start_decisions": 0,
+        "restarted_episodes": 0
+      }
+    ],
+    "final_vecnormalize": {
+      "obs_count": 150008.0001,
+      "return_count": 150000.0001,
+      "discounted_return_mean": 1.3036078003893974,
+      "discounted_return_variance": 4.108790186928919
+    }
+  },
+  "C2/seed-4": {
+    "checkpoints": 31,
+    "train": {
+      "actual_decisions": 150000,
+      "complete": true,
+      "last_attempt": "d7c2a20d71024ed8954d41e1d88e83c3",
+      "last_attempt_wall_s": 926.26559298,
+      "faults": 0,
+      "restarts": 0
+    },
+    "attempts": [
+      {
+        "attempt": "a342d306eef746aabc2b94896e8d3bbb",
+        "start_decisions": 0,
+        "restarted_episodes": 0
+      },
+      {
+        "attempt": "d7c2a20d71024ed8954d41e1d88e83c3",
+        "start_decisions": 60000,
+        "restarted_episodes": 8
+      }
+    ],
+    "final_vecnormalize": {
+      "obs_count": 150016.0001,
+      "return_count": 150000.0001,
+      "discounted_return_mean": 1.5923859905498865,
+      "discounted_return_variance": 3.685341683793281
+    }
+  },
+  "C3/seed-2": {
+    "checkpoints": 31,
+    "train": {
+      "actual_decisions": 150000,
+      "complete": true,
+      "last_attempt": "b695aa41489b4da1a48de3ccc0f396bc",
+      "last_attempt_wall_s": 1444.997647432,
+      "faults": 0,
+      "restarts": 0
+    },
+    "attempts": [
+      {
+        "attempt": "b695aa41489b4da1a48de3ccc0f396bc",
+        "start_decisions": 0,
+        "restarted_episodes": 0
+      }
+    ],
+    "final_vecnormalize": {
+      "obs_count": 150008.0001,
+      "return_count": 150000.0001,
+      "discounted_return_mean": 0.11262062541756138,
+      "discounted_return_variance": 1.3028248263650553
+    }
+  },
+  "C3/seed-3": {
+    "checkpoints": 31,
+    "train": {
+      "actual_decisions": 150000,
+      "complete": true,
+      "last_attempt": "aeff5a5c1abe4bf08b85f1f4dd62cacb",
+      "last_attempt_wall_s": 854.861107817,
+      "faults": 1,
+      "restarts": 1
+    },
+    "attempts": [
+      {
+        "attempt": "3a17f89e56a94fc190f1e135185bebaa",
+        "start_decisions": 0,
+        "restarted_episodes": 0
+      },
+      {
+        "attempt": "d2596cbdc4aa474ebeea95f7c3707f08",
+        "start_decisions": 55000,
+        "restarted_episodes": 8
+      },
+      {
+        "attempt": "aeff5a5c1abe4bf08b85f1f4dd62cacb",
+        "start_decisions": 65000,
+        "restarted_episodes": 8
+      }
+    ],
+    "final_vecnormalize": {
+      "obs_count": 150024.0001,
+      "return_count": 150000.0001,
+      "discounted_return_mean": 0.08819340893343222,
+      "discounted_return_variance": 0.9571578813775393
+    }
+  },
+  "C3/seed-4": {
+    "checkpoints": 31,
+    "train": {
+      "actual_decisions": 150000,
+      "complete": true,
+      "last_attempt": "090e69764c424becbc4cdcddec3079e3",
+      "last_attempt_wall_s": 1463.794193209,
+      "faults": 1,
+      "restarts": 0
+    },
+    "attempts": [
+      {
+        "attempt": "090e69764c424becbc4cdcddec3079e3",
+        "start_decisions": 0,
+        "restarted_episodes": 0
+      }
+    ],
+    "final_vecnormalize": {
+      "obs_count": 150008.0001,
+      "return_count": 150000.0001,
+      "discounted_return_mean": 0.07590368543222915,
+      "discounted_return_variance": 1.3057414853345561
+    }
+  },
+  "C7/seed-2": {
+    "checkpoints": 31,
+    "train": {
+      "actual_decisions": 150000,
+      "complete": true,
+      "last_attempt": "dceab2bb3cf5401a958b609dabdbe6d4",
+      "last_attempt_wall_s": 1578.5605658070003,
+      "faults": 0,
+      "restarts": 0
+    },
+    "attempts": [
+      {
+        "attempt": "dceab2bb3cf5401a958b609dabdbe6d4",
+        "start_decisions": 0,
+        "restarted_episodes": 0
+      }
+    ],
+    "final_vecnormalize": {
+      "obs_count": 150008.0001,
+      "return_count": 150000.0001,
+      "discounted_return_mean": -0.40903531432628726,
+      "discounted_return_variance": 1.8148699107181347
+    }
+  },
+  "C7/seed-3": {
+    "checkpoints": 31,
+    "train": {
+      "actual_decisions": 150000,
+      "complete": true,
+      "last_attempt": "df23a775bdde4d489eccf71ff425cb8b",
+      "last_attempt_wall_s": 216.370909439,
+      "faults": 3,
+      "restarts": 1
+    },
+    "attempts": [
+      {
+        "attempt": "2d456a3634ff4f12ae326d3db108dc58",
+        "start_decisions": 0,
+        "restarted_episodes": 0
+      },
+      {
+        "attempt": "83c345de47e14d11a5cf76edcfbd273f",
+        "start_decisions": 110000,
+        "restarted_episodes": 8
+      },
+      {
+        "attempt": "df23a775bdde4d489eccf71ff425cb8b",
+        "start_decisions": 125000,
+        "restarted_episodes": 8
+      }
+    ],
+    "final_vecnormalize": {
+      "obs_count": 150024.0001,
+      "return_count": 150000.0001,
+      "discounted_return_mean": -0.6025040704434083,
+      "discounted_return_variance": 2.105695127408063
+    }
+  },
+  "C7/seed-4": {
+    "checkpoints": 31,
+    "train": {
+      "actual_decisions": 150000,
+      "complete": true,
+      "last_attempt": "c975746b1dca43a9a4f7097e2bdb9297",
+      "last_attempt_wall_s": 1428.480127162,
+      "faults": 0,
+      "restarts": 0
+    },
+    "attempts": [
+      {
+        "attempt": "c975746b1dca43a9a4f7097e2bdb9297",
+        "start_decisions": 0,
+        "restarted_episodes": 0
+      }
+    ],
+    "final_vecnormalize": {
+      "obs_count": 150008.0001,
+      "return_count": 150000.0001,
+      "discounted_return_mean": -0.4107852137801849,
+      "discounted_return_variance": 1.8024179227842567
+    }
+  }
+}

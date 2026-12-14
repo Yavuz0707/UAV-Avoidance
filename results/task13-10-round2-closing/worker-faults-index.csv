@@ -1,0 +1,62 @@
+round,config,training_seed,source_line,utc,stage,layout_as_logged,scored,disposition,reason
+1,C4,0,1,2026-12-09T10:24:58.309036+00:00,gazebo_startup,200007,no,same-layout fresh startup attempted,ReadTimeoutError: No subscriber for /X3/gazebo/command/twist
+1,C4,0,2,2026-12-09T10:24:58.775956+00:00,environment_prefetch,s1_static/validation/200007,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No subscriber for /X3/gazebo/command/twist
+1,C4,0,3,2026-12-09T10:25:02.311335+00:00,vector_prefetch,s1_static/validation/200007,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No subscriber for /X3/gazebo/command/twist
+1,C5,0,1,2026-12-09T11:28:04.528716+00:00,gazebo_startup,200009,no,vector reset recovery path,ReadTimeoutError: No qualifying X3 statistics before the deadline
+1,C5,0,2,2026-12-09T11:28:04.633265+00:00,environment_reset,s1_static/validation/200009,no,vector reset recovery path,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+1,C5,0,3,2026-12-09T11:28:04.635253+00:00,gazebo_startup,200008,no,same-layout fresh startup attempted,ReadTimeoutError: No qualifying X3 statistics before the deadline
+1,C5,0,4,2026-12-09T11:28:04.636231+00:00,vector_reset,s1_static/validation/200001,no,vector reset recovery path,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+1,C5,0,5,2026-12-09T11:28:22.934990+00:00,environment_prefetch,s1_static/validation/200008,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+1,C5,0,6,2026-12-09T11:28:26.443411+00:00,vector_prefetch,s1_static/validation/200008,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+1,C5,1,1,2026-12-09T11:57:27.590303+00:00,gazebo_startup,200031,no,no retry recorded; disposition unverified,ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C0,4,1,2026-12-10T10:59:14.021367+00:00,gazebo_startup,200034,no,same-layout fresh startup attempted,ReadTimeoutError: No subscriber for /X3/gazebo/command/twist
+2,C0,4,2,2026-12-10T10:59:14.404253+00:00,environment_prefetch,s1_static/validation/200034,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No subscriber for /X3/gazebo/command/twist
+2,C0,4,3,2026-12-10T10:59:14.409042+00:00,startup_retry,s1_static/validation/200034,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No subscriber for /X3/gazebo/command/twist
+2,C0,4,4,2026-12-10T10:59:17.741175+00:00,vector_prefetch,s1_static/validation/200034,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No subscriber for /X3/gazebo/command/twist
+2,C2,2,1,2026-12-10T11:00:44.974114+00:00,gazebo_startup,100068,no,same-layout fresh startup attempted,ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C2,2,2,2026-12-10T11:00:46.993543+00:00,environment_prefetch,s1_static/train/100068,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C2,2,3,2026-12-10T11:00:46.996596+00:00,startup_retry,s1_static/train/100068,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C2,2,4,2026-12-10T11:00:50.393497+00:00,vector_prefetch,s1_static/train/100068,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C2,2,5,2026-12-10T11:01:53.016873+00:00,fault_budget,,no,replica manager retried from checkpoint,Fault threshold exceeded: 1/50 episodes in this attempt; last fault in vector_prefetch on worker 2 (s1_static/train/100068): DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C2,3,1,2026-12-10T11:55:46.158901+00:00,gazebo_startup,200023,no,vector reset recovery path,ReadTimeoutError: No successful response from /gazebo/worlds before the deadline
+2,C2,3,2,2026-12-10T11:55:46.196792+00:00,environment_reset,s1_static/validation/200023,no,vector reset recovery path,DataUnavailableError: ReadTimeoutError: No successful response from /gazebo/worlds before the deadline
+2,C2,3,3,2026-12-10T11:55:46.198752+00:00,vector_reset,s1_static/validation/200015,no,vector reset recovery path,DataUnavailableError: ReadTimeoutError: No successful response from /gazebo/worlds before the deadline
+2,C2,3,4,2026-12-10T11:57:10.061771+00:00,gazebo_startup,200042,no,same-layout fresh startup attempted,ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C2,3,5,2026-12-10T11:57:12.660785+00:00,environment_prefetch,s1_static/validation/200042,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C2,3,6,2026-12-10T11:57:12.663149+00:00,startup_retry,s1_static/validation/200042,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C2,3,7,2026-12-10T11:57:15.846382+00:00,vector_prefetch,s1_static/validation/200042,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C2,3,8,2026-12-10T11:58:59.215854+00:00,gazebo_startup,200030,no,same-layout fresh startup attempted,ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C2,3,9,2026-12-10T11:59:05.276609+00:00,environment_prefetch,s1_static/validation/200030,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C2,3,10,2026-12-10T11:59:05.278857+00:00,startup_retry,s1_static/validation/200030,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C2,3,11,2026-12-10T11:59:08.495841+00:00,vector_prefetch,s1_static/validation/200030,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C3,2,1,2026-12-10T13:43:12.957680+00:00,gazebo_startup,200033,no,same-layout fresh startup attempted,ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C3,2,2,2026-12-10T13:43:13.053303+00:00,environment_prefetch,s1_static/validation/200033,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C3,2,3,2026-12-10T13:43:13.056730+00:00,startup_retry,s1_static/validation/200033,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C3,2,4,2026-12-10T13:43:16.141558+00:00,vector_prefetch,s1_static/validation/200033,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C3,3,1,2026-12-12T13:28:54.381105+00:00,gazebo_startup,100388,no,vector reset recovery path,ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C3,3,2,2026-12-12T13:28:54.474137+00:00,environment_reset,s1_static/train/100388,no,vector reset recovery path,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C3,3,3,2026-12-12T13:28:54.478184+00:00,vector_reset,,no,vector reset recovery path,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C3,3,4,2026-12-12T13:30:54.381475+00:00,fault_budget,,no,replica manager retried from checkpoint,Fault threshold exceeded: 1/50 episodes in this attempt; last fault in vector_reset on worker 6 (None): DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C3,4,1,2026-12-12T14:01:28.657946+00:00,gazebo_startup,100059,no,same-layout fresh startup attempted,ReadTimeoutError: No subscriber for /X3/gazebo/command/twist
+2,C3,4,2,2026-12-12T14:01:33.068801+00:00,environment_prefetch,s1_static/train/100059,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No subscriber for /X3/gazebo/command/twist
+2,C3,4,3,2026-12-12T14:01:33.071003+00:00,startup_retry,s1_static/train/100059,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No subscriber for /X3/gazebo/command/twist
+2,C3,4,4,2026-12-12T14:01:36.183771+00:00,vector_prefetch,s1_static/train/100059,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No subscriber for /X3/gazebo/command/twist
+2,C7,3,1,2026-12-14T06:48:18.782267+00:00,gazebo_startup,100322,no,vector reset recovery path,ReadTimeoutError: No subscriber for /X3/gazebo/command/twist
+2,C7,3,2,2026-12-14T06:48:18.878431+00:00,environment_reset,s1_static/train/100322,no,vector reset recovery path,DataUnavailableError: ReadTimeoutError: No subscriber for /X3/gazebo/command/twist
+2,C7,3,3,2026-12-14T06:48:18.881569+00:00,vector_reset,,no,vector reset recovery path,DataUnavailableError: ReadTimeoutError: No subscriber for /X3/gazebo/command/twist
+2,C7,3,4,2026-12-14T06:49:13.576767+00:00,gazebo_startup,100221,no,same-layout fresh startup attempted,ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C7,3,5,2026-12-14T06:49:13.731324+00:00,environment_prefetch,s1_static/train/100221,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C7,3,6,2026-12-14T06:49:13.737801+00:00,startup_retry,s1_static/train/100221,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C7,3,7,2026-12-14T06:49:17.065189+00:00,vector_prefetch,s1_static/train/100221,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C7,3,8,2026-12-14T06:49:28.946981+00:00,gazebo_startup,100114,no,same-layout fresh startup attempted,ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C7,3,9,2026-12-14T06:49:33.949887+00:00,environment_prefetch,s1_static/train/100114,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C7,3,10,2026-12-14T06:49:33.961815+00:00,startup_retry,s1_static/train/100114,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C7,3,11,2026-12-14T06:49:38.076298+00:00,vector_prefetch,s1_static/train/100114,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C7,3,12,2026-12-14T06:50:31.198968+00:00,fault_budget,,no,replica manager retried from checkpoint,Fault threshold exceeded: 3/56 episodes in this attempt; last fault in vector_prefetch on worker 5 (s1_static/train/100114): DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C7,3,13,2026-12-14T06:54:55.884804+00:00,gazebo_startup,200015,no,vector reset recovery path,ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C7,3,14,2026-12-14T06:54:55.993578+00:00,environment_reset,s1_static/validation/200015,no,vector reset recovery path,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C7,3,15,2026-12-14T06:54:55.996765+00:00,vector_reset,s1_static/validation/200007,no,vector reset recovery path,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C7,4,1,2026-12-14T07:24:08.933608+00:00,gazebo_startup,200007,no,same-layout fresh startup attempted,ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C7,4,2,2026-12-14T07:24:09.046505+00:00,environment_prefetch,s1_static/validation/200007,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C7,4,3,2026-12-14T07:24:09.048591+00:00,startup_retry,s1_static/validation/200007,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
+2,C7,4,4,2026-12-14T07:24:12.180859+00:00,vector_prefetch,s1_static/validation/200007,no,same-layout fresh startup attempted,DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline
