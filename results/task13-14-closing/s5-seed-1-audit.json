@@ -1,0 +1,33 @@
+{
+  "stage": "S5",
+  "seed": 1,
+  "decisions": 100000,
+  "checkpoints": 21,
+  "component_hashes": 63,
+  "curriculum": {
+    "stage": "S5",
+    "training_seed": 1,
+    "families": [
+      "s1_static",
+      "s2_narrow_passage",
+      "s3_encounter",
+      "s4_side_crossing",
+      "s5_multiple_threat"
+    ],
+    "weights": [
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.5
+    ],
+    "stage_budget": 100000,
+    "source_sha256": "a4c9bc3e39747ec90bad6cb8319d14712a523ef605d4091e32433efbeda405e4"
+  },
+  "final": {
+    "model_sha256": "0f8dc53972d6eb9a93dfe7168d4e48e4022f1768514d410566f28cfee54d1570",
+    "vecnormalize_sha256": "1b100cefaa4410340947ca7f1636f15df8bdfbfd542b6821b01167772080fa95",
+    "observation_count": 550072.0001000001,
+    "return_count": 550000.0001000001
+  }
+}
