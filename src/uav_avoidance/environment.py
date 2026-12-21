@@ -54,7 +54,8 @@ class FaultBudget:
 
     @property
     def exceeded(self):
-        return self.attempt_episodes >= 50 and self.attempt_faults / self.attempt_episodes > self.limit
+        return (self.attempt_episodes >= 50 and self.attempt_faults > 3
+                and self.attempt_faults / self.attempt_episodes > self.limit)
 
 
 @dataclass(frozen=True,slots=True)

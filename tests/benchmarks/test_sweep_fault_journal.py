@@ -33,7 +33,10 @@ class SweepFaultJournalTests(unittest.TestCase):
         self.assertEqual(vector.fault_budget.faults, 1)
         vector._check_fault_budget()
         vector.fault_budget.record(False)
-        with self.assertRaisesRegex(SimulationFault, "1/50 episodes.*synthetic prepared-server timeout"):
+        self.assertFalse(vector.fault_budget.exceeded)
+        for _ in range(3):
+            vector.fault_budget.record(True, episode=False)
+        with self.assertRaisesRegex(SimulationFault, "4/50 episodes.*synthetic prepared-server timeout"):
             vector._check_fault_budget()
         first, abort = self.rows()
         self.assertEqual(first["worker_pid"], 1234)

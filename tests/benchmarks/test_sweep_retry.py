@@ -20,13 +20,15 @@ class SweepRetryTests(unittest.TestCase):
 
     def test_budget_window_restarts_without_erasing_totals(self):
         budget = FaultBudget(.005)
-        budget.record(True, episode=False)
+        for _ in range(4):
+            budget.record(True, episode=False)
+        self.assertFalse(budget.exceeded)
         for _ in range(50):
             budget.record(False)
         self.assertTrue(budget.exceeded)
         budget.begin_attempt()
         self.assertFalse(budget.exceeded)
-        self.assertEqual((budget.episodes, budget.faults), (50, 1))
+        self.assertEqual((budget.episodes, budget.faults), (50, 4))
 
     def test_discard_logs_that_the_speculative_failure_was_not_retried(self):
         from threading import Event

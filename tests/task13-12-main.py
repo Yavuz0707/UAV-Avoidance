@@ -42,10 +42,12 @@ def final_entry(folder, step):
     return entry
 
 
-def run_stage(stage, seed):
+def run_stage(stage, seed, predecessor=None):
     folder = OUTPUT / stage / f"seed-{seed}"
     previous = prior_stage(stage)
-    source = OUTPUT / previous / f"seed-{seed}" if previous else STARTS / f"seed-{seed}"
+    source = predecessor
+    if source is None:
+        source = OUTPUT / previous / f"seed-{seed}" if previous else STARTS / f"seed-{seed}"
     entry = final_entry(source, STAGE_BUDGET[previous] if previous else 150_000)
     names, weights = training_mix(stage)
     metadata = {"stage": stage, "training_seed": seed, "families": names, "weights": weights,
@@ -109,8 +111,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--stage", choices=STAGE_BUDGET)
     parser.add_argument("--seed", choices=SEEDS, type=int)
+    parser.add_argument("--predecessor", type=Path)
     args = parser.parse_args()
     if args.stage:
-        run_stage(args.stage, args.seed)
+        run_stage(args.stage, args.seed, args.predecessor)
     else:
         run()

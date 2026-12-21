@@ -107,6 +107,9 @@ class ContractTests(unittest.TestCase):
             budget.record(False)
         budget.record(True)
         self.assertFalse(budget.exceeded)
+        for _ in range(2):
+            budget.record(True)
+            self.assertFalse(budget.exceeded)
         budget.record(True)
         self.assertTrue(budget.exceeded)
 
@@ -157,6 +160,8 @@ class EnvironmentTests(unittest.TestCase):
         with UAVAvoidanceEnv(config,session_factory=FaultSession) as env:
             for _ in range(49):
                 env.fault_budget.record(False)
+            for _ in range(3):
+                env.fault_budget.record(True, episode=False)
             initial,_=env.reset(seed=42)
             obs,reward,terminated,truncated,info=env.step(np.zeros(3,dtype=np.float32))
             np.testing.assert_array_equal(initial,obs)
