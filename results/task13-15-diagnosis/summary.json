@@ -1,0 +1,1410 @@
+{
+  "episode_records": 1200,
+  "unique_cases": 1200,
+  "errors": [],
+  "groups": [
+    {
+      "stage": "S2",
+      "mode": "oracle",
+      "seed": null,
+      "n": 50,
+      "outcomes": {
+        "goal": 50
+      },
+      "failure_ids": {},
+      "goal_success": 50,
+      "strict_success": 50,
+      "approaches": 50,
+      "zone_entries": 0,
+      "maximum_altitude_m": 0.4572027542372883,
+      "footprint_episodes": 0,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.0,
+      "negative_vertical_share": 0.0,
+      "applied_mean_abs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "oracle_deviation_n": 0,
+      "oracle_deviation_median_s": null,
+      "straight_deviation_n": 0,
+      "straight_deviation_median_s": null,
+      "probe_outcomes": {},
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S2",
+      "mode": "straight",
+      "seed": null,
+      "n": 50,
+      "outcomes": {
+        "physical_collision": 30,
+        "goal": 20
+      },
+      "failure_ids": {
+        "wall_lower": 12,
+        "wall_upper": 18
+      },
+      "goal_success": 20,
+      "strict_success": 20,
+      "approaches": 20,
+      "zone_entries": 0,
+      "maximum_altitude_m": 0.4575807667634596,
+      "footprint_episodes": 30,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.0,
+      "negative_vertical_share": 0.0,
+      "applied_mean_abs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "oracle_deviation_n": 0,
+      "oracle_deviation_median_s": null,
+      "straight_deviation_n": 0,
+      "straight_deviation_median_s": null,
+      "probe_outcomes": {},
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S2",
+      "mode": "ppo",
+      "seed": 0,
+      "n": 50,
+      "outcomes": {
+        "physical_collision": 33,
+        "goal": 11,
+        "flight_boundary": 6
+      },
+      "failure_ids": {
+        "wall_lower": 15,
+        "wall_upper": 18,
+        "z_min": 6
+      },
+      "goal_success": 11,
+      "strict_success": 11,
+      "approaches": 19,
+      "zone_entries": 0,
+      "maximum_altitude_m": 1.1420051108344513,
+      "footprint_episodes": 37,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.6540857456943936,
+      "negative_vertical_share": 0.3107365335287651,
+      "applied_mean_abs": [
+        0.8987246320803727,
+        0.6111082601800872,
+        0.19497210157338288
+      ],
+      "oracle_deviation_n": 50,
+      "oracle_deviation_median_s": 1.3,
+      "straight_deviation_n": 50,
+      "straight_deviation_median_s": 1.6,
+      "probe_outcomes": {},
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S2",
+      "mode": "ppo",
+      "seed": 1,
+      "n": 50,
+      "outcomes": {
+        "goal": 33,
+        "physical_collision": 12,
+        "flight_boundary": 5
+      },
+      "failure_ids": {
+        "wall_lower": 12,
+        "z_min": 5
+      },
+      "goal_success": 33,
+      "strict_success": 33,
+      "approaches": 38,
+      "zone_entries": 0,
+      "maximum_altitude_m": 0.7393303872266925,
+      "footprint_episodes": 13,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.6609860012172855,
+      "negative_vertical_share": 0.22994522215459526,
+      "applied_mean_abs": [
+        0.9568541804846655,
+        0.5007376897599428,
+        0.08398612038630876
+      ],
+      "oracle_deviation_n": 50,
+      "oracle_deviation_median_s": 2.4,
+      "straight_deviation_n": 50,
+      "straight_deviation_median_s": 1.5,
+      "probe_outcomes": {},
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S2",
+      "mode": "ppo",
+      "seed": 2,
+      "n": 50,
+      "outcomes": {
+        "physical_collision": 38,
+        "goal": 4,
+        "flight_boundary": 8
+      },
+      "failure_ids": {
+        "wall_upper": 38,
+        "z_min": 8
+      },
+      "goal_success": 4,
+      "strict_success": 4,
+      "approaches": 14,
+      "zone_entries": 0,
+      "maximum_altitude_m": 0.5449881084356044,
+      "footprint_episodes": 42,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.5378275570583263,
+      "negative_vertical_share": 0.40025359256128484,
+      "applied_mean_abs": [
+        0.9488136876667342,
+        0.6782031066736186,
+        0.14716190547349337
+      ],
+      "oracle_deviation_n": 50,
+      "oracle_deviation_median_s": 1.3,
+      "straight_deviation_n": 50,
+      "straight_deviation_median_s": 1.3,
+      "probe_outcomes": {},
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S2",
+      "mode": "ppo",
+      "seed": 3,
+      "n": 50,
+      "outcomes": {
+        "flight_boundary": 21,
+        "physical_collision": 27,
+        "timeout": 2
+      },
+      "failure_ids": {
+        "time_limit": 2,
+        "wall_lower": 10,
+        "wall_upper": 17,
+        "y_max": 3,
+        "z_min": 18
+      },
+      "goal_success": 0,
+      "strict_success": 0,
+      "approaches": 10,
+      "zone_entries": 0,
+      "maximum_altitude_m": 0.5100484007845444,
+      "footprint_episodes": 29,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.3788742871311679,
+      "negative_vertical_share": 0.23307711381105878,
+      "applied_mean_abs": [
+        0.9125809968182919,
+        0.7879247409663356,
+        0.05033286816183964
+      ],
+      "oracle_deviation_n": 50,
+      "oracle_deviation_median_s": 1.6,
+      "straight_deviation_n": 50,
+      "straight_deviation_median_s": 1.75,
+      "probe_outcomes": {},
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S2",
+      "mode": "ppo",
+      "seed": 4,
+      "n": 50,
+      "outcomes": {
+        "goal": 16,
+        "flight_boundary": 22,
+        "physical_collision": 10,
+        "timeout": 2
+      },
+      "failure_ids": {
+        "time_limit": 2,
+        "wall_lower": 10,
+        "z_min": 22
+      },
+      "goal_success": 16,
+      "strict_success": 16,
+      "approaches": 18,
+      "zone_entries": 0,
+      "maximum_altitude_m": 0.6168793541775646,
+      "footprint_episodes": 10,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.2997002997002997,
+      "negative_vertical_share": 0.30309690309690307,
+      "applied_mean_abs": [
+        0.9676420347554819,
+        0.49255719880957705,
+        0.04515091045652623
+      ],
+      "oracle_deviation_n": 50,
+      "oracle_deviation_median_s": 1.85,
+      "straight_deviation_n": 50,
+      "straight_deviation_median_s": 1.5,
+      "probe_outcomes": {},
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S2",
+      "mode": "ignore-zone",
+      "seed": 0,
+      "n": 50,
+      "outcomes": {
+        "physical_collision": 33,
+        "goal": 11,
+        "flight_boundary": 6
+      },
+      "failure_ids": {
+        "wall_lower": 15,
+        "wall_upper": 18,
+        "z_min": 6
+      },
+      "goal_success": 11,
+      "strict_success": 11,
+      "approaches": 19,
+      "zone_entries": 0,
+      "maximum_altitude_m": 1.1420051108344513,
+      "footprint_episodes": 37,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.6540857456943936,
+      "negative_vertical_share": 0.3107365335287651,
+      "applied_mean_abs": [
+        0.8987246320803727,
+        0.6111082601800872,
+        0.19497210157338288
+      ],
+      "oracle_deviation_n": 50,
+      "oracle_deviation_median_s": 1.3,
+      "straight_deviation_n": 50,
+      "straight_deviation_median_s": 1.6,
+      "probe_outcomes": {
+        "physical_collision->physical_collision": 33,
+        "goal->goal": 11,
+        "flight_boundary->flight_boundary": 6
+      },
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S2",
+      "mode": "ignore-zone",
+      "seed": 1,
+      "n": 50,
+      "outcomes": {
+        "goal": 33,
+        "physical_collision": 12,
+        "flight_boundary": 5
+      },
+      "failure_ids": {
+        "wall_lower": 12,
+        "z_min": 5
+      },
+      "goal_success": 33,
+      "strict_success": 33,
+      "approaches": 38,
+      "zone_entries": 0,
+      "maximum_altitude_m": 0.7393303872266925,
+      "footprint_episodes": 13,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.6609860012172855,
+      "negative_vertical_share": 0.22994522215459526,
+      "applied_mean_abs": [
+        0.9568541804846655,
+        0.5007376897599428,
+        0.08398612038630876
+      ],
+      "oracle_deviation_n": 50,
+      "oracle_deviation_median_s": 2.4,
+      "straight_deviation_n": 50,
+      "straight_deviation_median_s": 1.5,
+      "probe_outcomes": {
+        "goal->goal": 33,
+        "physical_collision->physical_collision": 12,
+        "flight_boundary->flight_boundary": 5
+      },
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S2",
+      "mode": "ignore-zone",
+      "seed": 2,
+      "n": 50,
+      "outcomes": {
+        "physical_collision": 38,
+        "goal": 4,
+        "flight_boundary": 8
+      },
+      "failure_ids": {
+        "wall_upper": 38,
+        "z_min": 8
+      },
+      "goal_success": 4,
+      "strict_success": 4,
+      "approaches": 14,
+      "zone_entries": 0,
+      "maximum_altitude_m": 0.5449881084356044,
+      "footprint_episodes": 42,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.5378275570583263,
+      "negative_vertical_share": 0.40025359256128484,
+      "applied_mean_abs": [
+        0.9488136876667342,
+        0.6782031066736186,
+        0.14716190547349337
+      ],
+      "oracle_deviation_n": 50,
+      "oracle_deviation_median_s": 1.3,
+      "straight_deviation_n": 50,
+      "straight_deviation_median_s": 1.3,
+      "probe_outcomes": {
+        "physical_collision->physical_collision": 38,
+        "goal->goal": 4,
+        "flight_boundary->flight_boundary": 8
+      },
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S2",
+      "mode": "ignore-zone",
+      "seed": 3,
+      "n": 50,
+      "outcomes": {
+        "flight_boundary": 21,
+        "physical_collision": 27,
+        "timeout": 2
+      },
+      "failure_ids": {
+        "time_limit": 2,
+        "wall_lower": 10,
+        "wall_upper": 17,
+        "y_max": 3,
+        "z_min": 18
+      },
+      "goal_success": 0,
+      "strict_success": 0,
+      "approaches": 10,
+      "zone_entries": 0,
+      "maximum_altitude_m": 0.5100484007845444,
+      "footprint_episodes": 29,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.3788742871311679,
+      "negative_vertical_share": 0.23307711381105878,
+      "applied_mean_abs": [
+        0.9125809968182919,
+        0.7879247409663356,
+        0.05033286816183964
+      ],
+      "oracle_deviation_n": 50,
+      "oracle_deviation_median_s": 1.6,
+      "straight_deviation_n": 50,
+      "straight_deviation_median_s": 1.75,
+      "probe_outcomes": {
+        "flight_boundary->flight_boundary": 21,
+        "physical_collision->physical_collision": 27,
+        "timeout->timeout": 2
+      },
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S2",
+      "mode": "ignore-zone",
+      "seed": 4,
+      "n": 50,
+      "outcomes": {
+        "goal": 16,
+        "flight_boundary": 22,
+        "physical_collision": 10,
+        "timeout": 2
+      },
+      "failure_ids": {
+        "time_limit": 2,
+        "wall_lower": 10,
+        "z_min": 22
+      },
+      "goal_success": 16,
+      "strict_success": 16,
+      "approaches": 18,
+      "zone_entries": 0,
+      "maximum_altitude_m": 0.6168793541775646,
+      "footprint_episodes": 10,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.2997002997002997,
+      "negative_vertical_share": 0.30309690309690307,
+      "applied_mean_abs": [
+        0.9676420347554819,
+        0.49255719880957705,
+        0.04515091045652623
+      ],
+      "oracle_deviation_n": 50,
+      "oracle_deviation_median_s": 1.85,
+      "straight_deviation_n": 50,
+      "straight_deviation_median_s": 1.5,
+      "probe_outcomes": {
+        "goal->goal": 16,
+        "flight_boundary->flight_boundary": 22,
+        "physical_collision->physical_collision": 10,
+        "timeout->timeout": 2
+      },
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S5",
+      "mode": "oracle",
+      "seed": null,
+      "n": 50,
+      "outcomes": {
+        "goal": 50
+      },
+      "failure_ids": {},
+      "goal_success": 50,
+      "strict_success": 50,
+      "approaches": 0,
+      "zone_entries": 0,
+      "maximum_altitude_m": 0.45645584125285354,
+      "footprint_episodes": 0,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.0,
+      "negative_vertical_share": 0.0,
+      "applied_mean_abs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "oracle_deviation_n": 0,
+      "oracle_deviation_median_s": null,
+      "straight_deviation_n": 0,
+      "straight_deviation_median_s": null,
+      "probe_outcomes": {},
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S5",
+      "mode": "straight",
+      "seed": null,
+      "n": 50,
+      "outcomes": {
+        "physical_collision": 17,
+        "restricted_zone": 13,
+        "goal": 20
+      },
+      "failure_ids": {
+        "moving_box": 8,
+        "restricted_zone": 13,
+        "static_obstacle": 9
+      },
+      "goal_success": 20,
+      "strict_success": 20,
+      "approaches": 13,
+      "zone_entries": 13,
+      "maximum_altitude_m": 0.4575873405462953,
+      "footprint_episodes": 17,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.0,
+      "negative_vertical_share": 0.0,
+      "applied_mean_abs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "oracle_deviation_n": 0,
+      "oracle_deviation_median_s": null,
+      "straight_deviation_n": 0,
+      "straight_deviation_median_s": null,
+      "probe_outcomes": {},
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S5",
+      "mode": "ppo",
+      "seed": 0,
+      "n": 50,
+      "outcomes": {
+        "physical_collision": 40,
+        "restricted_zone": 4,
+        "timeout": 2,
+        "goal": 3,
+        "flight_boundary": 1
+      },
+      "failure_ids": {
+        "moving_box": 9,
+        "restricted_zone": 4,
+        "static_obstacle": 31,
+        "time_limit": 2,
+        "z_min": 1
+      },
+      "goal_success": 3,
+      "strict_success": 3,
+      "approaches": 6,
+      "zone_entries": 4,
+      "maximum_altitude_m": 0.9376839941632213,
+      "footprint_episodes": 42,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.7487116564417178,
+      "negative_vertical_share": 0.18822085889570553,
+      "applied_mean_abs": [
+        0.8010504824581322,
+        0.5493832457467822,
+        0.15237302935425123
+      ],
+      "oracle_deviation_n": 50,
+      "oracle_deviation_median_s": 1.0,
+      "straight_deviation_n": 50,
+      "straight_deviation_median_s": 1.3,
+      "probe_outcomes": {},
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S5",
+      "mode": "ppo",
+      "seed": 1,
+      "n": 50,
+      "outcomes": {
+        "physical_collision": 30,
+        "flight_boundary": 5,
+        "restricted_zone": 14,
+        "timeout": 1
+      },
+      "failure_ids": {
+        "moving_box": 21,
+        "restricted_zone": 14,
+        "static_obstacle": 9,
+        "time_limit": 1,
+        "z_min": 5
+      },
+      "goal_success": 0,
+      "strict_success": 0,
+      "approaches": 22,
+      "zone_entries": 14,
+      "maximum_altitude_m": 0.7037508473822567,
+      "footprint_episodes": 34,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.6284916201117319,
+      "negative_vertical_share": 0.21543296089385475,
+      "applied_mean_abs": [
+        0.8678916440548261,
+        0.5819163999683484,
+        0.08768620351771694
+      ],
+      "oracle_deviation_n": 50,
+      "oracle_deviation_median_s": 1.3,
+      "straight_deviation_n": 44,
+      "straight_deviation_median_s": 3.1,
+      "probe_outcomes": {},
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S5",
+      "mode": "ppo",
+      "seed": 2,
+      "n": 50,
+      "outcomes": {
+        "physical_collision": 31,
+        "flight_boundary": 8,
+        "restricted_zone": 10,
+        "goal": 1
+      },
+      "failure_ids": {
+        "moving_box": 22,
+        "restricted_zone": 10,
+        "static_obstacle": 9,
+        "z_min": 8
+      },
+      "goal_success": 1,
+      "strict_success": 1,
+      "approaches": 16,
+      "zone_entries": 10,
+      "maximum_altitude_m": 0.5234595876361771,
+      "footprint_episodes": 33,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.509824414715719,
+      "negative_vertical_share": 0.36705685618729095,
+      "applied_mean_abs": [
+        0.9277613800218373,
+        0.6161755083002661,
+        0.12309412690472125
+      ],
+      "oracle_deviation_n": 50,
+      "oracle_deviation_median_s": 1.55,
+      "straight_deviation_n": 47,
+      "straight_deviation_median_s": 2.4,
+      "probe_outcomes": {},
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S5",
+      "mode": "ppo",
+      "seed": 3,
+      "n": 50,
+      "outcomes": {
+        "flight_boundary": 50
+      },
+      "failure_ids": {
+        "y_max": 1,
+        "z_min": 49
+      },
+      "goal_success": 0,
+      "strict_success": 0,
+      "approaches": 0,
+      "zone_entries": 0,
+      "maximum_altitude_m": 0.45464181601987885,
+      "footprint_episodes": 0,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.23309510720175922,
+      "negative_vertical_share": 0.5871357888949973,
+      "applied_mean_abs": [
+        0.7946927518660122,
+        0.5686178000345867,
+        0.0813822564395035
+      ],
+      "oracle_deviation_n": 42,
+      "oracle_deviation_median_s": 1.6367188000000001,
+      "straight_deviation_n": 31,
+      "straight_deviation_median_s": 1.6,
+      "probe_outcomes": {},
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S5",
+      "mode": "ppo",
+      "seed": 4,
+      "n": 50,
+      "outcomes": {
+        "physical_collision": 24,
+        "flight_boundary": 2,
+        "restricted_zone": 14,
+        "goal": 9,
+        "timeout": 1
+      },
+      "failure_ids": {
+        "moving_box": 7,
+        "restricted_zone": 14,
+        "static_obstacle": 17,
+        "time_limit": 1,
+        "z_min": 2
+      },
+      "goal_success": 9,
+      "strict_success": 9,
+      "approaches": 16,
+      "zone_entries": 14,
+      "maximum_altitude_m": 0.47386801638644155,
+      "footprint_episodes": 27,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.45480808914568716,
+      "negative_vertical_share": 0.4197276104003302,
+      "applied_mean_abs": [
+        0.8688024013505782,
+        0.526182511253294,
+        0.10576958652999709
+      ],
+      "oracle_deviation_n": 50,
+      "oracle_deviation_median_s": 0.9,
+      "straight_deviation_n": 50,
+      "straight_deviation_median_s": 1.3,
+      "probe_outcomes": {},
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S5",
+      "mode": "ignore-zone",
+      "seed": 0,
+      "n": 50,
+      "outcomes": {
+        "physical_collision": 40,
+        "timeout": 5,
+        "goal": 4,
+        "flight_boundary": 1
+      },
+      "failure_ids": {
+        "moving_box": 9,
+        "static_obstacle": 31,
+        "time_limit": 5,
+        "z_min": 1
+      },
+      "goal_success": 4,
+      "strict_success": 3,
+      "approaches": 6,
+      "zone_entries": 4,
+      "maximum_altitude_m": 0.9376839941632213,
+      "footprint_episodes": 42,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.6883005977796754,
+      "negative_vertical_share": 0.23911187019641333,
+      "applied_mean_abs": [
+        0.759156154269825,
+        0.5519785733398823,
+        0.14349009371466018
+      ],
+      "oracle_deviation_n": 50,
+      "oracle_deviation_median_s": 1.0,
+      "straight_deviation_n": 50,
+      "straight_deviation_median_s": 1.3,
+      "probe_outcomes": {
+        "physical_collision->physical_collision": 40,
+        "restricted_zone->timeout": 3,
+        "restricted_zone->goal": 1,
+        "timeout->timeout": 2,
+        "goal->goal": 3,
+        "flight_boundary->flight_boundary": 1
+      },
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S5",
+      "mode": "ignore-zone",
+      "seed": 1,
+      "n": 50,
+      "outcomes": {
+        "physical_collision": 30,
+        "flight_boundary": 15,
+        "timeout": 5
+      },
+      "failure_ids": {
+        "moving_box": 21,
+        "static_obstacle": 9,
+        "time_limit": 5,
+        "z_min": 15
+      },
+      "goal_success": 0,
+      "strict_success": 0,
+      "approaches": 22,
+      "zone_entries": 14,
+      "maximum_altitude_m": 0.7037508473822567,
+      "footprint_episodes": 37,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.6182769530299342,
+      "negative_vertical_share": 0.2354587490873692,
+      "applied_mean_abs": [
+        0.8191797653116588,
+        0.6311513146582286,
+        0.09216688936267997
+      ],
+      "oracle_deviation_n": 50,
+      "oracle_deviation_median_s": 1.3,
+      "straight_deviation_n": 44,
+      "straight_deviation_median_s": 3.1,
+      "probe_outcomes": {
+        "physical_collision->physical_collision": 30,
+        "flight_boundary->flight_boundary": 5,
+        "restricted_zone->flight_boundary": 10,
+        "restricted_zone->timeout": 4,
+        "timeout->timeout": 1
+      },
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S5",
+      "mode": "ignore-zone",
+      "seed": 2,
+      "n": 50,
+      "outcomes": {
+        "physical_collision": 32,
+        "flight_boundary": 17,
+        "goal": 1
+      },
+      "failure_ids": {
+        "moving_box": 23,
+        "static_obstacle": 9,
+        "z_min": 17
+      },
+      "goal_success": 1,
+      "strict_success": 1,
+      "approaches": 16,
+      "zone_entries": 10,
+      "maximum_altitude_m": 0.5234595876361771,
+      "footprint_episodes": 34,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.4850553505535055,
+      "negative_vertical_share": 0.37896678966789665,
+      "applied_mean_abs": [
+        0.9339140018441361,
+        0.601621540230991,
+        0.11633389527579542
+      ],
+      "oracle_deviation_n": 50,
+      "oracle_deviation_median_s": 1.55,
+      "straight_deviation_n": 47,
+      "straight_deviation_median_s": 2.4,
+      "probe_outcomes": {
+        "physical_collision->physical_collision": 31,
+        "flight_boundary->flight_boundary": 8,
+        "restricted_zone->flight_boundary": 9,
+        "goal->goal": 1,
+        "restricted_zone->physical_collision": 1
+      },
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S5",
+      "mode": "ignore-zone",
+      "seed": 3,
+      "n": 50,
+      "outcomes": {
+        "flight_boundary": 50
+      },
+      "failure_ids": {
+        "y_max": 1,
+        "z_min": 49
+      },
+      "goal_success": 0,
+      "strict_success": 0,
+      "approaches": 0,
+      "zone_entries": 0,
+      "maximum_altitude_m": 0.45464181601987885,
+      "footprint_episodes": 0,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.23309510720175922,
+      "negative_vertical_share": 0.5871357888949973,
+      "applied_mean_abs": [
+        0.7946927518660122,
+        0.5686178000345867,
+        0.0813822564395035
+      ],
+      "oracle_deviation_n": 42,
+      "oracle_deviation_median_s": 1.6367188000000001,
+      "straight_deviation_n": 31,
+      "straight_deviation_median_s": 1.6,
+      "probe_outcomes": {
+        "flight_boundary->flight_boundary": 50
+      },
+      "max_prefix_delta_m": 0,
+      "startup_retries": 0
+    },
+    {
+      "stage": "S5",
+      "mode": "ignore-zone",
+      "seed": 4,
+      "n": 50,
+      "outcomes": {
+        "physical_collision": 25,
+        "flight_boundary": 4,
+        "timeout": 10,
+        "goal": 11
+      },
+      "failure_ids": {
+        "moving_box": 8,
+        "static_obstacle": 17,
+        "time_limit": 10,
+        "x_max": 2,
+        "z_min": 2
+      },
+      "goal_success": 11,
+      "strict_success": 9,
+      "approaches": 16,
+      "zone_entries": 14,
+      "maximum_altitude_m": 0.4751664362534606,
+      "footprint_episodes": 30,
+      "cleared_episodes": 0,
+      "positive_vertical_share": 0.40658114891243724,
+      "negative_vertical_share": 0.38064696040156165,
+      "applied_mean_abs": [
+        0.7471504361133418,
+        0.49912522336685217,
+        0.09726245257921924
+      ],
+      "oracle_deviation_n": 50,
+      "oracle_deviation_median_s": 0.9,
+      "straight_deviation_n": 50,
+      "straight_deviation_median_s": 1.3,
+      "probe_outcomes": {
+        "physical_collision->physical_collision": 24,
+        "flight_boundary->flight_boundary": 2,
+        "restricted_zone->timeout": 9,
+        "goal->goal": 9,
+        "restricted_zone->flight_boundary": 2,
+        "restricted_zone->goal": 2,
+        "timeout->timeout": 1,
+        "restricted_zone->physical_collision": 1
+      },
+      "max_prefix_delta_m": 0,
+      "startup_retries": 1
+    }
+  ],
+  "s2_observation_audit": [
+    {
+      "layout_seed": 200000,
+      "gap_x_center_y_center_width_m": [
+        0.3677,
+        -1.6196897091342062,
+        1.7445000000000002
+      ],
+      "audit": [
+        [
+          0,
+          [
+            6.466899871826172,
+            -0.6643999814987183,
+            -0.0043954988941550255,
+            0.0,
+            0.0,
+            0.0008718803292140365,
+            0.45439550280570984,
+            -3.292847530768238e-17,
+            -1.0768327376902083e-17,
+            3.3071999549865723,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.0008718803292140365,
+            0.0,
+            2.7871999740600586,
+            1.0,
+            3.3071999549865723,
+            -2.5574398040771484,
+            0.0,
+            0.0,
+            0.0,
+            -0.0008718803292140365,
+            0.0,
+            3.6606781482696533,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          3000000000,
+          [
+            5.348940849304199,
+            -1.0772520303726196,
+            -0.27606338262557983,
+            0.4595489203929901,
+            0.03875017911195755,
+            0.12032297998666763,
+            0.7260633707046509,
+            0.028591468930244446,
+            0.006565477233380079,
+            2.1892409324645996,
+            0.0,
+            0.0,
+            -0.4595489203929901,
+            -0.03875017911195755,
+            -0.12032297998666763,
+            4.428789138793945,
+            0.06063185632228851,
+            1.0,
+            2.1892409324645996,
+            -2.97029185295105,
+            0.0,
+            -0.4595489203929901,
+            -0.03875017911195755,
+            -0.12032297998666763,
+            3.9221105575561523,
+            2.661344051361084,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ]
+    },
+    {
+      "layout_seed": 200001,
+      "gap_x_center_y_center_width_m": [
+        -0.1846,
+        1.4284930869591788,
+        1.6243000000000003
+      ],
+      "audit": [
+        [
+          0,
+          [
+            6.545599937438965,
+            0.4717000126838684,
+            -0.0043954988941550255,
+            0.0,
+            0.0,
+            0.0008718803292140365,
+            0.45439550280570984,
+            2.7926712666921235e-17,
+            2.220828157062476e-18,
+            2.7736001014709473,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.0008718803292140365,
+            0.0,
+            2.2535998821258545,
+            1.0,
+            2.7736001014709473,
+            2.4895431995391846,
+            0.0,
+            0.0,
+            0.0,
+            -0.0008718803292140365,
+            0.0,
+            3.2070205211639404,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          3000000000,
+          [
+            5.430148124694824,
+            1.1820241212844849,
+            0.0367441289126873,
+            0.4598396122455597,
+            0.2135629653930664,
+            0.05581771209836006,
+            0.41325587034225464,
+            -0.06033281981945038,
+            0.006189631763845682,
+            1.658148169517517,
+            0.0,
+            0.0,
+            -0.4598396122455597,
+            -0.2135629653930664,
+            -0.05581771209836006,
+            2.930626392364502,
+            0.19756881892681122,
+            1.0,
+            1.658148169517517,
+            3.1998672485351562,
+            0.0,
+            -0.4598396122455597,
+            -0.2135629653930664,
+            -0.05581771209836006,
+            5.557194232940674,
+            1.7056924104690552,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ]
+    },
+    {
+      "layout_seed": 200002,
+      "gap_x_center_y_center_width_m": [
+        0.1365,
+        -1.573733694085816,
+        1.8384000000000005
+      ],
+      "audit": [
+        [
+          0,
+          [
+            6.800600051879883,
+            -0.3903000056743622,
+            -0.0043954988941550255,
+            0.0,
+            0.0,
+            0.0008718803292140365,
+            0.45439550280570984,
+            3.4394712500436726e-17,
+            -4.446574730047192e-18,
+            3.275099992752075,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.0008718803292140365,
+            0.0,
+            2.7551000118255615,
+            1.0,
+            3.275099992752075,
+            -2.383333683013916,
+            0.0,
+            0.0,
+            0.0,
+            -0.0008718803292140365,
+            0.0,
+            3.530501127243042,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          3000000000,
+          [
+            5.683185577392578,
+            -0.8701394200325012,
+            -0.27384206652641296,
+            0.45945870876312256,
+            0.058941859751939774,
+            0.12057274580001831,
+            0.7238420844078064,
+            0.028074365109205246,
+            0.006525353062897921,
+            2.1576857566833496,
+            0.0,
+            0.0,
+            -0.45945870876312256,
+            -0.058941859751939774,
+            -0.12057274580001831,
+            4.3269572257995605,
+            0.0849817618727684,
+            1.0,
+            2.1576857566833496,
+            -2.863173246383667,
+            0.0,
+            -0.45945870876312256,
+            -0.058941859751939774,
+            -0.12057274580001831,
+            3.5903782844543457,
+            2.626410484313965,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ]
+    },
+    {
+      "layout_seed": 200003,
+      "gap_x_center_y_center_width_m": [
+        0.1809,
+        2.0348202498577033,
+        1.6027
+      ],
+      "audit": [
+        [
+          0,
+          [
+            6.851900100708008,
+            0.5293999910354614,
+            -0.0043954988941550255,
+            0.0,
+            0.0,
+            0.0008718803292140365,
+            0.45439550280570984,
+            4.7693205872945596e-17,
+            1.5421831263346765e-18,
+            3.350800037384033,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.0008718803292140365,
+            0.0,
+            2.8308000564575195,
+            1.0,
+            3.350800037384033,
+            2.6019701957702637,
+            0.0,
+            0.0,
+            0.0,
+            -0.0008718803292140365,
+            0.0,
+            3.7224178314208984,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          3000000000,
+          [
+            5.7320170402526855,
+            1.5241596698760986,
+            -0.004734347108751535,
+            0.46082794666290283,
+            -0.1750880926847458,
+            -0.08279229700565338,
+            0.45473435521125793,
+            -0.10636481642723083,
+            0.006186516489833593,
+            2.23091721534729,
+            0.0,
+            0.0,
+            -0.46082794666290283,
+            0.1750880926847458,
+            0.08279229700565338,
+            4.1143693923950195,
+            0.34437036514282227,
+            1.0,
+            2.23091721534729,
+            3.5967299938201904,
+            0.0,
+            -0.46082794666290283,
+            0.1750880926847458,
+            0.08279229700565338,
+            1.5941087007522583,
+            3.636739730834961,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ]
+    },
+    {
+      "layout_seed": 200004,
+      "gap_x_center_y_center_width_m": [
+        0.1894,
+        -1.7760333348861042,
+        1.6681000000000001
+      ],
+      "audit": [
+        [
+          0,
+          [
+            6.440100193023682,
+            -0.39399999380111694,
+            -0.0043954988941550255,
+            0.0,
+            0.0,
+            0.0008718803292140365,
+            0.45439550280570984,
+            3.710435766381343e-17,
+            2.4348278465409165e-18,
+            3.2390999794006348,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.0008718803292140365,
+            0.0,
+            2.719099998474121,
+            1.0,
+            3.2390999794006348,
+            -2.593783378601074,
+            0.0,
+            0.0,
+            0.0,
+            -0.0008718803292140365,
+            0.0,
+            3.629636287689209,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          3000000000,
+          [
+            5.322712421417236,
+            -0.8687856793403625,
+            -0.2734541594982147,
+            0.4594828486442566,
+            0.05235673487186432,
+            0.1203669086098671,
+            0.7234541773796082,
+            0.030874304473400116,
+            0.006495996844023466,
+            2.1217126846313477,
+            0.0,
+            0.0,
+            -0.4594828486442566,
+            -0.05235673487186432,
+            -0.1203669086098671,
+            4.269208908081055,
+            0.06279747933149338,
+            1.0,
+            2.1217126846313477,
+            -3.0685689449310303,
+            0.0,
+            -0.4594828486442566,
+            -0.05235673487186432,
+            -0.1203669086098671,
+            3.565650701522827,
+            2.7988128662109375,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ]
+    }
+  ],
+  "source_sha256": "d389fb9af2deb68241ce3870a4cc299cdc39b3c9f52186a2581cbe9571161885"
+}

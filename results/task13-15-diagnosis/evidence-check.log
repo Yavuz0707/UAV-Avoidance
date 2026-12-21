@@ -1,0 +1,3 @@
+PASS: 1,200 unique episodes, event and path closure, class and contact identity, 20 checkpoint hashes
+First 20 strict outcomes: {'S2': [5, 13, 2, 0, 7], 'S5': [1, 0, 1, 0, 4]}
+Retry records: 1
