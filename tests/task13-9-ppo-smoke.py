@@ -53,7 +53,7 @@ def train(args):
         raise ValueError("The run and checkpoint period must contain complete vector rollouts")
     curriculum = getattr(args, "curriculum", None)
     segment_end = getattr(args, "segment_end", total)
-    if not 0 < segment_end <= total or segment_end % interval:
+    if not 0 <= segment_end <= total or segment_end % interval:
         raise ValueError("Training segment must end at a checkpoint boundary")
     tuning = getattr(args, "tuning", None)
     seed = tuning["seed"] if tuning else 0
@@ -61,7 +61,7 @@ def train(args):
     if tuning or curriculum:
         environment_options["fault_log"] = out / "worker-faults.jsonl"
     families = environment_options.get("families", (FAMILY,))
-    algorithm_options = args.algorithm_options if tuning else {}
+    algorithm_options = getattr(args, "algorithm_options", {}) if tuning or curriculum else {}
     if curriculum:
         seed = curriculum["training_seed"]
     settings={"environment":"Gazebo functional v2","family":FAMILY,"split":"train","policy":"MlpPolicy",
@@ -76,6 +76,8 @@ def train(args):
     if curriculum:
         settings.update(curriculum=curriculum, evaluation_seeds=list(args.evaluation_seeds),
                         evaluation_checkpoints=[step for step in (50000, 100000) if step <= total])
+    if curriculum and curriculum.get("initialization") == "fresh":
+        settings.update(family=families[0], observation_version=environment_options["observation_version"])
     config = out / "configuration.json"
     existing = json.loads(config.read_text()) if config.exists() else None
     if existing is not None and any(existing.get(k) != v for k, v in settings.items()):
@@ -88,8 +90,9 @@ def train(args):
     if entry and entry["decisions"] > segment_end:
         raise ValueError("Latest checkpoint is beyond the requested segment")
     input_folder, input_entry = out, entry
-    if curriculum and entry is None:
-        input_folder, input_entry = args.initial_checkpoint
+    initial_checkpoint = getattr(args, "initial_checkpoint", None) if curriculum and entry is None else None
+    if initial_checkpoint is not None:
+        input_folder, input_entry = initial_checkpoint
         state = load_state(input_folder, input_entry)
     torch.set_num_threads(1)
     start = time.perf_counter()
@@ -108,9 +111,9 @@ def train(args):
             model = PPO.load(verified(input_folder, input_entry, "ppo"), env=wrapped, device="cpu")
             if model.num_timesteps != state["decisions"]:
                 raise ValueError("PPO model and resume state disagree on timestep")
-            if model.num_timesteps or curriculum:
+            if model.num_timesteps or (curriculum and any(state["cursor"]["layouts"])):
                 training_vec.resume_episode_cursor(state["cursor"])
-            if curriculum and entry is None:
+            if initial_checkpoint is not None:
                 model.num_timesteps = 0
                 # Persist the already-adopted cursor and RNG before the new stage takes its first action.
                 restore_rng(torch, state["rng"])
@@ -123,7 +126,7 @@ def train(args):
         write(config, settings)
         if entry is None:
             entry = save_checkpoint(model, wrapped, training_vec, out, torch, total, INTERVAL,
-                                    curriculum=curriculum, initial_cursor=state["cursor"] if curriculum else None)
+                                    curriculum=curriculum, initial_cursor=state["cursor"] if initial_checkpoint is not None else None)
         start_step = model.num_timesteps
         append(out / "attempts.jsonl", {"attempt": attempt, "start_decisions": start_step,
                                         "restarted_episodes": n if start_step else 0})
