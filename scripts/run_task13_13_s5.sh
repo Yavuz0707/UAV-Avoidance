@@ -65,6 +65,7 @@ if [[ ! -d "$out/S5/seed-1/checkpoint-000000" ]]; then
     test -z "$(find "$out/S5/seed-1" -maxdepth 1 -name 'checkpoint-*' -print -quit)"
     pending=$(mktemp -d "$out/S5/seed-1/.origin.XXXXXXXX")
     cp -a "$snapshot/stage-start/checkpoint-000000" "$pending/"
+    chmod u+w "$pending/checkpoint-000000"
     mv -T -- "$pending/checkpoint-000000" "$out/S5/seed-1/checkpoint-000000"
 fi
 if [[ -f "$out/S5/seed-1/complete.json" ]]; then
