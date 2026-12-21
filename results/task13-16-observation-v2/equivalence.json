@@ -1,0 +1,4246 @@
+{
+  "seconds": 302.52381405400047,
+  "passed": 120,
+  "pairs": [
+    {
+      "family": "s1_static",
+      "layout_seed": 200000,
+      "probe": "oracle",
+      "checked_poses": 4051,
+      "decisions": 162,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 2.0648614583681766e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 22788261085,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 22788261085,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s1_static",
+      "layout_seed": 200000,
+      "probe": "straight",
+      "checked_poses": 1526,
+      "decisions": 61,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.48893781939064e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 12632000000,
+        "identifier": "static_obstacle",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "static_obstacle::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 12632000000,
+        "identifier": "static_obstacle",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "static_obstacle::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s1_static",
+      "layout_seed": 200001,
+      "probe": "oracle",
+      "checked_poses": 4226,
+      "decisions": 169,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 2.020234327086566e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 23452152755,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 23452152755,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s1_static",
+      "layout_seed": 200001,
+      "probe": "straight",
+      "checked_poses": 1251,
+      "decisions": 50,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.480688708754034e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 11596000000,
+        "identifier": "static_obstacle",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "static_obstacle::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 11596000000,
+        "identifier": "static_obstacle",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "static_obstacle::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s1_static",
+      "layout_seed": 200002,
+      "probe": "oracle",
+      "checked_poses": 3951,
+      "decisions": 158,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.8332432398592847e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 22355367471,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 22355367471,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s1_static",
+      "layout_seed": 200002,
+      "probe": "straight",
+      "checked_poses": 1576,
+      "decisions": 63,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.420975317883157e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 12808000000,
+        "identifier": "static_obstacle",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "static_obstacle::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 12808000000,
+        "identifier": "static_obstacle",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "static_obstacle::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s1_static",
+      "layout_seed": 200003,
+      "probe": "oracle",
+      "checked_poses": 4001,
+      "decisions": 160,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 2.053907222302648e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 22513220735,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 22513220735,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s1_static",
+      "layout_seed": 200003,
+      "probe": "straight",
+      "checked_poses": 1576,
+      "decisions": 63,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4635436035136096e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 12828000000,
+        "identifier": "static_obstacle",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "static_obstacle::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 12828000000,
+        "identifier": "static_obstacle",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "static_obstacle::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s1_static",
+      "layout_seed": 200004,
+      "probe": "oracle",
+      "checked_poses": 4251,
+      "decisions": 170,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 2.0313523444166435e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 23541025985,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 23541025985,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s1_static",
+      "layout_seed": 200004,
+      "probe": "straight",
+      "checked_poses": 1376,
+      "decisions": 55,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4899294075421272e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 12084000000,
+        "identifier": "static_obstacle",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "static_obstacle::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 12084000000,
+        "identifier": "static_obstacle",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "static_obstacle::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s1_static",
+      "layout_seed": 200005,
+      "probe": "oracle",
+      "checked_poses": 3976,
+      "decisions": 159,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 2.0352457572126302e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 22434051918,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 22434051918,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s1_static",
+      "layout_seed": 200005,
+      "probe": "straight",
+      "checked_poses": 1476,
+      "decisions": 59,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4854674008701245e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 12484000000,
+        "identifier": "static_obstacle",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "static_obstacle::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 12484000000,
+        "identifier": "static_obstacle",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "static_obstacle::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s1_static",
+      "layout_seed": 200006,
+      "probe": "oracle",
+      "checked_poses": 3626,
+      "decisions": 145,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4899034095651008e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 21068314534,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 21068314534,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s1_static",
+      "layout_seed": 200006,
+      "probe": "straight",
+      "checked_poses": 3626,
+      "decisions": 145,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.480234272176133e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 21083467343,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 21083467343,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s1_static",
+      "layout_seed": 200007,
+      "probe": "oracle",
+      "checked_poses": 3551,
+      "decisions": 142,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.48605619959676e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 20781797206,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 20781797206,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s1_static",
+      "layout_seed": 200007,
+      "probe": "straight",
+      "checked_poses": 3551,
+      "decisions": 142,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.49221644581861e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 20796193311,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 20796193311,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s1_static",
+      "layout_seed": 200008,
+      "probe": "oracle",
+      "checked_poses": 3626,
+      "decisions": 145,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.488573044304029e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 21009045043,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 21009045043,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s1_static",
+      "layout_seed": 200008,
+      "probe": "straight",
+      "checked_poses": 3626,
+      "decisions": 145,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4749294788921223e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 21024030463,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 21024030463,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s1_static",
+      "layout_seed": 200009,
+      "probe": "oracle",
+      "checked_poses": 3726,
+      "decisions": 149,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4709310997986683e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 21405532236,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 21405532236,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s1_static",
+      "layout_seed": 200009,
+      "probe": "straight",
+      "checked_poses": 3726,
+      "decisions": 149,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4761576507080352e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 21421603733,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 21421603733,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "layout_seed": 200000,
+      "probe": "oracle",
+      "checked_poses": 4001,
+      "decisions": 160,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.9387569862762018e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 22518545667,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 22518545667,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "layout_seed": 200000,
+      "probe": "straight",
+      "checked_poses": 1826,
+      "decisions": 73,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4829160353210866e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13848000000,
+        "identifier": "wall_upper",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "wall_upper::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13848000000,
+        "identifier": "wall_upper",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "wall_upper::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "layout_seed": 200001,
+      "probe": "oracle",
+      "checked_poses": 4101,
+      "decisions": 164,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.995184839562129e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 22983895916,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 22983895916,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "layout_seed": 200001,
+      "probe": "straight",
+      "checked_poses": 1526,
+      "decisions": 61,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.493008658823963e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 12672000000,
+        "identifier": "wall_lower",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "wall_lower::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 12672000000,
+        "identifier": "wall_lower",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "wall_lower::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "layout_seed": 200002,
+      "probe": "oracle",
+      "checked_poses": 4101,
+      "decisions": 164,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.753461123672744e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 22973797608,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 22973797608,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "layout_seed": 200002,
+      "probe": "straight",
+      "checked_poses": 1801,
+      "decisions": 72,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4657191583568868e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13756000000,
+        "identifier": "wall_upper",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "wall_upper::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13756000000,
+        "identifier": "wall_upper",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "wall_upper::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "layout_seed": 200003,
+      "probe": "oracle",
+      "checked_poses": 4276,
+      "decisions": 171,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.965782746766617e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 23677833857,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 23677833857,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "layout_seed": 200003,
+      "probe": "straight",
+      "checked_poses": 1851,
+      "decisions": 74,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4651790471013845e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13932000000,
+        "identifier": "wall_lower",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "wall_lower::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13932000000,
+        "identifier": "wall_lower",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "wall_lower::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "layout_seed": 200004,
+      "probe": "oracle",
+      "checked_poses": 4101,
+      "decisions": 164,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.9609092681873616e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 22935455123,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 22935455123,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "layout_seed": 200004,
+      "probe": "straight",
+      "checked_poses": 1776,
+      "decisions": 71,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4852360520149615e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13680000000,
+        "identifier": "wall_upper",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "wall_upper::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13680000000,
+        "identifier": "wall_upper",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "wall_upper::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "layout_seed": 200005,
+      "probe": "oracle",
+      "checked_poses": 4276,
+      "decisions": 171,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.7963634225216466e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 23668385516,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 23668385516,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "layout_seed": 200005,
+      "probe": "straight",
+      "checked_poses": 1676,
+      "decisions": 67,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4780413502101386e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13224000000,
+        "identifier": "wall_upper",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "wall_upper::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13224000000,
+        "identifier": "wall_upper",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "wall_upper::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "layout_seed": 200006,
+      "probe": "oracle",
+      "checked_poses": 3626,
+      "decisions": 145,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4855562824788509e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 21086584212,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 21086584212,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "layout_seed": 200006,
+      "probe": "straight",
+      "checked_poses": 3651,
+      "decisions": 146,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4902413814127308e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 21102108331,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 21102108331,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "layout_seed": 200007,
+      "probe": "oracle",
+      "checked_poses": 3601,
+      "decisions": 144,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4896845461983043e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 20910092634,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 20910092634,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "layout_seed": 200007,
+      "probe": "straight",
+      "checked_poses": 3601,
+      "decisions": 144,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.487579041558921e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 20924706038,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 20924706038,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "layout_seed": 200008,
+      "probe": "oracle",
+      "checked_poses": 3626,
+      "decisions": 145,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4843658282700082e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 21028295643,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 21028295643,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "layout_seed": 200008,
+      "probe": "straight",
+      "checked_poses": 3626,
+      "decisions": 145,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4885751026616512e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 21043648875,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 21043648875,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "layout_seed": 200009,
+      "probe": "oracle",
+      "checked_poses": 3701,
+      "decisions": 148,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4823853160462393e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 21359391954,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 21359391954,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s2_narrow_passage",
+      "layout_seed": 200009,
+      "probe": "straight",
+      "checked_poses": 3701,
+      "decisions": 148,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4960205454147162e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 21375512784,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 21375512784,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s3_encounter",
+      "layout_seed": 200000,
+      "probe": "oracle",
+      "checked_poses": 3876,
+      "decisions": 155,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.9975987961001348e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 22084298440,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 22084298440,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s3_encounter",
+      "layout_seed": 200000,
+      "probe": "straight",
+      "checked_poses": 1726,
+      "decisions": 69,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4887517354579833e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13492000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13492000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s3_encounter",
+      "layout_seed": 200001,
+      "probe": "oracle",
+      "checked_poses": 4226,
+      "decisions": 169,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.8410740874449205e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 23479416317,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 23479416317,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s3_encounter",
+      "layout_seed": 200001,
+      "probe": "straight",
+      "checked_poses": 1926,
+      "decisions": 77,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4720553763469464e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 14292000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 14292000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s3_encounter",
+      "layout_seed": 200002,
+      "probe": "oracle",
+      "checked_poses": 4201,
+      "decisions": 168,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.9103999300564724e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 23386205782,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 23386205782,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s3_encounter",
+      "layout_seed": 200002,
+      "probe": "straight",
+      "checked_poses": 1676,
+      "decisions": 67,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4851384590158323e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13204000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13204000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s3_encounter",
+      "layout_seed": 200003,
+      "probe": "oracle",
+      "checked_poses": 4076,
+      "decisions": 163,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.77779765797649e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 22873044518,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 22873044518,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s3_encounter",
+      "layout_seed": 200003,
+      "probe": "straight",
+      "checked_poses": 1651,
+      "decisions": 66,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4902416538906856e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13152000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13152000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s3_encounter",
+      "layout_seed": 200004,
+      "probe": "oracle",
+      "checked_poses": 3776,
+      "decisions": 151,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.90951620625253e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 21697226538,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 21697226538,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s3_encounter",
+      "layout_seed": 200004,
+      "probe": "straight",
+      "checked_poses": 1876,
+      "decisions": 75,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4787555482927186e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 14068000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 14068000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s3_encounter",
+      "layout_seed": 200005,
+      "probe": "oracle",
+      "checked_poses": 3876,
+      "decisions": 155,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.6043693982675225e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 22073384791,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 22073384791,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s3_encounter",
+      "layout_seed": 200005,
+      "probe": "straight",
+      "checked_poses": 1851,
+      "decisions": 74,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.479397673630407e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13980000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13980000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s3_encounter",
+      "layout_seed": 200006,
+      "probe": "oracle",
+      "checked_poses": 3901,
+      "decisions": 156,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.910806414391917e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 22116959462,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 22116959462,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s3_encounter",
+      "layout_seed": 200006,
+      "probe": "straight",
+      "checked_poses": 1651,
+      "decisions": 66,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4783178883328246e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13116000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13116000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s3_encounter",
+      "layout_seed": 200007,
+      "probe": "oracle",
+      "checked_poses": 3576,
+      "decisions": 143,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4871606642451014e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 20879538125,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 20879538125,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s3_encounter",
+      "layout_seed": 200007,
+      "probe": "straight",
+      "checked_poses": 3576,
+      "decisions": 143,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4765988958119183e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 20894477818,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 20894477818,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s3_encounter",
+      "layout_seed": 200008,
+      "probe": "oracle",
+      "checked_poses": 3551,
+      "decisions": 142,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.487928329917057e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 20708719945,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 20708719945,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s3_encounter",
+      "layout_seed": 200008,
+      "probe": "straight",
+      "checked_poses": 3551,
+      "decisions": 142,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.444506796647657e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 20722962443,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 20722962443,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s3_encounter",
+      "layout_seed": 200009,
+      "probe": "oracle",
+      "checked_poses": 3751,
+      "decisions": 150,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4897906950468517e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 21557090985,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 21557090985,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s3_encounter",
+      "layout_seed": 200009,
+      "probe": "straight",
+      "checked_poses": 3751,
+      "decisions": 150,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4681646014220902e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 21573522445,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 21573522445,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "layout_seed": 200000,
+      "probe": "oracle",
+      "checked_poses": 4201,
+      "decisions": 168,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 2.015218905627351e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 23374359385,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 23374359385,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "layout_seed": 200000,
+      "probe": "straight",
+      "checked_poses": 1851,
+      "decisions": 74,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4405949244440798e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13948000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/rotor_2::X3/rotor_2_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13948000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/rotor_2::X3/rotor_2_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "layout_seed": 200001,
+      "probe": "oracle",
+      "checked_poses": 4326,
+      "decisions": 173,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.9029585905615777e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 23800055931,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 23800055931,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "layout_seed": 200001,
+      "probe": "straight",
+      "checked_poses": 1501,
+      "decisions": 60,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4507875236983363e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 12560000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/rotor_0::X3/rotor_0_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 12560000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/rotor_0::X3/rotor_0_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "layout_seed": 200002,
+      "probe": "oracle",
+      "checked_poses": 4201,
+      "decisions": 168,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.8662354164595858e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 23381114637,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 23381114637,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "layout_seed": 200002,
+      "probe": "straight",
+      "checked_poses": 1876,
+      "decisions": 75,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.496693729084572e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 14080000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/rotor_2::X3/rotor_2_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 14080000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/rotor_2::X3/rotor_2_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "layout_seed": 200003,
+      "probe": "oracle",
+      "checked_poses": 4276,
+      "decisions": 171,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.918746252683164e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 23619807516,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 23619807516,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "layout_seed": 200003,
+      "probe": "straight",
+      "checked_poses": 1726,
+      "decisions": 69,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.466479903483348e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13412000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/rotor_0::X3/rotor_0_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13412000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/rotor_0::X3/rotor_0_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "layout_seed": 200004,
+      "probe": "oracle",
+      "checked_poses": 4276,
+      "decisions": 171,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.952584492626798e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 23618340082,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 23618340082,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "layout_seed": 200004,
+      "probe": "straight",
+      "checked_poses": 1701,
+      "decisions": 68,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4859457725331436e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13320000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/rotor_0::X3/rotor_0_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13320000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/rotor_0::X3/rotor_0_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "layout_seed": 200005,
+      "probe": "oracle",
+      "checked_poses": 4251,
+      "decisions": 170,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.950916980497595e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 23573530534,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 23573530534,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "layout_seed": 200005,
+      "probe": "straight",
+      "checked_poses": 1726,
+      "decisions": 69,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4886348010660353e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13424000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/rotor_2::X3/rotor_2_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 13424000000,
+        "identifier": "moving_box",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/rotor_2::X3/rotor_2_collision",
+            "moving_box::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "layout_seed": 200006,
+      "probe": "oracle",
+      "checked_poses": 5051,
+      "decisions": 202,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.9554267535438534e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 26768333412,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 26768333412,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "layout_seed": 200006,
+      "probe": "straight",
+      "checked_poses": 3451,
+      "decisions": 138,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4848641193245848e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 20317907353,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 20317907353,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "layout_seed": 200007,
+      "probe": "oracle",
+      "checked_poses": 5001,
+      "decisions": 200,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.8694806597371843e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 26516321380,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 26516321380,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "layout_seed": 200007,
+      "probe": "straight",
+      "checked_poses": 3601,
+      "decisions": 144,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4871239886817079e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 20905546217,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 20905546217,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "layout_seed": 200008,
+      "probe": "oracle",
+      "checked_poses": 5201,
+      "decisions": 208,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.613987558076269e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 27329561135,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 27329561135,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "layout_seed": 200008,
+      "probe": "straight",
+      "checked_poses": 3626,
+      "decisions": 145,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4898128902738152e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 21034531869,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 21034531869,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "layout_seed": 200009,
+      "probe": "oracle",
+      "checked_poses": 4776,
+      "decisions": 191,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 2.0806103325068406e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 25654661198,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 25654661198,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s4_side_crossing",
+      "layout_seed": 200009,
+      "probe": "straight",
+      "checked_poses": 3751,
+      "decisions": 150,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4882424730583857e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 21582467297,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 21582467297,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "layout_seed": 200000,
+      "probe": "oracle",
+      "checked_poses": 5301,
+      "decisions": 212,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4971695323072652e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 27781982976,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 27781982976,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "layout_seed": 200000,
+      "probe": "straight",
+      "checked_poses": 1176,
+      "decisions": 47,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4772751573981007e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 11296000000,
+        "identifier": "static_obstacle",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "static_obstacle::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 11296000000,
+        "identifier": "static_obstacle",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "static_obstacle::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "layout_seed": 200001,
+      "probe": "oracle",
+      "checked_poses": 5126,
+      "decisions": 205,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.7375186516476376e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 27002753499,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 27002753499,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "layout_seed": 200001,
+      "probe": "straight",
+      "checked_poses": 1051,
+      "decisions": 42,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4269984390150555e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 10760000000,
+        "identifier": "static_obstacle",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "static_obstacle::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 10760000000,
+        "identifier": "static_obstacle",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "static_obstacle::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "layout_seed": 200002,
+      "probe": "oracle",
+      "checked_poses": 5201,
+      "decisions": 208,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.6113854715474537e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 27322330173,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 27322330173,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "layout_seed": 200002,
+      "probe": "straight",
+      "checked_poses": 2476,
+      "decisions": 99,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4805628835105682e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "restricted_zone",
+        "time_ns": 16401990582,
+        "identifier": "restricted_zone",
+        "depth_m": 0.0009226740335194217,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "restricted_zone",
+        "time_ns": 16401990582,
+        "identifier": "restricted_zone",
+        "depth_m": 0.0009226740335194217,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "layout_seed": 200003,
+      "probe": "oracle",
+      "checked_poses": 4876,
+      "decisions": 195,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.977081670620376e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 26078413900,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 26078413900,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "layout_seed": 200003,
+      "probe": "straight",
+      "checked_poses": 2201,
+      "decisions": 88,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.490942053862909e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "restricted_zone",
+        "time_ns": 15345474582,
+        "identifier": "restricted_zone",
+        "depth_m": 0.0011600520060842667,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "restricted_zone",
+        "time_ns": 15345474582,
+        "identifier": "restricted_zone",
+        "depth_m": 0.0011600520060842667,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "layout_seed": 200004,
+      "probe": "oracle",
+      "checked_poses": 4951,
+      "decisions": 198,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.9904049970196024e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 26353301984,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 26353301984,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "layout_seed": 200004,
+      "probe": "straight",
+      "checked_poses": 901,
+      "decisions": 36,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.451797650532912e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 10156000000,
+        "identifier": "static_obstacle",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "static_obstacle::body::collision"
+          ]
+        ]
+      },
+      "v2_terminal": {
+        "kind": "physical_collision",
+        "time_ns": 10156000000,
+        "identifier": "static_obstacle",
+        "depth_m": null,
+        "pairs": [
+          [
+            "x3::X3/base_link::X3/base_link_inertia_collision",
+            "static_obstacle::body::collision"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "layout_seed": 200005,
+      "probe": "oracle",
+      "checked_poses": 5126,
+      "decisions": 205,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.984318604683926e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 27041313406,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 27041313406,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "layout_seed": 200005,
+      "probe": "straight",
+      "checked_poses": 2301,
+      "decisions": 92,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4807844762820122e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "restricted_zone",
+        "time_ns": 15766186846,
+        "identifier": "restricted_zone",
+        "depth_m": 0.000832724441113486,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "restricted_zone",
+        "time_ns": 15766186846,
+        "identifier": "restricted_zone",
+        "depth_m": 0.000832724441113486,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "layout_seed": 200006,
+      "probe": "oracle",
+      "checked_poses": 5201,
+      "decisions": 208,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 2.0820322392552708e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 27336080469,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 27336080469,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "layout_seed": 200006,
+      "probe": "straight",
+      "checked_poses": 3601,
+      "decisions": 144,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4837165035423664e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 20918142097,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 20918142097,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "layout_seed": 200007,
+      "probe": "oracle",
+      "checked_poses": 5001,
+      "decisions": 200,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.960589917179904e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 26544374641,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 26544374641,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "layout_seed": 200007,
+      "probe": "straight",
+      "checked_poses": 3526,
+      "decisions": 141,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4864771193392413e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 20611312765,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 20611312765,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "layout_seed": 200008,
+      "probe": "oracle",
+      "checked_poses": 5126,
+      "decisions": 205,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 2.098554294267609e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 27095413473,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 27095413473,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "layout_seed": 200008,
+      "probe": "straight",
+      "checked_poses": 3676,
+      "decisions": 147,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4899136790637e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 21208738758,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 21208738758,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "layout_seed": 200009,
+      "probe": "oracle",
+      "checked_poses": 5126,
+      "decisions": 205,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 2.0324567408997974e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 27065621615,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 27065621615,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "s5_multiple_threat",
+      "layout_seed": 200009,
+      "probe": "straight",
+      "checked_poses": 3526,
+      "decisions": 141,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4876159896967743e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 20650300587,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 20650300587,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "layout_seed": 200000,
+      "probe": "oracle",
+      "checked_poses": 4051,
+      "decisions": 162,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.900653300460016e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 22729574946,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 22729574946,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "layout_seed": 200000,
+      "probe": "straight",
+      "checked_poses": 1351,
+      "decisions": 54,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4637821481327266e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "restricted_zone",
+        "time_ns": 11909841884,
+        "identifier": "restricted_zone",
+        "depth_m": 0.000991709840120647,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "restricted_zone",
+        "time_ns": 11909841884,
+        "identifier": "restricted_zone",
+        "depth_m": 0.000991709840120647,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "layout_seed": 200001,
+      "probe": "oracle",
+      "checked_poses": 4201,
+      "decisions": 168,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.9951210740328463e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 23354420967,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 23354420967,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "layout_seed": 200001,
+      "probe": "straight",
+      "checked_poses": 1176,
+      "decisions": 47,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4164412295763711e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "restricted_zone",
+        "time_ns": 11288044010,
+        "identifier": "restricted_zone",
+        "depth_m": 0.0018180116691114412,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "restricted_zone",
+        "time_ns": 11288044010,
+        "identifier": "restricted_zone",
+        "depth_m": 0.0018180116691114412,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "layout_seed": 200002,
+      "probe": "oracle",
+      "checked_poses": 4001,
+      "decisions": 160,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 2.037799414900107e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 22570448797,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 22570448797,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "layout_seed": 200002,
+      "probe": "straight",
+      "checked_poses": 1626,
+      "decisions": 65,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4625214706801773e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "restricted_zone",
+        "time_ns": 13047395145,
+        "identifier": "restricted_zone",
+        "depth_m": 0.00027794057349039836,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "restricted_zone",
+        "time_ns": 13047395145,
+        "identifier": "restricted_zone",
+        "depth_m": 0.00027794057349039836,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "layout_seed": 200003,
+      "probe": "oracle",
+      "checked_poses": 4026,
+      "decisions": 161,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.8991345352656287e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 22631559146,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 22631559146,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "layout_seed": 200003,
+      "probe": "straight",
+      "checked_poses": 1176,
+      "decisions": 47,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.3785035924183187e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "restricted_zone",
+        "time_ns": 11212711282,
+        "identifier": "restricted_zone",
+        "depth_m": 0.0015110586975992657,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "restricted_zone",
+        "time_ns": 11212711282,
+        "identifier": "restricted_zone",
+        "depth_m": 0.0015110586975992657,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "layout_seed": 200004,
+      "probe": "oracle",
+      "checked_poses": 4026,
+      "decisions": 161,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.928517786708136e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 22656340180,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 22656340180,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "layout_seed": 200004,
+      "probe": "straight",
+      "checked_poses": 1651,
+      "decisions": 66,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4926615982478692e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "restricted_zone",
+        "time_ns": 13176736642,
+        "identifier": "restricted_zone",
+        "depth_m": 0.0014996058559304526,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "restricted_zone",
+        "time_ns": 13176736642,
+        "identifier": "restricted_zone",
+        "depth_m": 0.0014996058559304526,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "layout_seed": 200005,
+      "probe": "oracle",
+      "checked_poses": 3926,
+      "decisions": 157,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.7834143803916514e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 22255255171,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 22255255171,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "layout_seed": 200005,
+      "probe": "straight",
+      "checked_poses": 1376,
+      "decisions": 55,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.476865698705825e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "restricted_zone",
+        "time_ns": 12054073385,
+        "identifier": "restricted_zone",
+        "depth_m": 0.0008851659244271115,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "restricted_zone",
+        "time_ns": 12054073385,
+        "identifier": "restricted_zone",
+        "depth_m": 0.0008851659244271115,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "layout_seed": 200006,
+      "probe": "oracle",
+      "checked_poses": 3551,
+      "decisions": 142,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4728736641499734e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 20705341342,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 20705341342,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "layout_seed": 200006,
+      "probe": "straight",
+      "checked_poses": 3551,
+      "decisions": 142,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.483404719896204e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 20719821163,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 20719821163,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "layout_seed": 200007,
+      "probe": "oracle",
+      "checked_poses": 3676,
+      "decisions": 147,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.487216315093819e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 21209304312,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 21209304312,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "layout_seed": 200007,
+      "probe": "straight",
+      "checked_poses": 3676,
+      "decisions": 147,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4894509822622746e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 21224716691,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 21224716691,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "layout_seed": 200008,
+      "probe": "oracle",
+      "checked_poses": 3526,
+      "decisions": 141,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4815673664691857e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 20663070442,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 20663070442,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "layout_seed": 200008,
+      "probe": "straight",
+      "checked_poses": 3526,
+      "decisions": 141,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4759157875061946e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 20677530000,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 20677530000,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "layout_seed": 200009,
+      "probe": "oracle",
+      "checked_poses": 3576,
+      "decisions": 143,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4887958246735953e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 20891600382,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 20891600382,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    },
+    {
+      "family": "x1_restricted_zone",
+      "layout_seed": 200009,
+      "probe": "straight",
+      "checked_poses": 3601,
+      "decisions": 144,
+      "position_max_deviation_m": 0.0,
+      "v1_prefix_equal": true,
+      "steps_equal": true,
+      "outcome_equal": true,
+      "reset_equal": true,
+      "physics_ticks_equal": true,
+      "max_witness_command_error_m_s": 1.4823856234715124e-08,
+      "startup_retries": [
+        null,
+        null
+      ],
+      "v1_terminal": {
+        "kind": "goal",
+        "time_ns": 20906145457,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "v2_terminal": {
+        "kind": "goal",
+        "time_ns": 20906145457,
+        "identifier": "destination",
+        "depth_m": null,
+        "pairs": []
+      },
+      "pass": true
+    }
+  ]
+}

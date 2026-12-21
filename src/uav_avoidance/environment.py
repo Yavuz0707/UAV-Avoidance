@@ -11,7 +11,7 @@ import time
 import gymnasium as gym
 import numpy as np
 
-from .environment_contract import RewardWeights, applied_action, end_flags, observation, cpa
+from .environment_contract import OBSERVATION_SIZES, RewardWeights, applied_action, end_flags, observation, cpa
 from .environment_contract import reward_terms
 from .environment_prefetch import PreparedServer
 from .environment_remote import RemoteEpisode
@@ -78,9 +78,12 @@ class EnvironmentConfig:
     fault_log: Path | None = None
     retry_startup: bool = False
     startup_telemetry: Path | None = None
+    observation_version: str = "v1"
 
     def __post_init__(self):
         _check_split(self.split,self.allow_sealed_test)
+        if not isinstance(self.observation_version, str) or self.observation_version not in OBSERVATION_SIZES:
+            raise ValueError(f"Unknown observation version: {self.observation_version!r}")
         band = self.goal_diagnostics_band
         if band is not None and (not math.isfinite(band) or band < 1):
             raise ValueError("The near-goal band must be at least one goal radius")
@@ -109,18 +112,25 @@ def _check_split(split,allow_sealed_test):
         raise ValueError("Unknown environment split")
 
 
+def make_observation_space(config):
+    return gym.spaces.Box(-np.inf, np.inf, (OBSERVATION_SIZES[config.observation_version],), dtype=np.float32)
+
+
 class UAVAvoidanceEnv(gym.Env):
     """One disposable Gazebo server per episode with Gymnasium's five-value step API."""
 
-    # Advisor-unconfirmed extension marker. Geometry type stays out of the
-    # fixed 36-slot contract until a separate observation version exists.
+    # Class-level defaults describe v1. Each instance advertises its selected version.
     metadata={"render_modes":[],"render_fps":10,"threat_type_extension":False}
 
     def __init__(self,config: EnvironmentConfig,*,action_filter=None,session_factory=GazeboEpisode,pid_file=None,
                  preparation_slots=None):
         super().__init__()
         self.config=config
-        self.observation_space=gym.spaces.Box(-np.inf,np.inf,(36,),dtype=np.float32)
+        self.metadata = self.metadata | {
+            "observation_version": config.observation_version,
+            "threat_type_extension": config.observation_version == "v2",
+        }
+        self.observation_space = make_observation_space(config)
         self.action_space=gym.spaces.Box(-1.,1.,(3,),dtype=np.float32)
         self.action_filter=action_filter
         self._temporary_process_files=None
@@ -267,7 +277,7 @@ class UAVAvoidanceEnv(gym.Env):
 
     def _observe(self,tick,velocity):
         return observation(self.layout,tick,velocity,horizon=self.config.cpa_horizon_s,
-                           eps=self.config.cpa_eps,margin=self.config.margin_m)
+                           eps=self.config.cpa_eps,margin=self.config.margin_m,version=self.config.observation_version)
 
     def step(self,action):
         if self._finished or self._session is None:

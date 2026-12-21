@@ -1,0 +1,30 @@
+12/120: completed
+24/120: completed
+36/120: completed
+48/120: completed
+60/120: completed
+72/120: completed
+84/120: completed
+96/120: completed
+108/120: completed
+120/120: completed
+s1_static oracle goal: 10
+s1_static straight goal: 4
+s1_static straight physical_collision: 6
+s2_narrow_passage oracle goal: 10
+s2_narrow_passage straight goal: 4
+s2_narrow_passage straight physical_collision: 6
+s3_encounter oracle goal: 10
+s3_encounter straight goal: 3
+s3_encounter straight physical_collision: 7
+s4_side_crossing oracle goal: 10
+s4_side_crossing straight goal: 4
+s4_side_crossing straight physical_collision: 6
+s5_multiple_threat oracle goal: 10
+s5_multiple_threat straight goal: 4
+s5_multiple_threat straight physical_collision: 3
+s5_multiple_threat straight restricted_zone: 3
+x1_restricted_zone oracle goal: 10
+x1_restricted_zone straight goal: 4
+x1_restricted_zone straight restricted_zone: 6
+120/120 pairs passed in 302.52 s

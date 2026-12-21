@@ -11,7 +11,7 @@ import gymnasium as gym
 import numpy as np
 from stable_baselines3.common.vec_env import VecEnv
 
-from .environment import FaultBudget, SimulationFault
+from .environment import FaultBudget, SimulationFault, make_observation_space
 from .environment_session import signal_group
 from .environment_prefetch import PreparationSlots
 from .environment_worker import run_worker
@@ -58,7 +58,7 @@ class IsolatedVecEnv(VecEnv):
         try:
             for index in range(n_workers):
                 self._workers.append(self._spawn(index))
-            super().__init__(n_workers,gym.spaces.Box(-np.inf,np.inf,(36,),dtype=np.float32),
+            super().__init__(n_workers,make_observation_space(config),
                              gym.spaces.Box(-1.,1.,(3,),dtype=np.float32))
             self.seed(seed)
         except BaseException:

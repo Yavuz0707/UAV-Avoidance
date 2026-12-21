@@ -1,0 +1,7 @@
+/rl/gymnasium/utils/env_checker.py:372: UserWarning: WARN: A Box observation space minimum value is -infinity. This is probably too low.
+  logger.warn(
+/rl/gymnasium/utils/env_checker.py:376: UserWarning: WARN: A Box observation space maximum value is infinity. This is probably too high.
+  logger.warn(
+PASS: live Gymnasium env_checker on S2 layout 200000
+PASS: live Stable-Baselines3 env_checker on S2 layout 200000
+PASS: live isolated VecEnv reset and step, shape (1, 42)

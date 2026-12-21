@@ -9,6 +9,9 @@ from .errors import DataUnavailableError
 from .functional_scenarios import BODY_RADIUS
 
 
+OBSERVATION_SIZES = {"v1": 36, "v2": 42}
+
+
 @dataclass(frozen=True, slots=True)
 class RewardWeights:
     # Advisor-unconfirmed placeholders. No tuning is performed here.
@@ -65,9 +68,30 @@ def nearest_surface(obj, point):
     return tuple(x-y for x,y in zip(closest,p,strict=True)),obj.clearance(point)
 
 
-def observation(layout, tick, velocity, *, horizon, eps, margin):
-    """Build the finite fixed-size numeric record and current threat clearance."""
-    metadata=[(obj,(0.,0.,0.)) for obj in (*layout.solids,*layout.zones)]
+def passage_features(layout, position):
+    """Return world-frame XY offset and inner width for the S2 opening, in metres."""
+    if layout.family != "s2_narrow_passage":
+        return 0.0, 0.0, 0.0
+    walls = {obj.identifier: obj for obj in layout.solids}
+    lower, upper = walls.get("wall_lower"), walls.get("wall_upper")
+    if (lower is None or upper is None or lower.shape != "box" or upper.shape != "box"
+            or lower.center[0] != upper.center[0] or lower.half[0] != upper.half[0]):
+        raise DataUnavailableError("S2 opening requires two aligned passage walls")
+    lower_edge = lower.center[1] + lower.half[1]
+    upper_edge = upper.center[1] - upper.half[1]
+    width = upper_edge - lower_edge
+    if not math.isfinite(width) or width <= 0.0:
+        raise DataUnavailableError("S2 opening requires a positive finite width")
+    return lower.center[0] - position[0], (lower_edge + upper_edge) / 2 - position[1], width
+
+
+def observation(layout, tick, velocity, *, horizon, eps, margin, version="v1"):
+    """Build the selected observation and its shared threat clearance and yaw."""
+    if version not in OBSERVATION_SIZES:
+        raise ValueError(f"Unknown observation version: {version!r}")
+    static_speed = (0.0, 0.0, 0.0)
+    metadata = [(obj, static_speed, False) for obj in layout.solids]
+    metadata.extend((obj, static_speed, True) for obj in layout.zones)
     if layout.motion:
         if tick.moving is None:
             raise DataUnavailableError("Active moving threat has no exact-boundary pose")
@@ -76,24 +100,28 @@ def observation(layout, tick, velocity, *, horizon, eps, margin):
         moving=replace(moving,center=tick.moving[:3])
         stamp=tick.time_ns/1e9
         speed=motion.velocity if motion.delay_s<=stamp<motion.delay_s+motion.duration_s else (0.,0.,0.)
-        metadata.append((moving,speed))
+        metadata.append((moving,speed,False))
     if len(metadata)>3:
         raise ValueError("The thesis observation accepts at most three threats")
 
     roll,pitch,yaw=attitude(tick.orientation)
-    values=np.zeros(36,dtype=np.float32)
+    values=np.zeros(OBSERVATION_SIZES[version],dtype=np.float32)
     values[:9]=(*(a-b for a,b in zip(layout.goal,tick.position,strict=True)),*velocity,tick.position[2],roll,pitch)
     rows=[]
-    for item,speed in metadata:
+    for item,speed,is_zone in metadata:
         relative,clearance=nearest_surface(item,tick.position)
         rel_v=tuple(a-b for a,b in zip(speed,velocity,strict=True))
         time,distance=cpa(relative,rel_v,horizon,eps)
         # Advisor-unconfirmed: order by geometric distance and use clearance for the CPA slot.
         rows.append((abs(clearance),item.identifier,clearance-BODY_RADIUS,
-                     (*relative,*rel_v,time,distance-BODY_RADIUS-margin,1.0)))
+                     (*relative,*rel_v,time,distance-BODY_RADIUS-margin,1.0),is_zone))
     rows.sort()
-    for index,(_,_,_,row) in enumerate(rows):
+    for index,(_,_,_,row,_) in enumerate(rows):
         values[9+index*9:18+index*9]=row
+    if version == "v2":
+        for index, (_, _, _, _, is_zone) in enumerate(rows):
+            values[36+index] = is_zone
+        values[39:42] = passage_features(layout, tick.position)
     if not np.isfinite(values).all():
         raise DataUnavailableError("Observation contains a nonfinite measurement")
     return values,min((row[2] for row in rows),default=None),yaw
