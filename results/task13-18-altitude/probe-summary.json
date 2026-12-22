@@ -1,0 +1,254 @@
+[
+  {
+    "stage": "S2",
+    "seed": 0,
+    "n": 50,
+    "outcomes": {
+      "goal": 18,
+      "flight_boundary": 30,
+      "timeout": 2
+    },
+    "mismatches": [],
+    "failure_identity": {
+      "z_min": 30,
+      "time_limit": 2
+    },
+    "start_z": [
+      0.4543954990057359,
+      0.45439549900573617,
+      0.4543954990057365
+    ],
+    "minimum_z": [
+      0.3699999999598148,
+      0.37000000001818256,
+      0.4216485408233809
+    ],
+    "lower": 30,
+    "lower_time_s": [
+      6.673924492,
+      20.514397995499998,
+      29.02937155
+    ],
+    "lower_downward": 30,
+    "lower_sustained_downward": 30,
+    "lower_downward_last_1s": 30,
+    "lower_last_command": [
+      0.03606734424829483,
+      0.125,
+      0.125
+    ],
+    "lower_first_downward": [
+      0.0,
+      0.8,
+      2.5
+    ],
+    "lower_gap_ever_near_aligned": 30,
+    "lower_gap_aligned_at_descent": 8,
+    "lower_gap_near_aligned_at_descent": 0,
+    "lower_gap_near_aligned_during_descent": 30,
+    "lower_gap_aligned_terminal": 27,
+    "vicinity_by_outcome": {},
+    "approach_proxy_by_outcome": {}
+  },
+  {
+    "stage": "S2",
+    "seed": 1,
+    "n": 50,
+    "outcomes": {
+      "flight_boundary": 21,
+      "goal": 29
+    },
+    "mismatches": [],
+    "failure_identity": {
+      "z_min": 21
+    },
+    "start_z": [
+      0.4543954990057359,
+      0.45439549900573617,
+      0.4543954990057365
+    ],
+    "minimum_z": [
+      0.36999999996814165,
+      0.4161026963292551,
+      0.4543954990057365
+    ],
+    "lower": 21,
+    "lower_time_s": [
+      2.903250443,
+      19.214868279,
+      21.198055967
+    ],
+    "lower_downward": 21,
+    "lower_sustained_downward": 21,
+    "lower_downward_last_1s": 20,
+    "lower_last_command": [
+      -0.125,
+      -0.008165298029780388,
+      0.125
+    ],
+    "lower_first_downward": [
+      0.4,
+      0.5,
+      4.9
+    ],
+    "lower_gap_ever_near_aligned": 12,
+    "lower_gap_aligned_at_descent": 3,
+    "lower_gap_near_aligned_at_descent": 0,
+    "lower_gap_near_aligned_during_descent": 10,
+    "lower_gap_aligned_terminal": 17,
+    "vicinity_by_outcome": {},
+    "approach_proxy_by_outcome": {}
+  },
+  {
+    "stage": "S5",
+    "seed": 0,
+    "n": 50,
+    "outcomes": {
+      "flight_boundary": 1,
+      "timeout": 16,
+      "restricted_zone": 16,
+      "physical_collision": 11,
+      "goal": 6
+    },
+    "mismatches": [],
+    "failure_identity": {
+      "x_max": 1,
+      "time_limit": 16,
+      "restricted_zone": 16,
+      "moving_box": 7,
+      "static_obstacle": 4
+    },
+    "start_z": [
+      0.4543954990057359,
+      0.45439549900573617,
+      0.4543954990057365
+    ],
+    "minimum_z": [
+      0.4287944584590553,
+      0.4543954990057361,
+      0.4543954990057365
+    ],
+    "lower": 0,
+    "lower_time_s": null,
+    "lower_downward": 0,
+    "lower_sustained_downward": 0,
+    "lower_downward_last_1s": 0,
+    "lower_last_command": null,
+    "lower_first_downward": null,
+    "lower_gap_ever_near_aligned": 0,
+    "lower_gap_aligned_at_descent": 0,
+    "lower_gap_near_aligned_at_descent": 0,
+    "lower_gap_near_aligned_during_descent": 0,
+    "lower_gap_aligned_terminal": 0,
+    "vicinity_by_outcome": {
+      "restricted_zone": 16,
+      "goal": 4,
+      "timeout": 4
+    },
+    "approach_proxy_by_outcome": {
+      "restricted_zone": 16,
+      "goal": 4,
+      "timeout": 4
+    },
+    "timeout_dwell": {
+      "xyz_group_min_median_max_m": [
+        [
+          3.4686241035190815,
+          3.972284124999038,
+          4.159493216132178
+        ],
+        [
+          -1.0216102181859568,
+          -0.43902184028549174,
+          0.5004417838381177
+        ],
+        [
+          0.5579708825357851,
+          0.6770204211313535,
+          0.7957855466704095
+        ]
+      ],
+      "max_extent_from_centroid_m": [
+        0.5472922676227596,
+        0.6586897801097018,
+        0.8060891803871653
+      ],
+      "goal_distance_m": [
+        0.6040974618700249,
+        0.8051395075611985,
+        1.1402411274982605
+      ],
+      "nearest_hazard_counts": {
+        "restricted_zone": 16
+      },
+      "zone_vicinity_share": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "stage": "S5",
+    "seed": 1,
+    "n": 50,
+    "outcomes": {
+      "goal": 14,
+      "flight_boundary": 14,
+      "physical_collision": 17,
+      "restricted_zone": 5
+    },
+    "mismatches": [],
+    "failure_identity": {
+      "x_max": 13,
+      "moving_box": 13,
+      "static_obstacle": 4,
+      "restricted_zone": 5,
+      "z_min": 1
+    },
+    "start_z": [
+      0.4543954990057359,
+      0.45439549900573617,
+      0.4543954990057365
+    ],
+    "minimum_z": [
+      0.36999999998990074,
+      0.4543954990057361,
+      0.4543954990057365
+    ],
+    "lower": 1,
+    "lower_time_s": [
+      19.389311,
+      19.389311,
+      19.389311
+    ],
+    "lower_downward": 1,
+    "lower_sustained_downward": 1,
+    "lower_downward_last_1s": 1,
+    "lower_last_command": [
+      -0.032579630613327026,
+      -0.032579630613327026,
+      -0.032579630613327026
+    ],
+    "lower_first_downward": [
+      3.5,
+      3.5,
+      3.5
+    ],
+    "lower_gap_ever_near_aligned": 0,
+    "lower_gap_aligned_at_descent": 0,
+    "lower_gap_near_aligned_at_descent": 0,
+    "lower_gap_near_aligned_during_descent": 0,
+    "lower_gap_aligned_terminal": 0,
+    "vicinity_by_outcome": {
+      "restricted_zone": 5,
+      "goal": 2,
+      "physical_collision": 2
+    },
+    "approach_proxy_by_outcome": {
+      "restricted_zone": 5,
+      "goal": 2,
+      "physical_collision": 2
+    }
+  }
+]

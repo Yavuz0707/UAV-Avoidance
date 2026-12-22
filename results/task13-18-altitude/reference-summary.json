@@ -1,0 +1,1233 @@
+{
+  "raw_sha256": "ef74bd634e7df76d61eb2b1674e9e6ba08187cc7d16ae4f2d0f788e633dec047",
+  "cells": [
+    {
+      "family": "s1_static",
+      "altitude": 0.45,
+      "straight": {
+        "physical_collision": 30,
+        "goal": 20
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.6,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "static_obstacle": 30,
+        "destination": 20
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.4543954990057359,
+        0.45439549900573617,
+        0.4543954990057365
+      ],
+      "settled_vz": [
+        0.0008718803281709819,
+        0.0008718803281709819,
+        0.0008718803281709819
+      ],
+      "last_0_6s_span": [
+        0.00094328798029919,
+        0.00094328798029919,
+        0.0009432879802992455
+      ],
+      "settle_s": [
+        1.056,
+        1.056,
+        1.056
+      ],
+      "minimum_clearance": 1.6919737385319327,
+      "retries": 0,
+      "nominal_direct_hazard_counts": {
+        "static_obstacle": 30
+      },
+      "nominal_hazard_layouts": 30,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "s2_narrow_passage",
+      "altitude": 0.45,
+      "straight": {
+        "physical_collision": 30,
+        "goal": 20
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.6,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "wall_upper": 18,
+        "wall_lower": 12,
+        "destination": 20
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.4543954990057359,
+        0.45439549900573617,
+        0.4543954990057365
+      ],
+      "settled_vz": [
+        0.0008718803281709819,
+        0.0008718803281709819,
+        0.0008718803281709819
+      ],
+      "last_0_6s_span": [
+        0.00094328798029919,
+        0.00094328798029919,
+        0.0009432879802992455
+      ],
+      "settle_s": [
+        1.056,
+        1.056,
+        1.056
+      ],
+      "minimum_clearance": 2.3235,
+      "retries": 0,
+      "nominal_direct_hazard_counts": {
+        "wall_upper": 18,
+        "wall_lower": 12
+      },
+      "nominal_hazard_layouts": 30,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "s3_encounter",
+      "altitude": 0.45,
+      "straight": {
+        "physical_collision": 35,
+        "goal": 15
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.7,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "moving_box": 35,
+        "destination": 15
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.4543954990057359,
+        0.45439549900573617,
+        0.4543954990057365
+      ],
+      "settled_vz": [
+        0.0008718803281709819,
+        0.0008718803281709819,
+        0.0008718803281709819
+      ],
+      "last_0_6s_span": [
+        0.00094328798029919,
+        0.00094328798029919,
+        0.0009432879802992455
+      ],
+      "settle_s": [
+        1.056,
+        1.056,
+        1.056
+      ],
+      "minimum_clearance": 4.7884,
+      "retries": 0,
+      "nominal_direct_hazard_counts": {
+        "moving_box": 35
+      },
+      "nominal_hazard_layouts": 35,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "s4_side_crossing",
+      "altitude": 0.45,
+      "straight": {
+        "physical_collision": 30,
+        "goal": 20
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.6,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "moving_box": 30,
+        "destination": 20
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.4543954990057358,
+        0.45439549900573617,
+        0.4543954990057365
+      ],
+      "settled_vz": [
+        0.0008718803281709819,
+        0.0008718803281709819,
+        0.0008718803281709819
+      ],
+      "last_0_6s_span": [
+        0.00094328798029919,
+        0.00094328798029919,
+        0.0009432879802992455
+      ],
+      "settle_s": [
+        1.056,
+        1.056,
+        1.056
+      ],
+      "minimum_clearance": 2.2780892203150183,
+      "retries": 0,
+      "nominal_direct_hazard_counts": {
+        "moving_box": 30
+      },
+      "nominal_hazard_layouts": 30,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "s5_multiple_threat",
+      "altitude": 0.45,
+      "straight": {
+        "physical_collision": 17,
+        "restricted_zone": 13,
+        "goal": 20
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.6,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "static_obstacle": 9,
+        "restricted_zone": 13,
+        "destination": 20,
+        "moving_box": 8
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.4543954990057359,
+        0.45439549900573617,
+        0.4543954990057365
+      ],
+      "settled_vz": [
+        0.0008718803281709819,
+        0.0008718803281709819,
+        0.0008718803281709819
+      ],
+      "last_0_6s_span": [
+        0.00094328798029919,
+        0.00094328798029919,
+        0.0009432879802992455
+      ],
+      "settle_s": [
+        1.056,
+        1.056,
+        1.056
+      ],
+      "minimum_clearance": 1.2189873813372545,
+      "retries": 0,
+      "nominal_direct_hazard_counts": {
+        "static_obstacle": 9,
+        "restricted_zone": 13,
+        "moving_box": 8
+      },
+      "nominal_hazard_layouts": 30,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "x1_restricted_zone",
+      "altitude": 0.45,
+      "straight": {
+        "restricted_zone": 30,
+        "goal": 20
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.6,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "restricted_zone": 30,
+        "destination": 20
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.4543954990057359,
+        0.45439549900573617,
+        0.4543954990057365
+      ],
+      "settled_vz": [
+        0.0008718803281709819,
+        0.0008718803281709819,
+        0.0008718803281709819
+      ],
+      "last_0_6s_span": [
+        0.00094328798029919,
+        0.00094328798029919,
+        0.0009432879802992455
+      ],
+      "settle_s": [
+        1.056,
+        1.056,
+        1.056
+      ],
+      "minimum_clearance": 1.3718069671798436,
+      "retries": 1,
+      "nominal_direct_hazard_counts": {
+        "restricted_zone": 30
+      },
+      "nominal_hazard_layouts": 30,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "s1_static",
+      "altitude": 0.55,
+      "straight": {
+        "physical_collision": 30,
+        "goal": 20
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.6,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "static_obstacle": 30,
+        "destination": 20
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.5478148771081988,
+        0.5478148771081993,
+        0.5478148771081996
+      ],
+      "settled_vz": [
+        0.0010810857659915296,
+        0.0010810857659915296,
+        0.0010810857659915296
+      ],
+      "last_0_6s_span": [
+        0.0011696275068320272,
+        0.0011696275068321382,
+        0.0011696275068321382
+      ],
+      "settle_s": [
+        1.1719999999999997,
+        1.1719999999999997,
+        1.1719999999999997
+      ],
+      "minimum_clearance": 1.6919737385319327,
+      "retries": 0,
+      "nominal_direct_hazard_counts": {
+        "static_obstacle": 30
+      },
+      "nominal_hazard_layouts": 30,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "s2_narrow_passage",
+      "altitude": 0.55,
+      "straight": {
+        "physical_collision": 30,
+        "goal": 20
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.6,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "wall_upper": 18,
+        "wall_lower": 12,
+        "destination": 20
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.5478148771081989,
+        0.5478148771081994,
+        0.5478148771081996
+      ],
+      "settled_vz": [
+        0.0010810857659915296,
+        0.0010810857659915296,
+        0.0010810857659915296
+      ],
+      "last_0_6s_span": [
+        0.0011696275068320272,
+        0.0011696275068321382,
+        0.0011696275068321382
+      ],
+      "settle_s": [
+        1.1719999999999997,
+        1.1719999999999997,
+        1.1719999999999997
+      ],
+      "minimum_clearance": 2.3235,
+      "retries": 0,
+      "nominal_direct_hazard_counts": {
+        "wall_upper": 18,
+        "wall_lower": 12
+      },
+      "nominal_hazard_layouts": 30,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "s3_encounter",
+      "altitude": 0.55,
+      "straight": {
+        "physical_collision": 35,
+        "goal": 15
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.7,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "moving_box": 35,
+        "destination": 15
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.5478148771081988,
+        0.5478148771081994,
+        0.5478148771081996
+      ],
+      "settled_vz": [
+        0.0010810857659915296,
+        0.0010810857659915296,
+        0.0010810857659915296
+      ],
+      "last_0_6s_span": [
+        0.0011696275068320272,
+        0.0011696275068321382,
+        0.0011696275068321382
+      ],
+      "settle_s": [
+        1.1719999999999997,
+        1.1719999999999997,
+        1.1719999999999997
+      ],
+      "minimum_clearance": 4.7884,
+      "retries": 0,
+      "nominal_direct_hazard_counts": {
+        "moving_box": 35
+      },
+      "nominal_hazard_layouts": 35,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "s4_side_crossing",
+      "altitude": 0.55,
+      "straight": {
+        "physical_collision": 30,
+        "goal": 20
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.6,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "moving_box": 30,
+        "destination": 20
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.5478148771081988,
+        0.5478148771081994,
+        0.5478148771081996
+      ],
+      "settled_vz": [
+        0.0010810857659915296,
+        0.0010810857659915296,
+        0.0010810857659915296
+      ],
+      "last_0_6s_span": [
+        0.0011696275068320272,
+        0.0011696275068321382,
+        0.0011696275068321382
+      ],
+      "settle_s": [
+        1.1719999999999997,
+        1.1719999999999997,
+        1.1719999999999997
+      ],
+      "minimum_clearance": 2.2780892203150183,
+      "retries": 0,
+      "nominal_direct_hazard_counts": {
+        "moving_box": 30
+      },
+      "nominal_hazard_layouts": 30,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "s5_multiple_threat",
+      "altitude": 0.55,
+      "straight": {
+        "physical_collision": 17,
+        "restricted_zone": 13,
+        "goal": 20
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.6,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "static_obstacle": 9,
+        "restricted_zone": 13,
+        "destination": 20,
+        "moving_box": 8
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.5478148771081988,
+        0.5478148771081992,
+        0.5478148771081996
+      ],
+      "settled_vz": [
+        0.0010810857659915296,
+        0.0010810857659915296,
+        0.0010810857659915296
+      ],
+      "last_0_6s_span": [
+        0.0011696275068320272,
+        0.0011696275068321382,
+        0.0011696275068321382
+      ],
+      "settle_s": [
+        1.1719999999999997,
+        1.1719999999999997,
+        1.1719999999999997
+      ],
+      "minimum_clearance": 1.2189873813372545,
+      "retries": 0,
+      "nominal_direct_hazard_counts": {
+        "static_obstacle": 9,
+        "restricted_zone": 13,
+        "moving_box": 8
+      },
+      "nominal_hazard_layouts": 30,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "x1_restricted_zone",
+      "altitude": 0.55,
+      "straight": {
+        "restricted_zone": 30,
+        "goal": 20
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.6,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "restricted_zone": 30,
+        "destination": 20
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.5478148771081989,
+        0.5478148771081993,
+        0.5478148771081996
+      ],
+      "settled_vz": [
+        0.0010810857659915296,
+        0.0010810857659915296,
+        0.0010810857659915296
+      ],
+      "last_0_6s_span": [
+        0.0011696275068320272,
+        0.0011696275068321382,
+        0.0011696275068321382
+      ],
+      "settle_s": [
+        1.1719999999999997,
+        1.1719999999999997,
+        1.1719999999999997
+      ],
+      "minimum_clearance": 1.3718069671798436,
+      "retries": 0,
+      "nominal_direct_hazard_counts": {
+        "restricted_zone": 30
+      },
+      "nominal_hazard_layouts": 30,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "s1_static",
+      "altitude": 0.65,
+      "straight": {
+        "physical_collision": 30,
+        "goal": 20
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.6,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "static_obstacle": 30,
+        "destination": 20
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.6460254317172871,
+        0.6460254317172877,
+        0.6460254317172884
+      ],
+      "settled_vz": [
+        0.0012989967267396096,
+        0.0012989967267396096,
+        0.0012989967267396096
+      ],
+      "last_0_6s_span": [
+        0.001405385548129412,
+        0.001405385548129523,
+        0.001405385548129523
+      ],
+      "settle_s": [
+        1.2720000000000002,
+        1.2720000000000002,
+        1.2720000000000002
+      ],
+      "minimum_clearance": 1.6919737385319324,
+      "retries": 0,
+      "nominal_direct_hazard_counts": {
+        "static_obstacle": 30
+      },
+      "nominal_hazard_layouts": 30,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "s2_narrow_passage",
+      "altitude": 0.65,
+      "straight": {
+        "physical_collision": 30,
+        "goal": 20
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.6,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "wall_upper": 18,
+        "wall_lower": 12,
+        "destination": 20
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.6460254317172871,
+        0.6460254317172877,
+        0.6460254317172881
+      ],
+      "settled_vz": [
+        0.0012989967267396096,
+        0.0012989967267396096,
+        0.0012989967267396096
+      ],
+      "last_0_6s_span": [
+        0.001405385548129523,
+        0.001405385548129523,
+        0.001405385548129523
+      ],
+      "settle_s": [
+        1.2720000000000002,
+        1.2720000000000002,
+        1.2720000000000002
+      ],
+      "minimum_clearance": 2.3235,
+      "retries": 0,
+      "nominal_direct_hazard_counts": {
+        "wall_upper": 18,
+        "wall_lower": 12
+      },
+      "nominal_hazard_layouts": 30,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "s3_encounter",
+      "altitude": 0.65,
+      "straight": {
+        "physical_collision": 35,
+        "goal": 15
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.7,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "moving_box": 35,
+        "destination": 15
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.6460254317172867,
+        0.6460254317172877,
+        0.6460254317172881
+      ],
+      "settled_vz": [
+        0.0012989967267396096,
+        0.0012989967267396096,
+        0.0012989967267396096
+      ],
+      "last_0_6s_span": [
+        0.001405385548129412,
+        0.001405385548129523,
+        0.001405385548129523
+      ],
+      "settle_s": [
+        1.2720000000000002,
+        1.2720000000000002,
+        1.2720000000000002
+      ],
+      "minimum_clearance": 4.7884,
+      "retries": 0,
+      "nominal_direct_hazard_counts": {
+        "moving_box": 35
+      },
+      "nominal_hazard_layouts": 35,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "s4_side_crossing",
+      "altitude": 0.65,
+      "straight": {
+        "physical_collision": 30,
+        "goal": 20
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.6,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "moving_box": 30,
+        "destination": 20
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.6460254317172871,
+        0.6460254317172877,
+        0.6460254317172881
+      ],
+      "settled_vz": [
+        0.0012989967267396096,
+        0.0012989967267396096,
+        0.0012989967267396096
+      ],
+      "last_0_6s_span": [
+        0.001405385548129412,
+        0.001405385548129523,
+        0.001405385548129523
+      ],
+      "settle_s": [
+        1.2720000000000002,
+        1.2720000000000002,
+        1.2720000000000002
+      ],
+      "minimum_clearance": 2.2780892203150183,
+      "retries": 0,
+      "nominal_direct_hazard_counts": {
+        "moving_box": 30
+      },
+      "nominal_hazard_layouts": 30,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "s5_multiple_threat",
+      "altitude": 0.65,
+      "straight": {
+        "physical_collision": 17,
+        "restricted_zone": 13,
+        "goal": 20
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.6,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "static_obstacle": 9,
+        "restricted_zone": 13,
+        "destination": 20,
+        "moving_box": 8
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.6460254317172871,
+        0.6460254317172877,
+        0.6460254317172881
+      ],
+      "settled_vz": [
+        0.0012989967267396096,
+        0.0012989967267396096,
+        0.0012989967267396096
+      ],
+      "last_0_6s_span": [
+        0.001405385548129412,
+        0.001405385548129523,
+        0.001405385548129523
+      ],
+      "settle_s": [
+        1.2720000000000002,
+        1.2720000000000002,
+        1.2720000000000002
+      ],
+      "minimum_clearance": 1.2189873813372545,
+      "retries": 0,
+      "nominal_direct_hazard_counts": {
+        "static_obstacle": 9,
+        "restricted_zone": 13,
+        "moving_box": 8
+      },
+      "nominal_hazard_layouts": 30,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "x1_restricted_zone",
+      "altitude": 0.65,
+      "straight": {
+        "restricted_zone": 30,
+        "goal": 20
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.6,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "restricted_zone": 30,
+        "destination": 20
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.6460254317172867,
+        0.6460254317172875,
+        0.6460254317172884
+      ],
+      "settled_vz": [
+        0.0012989967267396096,
+        0.0012989967267396096,
+        0.0012989967267396096
+      ],
+      "last_0_6s_span": [
+        0.001405385548129412,
+        0.001405385548129523,
+        0.001405385548129523
+      ],
+      "settle_s": [
+        1.2720000000000002,
+        1.2720000000000002,
+        1.2720000000000002
+      ],
+      "minimum_clearance": 1.3718069671798436,
+      "retries": 0,
+      "nominal_direct_hazard_counts": {
+        "restricted_zone": 30
+      },
+      "nominal_hazard_layouts": 30,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "s1_static",
+      "altitude": 0.75,
+      "straight": {
+        "physical_collision": 30,
+        "goal": 20
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.6,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "static_obstacle": 30,
+        "destination": 20
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.7442363868244652,
+        0.7442363868244657,
+        0.744236386824466
+      ],
+      "settled_vz": [
+        0.0015168958694411483,
+        0.0015168958694411483,
+        0.0015168958694411483
+      ],
+      "last_0_6s_span": [
+        0.0016411308062754815,
+        0.0016411308062755925,
+        0.0016411308062757035
+      ],
+      "settle_s": [
+        1.3559999999999999,
+        1.3559999999999999,
+        1.3559999999999999
+      ],
+      "minimum_clearance": 1.6919737385319327,
+      "retries": 0,
+      "nominal_direct_hazard_counts": {
+        "static_obstacle": 30
+      },
+      "nominal_hazard_layouts": 30,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "s2_narrow_passage",
+      "altitude": 0.75,
+      "straight": {
+        "physical_collision": 30,
+        "goal": 20
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.6,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "wall_upper": 18,
+        "wall_lower": 12,
+        "destination": 20
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.7442363868244652,
+        0.7442363868244655,
+        0.7442363868244661
+      ],
+      "settled_vz": [
+        0.0015168958694411483,
+        0.0015168958694411483,
+        0.0015168958694411483
+      ],
+      "last_0_6s_span": [
+        0.0016411308062754815,
+        0.0016411308062755925,
+        0.0016411308062757035
+      ],
+      "settle_s": [
+        1.3559999999999999,
+        1.3559999999999999,
+        1.3559999999999999
+      ],
+      "minimum_clearance": 2.3235,
+      "retries": 0,
+      "nominal_direct_hazard_counts": {
+        "wall_upper": 18,
+        "wall_lower": 12
+      },
+      "nominal_hazard_layouts": 30,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "s3_encounter",
+      "altitude": 0.75,
+      "straight": {
+        "physical_collision": 35,
+        "goal": 15
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.7,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "moving_box": 35,
+        "destination": 15
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.7442363868244652,
+        0.7442363868244658,
+        0.7442363868244661
+      ],
+      "settled_vz": [
+        0.0015168958694411483,
+        0.0015168958694411483,
+        0.0015168958694411483
+      ],
+      "last_0_6s_span": [
+        0.0016411308062754815,
+        0.0016411308062755925,
+        0.0016411308062757035
+      ],
+      "settle_s": [
+        1.3559999999999999,
+        1.3559999999999999,
+        1.3559999999999999
+      ],
+      "minimum_clearance": 4.7884,
+      "retries": 2,
+      "nominal_direct_hazard_counts": {
+        "moving_box": 35
+      },
+      "nominal_hazard_layouts": 35,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "s4_side_crossing",
+      "altitude": 0.75,
+      "straight": {
+        "physical_collision": 30,
+        "goal": 20
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.6,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "moving_box": 30,
+        "destination": 20
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.7442363868244652,
+        0.7442363868244656,
+        0.7442363868244661
+      ],
+      "settled_vz": [
+        0.0015168958694411483,
+        0.0015168958694411483,
+        0.0015168958694411483
+      ],
+      "last_0_6s_span": [
+        0.0016411308062754815,
+        0.0016411308062755925,
+        0.0016411308062757035
+      ],
+      "settle_s": [
+        1.3559999999999999,
+        1.3559999999999999,
+        1.3559999999999999
+      ],
+      "minimum_clearance": 2.2780892203150183,
+      "retries": 0,
+      "nominal_direct_hazard_counts": {
+        "moving_box": 30
+      },
+      "nominal_hazard_layouts": 30,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "s5_multiple_threat",
+      "altitude": 0.75,
+      "straight": {
+        "physical_collision": 17,
+        "restricted_zone": 13,
+        "goal": 20
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.6,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "static_obstacle": 9,
+        "restricted_zone": 13,
+        "destination": 20,
+        "moving_box": 8
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.7442363868244652,
+        0.7442363868244657,
+        0.7442363868244661
+      ],
+      "settled_vz": [
+        0.0015168958694411483,
+        0.0015168958694411483,
+        0.0015168958694411483
+      ],
+      "last_0_6s_span": [
+        0.0016411308062754815,
+        0.0016411308062755925,
+        0.0016411308062757035
+      ],
+      "settle_s": [
+        1.3559999999999999,
+        1.3559999999999999,
+        1.3559999999999999
+      ],
+      "minimum_clearance": 1.2189873813372545,
+      "retries": 1,
+      "nominal_direct_hazard_counts": {
+        "static_obstacle": 9,
+        "restricted_zone": 13,
+        "moving_box": 8
+      },
+      "nominal_hazard_layouts": 30,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    },
+    {
+      "family": "x1_restricted_zone",
+      "altitude": 0.75,
+      "straight": {
+        "restricted_zone": 30,
+        "goal": 20
+      },
+      "oracle": {
+        "goal": 50
+      },
+      "straight_failure_fraction": 0.6,
+      "straight_in_band": true,
+      "straight_terminal_ids": {
+        "restricted_zone": 30,
+        "destination": 20
+      },
+      "oracle_terminal_ids": {
+        "destination": 50
+      },
+      "warmup_pass": 100,
+      "settled_z": [
+        0.7442363868244652,
+        0.7442363868244657,
+        0.7442363868244661
+      ],
+      "settled_vz": [
+        0.0015168958694411483,
+        0.0015168958694411483,
+        0.0015168958694411483
+      ],
+      "last_0_6s_span": [
+        0.0016411308062754815,
+        0.0016411308062755925,
+        0.0016411308062757035
+      ],
+      "settle_s": [
+        1.3559999999999999,
+        1.3559999999999999,
+        1.3559999999999999
+      ],
+      "minimum_clearance": 1.3718069671798436,
+      "retries": 0,
+      "nominal_direct_hazard_counts": {
+        "restricted_zone": 30
+      },
+      "nominal_hazard_layouts": 30,
+      "nominal_hazard_changed": 0,
+      "outcomes_changed_straight": 0,
+      "outcomes_changed_oracle": 0
+    }
+  ]
+}

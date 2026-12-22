@@ -1,0 +1,1 @@
+24/24 matched straight trajectories, including all scored physics tick records, settled altitudes, terminal timestamps and events.
