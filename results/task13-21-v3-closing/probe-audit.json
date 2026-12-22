@@ -1,0 +1,4965 @@
+{
+  "replicas": [
+    {
+      "family": "S2",
+      "seed": 0,
+      "complete": true,
+      "final_hashes": {
+        "ppo": "ca2a937d9a62a393fa8f849c0c8af55808f37f4a981274b3e5050a405c72f71d",
+        "vecnormalize": "50d627d48c87195360270f9f7fd2fc2ee47cd6673752444ef19b576b13dc84f7",
+        "resume": "86f5d88a600635f30f6f5dd36211d67130067ffac809c229886d07519f4570a7"
+      },
+      "checkpoints": [
+        {
+          "decisions": 0,
+          "relative_directory": "checkpoint-000000",
+          "hashes": {
+            "ppo": "668a8584a467c891a4b6200703ecf7bcd79f26a7daf8fcdfb9ba1fb0706ade86",
+            "vecnormalize": "9e8cb356a982dcc6f44129e0d801f90b44aad3e2a7f490a089ebbfc0c902c78e",
+            "resume": "34535d85082c7621a945284ea0f5e60b7a2755d84f937c969585a9fe1cc2eb82"
+          },
+          "observation_count": 0.0001,
+          "reward_count": 0.0001,
+          "observation_variance_range": [
+            1.0,
+            1.0
+          ],
+          "reward_variance": 1.0,
+          "optimizer_states": 0
+        },
+        {
+          "decisions": 5000,
+          "relative_directory": "older-checkpoints/checkpoint-005000",
+          "hashes": {
+            "ppo": "e70150e890263cb12bdb630f0581424e858f13a6f04c6eff15d02ef4da411b42",
+            "vecnormalize": "aac048e024edda0db94998316c17cc1427b5739363bdf73542872f92312b749a",
+            "resume": "208ce1b1b66bb36093b1735f90c435b737f2d97cf5e8cfde6f9607aae9162133"
+          },
+          "observation_count": 5008.0001,
+          "reward_count": 5000.0001,
+          "observation_variance_range": [
+            1.9968050719487798e-08,
+            21.75306636805226
+          ],
+          "reward_variance": 1.4829376567172392,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 10000,
+          "relative_directory": "older-checkpoints/checkpoint-010000",
+          "hashes": {
+            "ppo": "8ced86b4994a2839129237f24fc3f59c57418634adb903dfd68fa27cc3acccb4",
+            "vecnormalize": "53da1417501148a70c0e8df5c9f655668a684af7ea0d7bd07fc42c783d608d72",
+            "resume": "b9af1832b180bb7e7ee8fb921b40d1fee6aa1fec6235018021aa85f4e70fdfb1"
+          },
+          "observation_count": 10008.000100000001,
+          "reward_count": 10000.000100000001,
+          "observation_variance_range": [
+            9.992006295043909e-09,
+            20.343141955321496
+          ],
+          "reward_variance": 1.58754367617595,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 15000,
+          "relative_directory": "older-checkpoints/checkpoint-015000",
+          "hashes": {
+            "ppo": "fb05951135342f5b7068a07f5b6889507eb2f5ba536a9ca37dc92bcb49a511d1",
+            "vecnormalize": "17d0551a2b130e05115bc77aeb3b8173872447a443520cb995992e1b214494db",
+            "resume": "d784dcbe8e67586c23a9fb6c8f03626928b94e573cf74714b519721ad41df8bf"
+          },
+          "observation_count": 15008.000100000001,
+          "reward_count": 15000.000100000001,
+          "observation_variance_range": [
+            6.663112961999527e-09,
+            18.83569417788486
+          ],
+          "reward_variance": 2.034624961242104,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 20000,
+          "relative_directory": "older-checkpoints/checkpoint-020000",
+          "hashes": {
+            "ppo": "63380853232f09ec862a46c38a52a9b2d994720b0889fc8b9aeb5c7b1eae3425",
+            "vecnormalize": "26e66213727e889f444855812f1887cd7955e981a1261bdfe48120d0681e453d",
+            "resume": "fee162b962ef0b8c13a8db664e4119ae5b68edc236e3169e23da86a771ff06ec"
+          },
+          "observation_count": 20008.0001,
+          "reward_count": 20000.0001,
+          "observation_variance_range": [
+            4.998000774700129e-09,
+            17.640560938449674
+          ],
+          "reward_variance": 2.440905636289631,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 25000,
+          "relative_directory": "checkpoint-025000",
+          "hashes": {
+            "ppo": "a76312f8451ebc0001dd9d7616694198607594f69766530bd46863aeb19dbaf5",
+            "vecnormalize": "c50bd85e2927084835eb03dd90347923ef9f0cdf78df861a9749734e54063fde",
+            "resume": "d80df9107d68108898d32adcd10deec58c7043337987e3a93eaaf50d6a481ff4"
+          },
+          "observation_count": 25008.0001,
+          "reward_count": 25000.0001,
+          "observation_variance_range": [
+            3.998720393479224e-09,
+            16.801810682649034
+          ],
+          "reward_variance": 2.905545415629925,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 30000,
+          "relative_directory": "older-checkpoints/checkpoint-030000",
+          "hashes": {
+            "ppo": "8375b0e4b3376f31a6c5223f07ecc5dfc152f0aff95627afa9fed1a1976713ca",
+            "vecnormalize": "24cabcdb1e80028d650985e6e0a0d9b7bde4bb1a37afcc74c95cc81d2eb81a9f",
+            "resume": "cccde3c17dc61d6fef10a3acbc027b65a2f13811450d37b0930ee203d09d203c"
+          },
+          "observation_count": 30008.0001,
+          "reward_count": 30000.0001,
+          "observation_variance_range": [
+            3.332444670313113e-09,
+            16.096314175367844
+          ],
+          "reward_variance": 3.0575779309363256,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 35000,
+          "relative_directory": "older-checkpoints/checkpoint-035000",
+          "hashes": {
+            "ppo": "e21e6ccd8a98ada5913787a14fab30072e8ed1b15429b7123e32894e94f1c76c",
+            "vecnormalize": "face0e3a2c30ad30b3993ce95c101db2cfe2c7e9a9dd522bc0acf718a065c866",
+            "resume": "5b95ba83b81c2646e4f3c438b7653f9d71252a5a0ff23bbdc16206d30d3c1782"
+          },
+          "observation_count": 35008.000100000005,
+          "reward_count": 35000.000100000005,
+          "observation_variance_range": [
+            2.8564899369958674e-09,
+            15.617790963969256
+          ],
+          "reward_variance": 3.288935352819284,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 40000,
+          "relative_directory": "older-checkpoints/checkpoint-040000",
+          "hashes": {
+            "ppo": "e182c2a0830e88faf3568925cf50fc2430e1d6641dea7fd83ccfcb6faeba3d4f",
+            "vecnormalize": "0ace8399b7ca1424cdc2ad1bf7af199e88d108d970d04e38db4a8b6a66a9537f",
+            "resume": "f361ae9ff710fe3f8e2d9814f294c39ff1602d7a92abef6d29d8d5f7341a6883"
+          },
+          "observation_count": 40008.000100000005,
+          "reward_count": 40000.000100000005,
+          "observation_variance_range": [
+            2.4995000937325124e-09,
+            15.19529854754453
+          ],
+          "reward_variance": 3.3623494948461174,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 45000,
+          "relative_directory": "older-checkpoints/checkpoint-045000",
+          "hashes": {
+            "ppo": "30578fd9bd43d9fa036a6880cd8b8d87a504e18a00923bb825d3da11d2477e33",
+            "vecnormalize": "519011f6a341bbb958ad28caa6327af593b62f973256d749b590e4c7d197bb4b",
+            "resume": "b5814828b5cb7b628e25e820406a42de0316a5465df081d01505d776dab4b281"
+          },
+          "observation_count": 45008.000100000005,
+          "reward_count": 45000.000100000005,
+          "observation_variance_range": [
+            2.2218272257780245e-09,
+            14.92906484594706
+          ],
+          "reward_variance": 3.4615857686372173,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 50000,
+          "relative_directory": "checkpoint-050000",
+          "hashes": {
+            "ppo": "b6fc966797fa726b4d02b5edc0cfacb7c9557b2306dbd82b5124942d60268f3e",
+            "vecnormalize": "7cd240f959d089999e8e26c175040364b12f6de4a5df15f42fe3320e07cfbd68",
+            "resume": "91fe34b0e19de9656663c7e61e7521dde6e513b90ae5195d7f138b82af78ba2c"
+          },
+          "observation_count": 50008.000100000005,
+          "reward_count": 50000.000100000005,
+          "observation_variance_range": [
+            1.9996800471930845e-09,
+            14.582399784534172
+          ],
+          "reward_variance": 3.6303262427081804,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 55000,
+          "relative_directory": "older-checkpoints/checkpoint-055000",
+          "hashes": {
+            "ppo": "ec8127713625df6861555c418e92692e6ff9e17105165ab21dc818b0cd24353e",
+            "vecnormalize": "38f74809167a87baadb1a91913136de3c8656bca1012aa2c35c26e2a47107b55",
+            "resume": "1d991be82e9d56cd1223ca277602944b979e1e6cfaf7c0be99dc06b6b024b6c0"
+          },
+          "observation_count": 55016.000100000005,
+          "reward_count": 55000.000100000005,
+          "observation_variance_range": [
+            1.8176530430826409e-09,
+            14.280783563578124
+          ],
+          "reward_variance": 3.7740776415665156,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 60000,
+          "relative_directory": "older-checkpoints/checkpoint-060000",
+          "hashes": {
+            "ppo": "817e2c4ee6817b44436428d9f251816ca5911053194973420fb43383c6b2e520",
+            "vecnormalize": "227e2843a884f018407ce4f0f86d6aa58ef106dc5c688a4b9ad5c5e4552a7fcf",
+            "resume": "560e982de6074cac9d68ab8ee69d66ee3bb42b0e946c2a0d48bda3ab379f7e31"
+          },
+          "observation_count": 60016.000100000005,
+          "reward_count": 60000.000100000005,
+          "observation_variance_range": [
+            1.6662223379328452e-09,
+            13.973407904855714
+          ],
+          "reward_variance": 3.9045778969193496,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 65000,
+          "relative_directory": "older-checkpoints/checkpoint-065000",
+          "hashes": {
+            "ppo": "093d330439cf06ec8c77fef9fdeb88b1cae144111906265c867d2cbb0f9db2ea",
+            "vecnormalize": "c50b7b7f97ac3a83f85c013aca30b60fa7a2ae116bcb7db46a4326d3b260b6d6",
+            "resume": "7bad75ef28640bbf8daf3462ccb69c73f7c4a639d84303845ce143e35f9e67d0"
+          },
+          "observation_count": 65016.000100000005,
+          "reward_count": 65000.000100000005,
+          "observation_variance_range": [
+            1.5380829310660697e-09,
+            13.657157522089499
+          ],
+          "reward_variance": 3.9756042074905475,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 70000,
+          "relative_directory": "older-checkpoints/checkpoint-070000",
+          "hashes": {
+            "ppo": "84da2b7662228c3798d2a0eb4bb7707d7cc2aafdece6b7147a4a86e12fd74d81",
+            "vecnormalize": "f622d5850ae9b714652116f90fe256f774f7c1b05c204d2443d6f95d52ca97d7",
+            "resume": "b812d94a985e30725f74ccdd5536f561b1872157c8ded86e087bfe6a22d2ca4e"
+          },
+          "observation_count": 70016.0001,
+          "reward_count": 70000.0001,
+          "observation_variance_range": [
+            1.428244970537809e-09,
+            13.36431481289023
+          ],
+          "reward_variance": 4.044949528993479,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 75000,
+          "relative_directory": "checkpoint-075000",
+          "hashes": {
+            "ppo": "becd8e48664b3016f30c357a6f8e83c0c94feb08166ace1d7618cd55fdb88814",
+            "vecnormalize": "6a533c29f6ca9a32e311e1139d97e1743b5b991dcf6d004af3003ffb9ed8aa66",
+            "resume": "71f661e2e533855b0cbf283f1d81d2c7c6fc7ac185681d7d664c30ba3022b223"
+          },
+          "observation_count": 75016.0001,
+          "reward_count": 75000.0001,
+          "observation_variance_range": [
+            1.3330489477804072e-09,
+            13.200797695028852
+          ],
+          "reward_variance": 4.051261173801148,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 80000,
+          "relative_directory": "older-checkpoints/checkpoint-080000",
+          "hashes": {
+            "ppo": "38573578cada118602e6a586d53cb914ed43901a1a9ce2e7054befb57357cfb9",
+            "vecnormalize": "4329d14ed975853980660a41438923dc6b84cb9eb5bfa674faffa6ed1b4106fb",
+            "resume": "ec66586c28d2e9727cd835cd5febffb43777c552d87d668190088945bdfcdf27"
+          },
+          "observation_count": 80016.0001,
+          "reward_count": 80000.0001,
+          "observation_variance_range": [
+            1.2497500484281266e-09,
+            13.036285482517432
+          ],
+          "reward_variance": 4.042184729965698,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 85000,
+          "relative_directory": "older-checkpoints/checkpoint-085000",
+          "hashes": {
+            "ppo": "6c5fcdaf5edc894d2edc9d911d3ee1facd24438e85779bea6a19fd89ba4db080",
+            "vecnormalize": "a24d3230aca2bdabb3a49f4ef440a56e75f71e50d19644c92a6fcf88177c9bbc",
+            "resume": "7681ac63ab897f4deb58ed34a506277060d2703c51ab7ffc77b0946196ceafbd"
+          },
+          "observation_count": 85016.0001,
+          "reward_count": 85000.0001,
+          "observation_variance_range": [
+            1.1762491752420154e-09,
+            13.004340614115927
+          ],
+          "reward_variance": 4.052101691457589,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 90000,
+          "relative_directory": "checkpoint-090000",
+          "hashes": {
+            "ppo": "13fcf8006f43965a1b20d6ef95acf3a5824036922020b114d6bb5bb2846ce525",
+            "vecnormalize": "c9041cf8dc45083cd4bb8dd9a1b599c67386afdca0d424baed90744e888c86de",
+            "resume": "757b1a01760e7e81a48adbd839371e17c00db651ffed8c456ca0858d3c31043e"
+          },
+          "observation_count": 90016.0001,
+          "reward_count": 90000.0001,
+          "observation_variance_range": [
+            1.1109136141231428e-09,
+            12.98223681800305
+          ],
+          "reward_variance": 4.052799154730902,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 95000,
+          "relative_directory": "checkpoint-095000",
+          "hashes": {
+            "ppo": "5478271b0fe86d1ff498148ee0157373a084e64f12bed21be5f061031539fee2",
+            "vecnormalize": "f7e372862c490620c56f7df9cc41aab6bbe0ede4e427b109c249ebef44d8599c",
+            "resume": "a17017c5bdb3059cc4b509c05ed46fd7e241f3c3dfb6a0ac93f14054345d423c"
+          },
+          "observation_count": 95016.0001,
+          "reward_count": 95000.0001,
+          "observation_variance_range": [
+            1.0524543223747043e-09,
+            13.020612315800108
+          ],
+          "reward_variance": 4.048819144211519,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 100000,
+          "relative_directory": "checkpoint-100000",
+          "hashes": {
+            "ppo": "ca2a937d9a62a393fa8f849c0c8af55808f37f4a981274b3e5050a405c72f71d",
+            "vecnormalize": "50d627d48c87195360270f9f7fd2fc2ee47cd6673752444ef19b576b13dc84f7",
+            "resume": "86f5d88a600635f30f6f5dd36211d67130067ffac809c229886d07519f4570a7"
+          },
+          "observation_count": 100016.0001,
+          "reward_count": 100000.0001,
+          "observation_variance_range": [
+            9.998400245962295e-10,
+            13.010122958915188
+          ],
+          "reward_variance": 4.055648519495326,
+          "optimizer_states": 13
+        }
+      ],
+      "curve": [
+        {
+          "decisions": 0,
+          "target": 0,
+          "mode": "untrained_ppo",
+          "z_action_scale": 0.25,
+          "wall_s": 203.4898659669998,
+          "episodes": 50,
+          "valid": 50,
+          "counts": {
+            "timeout": 50
+          },
+          "faults": 0,
+          "infrastructure_faults": 1,
+          "strict_success": 0,
+          "lower_boundary": 0,
+          "mean_return": -3.1307808118872344,
+          "mean_abs_proposed_action": 0.007257085502240806,
+          "mean_path_length_m": 0.10846881746860194,
+          "complete_evaluation": true,
+          "violations": {
+            "physical_collision": 0,
+            "restricted_zone": 0,
+            "flight_boundary": 0
+          },
+          "total_violations": 0,
+          "timeouts": 50,
+          "lower_boundary_share": 0.0,
+          "lower_boundary_share_of_boundary": null,
+          "collapse": true,
+          "non_solving": null,
+          "gate_components": null,
+          "gate_pass": null,
+          "family": "s2_narrow_passage",
+          "stage": "S2",
+          "training_seed": 0,
+          "subset": "TUNING",
+          "model_sha256": "668a8584a467c891a4b6200703ecf7bcd79f26a7daf8fcdfb9ba1fb0706ade86",
+          "environment_version": "v3",
+          "terminal_ids": {
+            "time_limit": 50
+          },
+          "timeout_diagnostics": {
+            "episodes": 50,
+            "entered_near_band": 0,
+            "ended_within_near_band": 0,
+            "range_median": {
+              "minimum_goal_distance_m": [
+                6.428730237532314,
+                6.705211778719988,
+                6.94132502627703
+              ],
+              "goal_distance_m": [
+                6.4912396235372345,
+                6.77501831792045,
+                7.007990104464502
+              ],
+              "near_goal_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "inside_goal_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "altitude_m": [
+                0.5407122172417865,
+                0.6012285433984049,
+                0.6069317952640788
+              ],
+              "path_length_m": [
+                0.07537346268472679,
+                0.10351310508152511,
+                0.20718965304571085
+              ]
+            },
+            "rows": [
+              {
+                "layout_seed": 200000,
+                "path_length_m": 0.10750988176931114,
+                "minimum_goal_distance_m": 6.500940515589933,
+                "goal_distance_m": 6.5670898116061345,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6012388319723555
+              },
+              {
+                "layout_seed": 200001,
+                "path_length_m": 0.07845919626525258,
+                "minimum_goal_distance_m": 6.5625745608005435,
+                "goal_distance_m": 6.62261982042457,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.594169962375573
+              },
+              {
+                "layout_seed": 200002,
+                "path_length_m": 0.10978447843122079,
+                "minimum_goal_distance_m": 6.81179117907278,
+                "goal_distance_m": 6.873693864022734,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6021557057727419
+              },
+              {
+                "layout_seed": 200003,
+                "path_length_m": 0.087667534589404,
+                "minimum_goal_distance_m": 6.872321484903452,
+                "goal_distance_m": 6.94407666296678,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5941818276752482
+              },
+              {
+                "layout_seed": 200004,
+                "path_length_m": 0.1104214922655567,
+                "minimum_goal_distance_m": 6.4521413985980995,
+                "goal_distance_m": 6.518673717238451,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6002134057564846
+              },
+              {
+                "layout_seed": 200005,
+                "path_length_m": 0.20718965304571085,
+                "minimum_goal_distance_m": 6.847959431405002,
+                "goal_distance_m": 6.899242680897518,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5447401934369648
+              },
+              {
+                "layout_seed": 200006,
+                "path_length_m": 0.0841911906553632,
+                "minimum_goal_distance_m": 6.717535559658626,
+                "goal_distance_m": 6.7719815090832105,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6024455718677528
+              },
+              {
+                "layout_seed": 200007,
+                "path_length_m": 0.10506892064510583,
+                "minimum_goal_distance_m": 6.634117514111936,
+                "goal_distance_m": 6.708213156848849,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6062063450443534
+              },
+              {
+                "layout_seed": 200008,
+                "path_length_m": 0.08657489520740136,
+                "minimum_goal_distance_m": 6.690617993715259,
+                "goal_distance_m": 6.75255720859076,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6024097319821112
+              },
+              {
+                "layout_seed": 200009,
+                "path_length_m": 0.08701794806677858,
+                "minimum_goal_distance_m": 6.842942028033386,
+                "goal_distance_m": 6.906143370059575,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6014819819339372
+              },
+              {
+                "layout_seed": 200010,
+                "path_length_m": 0.07984032069959701,
+                "minimum_goal_distance_m": 6.736382006552774,
+                "goal_distance_m": 6.799855216638762,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5945790688090327
+              },
+              {
+                "layout_seed": 200011,
+                "path_length_m": 0.10780011959030433,
+                "minimum_goal_distance_m": 6.808525649539565,
+                "goal_distance_m": 6.878949365989192,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6019467274047864
+              },
+              {
+                "layout_seed": 200012,
+                "path_length_m": 0.07836049079824675,
+                "minimum_goal_distance_m": 6.523784691928136,
+                "goal_distance_m": 6.585565582882747,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5942433813034859
+              },
+              {
+                "layout_seed": 200013,
+                "path_length_m": 0.07776070288793754,
+                "minimum_goal_distance_m": 6.459816308115787,
+                "goal_distance_m": 6.517511797358247,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5926421517898479
+              },
+              {
+                "layout_seed": 200014,
+                "path_length_m": 0.10952031688184644,
+                "minimum_goal_distance_m": 6.635729372904095,
+                "goal_distance_m": 6.707815800061404,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6007424061112219
+              },
+              {
+                "layout_seed": 200015,
+                "path_length_m": 0.1087442760178439,
+                "minimum_goal_distance_m": 6.558512036845113,
+                "goal_distance_m": 6.6236250588387895,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6023236754837983
+              },
+              {
+                "layout_seed": 200016,
+                "path_length_m": 0.10377747728699892,
+                "minimum_goal_distance_m": 6.851331989514223,
+                "goal_distance_m": 6.921847762580465,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6067154541189839
+              },
+              {
+                "layout_seed": 200017,
+                "path_length_m": 0.10639839757588118,
+                "minimum_goal_distance_m": 6.739961120945181,
+                "goal_distance_m": 6.815634855387908,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6063417222051949
+              },
+              {
+                "layout_seed": 200018,
+                "path_length_m": 0.10198358338139799,
+                "minimum_goal_distance_m": 6.706615902791822,
+                "goal_distance_m": 6.7709516682843365,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6046756171838784
+              },
+              {
+                "layout_seed": 200019,
+                "path_length_m": 0.08475498125905337,
+                "minimum_goal_distance_m": 6.5704634376701385,
+                "goal_distance_m": 6.627671799203946,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.602009512740772
+              },
+              {
+                "layout_seed": 200020,
+                "path_length_m": 0.07540704193352772,
+                "minimum_goal_distance_m": 6.444190861929066,
+                "goal_distance_m": 6.502048317417289,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5952068494114019
+              },
+              {
+                "layout_seed": 200021,
+                "path_length_m": 0.08209331347221083,
+                "minimum_goal_distance_m": 6.8187336998420855,
+                "goal_distance_m": 6.8846847070810355,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5932485484382348
+              },
+              {
+                "layout_seed": 200022,
+                "path_length_m": 0.2056248538519922,
+                "minimum_goal_distance_m": 6.702032471722845,
+                "goal_distance_m": 6.75595141575076,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5407122172417865
+              },
+              {
+                "layout_seed": 200023,
+                "path_length_m": 0.08748902403105269,
+                "minimum_goal_distance_m": 6.896399911708726,
+                "goal_distance_m": 6.9686288808761105,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5950498715455773
+              },
+              {
+                "layout_seed": 200024,
+                "path_length_m": 0.10848911560081206,
+                "minimum_goal_distance_m": 6.511073772251289,
+                "goal_distance_m": 6.5779162130041415,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6012182548244543
+              },
+              {
+                "layout_seed": 200025,
+                "path_length_m": 0.20007859538690645,
+                "minimum_goal_distance_m": 6.804198144220831,
+                "goal_distance_m": 6.860111332535561,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5412811329329182
+              },
+              {
+                "layout_seed": 200026,
+                "path_length_m": 0.09308417035934488,
+                "minimum_goal_distance_m": 6.877441593520914,
+                "goal_distance_m": 6.950147405190558,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6020231756364048
+              },
+              {
+                "layout_seed": 200027,
+                "path_length_m": 0.10153854784120853,
+                "minimum_goal_distance_m": 6.4977472395229,
+                "goal_distance_m": 6.567203474080388,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6050811121286659
+              },
+              {
+                "layout_seed": 200028,
+                "path_length_m": 0.10510009055934637,
+                "minimum_goal_distance_m": 6.70270955218579,
+                "goal_distance_m": 6.776138632191464,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6069317952640788
+              },
+              {
+                "layout_seed": 200029,
+                "path_length_m": 0.10557416409562026,
+                "minimum_goal_distance_m": 6.70380606527741,
+                "goal_distance_m": 6.776813916457934,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6063692734852588
+              },
+              {
+                "layout_seed": 200030,
+                "path_length_m": 0.20396781727053023,
+                "minimum_goal_distance_m": 6.875505927125885,
+                "goal_distance_m": 6.9262527986063755,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5428400089683152
+              },
+              {
+                "layout_seed": 200031,
+                "path_length_m": 0.07795680949596206,
+                "minimum_goal_distance_m": 6.719291809172372,
+                "goal_distance_m": 6.779700765103736,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.593511851422748
+              },
+              {
+                "layout_seed": 200032,
+                "path_length_m": 0.10779487013234401,
+                "minimum_goal_distance_m": 6.774489192514104,
+                "goal_distance_m": 6.843359794240553,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6002493758486376
+              },
+              {
+                "layout_seed": 200033,
+                "path_length_m": 0.10907461568936584,
+                "minimum_goal_distance_m": 6.604352407042342,
+                "goal_distance_m": 6.666888643115639,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6004764894289853
+              },
+              {
+                "layout_seed": 200034,
+                "path_length_m": 0.2056616294349441,
+                "minimum_goal_distance_m": 6.617886929732264,
+                "goal_distance_m": 6.671290519540854,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5419145597543715
+              },
+              {
+                "layout_seed": 200035,
+                "path_length_m": 0.20419085296409017,
+                "minimum_goal_distance_m": 6.850371101288891,
+                "goal_distance_m": 6.906016963166219,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5426073556824289
+              },
+              {
+                "layout_seed": 200036,
+                "path_length_m": 0.09461478815555247,
+                "minimum_goal_distance_m": 6.784621459788408,
+                "goal_distance_m": 6.860759582369627,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.60156036888363
+              },
+              {
+                "layout_seed": 200037,
+                "path_length_m": 0.08989726808682498,
+                "minimum_goal_distance_m": 6.621291474472997,
+                "goal_distance_m": 6.689613759501518,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6018361629143001
+              },
+              {
+                "layout_seed": 200038,
+                "path_length_m": 0.08603011185626179,
+                "minimum_goal_distance_m": 6.428730237532314,
+                "goal_distance_m": 6.4912396235372345,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6015260122773552
+              },
+              {
+                "layout_seed": 200039,
+                "path_length_m": 0.10550930200070983,
+                "minimum_goal_distance_m": 6.834852016084428,
+                "goal_distance_m": 6.9088396464716455,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6064997845466225
+              },
+              {
+                "layout_seed": 200040,
+                "path_length_m": 0.10843436405448496,
+                "minimum_goal_distance_m": 6.781014969797963,
+                "goal_distance_m": 6.852333323773641,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6011710239378902
+              },
+              {
+                "layout_seed": 200041,
+                "path_length_m": 0.07537346268472679,
+                "minimum_goal_distance_m": 6.644095208212052,
+                "goal_distance_m": 6.702036909484983,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5953088515783553
+              },
+              {
+                "layout_seed": 200042,
+                "path_length_m": 0.08238120945643854,
+                "minimum_goal_distance_m": 6.94132502627703,
+                "goal_distance_m": 7.007990104464502,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5959639346944109
+              },
+              {
+                "layout_seed": 200043,
+                "path_length_m": 0.10676497171341791,
+                "minimum_goal_distance_m": 6.612088452848127,
+                "goal_distance_m": 6.679620966942966,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6019460629870964
+              },
+              {
+                "layout_seed": 200044,
+                "path_length_m": 0.08606454595180793,
+                "minimum_goal_distance_m": 6.703807654648155,
+                "goal_distance_m": 6.773898003649435,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5949684741328695
+              },
+              {
+                "layout_seed": 200045,
+                "path_length_m": 0.10840425652496542,
+                "minimum_goal_distance_m": 6.463814123827345,
+                "goal_distance_m": 6.5305411758772705,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6006087603105293
+              },
+              {
+                "layout_seed": 200046,
+                "path_length_m": 0.10511417912146521,
+                "minimum_goal_distance_m": 6.607000087054827,
+                "goal_distance_m": 6.680062110215288,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.606560666160621
+              },
+              {
+                "layout_seed": 200047,
+                "path_length_m": 0.08858853960327336,
+                "minimum_goal_distance_m": 6.860214696341662,
+                "goal_distance_m": 6.925443749438219,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6021458228429268
+              },
+              {
+                "layout_seed": 200048,
+                "path_length_m": 0.08706377190464602,
+                "minimum_goal_distance_m": 6.840481426724671,
+                "goal_distance_m": 6.904710224094264,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6019320349512771
+              },
+              {
+                "layout_seed": 200049,
+                "path_length_m": 0.1032487328760513,
+                "minimum_goal_distance_m": 6.707563958757823,
+                "goal_distance_m": 6.780249084030313,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6065460746211999
+              }
+            ]
+          }
+        },
+        {
+          "decisions": 50000,
+          "target": 50000,
+          "mode": "ppo",
+          "z_action_scale": 0.25,
+          "wall_s": 161.6452931019994,
+          "episodes": 50,
+          "valid": 50,
+          "counts": {
+            "goal": 13,
+            "flight_boundary": 37
+          },
+          "faults": 0,
+          "infrastructure_faults": 1,
+          "strict_success": 13,
+          "lower_boundary": 37,
+          "mean_return": 7.552436896878317,
+          "mean_abs_proposed_action": 0.497849645617513,
+          "mean_path_length_m": 8.093993585483895,
+          "complete_evaluation": true,
+          "violations": {
+            "physical_collision": 0,
+            "restricted_zone": 0,
+            "flight_boundary": 37
+          },
+          "total_violations": 37,
+          "timeouts": 0,
+          "lower_boundary_share": 0.74,
+          "lower_boundary_share_of_boundary": 1.0,
+          "collapse": false,
+          "non_solving": null,
+          "gate_components": null,
+          "gate_pass": null,
+          "family": "s2_narrow_passage",
+          "stage": "S2",
+          "training_seed": 0,
+          "subset": "TUNING",
+          "model_sha256": "b6fc966797fa726b4d02b5edc0cfacb7c9557b2306dbd82b5124942d60268f3e",
+          "environment_version": "v3",
+          "terminal_ids": {
+            "z_min": 37,
+            "destination": 13
+          },
+          "timeout_diagnostics": {
+            "episodes": 0,
+            "entered_near_band": 0,
+            "ended_within_near_band": 0,
+            "range_median": {
+              "minimum_goal_distance_m": null,
+              "goal_distance_m": null,
+              "near_goal_s": null,
+              "inside_goal_s": null,
+              "altitude_m": null,
+              "path_length_m": null
+            },
+            "rows": []
+          }
+        },
+        {
+          "decisions": 100000,
+          "target": 100000,
+          "mode": "ppo",
+          "z_action_scale": 0.25,
+          "wall_s": 184.7861879109987,
+          "episodes": 50,
+          "valid": 50,
+          "counts": {
+            "goal": 35,
+            "flight_boundary": 11,
+            "timeout": 4
+          },
+          "faults": 0,
+          "infrastructure_faults": 1,
+          "strict_success": 35,
+          "lower_boundary": 11,
+          "mean_return": 12.28640704231777,
+          "mean_abs_proposed_action": 0.4795640115119448,
+          "mean_path_length_m": 8.618153534854185,
+          "complete_evaluation": true,
+          "violations": {
+            "physical_collision": 0,
+            "restricted_zone": 0,
+            "flight_boundary": 11
+          },
+          "total_violations": 11,
+          "timeouts": 4,
+          "lower_boundary_share": 0.22,
+          "lower_boundary_share_of_boundary": 1.0,
+          "collapse": false,
+          "non_solving": false,
+          "gate_components": {
+            "absolute_success_floor": true,
+            "historical_success_floor": true,
+            "violation_ceiling": true
+          },
+          "gate_pass": true,
+          "family": "s2_narrow_passage",
+          "stage": "S2",
+          "training_seed": 0,
+          "subset": "TUNING",
+          "model_sha256": "ca2a937d9a62a393fa8f849c0c8af55808f37f4a981274b3e5050a405c72f71d",
+          "environment_version": "v3",
+          "terminal_ids": {
+            "destination": 35,
+            "z_min": 11,
+            "time_limit": 4
+          },
+          "timeout_diagnostics": {
+            "episodes": 4,
+            "entered_near_band": 4,
+            "ended_within_near_band": 0,
+            "range_median": {
+              "minimum_goal_distance_m": [
+                0.3835714080989061,
+                0.4684185479089128,
+                0.5238414087126078
+              ],
+              "goal_distance_m": [
+                0.7395788264557255,
+                0.8441254511144471,
+                0.9670924498037854
+              ],
+              "near_goal_s": [
+                3.7984338295332813,
+                4.713249462839126,
+                5.18941808162671
+              ],
+              "inside_goal_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "altitude_m": [
+                0.37529941132688777,
+                0.4087126499714459,
+                0.4268334221150914
+              ],
+              "path_length_m": [
+                11.682588039311826,
+                12.231590077208619,
+                12.808390575241146
+              ]
+            },
+            "rows": [
+              {
+                "layout_seed": 200005,
+                "path_length_m": 12.808390575241146,
+                "minimum_goal_distance_m": 0.42189288750212905,
+                "goal_distance_m": 0.816802294762378,
+                "near_goal_s": 4.955103938410748,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.37529941132688777
+              },
+              {
+                "layout_seed": 200030,
+                "path_length_m": 12.582128954717962,
+                "minimum_goal_distance_m": 0.3835714080989061,
+                "goal_distance_m": 0.7395788264557255,
+                "near_goal_s": 5.18941808162671,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.401129740666018
+              },
+              {
+                "layout_seed": 200041,
+                "path_length_m": 11.682588039311826,
+                "minimum_goal_distance_m": 0.5149442083156965,
+                "goal_distance_m": 0.9670924498037854,
+                "near_goal_s": 4.471394987267506,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.41629555927687384
+              },
+              {
+                "layout_seed": 200042,
+                "path_length_m": 11.881051199699273,
+                "minimum_goal_distance_m": 0.5238414087126078,
+                "goal_distance_m": 0.8714486074665164,
+                "near_goal_s": 3.7984338295332813,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.4268334221150914
+              }
+            ]
+          }
+        }
+      ],
+      "training": {
+        "actual_decisions": 100000,
+        "complete": true,
+        "last_attempt": "537ca32dac594a9bbd3003fdbba90610",
+        "last_attempt_wall_s": 516.9156703669996,
+        "faults": 0,
+        "restarts": 0
+      },
+      "rollout_elapsed_s": 999.826525401003,
+      "fault_journal_stages": {
+        "gazebo_startup": 3,
+        "startup_retry": 3,
+        "vector_startup_retry": 1,
+        "environment_prefetch": 2,
+        "vector_prefetch": 2
+      },
+      "fault_reasons": {
+        "ReadTimeoutError: No qualifying X3 statistics before the deadline": 3,
+        "DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline": 8
+      },
+      "attempt_start_decisions": [
+        0,
+        0,
+        50000
+      ]
+    },
+    {
+      "family": "S2",
+      "seed": 1,
+      "complete": true,
+      "final_hashes": {
+        "ppo": "0dc4d990457ad37f1d66d66aaa790e5934ec456a9aceace721b510f077048411",
+        "vecnormalize": "250f6e91d81934cb757f14e84667d549960c58d451167aef335f930482b2c364",
+        "resume": "ce183d1346b28dfb2933741739f2e599d131c6f871c71af0fe35a9a502fbd082"
+      },
+      "checkpoints": [
+        {
+          "decisions": 0,
+          "relative_directory": "checkpoint-000000",
+          "hashes": {
+            "ppo": "423795d1a4179a8e65f972ba8b8569bf36641547dd6ab834ade19381f6f13f9f",
+            "vecnormalize": "3c67906e5182a02dc9565fbcfd171b05de934f16798931846615c4f611ff65ec",
+            "resume": "79d00c0381b1f185936f7883f32905bf1afbb3c0285c5177120d7e0ec2d20d89"
+          },
+          "observation_count": 0.0001,
+          "reward_count": 0.0001,
+          "observation_variance_range": [
+            1.0,
+            1.0
+          ],
+          "reward_variance": 1.0,
+          "optimizer_states": 0
+        },
+        {
+          "decisions": 5000,
+          "relative_directory": "older-checkpoints/checkpoint-005000",
+          "hashes": {
+            "ppo": "40a36f29876a6f68c526c6f07e08913dfcefd6ff9bd2cfbb400998c723ac675a",
+            "vecnormalize": "d45f7a3cae516303bbe3a561fa62d91698967fb12fbec2caca3627331eece78f",
+            "resume": "7c76c46f546dede064cca13bd7be04bea2a81e53c42820a0ee8e068e4361afdc"
+          },
+          "observation_count": 5008.0001,
+          "reward_count": 5000.0001,
+          "observation_variance_range": [
+            1.9968050719487798e-08,
+            20.616370047851568
+          ],
+          "reward_variance": 1.6385758871107303,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 10000,
+          "relative_directory": "older-checkpoints/checkpoint-010000",
+          "hashes": {
+            "ppo": "11163e713d9138901f56d6cf52905ff75cd8269168bb3d291477a493496d0ca2",
+            "vecnormalize": "d0c251fbbbdb994187c106ddb2d8c731c0cfd27be8840f190606892cb803a532",
+            "resume": "56e0fde044d3503a9313132720baa6cd11e7b654d36daf1f46aaa0fa561d9b6f"
+          },
+          "observation_count": 10008.000100000001,
+          "reward_count": 10000.000100000001,
+          "observation_variance_range": [
+            9.992006295043909e-09,
+            19.62807989993635
+          ],
+          "reward_variance": 1.629255823324174,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 15000,
+          "relative_directory": "older-checkpoints/checkpoint-015000",
+          "hashes": {
+            "ppo": "0f2abcd701704c2f5215308c4d986ff135abd506a3ded3b4f5bdd6a8842c09f3",
+            "vecnormalize": "549c4ba54d31e0e37d29034c406175f8314cef630f81cf5f5745cc7d4ea21509",
+            "resume": "78a4f150cb4bf1d7f7d18ee0ec807167de541e710487635daa35112b57c194f1"
+          },
+          "observation_count": 15008.000100000001,
+          "reward_count": 15000.000100000001,
+          "observation_variance_range": [
+            6.663112961999527e-09,
+            18.294369023263453
+          ],
+          "reward_variance": 2.337833984411808,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 20000,
+          "relative_directory": "older-checkpoints/checkpoint-020000",
+          "hashes": {
+            "ppo": "eba8dcaa51fa8d802fc03cb9ffafb01c70ee6e6095cbfe7a15a6872381bcc433",
+            "vecnormalize": "e852aa50edbd1027a1e258f929bac224664089621567d3f14d3d1eab1c0c1eb0",
+            "resume": "6d6692813381a385967e386e644aa2fc623aac18c5cf7e217417d9c67a50e666"
+          },
+          "observation_count": 20008.0001,
+          "reward_count": 20000.0001,
+          "observation_variance_range": [
+            4.998000774700129e-09,
+            17.21292441695024
+          ],
+          "reward_variance": 2.84603584640499,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 25000,
+          "relative_directory": "checkpoint-025000",
+          "hashes": {
+            "ppo": "f9684ce440427ed1df3c4c33f8b3716f819e0986976d12709937bf297b42e0cc",
+            "vecnormalize": "0869497c32d16d3c3a3fc5857317ac469324ea7ecb31e6de249aabf202de5730",
+            "resume": "4e347141609ad4fce84a64a94326fb1ad065362b1e054779eea26c31fd7ff1f2"
+          },
+          "observation_count": 25008.0001,
+          "reward_count": 25000.0001,
+          "observation_variance_range": [
+            3.998720393479224e-09,
+            16.445070853821342
+          ],
+          "reward_variance": 3.226882955876592,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 30000,
+          "relative_directory": "older-checkpoints/checkpoint-030000",
+          "hashes": {
+            "ppo": "3e6f749128891f2b7e7568113272e2c7ca2dea9cfbe6b6e6cfd66ae2d0469c82",
+            "vecnormalize": "4d348b8a8d5bfebce2f39a428854e81b6b03d0271826851b58f85db3c04beb1f",
+            "resume": "1d405add5aaff8bdda7f19ee4a29e20dae89034250398a08894d2ad7ab9c3ff5"
+          },
+          "observation_count": 30008.0001,
+          "reward_count": 30000.0001,
+          "observation_variance_range": [
+            3.332444670313113e-09,
+            15.755270711251343
+          ],
+          "reward_variance": 3.458030300849136,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 35000,
+          "relative_directory": "older-checkpoints/checkpoint-035000",
+          "hashes": {
+            "ppo": "ef2ff81bca0e0b0f9bdfddbc4e80dad4dc120265519eb38f22d7f35979316861",
+            "vecnormalize": "9706db87d56fdf7bd371cdf60d0d4732da40181c94910fa181379e8fe37b7275",
+            "resume": "5df8d816f9c8509fd1835f47ce41be67e76429349aca0665c50a9aed33b920be"
+          },
+          "observation_count": 35008.000100000005,
+          "reward_count": 35000.000100000005,
+          "observation_variance_range": [
+            2.8564899369958674e-09,
+            15.203395029720848
+          ],
+          "reward_variance": 3.6880180029208267,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 40000,
+          "relative_directory": "older-checkpoints/checkpoint-040000",
+          "hashes": {
+            "ppo": "efb0ac19f30dd6844f19b740ee5a9904d212245bdcc69b4d41c7ada1501c3d54",
+            "vecnormalize": "0734e5bfdfc0afddc9ae420382035f85c9cb854099f91c96e8cd75d06ff025e9",
+            "resume": "bb59b3687dcc3cccfb2f247dae3db7d2eb4780aa23e10f02c82bb8ef332a5a72"
+          },
+          "observation_count": 40008.000100000005,
+          "reward_count": 40000.000100000005,
+          "observation_variance_range": [
+            2.4995000937325124e-09,
+            14.847817723435249
+          ],
+          "reward_variance": 3.8647252390283025,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 45000,
+          "relative_directory": "older-checkpoints/checkpoint-045000",
+          "hashes": {
+            "ppo": "998c0caadca53bf2dbb9aba0f68f92554f94afc19d5c2ea07deee2f5cdc7f7ae",
+            "vecnormalize": "322abbbef1360dc434268c6060a181b6a896b9bf9f544652ad035fd0215ed8d2",
+            "resume": "915e731c63d38ecfd2a19a6787b6d423c605db8ad7403c91f6a8571b35c7020a"
+          },
+          "observation_count": 45008.000100000005,
+          "reward_count": 45000.000100000005,
+          "observation_variance_range": [
+            2.2218272257780245e-09,
+            14.447270949344656
+          ],
+          "reward_variance": 4.009906475863198,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 50000,
+          "relative_directory": "checkpoint-050000",
+          "hashes": {
+            "ppo": "6561ac37d45a9de7cc4bdb6e2065dc38e95902f1490f2b92c8e272eee4110d08",
+            "vecnormalize": "63879ee60616ffcb6d9b056c04e878c8b0d221d83a2471c75c5a5a0f7ecb6e0e",
+            "resume": "13b39461b8498f93847dc24e54277dc83c425e4631facca696f5c7fe3e519da5"
+          },
+          "observation_count": 50008.000100000005,
+          "reward_count": 50000.000100000005,
+          "observation_variance_range": [
+            1.9996800471930845e-09,
+            14.035690199202266
+          ],
+          "reward_variance": 4.079791890611373,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 55000,
+          "relative_directory": "older-checkpoints/checkpoint-055000",
+          "hashes": {
+            "ppo": "cd7f38be9fc4c2cce326fa6c62425175bff7a9cd3917269239037b13ccad9d98",
+            "vecnormalize": "a92fb3667ad99a2dd6efe68b6590ca089f132bcb3ca92f947c87669aaadc1987",
+            "resume": "1ac2c623c0362149b18d79becf33577bf5ddeab1d46380024586c6b47da78235"
+          },
+          "observation_count": 55016.000100000005,
+          "reward_count": 55000.000100000005,
+          "observation_variance_range": [
+            1.8176530430826409e-09,
+            13.71529172450032
+          ],
+          "reward_variance": 4.156769368590338,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 60000,
+          "relative_directory": "older-checkpoints/checkpoint-060000",
+          "hashes": {
+            "ppo": "ceea6625aff0888067e2ad9d0f806e234039f9b97661679acdb69878893db0fc",
+            "vecnormalize": "10c3ff7422738ad7785255370da085a868ec3f380b3b37a8ee5fd4b5753fa3dd",
+            "resume": "f509c70b9b79f560a20bb6ca5bb71a3d54447eeafc30e3cf7226429c192155e1"
+          },
+          "observation_count": 60016.000100000005,
+          "reward_count": 60000.000100000005,
+          "observation_variance_range": [
+            1.6662223379328452e-09,
+            13.335712411847062
+          ],
+          "reward_variance": 4.270355291319426,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 65000,
+          "relative_directory": "older-checkpoints/checkpoint-065000",
+          "hashes": {
+            "ppo": "de4f53ac4e07c7f35869b319ee27f41a1f0a793f2bbbe5fb5fec29083f006aaf",
+            "vecnormalize": "634a97b25dffd5131413aade50cd0d59bb9b34dcf3c26c6b7540e601377415bc",
+            "resume": "861f53c9dde98005b4dcd13d55c61fd88044ac47d255ed91001d8e84e58eaa94"
+          },
+          "observation_count": 65016.000100000005,
+          "reward_count": 65000.000100000005,
+          "observation_variance_range": [
+            1.5380829310660697e-09,
+            13.131933055255315
+          ],
+          "reward_variance": 4.3060542706088425,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 70000,
+          "relative_directory": "older-checkpoints/checkpoint-070000",
+          "hashes": {
+            "ppo": "d5a2643a5f2802c343ec99fef11ba05c7d5437a14f8ac841b6deb0e46e4e4534",
+            "vecnormalize": "e9c976362395c3d62663a484b47f8af8ab2422808326fe23620f510dbe2de1d7",
+            "resume": "e95330c2065ab7bb6c764e1dc36bf6fc45714d605efd4d9f1c77dce898f6c3bf"
+          },
+          "observation_count": 70016.0001,
+          "reward_count": 70000.0001,
+          "observation_variance_range": [
+            1.428244970537809e-09,
+            12.91095346351064
+          ],
+          "reward_variance": 4.368397026146504,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 75000,
+          "relative_directory": "checkpoint-075000",
+          "hashes": {
+            "ppo": "021d2550693a0cfde882111e13a27ad42333367946a5cb206662134d3ed85ea2",
+            "vecnormalize": "3bf41cb4a231b3ea87b394c9dd65af6db9d68a186c133f51705bb24ef0e65bd9",
+            "resume": "84c1a98d00be0afe3795f7f8e341043de3adcc34ca961a73d09f4086421b9713"
+          },
+          "observation_count": 75016.0001,
+          "reward_count": 75000.0001,
+          "observation_variance_range": [
+            1.3330489477804072e-09,
+            12.668883829681938
+          ],
+          "reward_variance": 4.424506481156352,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 80000,
+          "relative_directory": "older-checkpoints/checkpoint-080000",
+          "hashes": {
+            "ppo": "7281139f9936f6961f1446301fbe3b86a45c5c25d81b2d147088e0c79f6f45d9",
+            "vecnormalize": "5d8c8238b51612f0eaabe74cfe2259a51809fd0ee4cc24731e187158866cdb1c",
+            "resume": "1bf4085bd040be47f1836e63006ef036a4248b9ceb74633607dbfdcef25aa21e"
+          },
+          "observation_count": 80016.0001,
+          "reward_count": 80000.0001,
+          "observation_variance_range": [
+            1.2497500484281266e-09,
+            12.434802889639473
+          ],
+          "reward_variance": 4.449784015387092,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 85000,
+          "relative_directory": "older-checkpoints/checkpoint-085000",
+          "hashes": {
+            "ppo": "be61a8de3bf8e9a347437d52b345bff0872b55abe83b5e043b06c3e85974d457",
+            "vecnormalize": "4c4db58bb9d52c157331fcd3f8cdb77037b6fb9d697443e17fb266c5f37716b0",
+            "resume": "9dd17a32d9d850735e544f58994864558c7bf17d9e89da69e93ca45f49b9d750"
+          },
+          "observation_count": 85016.0001,
+          "reward_count": 85000.0001,
+          "observation_variance_range": [
+            1.1762491752420154e-09,
+            12.236595712069306
+          ],
+          "reward_variance": 4.457057898896848,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 90000,
+          "relative_directory": "checkpoint-090000",
+          "hashes": {
+            "ppo": "24fa0dcafcb2ef9010f8a1d743b058b7cc95951ddbb0981fb8a8e0003a3d5a8c",
+            "vecnormalize": "4f72461c68aeca1bf115b81de0fa22400ad2ff1ce1bf243aa29a83d4d15d621b",
+            "resume": "d438126e3ed89804a7b6e32c5e11949970e6b7d23753b564015eb8bb3838fac9"
+          },
+          "observation_count": 90016.0001,
+          "reward_count": 90000.0001,
+          "observation_variance_range": [
+            1.1109136141231428e-09,
+            12.071018624373004
+          ],
+          "reward_variance": 4.443470093188689,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 95000,
+          "relative_directory": "checkpoint-095000",
+          "hashes": {
+            "ppo": "0f327904a2a526c7eeaa4ac7a098a841afb730b0a1230989ecf686b208376661",
+            "vecnormalize": "0f88bce852da5aa7d251e820c139fac33d9344a0e72aec45801a13027ff054fa",
+            "resume": "8180370b2cf061f30dd748db9ff4a8ec3a934ff695f7f9bc85e0571c6fe5339f"
+          },
+          "observation_count": 95016.0001,
+          "reward_count": 95000.0001,
+          "observation_variance_range": [
+            1.0524543223747043e-09,
+            11.876515275087508
+          ],
+          "reward_variance": 4.432112642858754,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 100000,
+          "relative_directory": "checkpoint-100000",
+          "hashes": {
+            "ppo": "0dc4d990457ad37f1d66d66aaa790e5934ec456a9aceace721b510f077048411",
+            "vecnormalize": "250f6e91d81934cb757f14e84667d549960c58d451167aef335f930482b2c364",
+            "resume": "ce183d1346b28dfb2933741739f2e599d131c6f871c71af0fe35a9a502fbd082"
+          },
+          "observation_count": 100016.0001,
+          "reward_count": 100000.0001,
+          "observation_variance_range": [
+            9.998400245962295e-10,
+            11.710672681520876
+          ],
+          "reward_variance": 4.4294443218323885,
+          "optimizer_states": 13
+        }
+      ],
+      "curve": [
+        {
+          "decisions": 0,
+          "target": 0,
+          "mode": "untrained_ppo",
+          "z_action_scale": 0.25,
+          "wall_s": 201.9938916830015,
+          "episodes": 50,
+          "valid": 50,
+          "counts": {
+            "timeout": 50
+          },
+          "faults": 0,
+          "infrastructure_faults": 2,
+          "strict_success": 0,
+          "lower_boundary": 0,
+          "mean_return": -2.9423126335442067,
+          "mean_abs_proposed_action": 0.0041722894456547996,
+          "mean_path_length_m": 0.11107048794978573,
+          "complete_evaluation": true,
+          "violations": {
+            "physical_collision": 0,
+            "restricted_zone": 0,
+            "flight_boundary": 0
+          },
+          "total_violations": 0,
+          "timeouts": 50,
+          "lower_boundary_share": 0.0,
+          "lower_boundary_share_of_boundary": null,
+          "collapse": true,
+          "non_solving": null,
+          "gate_components": null,
+          "gate_pass": null,
+          "family": "s2_narrow_passage",
+          "stage": "S2",
+          "training_seed": 1,
+          "subset": "TUNING",
+          "model_sha256": "423795d1a4179a8e65f972ba8b8569bf36641547dd6ab834ade19381f6f13f9f",
+          "environment_version": "v3",
+          "terminal_ids": {
+            "time_limit": 50
+          },
+          "timeout_diagnostics": {
+            "episodes": 50,
+            "entered_near_band": 0,
+            "ended_within_near_band": 0,
+            "range_median": {
+              "minimum_goal_distance_m": [
+                6.403576096151422,
+                6.680956028585092,
+                6.923222223271834
+              ],
+              "goal_distance_m": [
+                6.403576096151422,
+                6.680956028585092,
+                6.923222223271833
+              ],
+              "near_goal_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "inside_goal_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "altitude_m": [
+                0.531374615789549,
+                0.5422359413239711,
+                0.5487260957651136
+              ],
+              "path_length_m": [
+                0.0847945045930389,
+                0.1006658509245349,
+                0.15577406375737335
+              ]
+            },
+            "rows": [
+              {
+                "layout_seed": 200000,
+                "path_length_m": 0.100052581913144,
+                "minimum_goal_distance_m": 6.454186560783577,
+                "goal_distance_m": 6.454186560783578,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5476049758691366
+              },
+              {
+                "layout_seed": 200001,
+                "path_length_m": 0.10981546878553018,
+                "minimum_goal_distance_m": 6.548182244317293,
+                "goal_distance_m": 6.548182244317293,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5323407379983993
+              },
+              {
+                "layout_seed": 200002,
+                "path_length_m": 0.09481228510985305,
+                "minimum_goal_distance_m": 6.7697441719811415,
+                "goal_distance_m": 6.7697441719811415,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5476828658841169
+              },
+              {
+                "layout_seed": 200003,
+                "path_length_m": 0.11966923024894778,
+                "minimum_goal_distance_m": 6.840389105229189,
+                "goal_distance_m": 6.84038910522919,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5316153245203091
+              },
+              {
+                "layout_seed": 200004,
+                "path_length_m": 0.09789582991858697,
+                "minimum_goal_distance_m": 6.404572421262917,
+                "goal_distance_m": 6.404572421262917,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5481994655328992
+              },
+              {
+                "layout_seed": 200005,
+                "path_length_m": 0.09750487428286785,
+                "minimum_goal_distance_m": 6.802840530317264,
+                "goal_distance_m": 6.802840530317264,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.54791617326614
+              },
+              {
+                "layout_seed": 200006,
+                "path_length_m": 0.15294108095433273,
+                "minimum_goal_distance_m": 6.691320244881284,
+                "goal_distance_m": 6.691320244881283,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5405875782392733
+              },
+              {
+                "layout_seed": 200007,
+                "path_length_m": 0.09405566517912842,
+                "minimum_goal_distance_m": 6.6081118258785425,
+                "goal_distance_m": 6.608111825878542,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5423460467881654
+              },
+              {
+                "layout_seed": 200008,
+                "path_length_m": 0.15515520582322112,
+                "minimum_goal_distance_m": 6.6630092876455285,
+                "goal_distance_m": 6.6630092876455285,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5376099583294948
+              },
+              {
+                "layout_seed": 200009,
+                "path_length_m": 0.15164409156531528,
+                "minimum_goal_distance_m": 6.812553920439126,
+                "goal_distance_m": 6.812553920439125,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5392711766783213
+              },
+              {
+                "layout_seed": 200010,
+                "path_length_m": 0.11182281795420636,
+                "minimum_goal_distance_m": 6.714293848947556,
+                "goal_distance_m": 6.714293848947556,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.531861630543557
+              },
+              {
+                "layout_seed": 200011,
+                "path_length_m": 0.09983938939310301,
+                "minimum_goal_distance_m": 6.766465315621372,
+                "goal_distance_m": 6.766465315621372,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5469369841447164
+              },
+              {
+                "layout_seed": 200012,
+                "path_length_m": 0.11045255106009638,
+                "minimum_goal_distance_m": 6.503693945049585,
+                "goal_distance_m": 6.503693945049585,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5322092471790314
+              },
+              {
+                "layout_seed": 200013,
+                "path_length_m": 0.10969720400733009,
+                "minimum_goal_distance_m": 6.438299064348342,
+                "goal_distance_m": 6.438299064348343,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5322671669271073
+              },
+              {
+                "layout_seed": 200014,
+                "path_length_m": 0.0994426784143052,
+                "minimum_goal_distance_m": 6.591325516807588,
+                "goal_distance_m": 6.591325516807588,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5472649275176997
+              },
+              {
+                "layout_seed": 200015,
+                "path_length_m": 0.0959236904072462,
+                "minimum_goal_distance_m": 6.517479420332321,
+                "goal_distance_m": 6.51747942033232,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5471669576008826
+              },
+              {
+                "layout_seed": 200016,
+                "path_length_m": 0.0945553607302052,
+                "minimum_goal_distance_m": 6.825947129869342,
+                "goal_distance_m": 6.825947129869342,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5427238205081758
+              },
+              {
+                "layout_seed": 200017,
+                "path_length_m": 0.09535310850599525,
+                "minimum_goal_distance_m": 6.712257067785795,
+                "goal_distance_m": 6.712257067785795,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5422955362109437
+              },
+              {
+                "layout_seed": 200018,
+                "path_length_m": 0.0847945045930389,
+                "minimum_goal_distance_m": 6.686047460350977,
+                "goal_distance_m": 6.686047460350977,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5441675899170966
+              },
+              {
+                "layout_seed": 200019,
+                "path_length_m": 0.15372784710449242,
+                "minimum_goal_distance_m": 6.544170315025454,
+                "goal_distance_m": 6.544170315025454,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5395082399878658
+              },
+              {
+                "layout_seed": 200020,
+                "path_length_m": 0.10686118015809495,
+                "minimum_goal_distance_m": 6.435479509649696,
+                "goal_distance_m": 6.435479509649696,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5323160803824085
+              },
+              {
+                "layout_seed": 200021,
+                "path_length_m": 0.11495389643641946,
+                "minimum_goal_distance_m": 6.784406918569008,
+                "goal_distance_m": 6.784406918569008,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5320104792879301
+              },
+              {
+                "layout_seed": 200022,
+                "path_length_m": 0.0955026862024582,
+                "minimum_goal_distance_m": 6.660073739096312,
+                "goal_distance_m": 6.660073739096311,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5472626629113162
+              },
+              {
+                "layout_seed": 200023,
+                "path_length_m": 0.11886637281390222,
+                "minimum_goal_distance_m": 6.86812969095993,
+                "goal_distance_m": 6.86812969095993,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5315744877716135
+              },
+              {
+                "layout_seed": 200024,
+                "path_length_m": 0.09836696683271627,
+                "minimum_goal_distance_m": 6.466729822966129,
+                "goal_distance_m": 6.46672982296613,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5477157476853238
+              },
+              {
+                "layout_seed": 200025,
+                "path_length_m": 0.09476753624544663,
+                "minimum_goal_distance_m": 6.753569350158007,
+                "goal_distance_m": 6.753569350158007,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5487260957651136
+              },
+              {
+                "layout_seed": 200026,
+                "path_length_m": 0.14777135345698308,
+                "minimum_goal_distance_m": 6.84511433217769,
+                "goal_distance_m": 6.8451143321776895,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5359769400443817
+              },
+              {
+                "layout_seed": 200027,
+                "path_length_m": 0.08999710728363262,
+                "minimum_goal_distance_m": 6.473894523705105,
+                "goal_distance_m": 6.4738945237051055,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5443418058174021
+              },
+              {
+                "layout_seed": 200028,
+                "path_length_m": 0.0955581558083515,
+                "minimum_goal_distance_m": 6.677064330769819,
+                "goal_distance_m": 6.677064330769819,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5419824261894619
+              },
+              {
+                "layout_seed": 200029,
+                "path_length_m": 0.09235917283145377,
+                "minimum_goal_distance_m": 6.677993507671426,
+                "goal_distance_m": 6.677993507671426,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5421763464369985
+              },
+              {
+                "layout_seed": 200030,
+                "path_length_m": 0.090829313575375,
+                "minimum_goal_distance_m": 6.832268627153644,
+                "goal_distance_m": 6.832268627153645,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5486709359983915
+              },
+              {
+                "layout_seed": 200031,
+                "path_length_m": 0.11067682777171566,
+                "minimum_goal_distance_m": 6.696879223524818,
+                "goal_distance_m": 6.696879223524818,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5322781815273698
+              },
+              {
+                "layout_seed": 200032,
+                "path_length_m": 0.10349542878279358,
+                "minimum_goal_distance_m": 6.722163501846821,
+                "goal_distance_m": 6.72216350184682,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5480115283872181
+              },
+              {
+                "layout_seed": 200033,
+                "path_length_m": 0.09800683748554787,
+                "minimum_goal_distance_m": 6.553762535802619,
+                "goal_distance_m": 6.553762535802619,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5483655692190715
+              },
+              {
+                "layout_seed": 200034,
+                "path_length_m": 0.09320951888476535,
+                "minimum_goal_distance_m": 6.57003458534345,
+                "goal_distance_m": 6.57003458534345,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5484286136419398
+              },
+              {
+                "layout_seed": 200035,
+                "path_length_m": 0.09408384811577605,
+                "minimum_goal_distance_m": 6.799849924798485,
+                "goal_distance_m": 6.799849924798485,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5485084125032881
+              },
+              {
+                "layout_seed": 200036,
+                "path_length_m": 0.13605642412590366,
+                "minimum_goal_distance_m": 6.75489591355718,
+                "goal_distance_m": 6.754895913557181,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5337521666772875
+              },
+              {
+                "layout_seed": 200037,
+                "path_length_m": 0.15284461365286775,
+                "minimum_goal_distance_m": 6.592672641431627,
+                "goal_distance_m": 6.592672641431629,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5362378525144802
+              },
+              {
+                "layout_seed": 200038,
+                "path_length_m": 0.15479572408076048,
+                "minimum_goal_distance_m": 6.403576096151422,
+                "goal_distance_m": 6.403576096151422,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5373633054232173
+              },
+              {
+                "layout_seed": 200039,
+                "path_length_m": 0.09468927262122441,
+                "minimum_goal_distance_m": 6.809668981498532,
+                "goal_distance_m": 6.809668981498532,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5420550571137068
+              },
+              {
+                "layout_seed": 200040,
+                "path_length_m": 0.10274773491598763,
+                "minimum_goal_distance_m": 6.733470057603715,
+                "goal_distance_m": 6.733470057603715,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5475247252305766
+              },
+              {
+                "layout_seed": 200041,
+                "path_length_m": 0.1074564576282982,
+                "minimum_goal_distance_m": 6.634545732668661,
+                "goal_distance_m": 6.634545732668661,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.532645595680396
+              },
+              {
+                "layout_seed": 200042,
+                "path_length_m": 0.11264859756036058,
+                "minimum_goal_distance_m": 6.923222223271834,
+                "goal_distance_m": 6.923222223271833,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5319043468782411
+              },
+              {
+                "layout_seed": 200043,
+                "path_length_m": 0.1012791199359258,
+                "minimum_goal_distance_m": 6.567975068870451,
+                "goal_distance_m": 6.567975068870451,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5474170784353632
+              },
+              {
+                "layout_seed": 200044,
+                "path_length_m": 0.11653490039919774,
+                "minimum_goal_distance_m": 6.679281350959569,
+                "goal_distance_m": 6.679281350959569,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.531374615789549
+              },
+              {
+                "layout_seed": 200045,
+                "path_length_m": 0.09852859670058531,
+                "minimum_goal_distance_m": 6.419798851570313,
+                "goal_distance_m": 6.419798851570313,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5477936241385429
+              },
+              {
+                "layout_seed": 200046,
+                "path_length_m": 0.09635741644328645,
+                "minimum_goal_distance_m": 6.579878302639274,
+                "goal_distance_m": 6.579878302639274,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5424937806690114
+              },
+              {
+                "layout_seed": 200047,
+                "path_length_m": 0.15366760991751968,
+                "minimum_goal_distance_m": 6.8285204915163655,
+                "goal_distance_m": 6.828520491516366,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5377068620669819
+              },
+              {
+                "layout_seed": 200048,
+                "path_length_m": 0.15577406375737335,
+                "minimum_goal_distance_m": 6.8097622029639115,
+                "goal_distance_m": 6.809762202963911,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5371409120038542
+              },
+              {
+                "layout_seed": 200049,
+                "path_length_m": 0.09568219711361578,
+                "minimum_goal_distance_m": 6.682630706210614,
+                "goal_distance_m": 6.682630706210614,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5426352391450667
+              }
+            ]
+          }
+        },
+        {
+          "decisions": 50000,
+          "target": 50000,
+          "mode": "ppo",
+          "z_action_scale": 0.25,
+          "wall_s": 217.72842018400115,
+          "episodes": 50,
+          "valid": 50,
+          "counts": {
+            "flight_boundary": 31,
+            "goal": 3,
+            "timeout": 16
+          },
+          "faults": 0,
+          "infrastructure_faults": 0,
+          "strict_success": 3,
+          "lower_boundary": 31,
+          "mean_return": 3.7172377519021755,
+          "mean_abs_proposed_action": 0.6363155253902725,
+          "mean_path_length_m": 7.547682941052862,
+          "complete_evaluation": true,
+          "violations": {
+            "physical_collision": 0,
+            "restricted_zone": 0,
+            "flight_boundary": 31
+          },
+          "total_violations": 31,
+          "timeouts": 16,
+          "lower_boundary_share": 0.62,
+          "lower_boundary_share_of_boundary": 1.0,
+          "collapse": true,
+          "non_solving": null,
+          "gate_components": null,
+          "gate_pass": null,
+          "family": "s2_narrow_passage",
+          "stage": "S2",
+          "training_seed": 1,
+          "subset": "TUNING",
+          "model_sha256": "6561ac37d45a9de7cc4bdb6e2065dc38e95902f1490f2b92c8e272eee4110d08",
+          "environment_version": "v3",
+          "terminal_ids": {
+            "z_min": 31,
+            "time_limit": 16,
+            "destination": 3
+          },
+          "timeout_diagnostics": {
+            "episodes": 16,
+            "entered_near_band": 0,
+            "ended_within_near_band": 0,
+            "range_median": {
+              "minimum_goal_distance_m": [
+                0.6488408616609037,
+                0.8657405243834123,
+                1.0692761145920262
+              ],
+              "goal_distance_m": [
+                0.6630127582880696,
+                1.1144102210600142,
+                1.4198087281803546
+              ],
+              "near_goal_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "inside_goal_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "altitude_m": [
+                0.38580583208464025,
+                0.6138452097050648,
+                0.8468495176111323
+              ],
+              "path_length_m": [
+                11.528790180938307,
+                13.854602461191185,
+                14.449767654680395
+              ]
+            },
+            "rows": [
+              {
+                "layout_seed": 200001,
+                "path_length_m": 13.983575651035814,
+                "minimum_goal_distance_m": 0.9952132333144798,
+                "goal_distance_m": 1.3296770677834253,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.8330897600309184
+              },
+              {
+                "layout_seed": 200003,
+                "path_length_m": 14.111453141141826,
+                "minimum_goal_distance_m": 1.0692761145920262,
+                "goal_distance_m": 1.3490651061298526,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.8468495176111323
+              },
+              {
+                "layout_seed": 200012,
+                "path_length_m": 14.449767654680395,
+                "minimum_goal_distance_m": 0.7581316483127872,
+                "goal_distance_m": 1.195313342433936,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.586375507323523
+              },
+              {
+                "layout_seed": 200013,
+                "path_length_m": 13.844053123918853,
+                "minimum_goal_distance_m": 1.0063926762668305,
+                "goal_distance_m": 1.4198087281803546,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.8451918035263662
+              },
+              {
+                "layout_seed": 200020,
+                "path_length_m": 14.44075565929778,
+                "minimum_goal_distance_m": 0.8544191350775802,
+                "goal_distance_m": 1.142951775477997,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6447866374201157
+              },
+              {
+                "layout_seed": 200022,
+                "path_length_m": 13.074551235564048,
+                "minimum_goal_distance_m": 0.6488408616609037,
+                "goal_distance_m": 0.9060394503646689,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.40853538966984015
+              },
+              {
+                "layout_seed": 200023,
+                "path_length_m": 14.238576774509914,
+                "minimum_goal_distance_m": 0.9258426117389388,
+                "goal_distance_m": 1.0858686666420316,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.7593235801602425
+              },
+              {
+                "layout_seed": 200024,
+                "path_length_m": 11.54836022994538,
+                "minimum_goal_distance_m": 0.8662620888448793,
+                "goal_distance_m": 0.9249547483301483,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5124971416254406
+              },
+              {
+                "layout_seed": 200025,
+                "path_length_m": 12.885346309564746,
+                "minimum_goal_distance_m": 0.6630127582880696,
+                "goal_distance_m": 0.6630127582880696,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.44374705431450473
+              },
+              {
+                "layout_seed": 200031,
+                "path_length_m": 14.398713773301585,
+                "minimum_goal_distance_m": 0.9208753470173863,
+                "goal_distance_m": 0.9848709069991276,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.7055216736002796
+              },
+              {
+                "layout_seed": 200032,
+                "path_length_m": 13.006000213313685,
+                "minimum_goal_distance_m": 1.0090800481255917,
+                "goal_distance_m": 1.3950857396221865,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.38580583208464025
+              },
+              {
+                "layout_seed": 200034,
+                "path_length_m": 11.528790180938307,
+                "minimum_goal_distance_m": 0.7722508854695842,
+                "goal_distance_m": 0.7755907082467464,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.44390039007122933
+              },
+              {
+                "layout_seed": 200035,
+                "path_length_m": 12.516814189267452,
+                "minimum_goal_distance_m": 0.8104002540005931,
+                "goal_distance_m": 1.0539059736296883,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.39764031737130023
+              },
+              {
+                "layout_seed": 200040,
+                "path_length_m": 11.849512707268719,
+                "minimum_goal_distance_m": 0.8652189599219453,
+                "goal_distance_m": 0.8652189599219453,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5238993035007522
+              },
+              {
+                "layout_seed": 200041,
+                "path_length_m": 14.275333754222101,
+                "minimum_goal_distance_m": 0.7519296309902618,
+                "goal_distance_m": 1.2477124479960564,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6413149120866066
+              },
+              {
+                "layout_seed": 200044,
+                "path_length_m": 13.865151798463517,
+                "minimum_goal_distance_m": 1.0469083345235393,
+                "goal_distance_m": 1.1522167509846888,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.8127468154350624
+              }
+            ]
+          }
+        },
+        {
+          "decisions": 100000,
+          "target": 100000,
+          "mode": "ppo",
+          "z_action_scale": 0.25,
+          "wall_s": 172.0735777129994,
+          "episodes": 50,
+          "valid": 50,
+          "counts": {
+            "goal": 38,
+            "timeout": 12
+          },
+          "faults": 0,
+          "infrastructure_faults": 0,
+          "strict_success": 38,
+          "lower_boundary": 0,
+          "mean_return": 12.466504937642167,
+          "mean_abs_proposed_action": 0.7489897529021196,
+          "mean_path_length_m": 10.203620892284189,
+          "complete_evaluation": true,
+          "violations": {
+            "physical_collision": 0,
+            "restricted_zone": 0,
+            "flight_boundary": 0
+          },
+          "total_violations": 0,
+          "timeouts": 12,
+          "lower_boundary_share": 0.0,
+          "lower_boundary_share_of_boundary": null,
+          "collapse": false,
+          "non_solving": false,
+          "gate_components": {
+            "absolute_success_floor": true,
+            "historical_success_floor": true,
+            "violation_ceiling": true
+          },
+          "gate_pass": true,
+          "family": "s2_narrow_passage",
+          "stage": "S2",
+          "training_seed": 1,
+          "subset": "TUNING",
+          "model_sha256": "0dc4d990457ad37f1d66d66aaa790e5934ec456a9aceace721b510f077048411",
+          "environment_version": "v3",
+          "terminal_ids": {
+            "destination": 38,
+            "time_limit": 12
+          },
+          "timeout_diagnostics": {
+            "episodes": 12,
+            "entered_near_band": 0,
+            "ended_within_near_band": 0,
+            "range_median": {
+              "minimum_goal_distance_m": [
+                0.7237248833292267,
+                0.9930130977740224,
+                1.1640877558142646
+              ],
+              "goal_distance_m": [
+                0.9823612413179039,
+                1.389511630105662,
+                1.6757377275989391
+              ],
+              "near_goal_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "inside_goal_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "altitude_m": [
+                0.4893435566422849,
+                0.5271522063892925,
+                0.6154991439924806
+              ],
+              "path_length_m": [
+                14.772398521326023,
+                14.955346189524981,
+                15.0708128975065
+              ]
+            },
+            "rows": [
+              {
+                "layout_seed": 200001,
+                "path_length_m": 14.817642455125362,
+                "minimum_goal_distance_m": 0.9809475095102982,
+                "goal_distance_m": 1.193023155583081,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5157049824933252
+              },
+              {
+                "layout_seed": 200003,
+                "path_length_m": 14.993417144815831,
+                "minimum_goal_distance_m": 1.0828599200442335,
+                "goal_distance_m": 1.6757377275989391,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.49047451681630666
+              },
+              {
+                "layout_seed": 200010,
+                "path_length_m": 14.772398521326023,
+                "minimum_goal_distance_m": 1.1640877558142646,
+                "goal_distance_m": 1.4844485422633782,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.6154991439924806
+              },
+              {
+                "layout_seed": 200012,
+                "path_length_m": 15.059988854442341,
+                "minimum_goal_distance_m": 0.7621817320153765,
+                "goal_distance_m": 1.5338788006409314,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.49628259998334306
+              },
+              {
+                "layout_seed": 200013,
+                "path_length_m": 14.8523012913248,
+                "minimum_goal_distance_m": 1.0050786860377465,
+                "goal_distance_m": 1.204038458005849,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.537481610644181
+              },
+              {
+                "layout_seed": 200020,
+                "path_length_m": 14.926922312192263,
+                "minimum_goal_distance_m": 0.8545007417931576,
+                "goal_distance_m": 1.368606912701794,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5376295963745994
+              },
+              {
+                "layout_seed": 200021,
+                "path_length_m": 14.935299888019664,
+                "minimum_goal_distance_m": 1.0411642275081636,
+                "goal_distance_m": 1.6639078823891613,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5748146738109182
+              },
+              {
+                "layout_seed": 200023,
+                "path_length_m": 15.0708128975065,
+                "minimum_goal_distance_m": 1.0196415645784465,
+                "goal_distance_m": 1.3451750083408587,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.4933375361959708
+              },
+              {
+                "layout_seed": 200031,
+                "path_length_m": 15.017500429297561,
+                "minimum_goal_distance_m": 0.9330637176621687,
+                "goal_distance_m": 1.41041634750953,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5483989430946211
+              },
+              {
+                "layout_seed": 200041,
+                "path_length_m": 14.975392491030297,
+                "minimum_goal_distance_m": 0.7237248833292267,
+                "goal_distance_m": 1.1617715136947169,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.516822802134404
+              },
+              {
+                "layout_seed": 200042,
+                "path_length_m": 14.928827498022372,
+                "minimum_goal_distance_m": 0.7269300701159255,
+                "goal_distance_m": 0.9823612413179039,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5382663099334482
+              },
+              {
+                "layout_seed": 200044,
+                "path_length_m": 15.040887120379184,
+                "minimum_goal_distance_m": 1.072118387626442,
+                "goal_distance_m": 1.5164073665992495,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.4893435566422849
+              }
+            ]
+          }
+        }
+      ],
+      "training": {
+        "actual_decisions": 100000,
+        "complete": true,
+        "last_attempt": "3ef38acc2a834d908cbf4015fbdea679",
+        "last_attempt_wall_s": 501.1801091689995,
+        "faults": 1,
+        "restarts": 0
+      },
+      "rollout_elapsed_s": 988.9595742099937,
+      "fault_journal_stages": {
+        "gazebo_startup": 3,
+        "startup_retry": 3,
+        "vector_startup_retry": 1,
+        "environment_prefetch": 2,
+        "vector_prefetch": 2
+      },
+      "fault_reasons": {
+        "ReadTimeoutError: No qualifying X3 statistics before the deadline": 3,
+        "DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline": 8
+      },
+      "attempt_start_decisions": [
+        0,
+        0,
+        50000
+      ]
+    },
+    {
+      "family": "S5",
+      "seed": 0,
+      "complete": true,
+      "final_hashes": {
+        "ppo": "3fd4d67b198bce1f1c14e752a86ab4be9044fd4b1da2f9b62a5d0d61e4f72677",
+        "vecnormalize": "90fb00a3594e41ad8ef8bad8718fbf99f398270992fcfd06bd7d466f99558059",
+        "resume": "89cc3abf3613d622c4ca5241d0a3abc76265c14ade5b84ca5757df356d508f4a"
+      },
+      "checkpoints": [
+        {
+          "decisions": 0,
+          "relative_directory": "checkpoint-000000",
+          "hashes": {
+            "ppo": "de107191e421fc80f7cb149166c7c289ba3ef786abf11a4d4e687a2a901c7be6",
+            "vecnormalize": "9e8cb356a982dcc6f44129e0d801f90b44aad3e2a7f490a089ebbfc0c902c78e",
+            "resume": "a679adb0866612eabc71e652f98edc10f5714ebfc67b36ddad7b805e65660baa"
+          },
+          "observation_count": 0.0001,
+          "reward_count": 0.0001,
+          "observation_variance_range": [
+            1.0,
+            1.0
+          ],
+          "reward_variance": 1.0,
+          "optimizer_states": 0
+        },
+        {
+          "decisions": 5000,
+          "relative_directory": "older-checkpoints/checkpoint-005000",
+          "hashes": {
+            "ppo": "930f270c8c22ed4f4e13eb983316e34aa5881e4f8f5157e4eee640d5d2d4c984",
+            "vecnormalize": "5b48db4837f887124ec63f17f09a07b9f164e101aefc8cf60a8b49a5150446d0",
+            "resume": "a3f1104c1f7e1e7ee74298177c8f4d40f818e43fad62ef468f334255e765e7dd"
+          },
+          "observation_count": 5008.0001,
+          "reward_count": 5000.0001,
+          "observation_variance_range": [
+            1.9968050719487798e-08,
+            22.429167431918632
+          ],
+          "reward_variance": 1.3843701090230434,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 10000,
+          "relative_directory": "older-checkpoints/checkpoint-010000",
+          "hashes": {
+            "ppo": "277fcc0a31258f76ac83de7698000bc3286cda4739243f622c2904f88bde4379",
+            "vecnormalize": "6140ce784f72c557eff2abd6eed2cd1fbac03a288d5dd84194fe3d3b24755a25",
+            "resume": "60aaac6d2c143b95df72d778275912c179a470aa352528016ffc1b7a8ca1b1d2"
+          },
+          "observation_count": 10008.000100000001,
+          "reward_count": 10000.000100000001,
+          "observation_variance_range": [
+            9.992006295043909e-09,
+            21.638111910742666
+          ],
+          "reward_variance": 1.6183939424258602,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 15000,
+          "relative_directory": "older-checkpoints/checkpoint-015000",
+          "hashes": {
+            "ppo": "704e82ef0dee60d8a7fadd7fb4537f7c0aaab6cba072808f3aa93d1e32342833",
+            "vecnormalize": "d026b81891387c24e64be5da4f9a4c4a147b35b8b63c07addabcebb2eea657d8",
+            "resume": "9d8aa09894b92a97ba6edf69eb7e1a46cab2cce4ada4d3d8df66056f6d4e39eb"
+          },
+          "observation_count": 15008.000100000001,
+          "reward_count": 15000.000100000001,
+          "observation_variance_range": [
+            6.663112961999527e-09,
+            20.504429230199108
+          ],
+          "reward_variance": 2.017024318680159,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 20000,
+          "relative_directory": "older-checkpoints/checkpoint-020000",
+          "hashes": {
+            "ppo": "431c2c88c81a29c39fa679abe1573c37465e58bc573950475050550405da18ae",
+            "vecnormalize": "adce5695d837e672a6a62dbed79d2ae15abfc5cc6ea1461da7e8716861c82d28",
+            "resume": "b1efc7a4a5ba06bf020bacbafca59988d4b355dcbffcc262b0759e55c3e49db9"
+          },
+          "observation_count": 20008.0001,
+          "reward_count": 20000.0001,
+          "observation_variance_range": [
+            4.998000774700129e-09,
+            19.869849103601556
+          ],
+          "reward_variance": 2.3361411220558175,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 25000,
+          "relative_directory": "checkpoint-025000",
+          "hashes": {
+            "ppo": "a594d2f8636d0ce06f6d40c3c14105c510671c5d6366d1fae20a01d400a9ec27",
+            "vecnormalize": "ddd4864ba1d364f34f5c581b44afcba4d6b61cc1b23d2817bdb28330f88292e2",
+            "resume": "7ff8da2aa8198ba6509b2b02222f402cbf80f9888b19f1c1bc1cc97ada3d7097"
+          },
+          "observation_count": 25008.0001,
+          "reward_count": 25000.0001,
+          "observation_variance_range": [
+            3.998720393479224e-09,
+            19.058246666310453
+          ],
+          "reward_variance": 2.4057262385404248,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 30000,
+          "relative_directory": "older-checkpoints/checkpoint-030000",
+          "hashes": {
+            "ppo": "21905e0995b6f1bd0cdc3fe678feba915b850f6a2d211db121cdff75deac7105",
+            "vecnormalize": "f77acb6326aeadd4001c785f18055f324e068eb53afac21d0b7edce1702ac02c",
+            "resume": "fac53e21dcd9a9c85d06f602893ea1251b89b4d0f4006954201c2210658adf85"
+          },
+          "observation_count": 30008.0001,
+          "reward_count": 30000.0001,
+          "observation_variance_range": [
+            3.332444670313113e-09,
+            18.573224082167588
+          ],
+          "reward_variance": 2.3374696690781356,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 35000,
+          "relative_directory": "older-checkpoints/checkpoint-035000",
+          "hashes": {
+            "ppo": "84d419cb24ff5fee0a84ba6fd905ae913263fe0b5481f19fc1daa39f6676a1db",
+            "vecnormalize": "f833e435a57e53295eb99d0270244936b084aebfcb2e87605a5fd6a13dc4262d",
+            "resume": "542eb872342841c3c4430b3fd17bd75732cdd7abe71b57c3b8b907bde65603b7"
+          },
+          "observation_count": 35008.000100000005,
+          "reward_count": 35000.000100000005,
+          "observation_variance_range": [
+            2.8564899369958674e-09,
+            18.11769728608961
+          ],
+          "reward_variance": 2.3156929211012387,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 40000,
+          "relative_directory": "older-checkpoints/checkpoint-040000",
+          "hashes": {
+            "ppo": "d9dea138e42f7871164f53c6f0a18e7d2b49b507c7ae3252bf1764eab87a0761",
+            "vecnormalize": "cd0910b59b6f9ea841f029a777589bdb253af56e7db790b51275d5cae8cd4666",
+            "resume": "adfa224725a7a4970aba86a2a6665522793d10ce174f2edd81a6e6ef27bc934a"
+          },
+          "observation_count": 40008.000100000005,
+          "reward_count": 40000.000100000005,
+          "observation_variance_range": [
+            2.4995000937325124e-09,
+            17.64262450626802
+          ],
+          "reward_variance": 2.4165013001891618,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 45000,
+          "relative_directory": "older-checkpoints/checkpoint-045000",
+          "hashes": {
+            "ppo": "cfc9619d00662eaf53f578559413672f2a46652ac2fb865bfdb525fa6a7aa12e",
+            "vecnormalize": "76b1391f19964e96e5d918bf38852bada531981f81b56670f1f124ede86125b1",
+            "resume": "e41c09c0c28b5f367af164d026580805e964c234b5f36f5397eab6d8732ad27a"
+          },
+          "observation_count": 45008.000100000005,
+          "reward_count": 45000.000100000005,
+          "observation_variance_range": [
+            2.2218272257780245e-09,
+            17.135863147921363
+          ],
+          "reward_variance": 2.4216115172771397,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 50000,
+          "relative_directory": "checkpoint-050000",
+          "hashes": {
+            "ppo": "9d67f4b192ed087a8625200b6f71e769004d2fb3fda305db6c38afbf2485ae97",
+            "vecnormalize": "5324c4a52d7010081e70547bd6d145e1d35dfc254314a93aab492b94929e04d6",
+            "resume": "79a290557af1d0ba1899cff29b857e4e9546671526909a5b32c7cbc1a4186e7e"
+          },
+          "observation_count": 50008.000100000005,
+          "reward_count": 50000.000100000005,
+          "observation_variance_range": [
+            1.9996800471930845e-09,
+            16.702138267454956
+          ],
+          "reward_variance": 2.438392287373834,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 55000,
+          "relative_directory": "older-checkpoints/checkpoint-055000",
+          "hashes": {
+            "ppo": "14cfc79b8b13c90003c6118748ed5dacc8400217efa7d799a118cac211c1fe80",
+            "vecnormalize": "4d5968a6a257b12f36ca0fa95118f0e50aabb7cdb195279e9eafc1dbe8ad92c3",
+            "resume": "8c2199ce7556fa9a5ffc4d74cd7c403fc519196e1029fe3a5f48cfbe7d4df096"
+          },
+          "observation_count": 55016.000100000005,
+          "reward_count": 55000.000100000005,
+          "observation_variance_range": [
+            1.8176530430826409e-09,
+            16.400397383664895
+          ],
+          "reward_variance": 2.4205848660652047,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 60000,
+          "relative_directory": "older-checkpoints/checkpoint-060000",
+          "hashes": {
+            "ppo": "de2eb3ed14b92466f8d059e46cd29e9ffd9c046fd41242feced32cd3a5125afc",
+            "vecnormalize": "6ba0a0703c282fc24fef226b8a504ce20abecbe7ea3c1c2584c6b4edcf378b56",
+            "resume": "3f34ef9e38398e84d4eaed7082882002db475b296e041bffcee5836c254dda5b"
+          },
+          "observation_count": 60016.000100000005,
+          "reward_count": 60000.000100000005,
+          "observation_variance_range": [
+            1.6662223379328452e-09,
+            16.149772442745235
+          ],
+          "reward_variance": 2.412153686814548,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 65000,
+          "relative_directory": "older-checkpoints/checkpoint-065000",
+          "hashes": {
+            "ppo": "0336ac5ac9656af23f0b0ed03b40725c58c393c498db61250a2780a1d439da7b",
+            "vecnormalize": "e784577a86df382f374fa45f8e4918c96145ba9412b4a8ecc0d9b144c9339604",
+            "resume": "cd4529519e82436559049452a40f376e7b76ad53b1b976281d5a7acd63f68656"
+          },
+          "observation_count": 65016.000100000005,
+          "reward_count": 65000.000100000005,
+          "observation_variance_range": [
+            1.5380829310660697e-09,
+            15.873072114434203
+          ],
+          "reward_variance": 2.437577036301305,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 70000,
+          "relative_directory": "older-checkpoints/checkpoint-070000",
+          "hashes": {
+            "ppo": "a11d2046993b443738d8f52d165813c1eecf100184ce22ee5001f0c07790d32e",
+            "vecnormalize": "ded0941852f9e073cf63cab92f142721314aa06c0c2f57bad4cc7290e82ae4b2",
+            "resume": "3a357c6507a7916e84734c9ee0e2adc4acb8183834ba7764fe0b67f5d9ab3d5f"
+          },
+          "observation_count": 70016.0001,
+          "reward_count": 70000.0001,
+          "observation_variance_range": [
+            1.428244970537809e-09,
+            15.62366140862325
+          ],
+          "reward_variance": 2.465370764726451,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 75000,
+          "relative_directory": "checkpoint-075000",
+          "hashes": {
+            "ppo": "c550fe07d3af281b60c44fd3f8a6e52e0859dfea5ea09198835c4ccff99ed0f2",
+            "vecnormalize": "08ddd767bccc62a59e92c5ec43ed29b4ae128b8be8406870c0a50d62c43e9d94",
+            "resume": "b5a1230de2230fd97a27437960f44a800f788ab331e84c254df29f8d7763a82d"
+          },
+          "observation_count": 75016.0001,
+          "reward_count": 75000.0001,
+          "observation_variance_range": [
+            1.3330489477804072e-09,
+            15.368901300035303
+          ],
+          "reward_variance": 2.5062559422063586,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 80000,
+          "relative_directory": "older-checkpoints/checkpoint-080000",
+          "hashes": {
+            "ppo": "9951ba17c4960f1df05cbb745825375638afbb17c5cdb9baf377511be0ec68bc",
+            "vecnormalize": "30936e2c9fabf4611eb376c9f9272791e739ba785587af6856101ed09e6817cf",
+            "resume": "d18f6e6a4b6dd799dd39050474096b21a2e3cb74137df9759e02cd5b90b67461"
+          },
+          "observation_count": 80016.0001,
+          "reward_count": 80000.0001,
+          "observation_variance_range": [
+            1.2497500484281266e-09,
+            15.197558311307919
+          ],
+          "reward_variance": 2.5443739300085917,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 85000,
+          "relative_directory": "older-checkpoints/checkpoint-085000",
+          "hashes": {
+            "ppo": "f7670f25d2fd62d59d288c06d71724891b7c4f77ee4ce98dac3a1c01f457d760",
+            "vecnormalize": "9af9a179bafe332731fe47a0d9ed6444fa3e305d7d860c5cc9ff1c946ba364af",
+            "resume": "b01523f0800f10df8d6384de7d9a390f871e376b29bf7fc9ce9aebc92bcf4836"
+          },
+          "observation_count": 85016.0001,
+          "reward_count": 85000.0001,
+          "observation_variance_range": [
+            1.1762491752420154e-09,
+            15.01137191937139
+          ],
+          "reward_variance": 2.5512188305256074,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 90000,
+          "relative_directory": "checkpoint-090000",
+          "hashes": {
+            "ppo": "730c998ca533f4a0c9dcac0f1b9786b92b52dc1256cc07b9ed18422e99159a6d",
+            "vecnormalize": "14021459311a75ec4f7634906270fd48592a9ff8ddf8d61c6c01b7ece71d9bba",
+            "resume": "a4afb4efc57e498d0a27cbbbb56a3724c4ace91260d20d6f9d519f558f2ea714"
+          },
+          "observation_count": 90016.0001,
+          "reward_count": 90000.0001,
+          "observation_variance_range": [
+            1.1109136141231428e-09,
+            14.841286520521281
+          ],
+          "reward_variance": 2.5890987937145753,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 95000,
+          "relative_directory": "checkpoint-095000",
+          "hashes": {
+            "ppo": "b893c2f40395eaab96b0aee61f8514d99f4bc7d47d01b5d0b4ca4e6887aaa82a",
+            "vecnormalize": "e9777122041d7433dfb50c0807f8b1d4eb3fcbbd1e806bfe0b162b717ae72ab8",
+            "resume": "2e08ed722e903c580731e63ebaa62c01bdb0d8ef2c92c33ad62d67b1d9706922"
+          },
+          "observation_count": 95016.0001,
+          "reward_count": 95000.0001,
+          "observation_variance_range": [
+            1.0524543223747043e-09,
+            14.698542456936945
+          ],
+          "reward_variance": 2.616126478478869,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 100000,
+          "relative_directory": "checkpoint-100000",
+          "hashes": {
+            "ppo": "3fd4d67b198bce1f1c14e752a86ab4be9044fd4b1da2f9b62a5d0d61e4f72677",
+            "vecnormalize": "90fb00a3594e41ad8ef8bad8718fbf99f398270992fcfd06bd7d466f99558059",
+            "resume": "89cc3abf3613d622c4ca5241d0a3abc76265c14ade5b84ca5757df356d508f4a"
+          },
+          "observation_count": 100016.0001,
+          "reward_count": 100000.0001,
+          "observation_variance_range": [
+            9.998400245962295e-10,
+            14.524768752216962
+          ],
+          "reward_variance": 2.662745536977093,
+          "optimizer_states": 13
+        }
+      ],
+      "curve": [
+        {
+          "decisions": 0,
+          "target": 0,
+          "mode": "untrained_ppo",
+          "z_action_scale": 0.25,
+          "wall_s": 191.1233184449993,
+          "episodes": 50,
+          "valid": 50,
+          "counts": {
+            "timeout": 50
+          },
+          "faults": 0,
+          "infrastructure_faults": 0,
+          "strict_success": 0,
+          "lower_boundary": 0,
+          "mean_return": -2.9432144447788597,
+          "mean_abs_proposed_action": 0.006280759520766636,
+          "mean_path_length_m": 0.0939007735477152,
+          "complete_evaluation": true,
+          "violations": {
+            "physical_collision": 0,
+            "restricted_zone": 0,
+            "flight_boundary": 0
+          },
+          "total_violations": 0,
+          "timeouts": 50,
+          "lower_boundary_share": 0.0,
+          "lower_boundary_share_of_boundary": null,
+          "collapse": true,
+          "non_solving": null,
+          "gate_components": null,
+          "gate_pass": null,
+          "family": "s5_multiple_threat",
+          "stage": "S5",
+          "training_seed": 0,
+          "subset": "TUNING",
+          "model_sha256": "de107191e421fc80f7cb149166c7c289ba3ef786abf11a4d4e687a2a901c7be6",
+          "environment_version": "v3",
+          "terminal_ids": {
+            "time_limit": 50
+          },
+          "timeout_diagnostics": {
+            "episodes": 50,
+            "entered_near_band": 0,
+            "ended_within_near_band": 0,
+            "range_median": {
+              "minimum_goal_distance_m": [
+                6.340418092470484,
+                6.599547562260948,
+                6.886258406493074
+              ],
+              "goal_distance_m": [
+                6.340418092470484,
+                6.626955636177984,
+                6.905664329667375
+              ],
+              "near_goal_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "inside_goal_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "altitude_m": [
+                0.574279978435689,
+                0.5857355343671857,
+                0.5952506497361995
+              ],
+              "path_length_m": [
+                0.049167170686714744,
+                0.11103847347660581,
+                0.14021744545909529
+              ]
+            },
+            "rows": [
+              {
+                "layout_seed": 200000,
+                "path_length_m": 0.07373917352684897,
+                "minimum_goal_distance_m": 6.730221811148331,
+                "goal_distance_m": 6.754011205121851,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5929984989791578
+              },
+              {
+                "layout_seed": 200001,
+                "path_length_m": 0.1203270282737657,
+                "minimum_goal_distance_m": 6.676560651648075,
+                "goal_distance_m": 6.676560651648075,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5857148240299018
+              },
+              {
+                "layout_seed": 200002,
+                "path_length_m": 0.12795707340725757,
+                "minimum_goal_distance_m": 6.794762056809411,
+                "goal_distance_m": 6.794762056809411,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5847234620934585
+              },
+              {
+                "layout_seed": 200003,
+                "path_length_m": 0.13244991846739043,
+                "minimum_goal_distance_m": 6.393787243927018,
+                "goal_distance_m": 6.393787243927019,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5865442873970904
+              },
+              {
+                "layout_seed": 200004,
+                "path_length_m": 0.05466592960561368,
+                "minimum_goal_distance_m": 6.528755492024689,
+                "goal_distance_m": 6.545720890318392,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5923379624279196
+              },
+              {
+                "layout_seed": 200005,
+                "path_length_m": 0.06704605889187942,
+                "minimum_goal_distance_m": 6.637591966057483,
+                "goal_distance_m": 6.665143196580682,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5922236535462193
+              },
+              {
+                "layout_seed": 200006,
+                "path_length_m": 0.060906181320628944,
+                "minimum_goal_distance_m": 6.632202796987711,
+                "goal_distance_m": 6.66162412793544,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5909367832987504
+              },
+              {
+                "layout_seed": 200007,
+                "path_length_m": 0.05824539417384356,
+                "minimum_goal_distance_m": 6.491551486910601,
+                "goal_distance_m": 6.51598758558865,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5927840420873975
+              },
+              {
+                "layout_seed": 200008,
+                "path_length_m": 0.062469662321664794,
+                "minimum_goal_distance_m": 6.7646136518179585,
+                "goal_distance_m": 6.792625308491053,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5947008644390746
+              },
+              {
+                "layout_seed": 200009,
+                "path_length_m": 0.10966280359336382,
+                "minimum_goal_distance_m": 6.441894394148545,
+                "goal_distance_m": 6.441894394148545,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5835779661891914
+              },
+              {
+                "layout_seed": 200010,
+                "path_length_m": 0.11300119150987702,
+                "minimum_goal_distance_m": 6.83217328157202,
+                "goal_distance_m": 6.83217328157202,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5845240229057143
+              },
+              {
+                "layout_seed": 200011,
+                "path_length_m": 0.07162365090174304,
+                "minimum_goal_distance_m": 6.608618994962011,
+                "goal_distance_m": 6.6446578710396675,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5952506497361995
+              },
+              {
+                "layout_seed": 200012,
+                "path_length_m": 0.049167170686714744,
+                "minimum_goal_distance_m": 6.685281900429037,
+                "goal_distance_m": 6.703189008903703,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5880696505550975
+              },
+              {
+                "layout_seed": 200013,
+                "path_length_m": 0.05261166149162269,
+                "minimum_goal_distance_m": 6.85688257292886,
+                "goal_distance_m": 6.87451623508633,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5920813673012348
+              },
+              {
+                "layout_seed": 200014,
+                "path_length_m": 0.12467130184986681,
+                "minimum_goal_distance_m": 6.591173171150093,
+                "goal_distance_m": 6.591173171150093,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5835944729794507
+              },
+              {
+                "layout_seed": 200015,
+                "path_length_m": 0.11760490410643103,
+                "minimum_goal_distance_m": 6.4833709191492135,
+                "goal_distance_m": 6.4833709191492135,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5846641894668558
+              },
+              {
+                "layout_seed": 200016,
+                "path_length_m": 0.11270882367549638,
+                "minimum_goal_distance_m": 6.409767583832165,
+                "goal_distance_m": 6.409767583832165,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5832518739414191
+              },
+              {
+                "layout_seed": 200017,
+                "path_length_m": 0.061629553772044654,
+                "minimum_goal_distance_m": 6.65241651882816,
+                "goal_distance_m": 6.68127566392009,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5933849981537775
+              },
+              {
+                "layout_seed": 200018,
+                "path_length_m": 0.1191252381047336,
+                "minimum_goal_distance_m": 6.58585782321609,
+                "goal_distance_m": 6.585857823216091,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5832921950840144
+              },
+              {
+                "layout_seed": 200019,
+                "path_length_m": 0.11755485217875102,
+                "minimum_goal_distance_m": 6.4017478762780895,
+                "goal_distance_m": 6.401747876278089,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5843867393201475
+              },
+              {
+                "layout_seed": 200020,
+                "path_length_m": 0.12846275712723654,
+                "minimum_goal_distance_m": 6.652626019196636,
+                "goal_distance_m": 6.652626019196635,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5841972089445738
+              },
+              {
+                "layout_seed": 200021,
+                "path_length_m": 0.11106318658676238,
+                "minimum_goal_distance_m": 6.45672635918739,
+                "goal_distance_m": 6.45672635918739,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5860249335472463
+              },
+              {
+                "layout_seed": 200022,
+                "path_length_m": 0.11998064379631743,
+                "minimum_goal_distance_m": 6.816415814122652,
+                "goal_distance_m": 6.816415814122653,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5836180774342933
+              },
+              {
+                "layout_seed": 200023,
+                "path_length_m": 0.05117375085369198,
+                "minimum_goal_distance_m": 6.746862374816449,
+                "goal_distance_m": 6.766361976226261,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5893207993949007
+              },
+              {
+                "layout_seed": 200024,
+                "path_length_m": 0.06882700894396274,
+                "minimum_goal_distance_m": 6.4449617049657535,
+                "goal_distance_m": 6.47370514032473,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5940311294984462
+              },
+              {
+                "layout_seed": 200025,
+                "path_length_m": 0.12251441519664005,
+                "minimum_goal_distance_m": 6.449812472096316,
+                "goal_distance_m": 6.449812472096316,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5851500181603493
+              },
+              {
+                "layout_seed": 200026,
+                "path_length_m": 0.12189370960561807,
+                "minimum_goal_distance_m": 6.675457224562382,
+                "goal_distance_m": 6.675457224562383,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5833334119719027
+              },
+              {
+                "layout_seed": 200027,
+                "path_length_m": 0.11172729453642657,
+                "minimum_goal_distance_m": 6.742286050232332,
+                "goal_distance_m": 6.742286050232331,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5847318889531276
+              },
+              {
+                "layout_seed": 200028,
+                "path_length_m": 0.05383182309431819,
+                "minimum_goal_distance_m": 6.717131010594581,
+                "goal_distance_m": 6.733482876790386,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5907496552346224
+              },
+              {
+                "layout_seed": 200029,
+                "path_length_m": 0.11006481297865389,
+                "minimum_goal_distance_m": 6.445538941995173,
+                "goal_distance_m": 6.445538941995173,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5834327270626718
+              },
+              {
+                "layout_seed": 200030,
+                "path_length_m": 0.05160542137035471,
+                "minimum_goal_distance_m": 6.653803796324809,
+                "goal_distance_m": 6.669925983935495,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5912687914841177
+              },
+              {
+                "layout_seed": 200031,
+                "path_length_m": 0.1317376827205202,
+                "minimum_goal_distance_m": 6.340418092470484,
+                "goal_distance_m": 6.340418092470484,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5841230394991542
+              },
+              {
+                "layout_seed": 200032,
+                "path_length_m": 0.07032804966436683,
+                "minimum_goal_distance_m": 6.571250546764058,
+                "goal_distance_m": 6.600640547066209,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5933876610131185
+              },
+              {
+                "layout_seed": 200033,
+                "path_length_m": 0.11632970760441186,
+                "minimum_goal_distance_m": 6.818135554783091,
+                "goal_distance_m": 6.818135554783091,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5850262002959787
+              },
+              {
+                "layout_seed": 200034,
+                "path_length_m": 0.11498445151509432,
+                "minimum_goal_distance_m": 6.491780977409226,
+                "goal_distance_m": 6.491780977409226,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5828170656029604
+              },
+              {
+                "layout_seed": 200035,
+                "path_length_m": 0.11399128403045342,
+                "minimum_goal_distance_m": 6.484701796236065,
+                "goal_distance_m": 6.484701796236067,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5862863349121492
+              },
+              {
+                "layout_seed": 200036,
+                "path_length_m": 0.06414830000889869,
+                "minimum_goal_distance_m": 6.646912939137152,
+                "goal_distance_m": 6.68248513689015,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5931363871130313
+              },
+              {
+                "layout_seed": 200037,
+                "path_length_m": 0.11554753885801076,
+                "minimum_goal_distance_m": 6.36992805870565,
+                "goal_distance_m": 6.36992805870565,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5840843845474588
+              },
+              {
+                "layout_seed": 200038,
+                "path_length_m": 0.05825339775460039,
+                "minimum_goal_distance_m": 6.761285834081227,
+                "goal_distance_m": 6.787215347110339,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5923715609986634
+              },
+              {
+                "layout_seed": 200039,
+                "path_length_m": 0.11101376036644922,
+                "minimum_goal_distance_m": 6.4742905961961545,
+                "goal_distance_m": 6.4742905961961545,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5838360772491493
+              },
+              {
+                "layout_seed": 200040,
+                "path_length_m": 0.12114400164915451,
+                "minimum_goal_distance_m": 6.593898263962998,
+                "goal_distance_m": 6.593898263962998,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5857562447044695
+              },
+              {
+                "layout_seed": 200041,
+                "path_length_m": 0.12749073361208335,
+                "minimum_goal_distance_m": 6.684637127423723,
+                "goal_distance_m": 6.684637127423723,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5833872874095437
+              },
+              {
+                "layout_seed": 200042,
+                "path_length_m": 0.052708240052802786,
+                "minimum_goal_distance_m": 6.886258406493074,
+                "goal_distance_m": 6.905664329667375,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5921467849308424
+              },
+              {
+                "layout_seed": 200043,
+                "path_length_m": 0.14021744545909529,
+                "minimum_goal_distance_m": 6.385055274036289,
+                "goal_distance_m": 6.385055274036289,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5849736487467281
+              },
+              {
+                "layout_seed": 200044,
+                "path_length_m": 0.08525168408377369,
+                "minimum_goal_distance_m": 6.644854086006746,
+                "goal_distance_m": 6.648739268136852,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.574279978435689
+              },
+              {
+                "layout_seed": 200045,
+                "path_length_m": 0.058118114487305854,
+                "minimum_goal_distance_m": 6.59914740014067,
+                "goal_distance_m": 6.6296998455561935,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5908143051789355
+              },
+              {
+                "layout_seed": 200046,
+                "path_length_m": 0.12074339402621778,
+                "minimum_goal_distance_m": 6.408339976629711,
+                "goal_distance_m": 6.40833997662971,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5839075597114315
+              },
+              {
+                "layout_seed": 200047,
+                "path_length_m": 0.05871187102805136,
+                "minimum_goal_distance_m": 6.5365009153291185,
+                "goal_distance_m": 6.561581094862812,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5921278567568238
+              },
+              {
+                "layout_seed": 200048,
+                "path_length_m": 0.05978605892100319,
+                "minimum_goal_distance_m": 6.599947724381226,
+                "goal_distance_m": 6.624211426799775,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5924733612072365
+              },
+              {
+                "layout_seed": 200049,
+                "path_length_m": 0.11622056559394574,
+                "minimum_goal_distance_m": 6.375074382672607,
+                "goal_distance_m": 6.375074382672607,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5827017690677357
+              }
+            ]
+          }
+        },
+        {
+          "decisions": 50000,
+          "target": 50000,
+          "mode": "ppo",
+          "z_action_scale": 0.25,
+          "wall_s": 190.98354571300115,
+          "episodes": 50,
+          "valid": 50,
+          "counts": {
+            "physical_collision": 16,
+            "flight_boundary": 32,
+            "goal": 1,
+            "restricted_zone": 1
+          },
+          "faults": 0,
+          "infrastructure_faults": 0,
+          "strict_success": 1,
+          "lower_boundary": 0,
+          "mean_return": -0.5122314482489765,
+          "mean_abs_proposed_action": 0.5788262767830258,
+          "mean_path_length_m": 8.124535381448931,
+          "complete_evaluation": true,
+          "violations": {
+            "physical_collision": 16,
+            "restricted_zone": 1,
+            "flight_boundary": 32
+          },
+          "total_violations": 49,
+          "timeouts": 0,
+          "lower_boundary_share": 0.0,
+          "lower_boundary_share_of_boundary": 0.0,
+          "collapse": true,
+          "non_solving": null,
+          "gate_components": null,
+          "gate_pass": null,
+          "family": "s5_multiple_threat",
+          "stage": "S5",
+          "training_seed": 0,
+          "subset": "TUNING",
+          "model_sha256": "9d67f4b192ed087a8625200b6f71e769004d2fb3fda305db6c38afbf2485ae97",
+          "environment_version": "v3",
+          "terminal_ids": {
+            "x_max": 29,
+            "moving_box": 13,
+            "destination": 1,
+            "y_max": 3,
+            "static_obstacle": 3,
+            "restricted_zone": 1
+          },
+          "timeout_diagnostics": {
+            "episodes": 0,
+            "entered_near_band": 0,
+            "ended_within_near_band": 0,
+            "range_median": {
+              "minimum_goal_distance_m": null,
+              "goal_distance_m": null,
+              "near_goal_s": null,
+              "inside_goal_s": null,
+              "altitude_m": null,
+              "path_length_m": null
+            },
+            "rows": []
+          }
+        },
+        {
+          "decisions": 100000,
+          "target": 100000,
+          "mode": "ppo",
+          "z_action_scale": 0.25,
+          "wall_s": 216.99791916499998,
+          "episodes": 50,
+          "valid": 50,
+          "counts": {
+            "physical_collision": 5,
+            "restricted_zone": 9,
+            "goal": 16,
+            "timeout": 9,
+            "flight_boundary": 11
+          },
+          "faults": 0,
+          "infrastructure_faults": 0,
+          "strict_success": 16,
+          "lower_boundary": 3,
+          "mean_return": 5.071461254817804,
+          "mean_abs_proposed_action": 0.6424243541942539,
+          "mean_path_length_m": 8.374304035738403,
+          "complete_evaluation": true,
+          "violations": {
+            "physical_collision": 5,
+            "restricted_zone": 9,
+            "flight_boundary": 11
+          },
+          "total_violations": 25,
+          "timeouts": 9,
+          "lower_boundary_share": 0.06,
+          "lower_boundary_share_of_boundary": 0.2727272727272727,
+          "collapse": false,
+          "non_solving": false,
+          "gate_components": {
+            "absolute_success_floor": false,
+            "historical_success_floor": true,
+            "violation_ceiling": true
+          },
+          "gate_pass": false,
+          "family": "s5_multiple_threat",
+          "stage": "S5",
+          "training_seed": 0,
+          "subset": "TUNING",
+          "model_sha256": "3fd4d67b198bce1f1c14e752a86ab4be9044fd4b1da2f9b62a5d0d61e4f72677",
+          "environment_version": "v3",
+          "terminal_ids": {
+            "static_obstacle": 5,
+            "destination": 16,
+            "restricted_zone": 9,
+            "time_limit": 9,
+            "x_max": 8,
+            "z_min": 3
+          },
+          "timeout_diagnostics": {
+            "episodes": 9,
+            "entered_near_band": 7,
+            "ended_within_near_band": 0,
+            "range_median": {
+              "minimum_goal_distance_m": [
+                0.30887889477745983,
+                0.47523468430044713,
+                0.7729344698087747
+              ],
+              "goal_distance_m": [
+                1.0042187810321532,
+                1.790576338295279,
+                2.7105881354215993
+              ],
+              "near_goal_s": [
+                0.0,
+                2.272083665257139,
+                3.9802135929879148
+              ],
+              "inside_goal_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "altitude_m": [
+                0.39589796210837114,
+                0.4765276422321552,
+                0.5242510817818875
+              ],
+              "path_length_m": [
+                12.385450471539231,
+                12.680647837339116,
+                12.881395239940806
+              ]
+            },
+            "rows": [
+              {
+                "layout_seed": 200006,
+                "path_length_m": 12.744582797869167,
+                "minimum_goal_distance_m": 0.47732624097950593,
+                "goal_distance_m": 1.790576338295279,
+                "near_goal_s": 1.7270467340908158,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.47878446008259035
+              },
+              {
+                "layout_seed": 200008,
+                "path_length_m": 12.680647837339116,
+                "minimum_goal_distance_m": 0.36192267593774236,
+                "goal_distance_m": 1.0042187810321532,
+                "near_goal_s": 3.5001017931969014,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.39589796210837114
+              },
+              {
+                "layout_seed": 200020,
+                "path_length_m": 12.600550967562713,
+                "minimum_goal_distance_m": 0.6355884637053227,
+                "goal_distance_m": 2.7105881354215993,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5242510817818875
+              },
+              {
+                "layout_seed": 200022,
+                "path_length_m": 12.881395239940806,
+                "minimum_goal_distance_m": 0.47523468430044713,
+                "goal_distance_m": 2.2837826964985917,
+                "near_goal_s": 2.956284197388065,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.4839731501039795
+              },
+              {
+                "layout_seed": 200034,
+                "path_length_m": 12.734454319257088,
+                "minimum_goal_distance_m": 0.7729344698087747,
+                "goal_distance_m": 2.230362454753065,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.4438682534852759
+              },
+              {
+                "layout_seed": 200036,
+                "path_length_m": 12.817436200974631,
+                "minimum_goal_distance_m": 0.35183017711244774,
+                "goal_distance_m": 1.5915045994049928,
+                "near_goal_s": 2.272083665257139,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.4765276422321552
+              },
+              {
+                "layout_seed": 200038,
+                "path_length_m": 12.4628742614769,
+                "minimum_goal_distance_m": 0.30887889477745983,
+                "goal_distance_m": 1.278509177210174,
+                "near_goal_s": 3.9802135929879148,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.4569265292606392
+              },
+              {
+                "layout_seed": 200041,
+                "path_length_m": 12.385450471539231,
+                "minimum_goal_distance_m": 0.5646673216974416,
+                "goal_distance_m": 2.3880960185461375,
+                "near_goal_s": 1.414069637968631,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.48605711328910484
+              },
+              {
+                "layout_seed": 200047,
+                "path_length_m": 12.42506729041038,
+                "minimum_goal_distance_m": 0.32422908432541175,
+                "goal_distance_m": 1.5063861028048675,
+                "near_goal_s": 3.410828333739414,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.4502607921862164
+              }
+            ]
+          }
+        }
+      ],
+      "training": {
+        "actual_decisions": 100000,
+        "complete": true,
+        "last_attempt": "1cfe2471b79d4d6297b362e68e03e1dd",
+        "last_attempt_wall_s": 519.2758267370009,
+        "faults": 0,
+        "restarts": 0
+      },
+      "rollout_elapsed_s": 1003.2114576819986,
+      "fault_journal_stages": {},
+      "fault_reasons": {},
+      "attempt_start_decisions": [
+        0,
+        0,
+        50000
+      ]
+    },
+    {
+      "family": "S5",
+      "seed": 1,
+      "complete": true,
+      "final_hashes": {
+        "ppo": "487ce0e6c3d3745d06400ecb1d712257f68574ddf839ce99a413d1aec2bb6659",
+        "vecnormalize": "d05f6c4be3153f24b098799e4b849ebfd973265a7770e3911fdb87ea8f0f406c",
+        "resume": "609e7693187914470bcd0a04faaf3f77f4e5a76236f76fdfacb36be9a2eafdbc"
+      },
+      "checkpoints": [
+        {
+          "decisions": 0,
+          "relative_directory": "checkpoint-000000",
+          "hashes": {
+            "ppo": "593aad30abb34d5d6ce916da2c0e4ccde5f183d10348c5ce16c84732f384d52d",
+            "vecnormalize": "3c67906e5182a02dc9565fbcfd171b05de934f16798931846615c4f611ff65ec",
+            "resume": "76b1490ef7a45920a58b578ee368836236e9ba5189dbca386c53c98825e5f383"
+          },
+          "observation_count": 0.0001,
+          "reward_count": 0.0001,
+          "observation_variance_range": [
+            1.0,
+            1.0
+          ],
+          "reward_variance": 1.0,
+          "optimizer_states": 0
+        },
+        {
+          "decisions": 5000,
+          "relative_directory": "older-checkpoints/checkpoint-005000",
+          "hashes": {
+            "ppo": "b7b1e30002f0a8bebfb10aac1a8ed9d6e0a42041459f8aee0622a646bf18bc35",
+            "vecnormalize": "f85677834e461d621d17dc9d0b25ec50a866718634a0448f5be35b7aaf7bd733",
+            "resume": "c62fed0d50dc0f94a0ff718c80afb0cb2ebcb0da4f4db22642d5eb65e358e369"
+          },
+          "observation_count": 5008.0001,
+          "reward_count": 5000.0001,
+          "observation_variance_range": [
+            1.9968050719487798e-08,
+            21.51383999785556
+          ],
+          "reward_variance": 1.442943277061678,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 10000,
+          "relative_directory": "older-checkpoints/checkpoint-010000",
+          "hashes": {
+            "ppo": "213134f90a9c696ec098156d89affb648956902cf51b3e818b1ca67741c1d4f8",
+            "vecnormalize": "e935626e793bdbb341d2d5e8fe5bdfc924348bb80145193e2e2554692356ad93",
+            "resume": "0cc88a53f850342039ffd54d282e41ae96bd06de3cbe37f77f9f875e2b2685f5"
+          },
+          "observation_count": 10008.000100000001,
+          "reward_count": 10000.000100000001,
+          "observation_variance_range": [
+            9.992006295043909e-09,
+            21.005265685220586
+          ],
+          "reward_variance": 1.7127871211074142,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 15000,
+          "relative_directory": "older-checkpoints/checkpoint-015000",
+          "hashes": {
+            "ppo": "8351028821b8f3feb3601e5f9750bd44cf7bb8a78756a832bfedc18c23c83b3e",
+            "vecnormalize": "4e9f345e7f1b695b92ab1be8a89750736f83933350756b9d4972c90f3bffc7dc",
+            "resume": "7a59fb19f3efa6842c760a5563ae2339174c9a170a3137a12b580b4f0264402c"
+          },
+          "observation_count": 15008.000100000001,
+          "reward_count": 15000.000100000001,
+          "observation_variance_range": [
+            6.663112961999527e-09,
+            20.45670186004766
+          ],
+          "reward_variance": 1.895334003039165,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 20000,
+          "relative_directory": "older-checkpoints/checkpoint-020000",
+          "hashes": {
+            "ppo": "3dbdcdadfbc6534c55a90b8f27891b6283e976f491c379438a9e2550fd5751cf",
+            "vecnormalize": "9729016f4ec83064c51570edbf79ecc99b092b31c6bbbdd364a0da084981da51",
+            "resume": "1ebb2fcc61f801ba7176475563f9469223591bc757b212e7db409372ec137ea3"
+          },
+          "observation_count": 20008.0001,
+          "reward_count": 20000.0001,
+          "observation_variance_range": [
+            4.998000774700129e-09,
+            19.89548708682072
+          ],
+          "reward_variance": 1.928295638135712,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 25000,
+          "relative_directory": "checkpoint-025000",
+          "hashes": {
+            "ppo": "15e677fd22c205c0d82151b0f0dab006a6c3628aebf86812229b435a85c9f73b",
+            "vecnormalize": "354dff63507429d895975147fd84ae0d60d0e8c941fdcd0031a87ab78a70b298",
+            "resume": "5d43c3f16a943f16f67e36571181e70ad5fd4d01ee1d41142e0e3e77df616f8c"
+          },
+          "observation_count": 25008.0001,
+          "reward_count": 25000.0001,
+          "observation_variance_range": [
+            3.998720393479224e-09,
+            19.45928310048529
+          ],
+          "reward_variance": 2.0499947353936787,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 30000,
+          "relative_directory": "older-checkpoints/checkpoint-030000",
+          "hashes": {
+            "ppo": "7e0809c3961f10dfb7715999188daf6ac8f7c4a3d45b8fa0894b1f9dab919356",
+            "vecnormalize": "25403c6e1d5e73da10da75628b679ad56f0cfcb8c7b67be2ca86756f6ae06cb3",
+            "resume": "c009516e881d6f5d6d5d540f68bcc94b3abbb700444afda3bc0f910268a47900"
+          },
+          "observation_count": 30008.0001,
+          "reward_count": 30000.0001,
+          "observation_variance_range": [
+            3.332444670313113e-09,
+            18.96165966887895
+          ],
+          "reward_variance": 2.269927626083608,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 35000,
+          "relative_directory": "older-checkpoints/checkpoint-035000",
+          "hashes": {
+            "ppo": "1d34fb900ffb6b83d511d3a7843615eb7a4984d9de15b49b6b3f9ba84b3ed361",
+            "vecnormalize": "c9906644e3e32135074a37a36ae914aa4b9be7b4dc5a8bf99aa5d08376ca1812",
+            "resume": "49cd3a9ebe1e66b572e33151336f7e25ccd623c46cfa3c08edf47979a3aa1a84"
+          },
+          "observation_count": 35008.000100000005,
+          "reward_count": 35000.000100000005,
+          "observation_variance_range": [
+            2.8564899369958674e-09,
+            18.615161752797533
+          ],
+          "reward_variance": 2.3143344145670945,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 40000,
+          "relative_directory": "older-checkpoints/checkpoint-040000",
+          "hashes": {
+            "ppo": "b24433c1ce00d904ab21002a58d39ba734bcf8ee149aa61d82e8dc6e12836f99",
+            "vecnormalize": "1e28d599b7b406c12dc5d6b815e4941e233d03696ecf3895414bfce65b2101e2",
+            "resume": "b799649ef4ec895e0c4e6b4b4602db4e53364c081fa534fe8c6b72308693068d"
+          },
+          "observation_count": 40008.000100000005,
+          "reward_count": 40000.000100000005,
+          "observation_variance_range": [
+            2.4995000937325124e-09,
+            18.106733516380817
+          ],
+          "reward_variance": 2.4367451567104994,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 45000,
+          "relative_directory": "older-checkpoints/checkpoint-045000",
+          "hashes": {
+            "ppo": "4f3174e025b6b909c2e4f7c43ae835a112f2b8c1934cd02c6931f06d5053b5af",
+            "vecnormalize": "567c91156824f79c0455a4f41c4e82a33a6b605a248ffe829d32313f4e769284",
+            "resume": "c1e857fcf625365766d880d390a2142cad57bf4a26b885981ad42c4f23c511af"
+          },
+          "observation_count": 45008.000100000005,
+          "reward_count": 45000.000100000005,
+          "observation_variance_range": [
+            2.2218272257780245e-09,
+            17.666845777048
+          ],
+          "reward_variance": 2.37310017694292,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 50000,
+          "relative_directory": "checkpoint-050000",
+          "hashes": {
+            "ppo": "1058359d92565ae31c4adb27c2fa4bb24f91a9913e9f2a25cab5c89f58132417",
+            "vecnormalize": "10216a796295b337375e055e58f9a2bcdb6e597081673ccc4fe03ce852dede80",
+            "resume": "7b6dd0177b0322ccf7135ad60cb0e9a67adbf3678d9521caa17d096ea0472e28"
+          },
+          "observation_count": 50008.000100000005,
+          "reward_count": 50000.000100000005,
+          "observation_variance_range": [
+            1.9996800471930845e-09,
+            17.2913169699391
+          ],
+          "reward_variance": 2.432137574041991,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 55000,
+          "relative_directory": "older-checkpoints/checkpoint-055000",
+          "hashes": {
+            "ppo": "889aacac11b9135d784faa438cda6c292a75994ac100fcb13e8958c7105d3791",
+            "vecnormalize": "512aec32404a19554847bf1aa173a1230ccdebd9980cb15692c3b29d0030bc91",
+            "resume": "0f9fade3402464cc3b63e212a7412fa0a340c2965416e9030841db0cf7fec6b8"
+          },
+          "observation_count": 55016.000100000005,
+          "reward_count": 55000.000100000005,
+          "observation_variance_range": [
+            1.8176530430826409e-09,
+            17.014490084849918
+          ],
+          "reward_variance": 2.403754089541084,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 60000,
+          "relative_directory": "older-checkpoints/checkpoint-060000",
+          "hashes": {
+            "ppo": "496647f0651961f32dd8bf052f8e9070b5273ba5d063a408dde0870f3371c4d9",
+            "vecnormalize": "b940e0ad7657c1bb2107fe1c942c61ba647779b4955b5750fa88aa7bcc982a60",
+            "resume": "ffbb623615f1882c8c1553d5fe1a883c9cd9932b75a8342ccc193e9ea3633af7"
+          },
+          "observation_count": 60016.000100000005,
+          "reward_count": 60000.000100000005,
+          "observation_variance_range": [
+            1.6662223379328452e-09,
+            16.76294316052538
+          ],
+          "reward_variance": 2.4299242220086765,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 65000,
+          "relative_directory": "older-checkpoints/checkpoint-065000",
+          "hashes": {
+            "ppo": "333e0c4efa535ea473c18cad4344585871f108189b47a5cc1a5dab970d55567d",
+            "vecnormalize": "e82afc92ae7901663daf2729cef473156c8e9f74ff832e3123a2a372da6f644b",
+            "resume": "a652647db3e387660cd4d819648e9e039aaf97f2cc8ddce57c7a96d684b6f3f7"
+          },
+          "observation_count": 65016.000100000005,
+          "reward_count": 65000.000100000005,
+          "observation_variance_range": [
+            1.5380829310660697e-09,
+            16.570898794896856
+          ],
+          "reward_variance": 2.468612682421499,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 70000,
+          "relative_directory": "older-checkpoints/checkpoint-070000",
+          "hashes": {
+            "ppo": "c5a487d6ea13217a545aa243c55d68e006f0ad2b15f042a6886c590e32dec700",
+            "vecnormalize": "1d171d104594011309ef274d2c1d3949a84d6cd91ca6f999ef78c0b3cd5b2fd8",
+            "resume": "3a823c5cda9fcfd2c0c0649a35292032f4c33cf6dc2cccb89fd6bee6073bf43d"
+          },
+          "observation_count": 70016.0001,
+          "reward_count": 70000.0001,
+          "observation_variance_range": [
+            1.428244970537809e-09,
+            16.446845470986073
+          ],
+          "reward_variance": 2.508191657403676,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 75000,
+          "relative_directory": "checkpoint-075000",
+          "hashes": {
+            "ppo": "836ac05dca06f7bb3c43e69440e3583eb0f8d9d2fc26e7b274ade865e7aceece",
+            "vecnormalize": "a0d841cdeb19a3a707ad8e3217b88ce3eb5e92aedebe2dd42e3d02f2da0b4acd",
+            "resume": "52becc4b4cb328608fe33ddda5d2734daa52fd87d8e35c462c7bd5ca2c4fced3"
+          },
+          "observation_count": 75016.0001,
+          "reward_count": 75000.0001,
+          "observation_variance_range": [
+            1.3330489477804072e-09,
+            16.30826688966688
+          ],
+          "reward_variance": 2.5766674899258915,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 80000,
+          "relative_directory": "older-checkpoints/checkpoint-080000",
+          "hashes": {
+            "ppo": "c52d65e1c6f6656e830e4782684cd269b5faea2ecbd44f981a8d272558fbe54d",
+            "vecnormalize": "c6ea58bae8643d7b631f2c537d00ebf4501a9ef6cd2fa492a2ffbe2137d5c136",
+            "resume": "efd9763745f79c65f9d7876e0149cad98a83858bd3016f8d6a55938fbb93dbba"
+          },
+          "observation_count": 80016.0001,
+          "reward_count": 80000.0001,
+          "observation_variance_range": [
+            1.2497500484281266e-09,
+            16.22564402852128
+          ],
+          "reward_variance": 2.6023739404650215,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 85000,
+          "relative_directory": "older-checkpoints/checkpoint-085000",
+          "hashes": {
+            "ppo": "69a735f53b116c61616ba9cc566da6f3fc4db9a832e16330b8ee1889f4184c9c",
+            "vecnormalize": "b0952b2dd0b9c9fff0e915913fb09b42a239902a4c1551c5906608913965820b",
+            "resume": "5fb816f3c6bb112d9becdfefc100fe67692ae525c6caaf8ec1033085776cee09"
+          },
+          "observation_count": 85016.0001,
+          "reward_count": 85000.0001,
+          "observation_variance_range": [
+            1.1762491752420154e-09,
+            16.110165170250326
+          ],
+          "reward_variance": 2.663356041470732,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 90000,
+          "relative_directory": "checkpoint-090000",
+          "hashes": {
+            "ppo": "8f2d1581581b76c749a389eff2980d3d3f043269b0722048f2075cff0f4a67dc",
+            "vecnormalize": "bb66d1f79bdc092ad1a429e45ecd2af1355d6cd8e67cb5b1218d18aecb493788",
+            "resume": "3eb7fb9cba5e2d18289f8a877fdd30dd9798797899457d01c07a73a9042d200c"
+          },
+          "observation_count": 90016.0001,
+          "reward_count": 90000.0001,
+          "observation_variance_range": [
+            1.1109136141231428e-09,
+            15.976844547208687
+          ],
+          "reward_variance": 2.7069588263047737,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 95000,
+          "relative_directory": "checkpoint-095000",
+          "hashes": {
+            "ppo": "2e6bfc04480304513472fe238f9882adb5f6445017f4462abc3d8b1b74b77c0e",
+            "vecnormalize": "fde8562d2ee747778045cebe483abcdf73218ee24b93f988d1cd71714a19304e",
+            "resume": "2e537293e18f580e43803f7ca14094d6886df465ba7f92f9a4c82c0a7bc19922"
+          },
+          "observation_count": 95016.0001,
+          "reward_count": 95000.0001,
+          "observation_variance_range": [
+            1.0524543223747043e-09,
+            15.849201232008443
+          ],
+          "reward_variance": 2.7683833329091856,
+          "optimizer_states": 13
+        },
+        {
+          "decisions": 100000,
+          "relative_directory": "checkpoint-100000",
+          "hashes": {
+            "ppo": "487ce0e6c3d3745d06400ecb1d712257f68574ddf839ce99a413d1aec2bb6659",
+            "vecnormalize": "d05f6c4be3153f24b098799e4b849ebfd973265a7770e3911fdb87ea8f0f406c",
+            "resume": "609e7693187914470bcd0a04faaf3f77f4e5a76236f76fdfacb36be9a2eafdbc"
+          },
+          "observation_count": 100016.0001,
+          "reward_count": 100000.0001,
+          "observation_variance_range": [
+            9.998400245962295e-10,
+            15.679052688293336
+          ],
+          "reward_variance": 2.822194853890149,
+          "optimizer_states": 13
+        }
+      ],
+      "curve": [
+        {
+          "decisions": 0,
+          "target": 0,
+          "mode": "untrained_ppo",
+          "z_action_scale": 0.25,
+          "wall_s": 190.96733071299968,
+          "episodes": 50,
+          "valid": 50,
+          "counts": {
+            "timeout": 50
+          },
+          "faults": 0,
+          "infrastructure_faults": 1,
+          "strict_success": 0,
+          "lower_boundary": 0,
+          "mean_return": -2.8963995618745684,
+          "mean_abs_proposed_action": 0.00534251633992729,
+          "mean_path_length_m": 0.13230370178757717,
+          "complete_evaluation": true,
+          "violations": {
+            "physical_collision": 0,
+            "restricted_zone": 0,
+            "flight_boundary": 0
+          },
+          "total_violations": 0,
+          "timeouts": 50,
+          "lower_boundary_share": 0.0,
+          "lower_boundary_share_of_boundary": null,
+          "collapse": true,
+          "non_solving": null,
+          "gate_components": null,
+          "gate_pass": null,
+          "family": "s5_multiple_threat",
+          "stage": "S5",
+          "training_seed": 1,
+          "subset": "TUNING",
+          "model_sha256": "593aad30abb34d5d6ce916da2c0e4ccde5f183d10348c5ce16c84732f384d52d",
+          "environment_version": "v3",
+          "terminal_ids": {
+            "time_limit": 50
+          },
+          "timeout_diagnostics": {
+            "episodes": 50,
+            "entered_near_band": 0,
+            "ended_within_near_band": 0,
+            "range_median": {
+              "minimum_goal_distance_m": [
+                6.36746492619005,
+                6.579830660938532,
+                6.844359983194335
+              ],
+              "goal_distance_m": [
+                6.367464926190051,
+                6.579830660938532,
+                6.844359983194334
+              ],
+              "near_goal_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "inside_goal_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "altitude_m": [
+                0.5422749606272363,
+                0.5486452406135758,
+                0.5555886947301096
+              ],
+              "path_length_m": [
+                0.11099254997943965,
+                0.13531306501185764,
+                0.14704851783950107
+              ]
+            },
+            "rows": [
+              {
+                "layout_seed": 200000,
+                "path_length_m": 0.14223387813715338,
+                "minimum_goal_distance_m": 6.654418291101697,
+                "goal_distance_m": 6.654418291101698,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5422749606272363
+              },
+              {
+                "layout_seed": 200001,
+                "path_length_m": 0.13732975086949936,
+                "minimum_goal_distance_m": 6.6652053668884275,
+                "goal_distance_m": 6.6652053668884275,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5437838642676539
+              },
+              {
+                "layout_seed": 200002,
+                "path_length_m": 0.11099254997943965,
+                "minimum_goal_distance_m": 6.820285322898085,
+                "goal_distance_m": 6.820285322898085,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5530423437516961
+              },
+              {
+                "layout_seed": 200003,
+                "path_length_m": 0.11475785249954264,
+                "minimum_goal_distance_m": 6.416541670080277,
+                "goal_distance_m": 6.416541670080277,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5555886947301096
+              },
+              {
+                "layout_seed": 200004,
+                "path_length_m": 0.13500262473404856,
+                "minimum_goal_distance_m": 6.485654172719304,
+                "goal_distance_m": 6.485654172719304,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5491892041765392
+              },
+              {
+                "layout_seed": 200005,
+                "path_length_m": 0.13464531793007095,
+                "minimum_goal_distance_m": 6.57751006016934,
+                "goal_distance_m": 6.57751006016934,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5451482569902857
+              },
+              {
+                "layout_seed": 200006,
+                "path_length_m": 0.1374901463745536,
+                "minimum_goal_distance_m": 6.58279016286295,
+                "goal_distance_m": 6.58279016286295,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5490889414977732
+              },
+              {
+                "layout_seed": 200007,
+                "path_length_m": 0.13427688790188924,
+                "minimum_goal_distance_m": 6.450660014608753,
+                "goal_distance_m": 6.450660014608754,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5472960349497821
+              },
+              {
+                "layout_seed": 200008,
+                "path_length_m": 0.13795344133891027,
+                "minimum_goal_distance_m": 6.728840574989542,
+                "goal_distance_m": 6.72884057498954,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.544925525125836
+              },
+              {
+                "layout_seed": 200009,
+                "path_length_m": 0.13973350718128705,
+                "minimum_goal_distance_m": 6.434150281276036,
+                "goal_distance_m": 6.434150281276037,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5495262228830856
+              },
+              {
+                "layout_seed": 200010,
+                "path_length_m": 0.1386681520656058,
+                "minimum_goal_distance_m": 6.819816247110613,
+                "goal_distance_m": 6.819816247110613,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5437193319298668
+              },
+              {
+                "layout_seed": 200011,
+                "path_length_m": 0.1352883649722813,
+                "minimum_goal_distance_m": 6.550250859384811,
+                "goal_distance_m": 6.550250859384811,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5443100139448058
+              },
+              {
+                "layout_seed": 200012,
+                "path_length_m": 0.13673949297487828,
+                "minimum_goal_distance_m": 6.63856316839661,
+                "goal_distance_m": 6.638563168396611,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5471495092400086
+              },
+              {
+                "layout_seed": 200013,
+                "path_length_m": 0.1403224151102204,
+                "minimum_goal_distance_m": 6.81935361123039,
+                "goal_distance_m": 6.81935361123039,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5454026772732858
+              },
+              {
+                "layout_seed": 200014,
+                "path_length_m": 0.11599928409251897,
+                "minimum_goal_distance_m": 6.620374638252772,
+                "goal_distance_m": 6.6203746382527715,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.553596725838397
+              },
+              {
+                "layout_seed": 200015,
+                "path_length_m": 0.1349045502312697,
+                "minimum_goal_distance_m": 6.47442545166829,
+                "goal_distance_m": 6.4744254516682895,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5447440266359206
+              },
+              {
+                "layout_seed": 200016,
+                "path_length_m": 0.1368387083643913,
+                "minimum_goal_distance_m": 6.407939121330985,
+                "goal_distance_m": 6.407939121330984,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.551504349296315
+              },
+              {
+                "layout_seed": 200017,
+                "path_length_m": 0.13607403918298888,
+                "minimum_goal_distance_m": 6.6096813250626685,
+                "goal_distance_m": 6.6096813250626685,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5469651790949339
+              },
+              {
+                "layout_seed": 200018,
+                "path_length_m": 0.13663802140401732,
+                "minimum_goal_distance_m": 6.5821512617077245,
+                "goal_distance_m": 6.5821512617077245,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5493681791057278
+              },
+              {
+                "layout_seed": 200019,
+                "path_length_m": 0.13606598030505676,
+                "minimum_goal_distance_m": 6.404380044245704,
+                "goal_distance_m": 6.404380044245704,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5486168503156689
+              },
+              {
+                "layout_seed": 200020,
+                "path_length_m": 0.12654496840103702,
+                "minimum_goal_distance_m": 6.651501629020202,
+                "goal_distance_m": 6.651501629020202,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5486736309114827
+              },
+              {
+                "layout_seed": 200021,
+                "path_length_m": 0.11188456275097955,
+                "minimum_goal_distance_m": 6.452133966888607,
+                "goal_distance_m": 6.452133966888607,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5534859664849217
+              },
+              {
+                "layout_seed": 200022,
+                "path_length_m": 0.13632900694959726,
+                "minimum_goal_distance_m": 6.819564329359039,
+                "goal_distance_m": 6.819564329359039,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5487503901856791
+              },
+              {
+                "layout_seed": 200023,
+                "path_length_m": 0.13924899431102883,
+                "minimum_goal_distance_m": 6.699559222214233,
+                "goal_distance_m": 6.6995592222142335,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5478442129109384
+              },
+              {
+                "layout_seed": 200024,
+                "path_length_m": 0.131492034476892,
+                "minimum_goal_distance_m": 6.389183327072602,
+                "goal_distance_m": 6.389183327072602,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5438299562655167
+              },
+              {
+                "layout_seed": 200025,
+                "path_length_m": 0.11454978690709602,
+                "minimum_goal_distance_m": 6.477447774607074,
+                "goal_distance_m": 6.477447774607073,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5540742164796257
+              },
+              {
+                "layout_seed": 200026,
+                "path_length_m": 0.12949039444709837,
+                "minimum_goal_distance_m": 6.669539044408771,
+                "goal_distance_m": 6.669539044408771,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5476554257771273
+              },
+              {
+                "layout_seed": 200027,
+                "path_length_m": 0.13573182054351682,
+                "minimum_goal_distance_m": 6.7393027772808365,
+                "goal_distance_m": 6.7393027772808365,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5480353711859165
+              },
+              {
+                "layout_seed": 200028,
+                "path_length_m": 0.13588998456788076,
+                "minimum_goal_distance_m": 6.6695954826150805,
+                "goal_distance_m": 6.6695954826150805,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5487606982786043
+              },
+              {
+                "layout_seed": 200029,
+                "path_length_m": 0.14704851783950107,
+                "minimum_goal_distance_m": 6.441477488668498,
+                "goal_distance_m": 6.4414774886684985,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5496601178839855
+              },
+              {
+                "layout_seed": 200030,
+                "path_length_m": 0.13533776505143397,
+                "minimum_goal_distance_m": 6.598274991113562,
+                "goal_distance_m": 6.598274991113561,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5523362775461849
+              },
+              {
+                "layout_seed": 200031,
+                "path_length_m": 0.1173826737436933,
+                "minimum_goal_distance_m": 6.36746492619005,
+                "goal_distance_m": 6.367464926190051,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5537373376889687
+              },
+              {
+                "layout_seed": 200032,
+                "path_length_m": 0.1350877138092396,
+                "minimum_goal_distance_m": 6.5153999018538915,
+                "goal_distance_m": 6.5153999018538915,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5439227416587517
+              },
+              {
+                "layout_seed": 200033,
+                "path_length_m": 0.1387553882966184,
+                "minimum_goal_distance_m": 6.811416994277106,
+                "goal_distance_m": 6.811416994277106,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5446097576350409
+              },
+              {
+                "layout_seed": 200034,
+                "path_length_m": 0.13842499455194943,
+                "minimum_goal_distance_m": 6.485390632702972,
+                "goal_distance_m": 6.485390632702972,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5538722079747722
+              },
+              {
+                "layout_seed": 200035,
+                "path_length_m": 0.11270533186926569,
+                "minimum_goal_distance_m": 6.480431076215058,
+                "goal_distance_m": 6.480431076215058,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5531902157185863
+              },
+              {
+                "layout_seed": 200036,
+                "path_length_m": 0.13796032799931893,
+                "minimum_goal_distance_m": 6.607349643615441,
+                "goal_distance_m": 6.607349643615441,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5470047985966515
+              },
+              {
+                "layout_seed": 200037,
+                "path_length_m": 0.13355584851767635,
+                "minimum_goal_distance_m": 6.3711907578956755,
+                "goal_distance_m": 6.3711907578956755,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5499654807020287
+              },
+              {
+                "layout_seed": 200038,
+                "path_length_m": 0.13492162867295376,
+                "minimum_goal_distance_m": 6.7151239199020525,
+                "goal_distance_m": 6.7151239199020525,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5470455282558061
+              },
+              {
+                "layout_seed": 200039,
+                "path_length_m": 0.13490301787676406,
+                "minimum_goal_distance_m": 6.478958323591932,
+                "goal_distance_m": 6.478958323591932,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5496332257168416
+              },
+              {
+                "layout_seed": 200040,
+                "path_length_m": 0.11771231247389059,
+                "minimum_goal_distance_m": 6.620276310166356,
+                "goal_distance_m": 6.620276310166356,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.55342568075021
+              },
+              {
+                "layout_seed": 200041,
+                "path_length_m": 0.13019111396917518,
+                "minimum_goal_distance_m": 6.681373702977872,
+                "goal_distance_m": 6.681373702977872,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5490514761365253
+              },
+              {
+                "layout_seed": 200042,
+                "path_length_m": 0.13889602428640632,
+                "minimum_goal_distance_m": 6.844359983194335,
+                "goal_distance_m": 6.844359983194334,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5481454902058558
+              },
+              {
+                "layout_seed": 200043,
+                "path_length_m": 0.11316183356687765,
+                "minimum_goal_distance_m": 6.410050454272472,
+                "goal_distance_m": 6.410050454272473,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5545129575591504
+              },
+              {
+                "layout_seed": 200044,
+                "path_length_m": 0.1341068507967764,
+                "minimum_goal_distance_m": 6.590613843521231,
+                "goal_distance_m": 6.590613843521231,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5529303112151823
+              },
+              {
+                "layout_seed": 200045,
+                "path_length_m": 0.13913385616916812,
+                "minimum_goal_distance_m": 6.558159023078244,
+                "goal_distance_m": 6.558159023078243,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5460394788483076
+              },
+              {
+                "layout_seed": 200046,
+                "path_length_m": 0.13511061428472032,
+                "minimum_goal_distance_m": 6.40924032708368,
+                "goal_distance_m": 6.40924032708368,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5491551557608413
+              },
+              {
+                "layout_seed": 200047,
+                "path_length_m": 0.13503802613903845,
+                "minimum_goal_distance_m": 6.493594869024478,
+                "goal_distance_m": 6.493594869024477,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5480063983162374
+              },
+              {
+                "layout_seed": 200048,
+                "path_length_m": 0.13700391802995998,
+                "minimum_goal_distance_m": 6.555625831637273,
+                "goal_distance_m": 6.555625831637272,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5481357144193122
+              },
+              {
+                "layout_seed": 200049,
+                "path_length_m": 0.13563081242968203,
+                "minimum_goal_distance_m": 6.375261522259838,
+                "goal_distance_m": 6.375261522259837,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5479488798792947
+              }
+            ]
+          }
+        },
+        {
+          "decisions": 50000,
+          "target": 50000,
+          "mode": "ppo",
+          "z_action_scale": 0.25,
+          "wall_s": 211.62396595999962,
+          "episodes": 50,
+          "valid": 50,
+          "counts": {
+            "physical_collision": 8,
+            "timeout": 20,
+            "restricted_zone": 4,
+            "flight_boundary": 11,
+            "goal": 7
+          },
+          "faults": 0,
+          "infrastructure_faults": 0,
+          "strict_success": 7,
+          "lower_boundary": 11,
+          "mean_return": 4.649895614668246,
+          "mean_abs_proposed_action": 0.6030818603120087,
+          "mean_path_length_m": 8.16839952471397,
+          "complete_evaluation": true,
+          "violations": {
+            "physical_collision": 8,
+            "restricted_zone": 4,
+            "flight_boundary": 11
+          },
+          "total_violations": 23,
+          "timeouts": 20,
+          "lower_boundary_share": 0.22,
+          "lower_boundary_share_of_boundary": 1.0,
+          "collapse": true,
+          "non_solving": null,
+          "gate_components": null,
+          "gate_pass": null,
+          "family": "s5_multiple_threat",
+          "stage": "S5",
+          "training_seed": 1,
+          "subset": "TUNING",
+          "model_sha256": "1058359d92565ae31c4adb27c2fa4bb24f91a9913e9f2a25cab5c89f58132417",
+          "environment_version": "v3",
+          "terminal_ids": {
+            "moving_box": 4,
+            "time_limit": 20,
+            "static_obstacle": 4,
+            "z_min": 11,
+            "restricted_zone": 4,
+            "destination": 7
+          },
+          "timeout_diagnostics": {
+            "episodes": 20,
+            "entered_near_band": 3,
+            "ended_within_near_band": 0,
+            "range_median": {
+              "minimum_goal_distance_m": [
+                0.37993074088071904,
+                1.0079503266288607,
+                1.217476416100712
+              ],
+              "goal_distance_m": [
+                1.2707311079522436,
+                1.4181011978133578,
+                2.0763767119272574
+              ],
+              "near_goal_s": [
+                0.0,
+                0.0,
+                3.2883580906732925
+              ],
+              "inside_goal_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "altitude_m": [
+                0.471712434222357,
+                1.1124012318332892,
+                1.2486030392222396
+              ],
+              "path_length_m": [
+                8.272455278263946,
+                9.176894784610923,
+                11.474298720626878
+              ]
+            },
+            "rows": [
+              {
+                "layout_seed": 200002,
+                "path_length_m": 11.271225631589191,
+                "minimum_goal_distance_m": 0.7871592775936271,
+                "goal_distance_m": 1.6300054831132276,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 1.107138271928021
+              },
+              {
+                "layout_seed": 200003,
+                "path_length_m": 11.02130603083217,
+                "minimum_goal_distance_m": 0.6229821507424781,
+                "goal_distance_m": 1.3811019222969614,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 1.0836065994974404
+              },
+              {
+                "layout_seed": 200005,
+                "path_length_m": 10.03873765895537,
+                "minimum_goal_distance_m": 0.4782699291112191,
+                "goal_distance_m": 2.0763767119272574,
+                "near_goal_s": 3.2883580906732925,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.471712434222357
+              },
+              {
+                "layout_seed": 200006,
+                "path_length_m": 8.88231140375541,
+                "minimum_goal_distance_m": 1.0544195094368098,
+                "goal_distance_m": 1.2866445574949144,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 1.1176641917385572
+              },
+              {
+                "layout_seed": 200007,
+                "path_length_m": 8.272455278263946,
+                "minimum_goal_distance_m": 1.10881212317499,
+                "goal_distance_m": 1.4041318127284683,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 1.137261962273518
+              },
+              {
+                "layout_seed": 200008,
+                "path_length_m": 8.369233501019822,
+                "minimum_goal_distance_m": 1.217476416100712,
+                "goal_distance_m": 1.8529670080602736,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 1.2486030392222396
+              },
+              {
+                "layout_seed": 200012,
+                "path_length_m": 9.34257073215617,
+                "minimum_goal_distance_m": 0.9277878902086568,
+                "goal_distance_m": 1.3311756013149163,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 1.0680002769588435
+              },
+              {
+                "layout_seed": 200013,
+                "path_length_m": 9.026310348618322,
+                "minimum_goal_distance_m": 1.0100860529523294,
+                "goal_distance_m": 1.7866244020753825,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 1.0756898850483763
+              },
+              {
+                "layout_seed": 200014,
+                "path_length_m": 11.436127405212162,
+                "minimum_goal_distance_m": 0.8623305229877876,
+                "goal_distance_m": 1.4886093170292436,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 1.1970748383791348
+              },
+              {
+                "layout_seed": 200017,
+                "path_length_m": 8.372521716679715,
+                "minimum_goal_distance_m": 1.1507523795697823,
+                "goal_distance_m": 1.4762463977053886,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 1.1475013111538501
+              },
+              {
+                "layout_seed": 200023,
+                "path_length_m": 9.339150219566667,
+                "minimum_goal_distance_m": 0.9285862190048705,
+                "goal_distance_m": 1.3150891294897926,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 1.019112831194416
+              },
+              {
+                "layout_seed": 200025,
+                "path_length_m": 10.944276149572296,
+                "minimum_goal_distance_m": 0.6695760641654122,
+                "goal_distance_m": 1.4119904934963075,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 1.0661306190522535
+              },
+              {
+                "layout_seed": 200028,
+                "path_length_m": 8.413753269511025,
+                "minimum_goal_distance_m": 1.064997135109434,
+                "goal_distance_m": 1.5784826266129839,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 1.0918457685239642
+              },
+              {
+                "layout_seed": 200031,
+                "path_length_m": 11.474298720626878,
+                "minimum_goal_distance_m": 0.5483439877633721,
+                "goal_distance_m": 1.381146959599656,
+                "near_goal_s": 1.0958064703851287,
+                "inside_goal_s": 0.0,
+                "altitude_m": 1.1831522840077386
+              },
+              {
+                "layout_seed": 200035,
+                "path_length_m": 11.441272165240234,
+                "minimum_goal_distance_m": 0.37993074088071904,
+                "goal_distance_m": 1.4242119021304078,
+                "near_goal_s": 2.3604983242360116,
+                "inside_goal_s": 0.0,
+                "altitude_m": 1.146776327458013
+              },
+              {
+                "layout_seed": 200036,
+                "path_length_m": 8.711888686754714,
+                "minimum_goal_distance_m": 1.1130120637011554,
+                "goal_distance_m": 1.3799519738584092,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 1.1840816421598375
+              },
+              {
+                "layout_seed": 200038,
+                "path_length_m": 8.617545052653306,
+                "minimum_goal_distance_m": 1.078299890796161,
+                "goal_distance_m": 1.6751536017208755,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 1.127464520994461
+              },
+              {
+                "layout_seed": 200045,
+                "path_length_m": 9.327479220603522,
+                "minimum_goal_distance_m": 1.005814600305392,
+                "goal_distance_m": 1.2707311079522436,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 1.0811321632909041
+              },
+              {
+                "layout_seed": 200047,
+                "path_length_m": 8.691509449175015,
+                "minimum_goal_distance_m": 1.105513949844414,
+                "goal_distance_m": 1.5035035759899649,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 1.1721523311160844
+              },
+              {
+                "layout_seed": 200048,
+                "path_length_m": 8.699458752217016,
+                "minimum_goal_distance_m": 1.0590178015342688,
+                "goal_distance_m": 1.38718582844371,
+                "near_goal_s": 0.0,
+                "inside_goal_s": 0.0,
+                "altitude_m": 1.1049322530450048
+              }
+            ]
+          }
+        },
+        {
+          "decisions": 100000,
+          "target": 100000,
+          "mode": "ppo",
+          "z_action_scale": 0.25,
+          "wall_s": 208.13125156200113,
+          "episodes": 50,
+          "valid": 50,
+          "counts": {
+            "physical_collision": 4,
+            "goal": 29,
+            "flight_boundary": 14,
+            "timeout": 3
+          },
+          "faults": 0,
+          "infrastructure_faults": 0,
+          "strict_success": 29,
+          "lower_boundary": 14,
+          "mean_return": 8.822509980712347,
+          "mean_abs_proposed_action": 0.7645232760343902,
+          "mean_path_length_m": 9.422783266511304,
+          "complete_evaluation": true,
+          "violations": {
+            "physical_collision": 4,
+            "restricted_zone": 0,
+            "flight_boundary": 14
+          },
+          "total_violations": 18,
+          "timeouts": 3,
+          "lower_boundary_share": 0.28,
+          "lower_boundary_share_of_boundary": 1.0,
+          "collapse": false,
+          "non_solving": false,
+          "gate_components": {
+            "absolute_success_floor": true,
+            "historical_success_floor": true,
+            "violation_ceiling": true
+          },
+          "gate_pass": true,
+          "family": "s5_multiple_threat",
+          "stage": "S5",
+          "training_seed": 1,
+          "subset": "TUNING",
+          "model_sha256": "487ce0e6c3d3745d06400ecb1d712257f68574ddf839ce99a413d1aec2bb6659",
+          "environment_version": "v3",
+          "terminal_ids": {
+            "time_limit": 3,
+            "destination": 29,
+            "static_obstacle": 4,
+            "z_min": 14
+          },
+          "timeout_diagnostics": {
+            "episodes": 3,
+            "entered_near_band": 3,
+            "ended_within_near_band": 0,
+            "range_median": {
+              "minimum_goal_distance_m": [
+                0.3103994090102364,
+                0.4482817385398209,
+                0.4909098210062263
+              ],
+              "goal_distance_m": [
+                0.8776864657629493,
+                1.4533392942081027,
+                1.5371517671654207
+              ],
+              "near_goal_s": [
+                1.8873956416577236,
+                2.2822066320861816,
+                5.161255535528694
+              ],
+              "inside_goal_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "altitude_m": [
+                0.5115294022245622,
+                0.5381447000266022,
+                0.5424017850224199
+              ],
+              "path_length_m": [
+                13.32468299694488,
+                13.417548557733891,
+                13.579498965947831
+              ]
+            },
+            "rows": [
+              {
+                "layout_seed": 200000,
+                "path_length_m": 13.32468299694488,
+                "minimum_goal_distance_m": 0.3103994090102364,
+                "goal_distance_m": 0.8776864657629493,
+                "near_goal_s": 5.161255535528694,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5381447000266022
+              },
+              {
+                "layout_seed": 200010,
+                "path_length_m": 13.417548557733891,
+                "minimum_goal_distance_m": 0.4482817385398209,
+                "goal_distance_m": 1.4533392942081027,
+                "near_goal_s": 2.2822066320861816,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5115294022245622
+              },
+              {
+                "layout_seed": 200033,
+                "path_length_m": 13.579498965947831,
+                "minimum_goal_distance_m": 0.4909098210062263,
+                "goal_distance_m": 1.5371517671654207,
+                "near_goal_s": 1.8873956416577236,
+                "inside_goal_s": 0.0,
+                "altitude_m": 0.5424017850224199
+              }
+            ]
+          }
+        }
+      ],
+      "training": {
+        "actual_decisions": 100000,
+        "complete": true,
+        "last_attempt": "090bf507dfdb44a99a56cfe01d1dcf2b",
+        "last_attempt_wall_s": 494.028591590999,
+        "faults": 1,
+        "restarts": 0
+      },
+      "rollout_elapsed_s": 983.4658493979987,
+      "fault_journal_stages": {
+        "gazebo_startup": 2,
+        "environment_prefetch": 2,
+        "startup_retry": 2,
+        "vector_prefetch": 2
+      },
+      "fault_reasons": {
+        "ReadTimeoutError: No subscriber for /X3/gazebo/command/twist": 1,
+        "DataUnavailableError: ReadTimeoutError: No subscriber for /X3/gazebo/command/twist": 3,
+        "ReadTimeoutError: No qualifying X3 statistics before the deadline": 1,
+        "DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline": 3
+      },
+      "attempt_start_decisions": [
+        0,
+        0,
+        50000
+      ]
+    }
+  ],
+  "checkpoint_count": 84,
+  "scheduled_elapsed_s": 7519.950885,
+  "launch": {
+    "source_commit": "ed95bd79a96ef3d2610b0a9b48bc927a64362eac",
+    "snapshot": "/home/yavuz/.local/state/uav-avoidance/task13-20/ed95bd79a96ef3d2610b0a9b48bc927a64362eac.uqSXRIVG",
+    "image": "sha256:17fdd8ed9a115acc5d26238387f737371d08dc78c836ed6933a4550ee8f010b8",
+    "created_utc": "2026-12-22T08:27:25.667070+00:00",
+    "protocol_sha256": "dcea5d99582d5dbb2d9fed0f26be1ba0a50406c4ad8901a4eec0d4332c35f7c0",
+    "ledger_sha256": "446cf8692765e4079399843bcb87279da05ddb79d09aa58053955a432a44f602"
+  },
+  "effort": {
+    "planned_training_decisions": 400000,
+    "planned_validation_episodes": 600,
+    "checkpointed_decisions": 400000,
+    "logged_rollout_decisions_including_retries": 400000,
+    "scored_reference_and_validation_episodes": 600
+  },
+  "events": [
+    "2026-12-22T08:27:26.133931+00:00 replica S2 0",
+    "2026-12-22T08:51:26.016274+00:00 done S2 0",
+    "2026-12-22T08:51:26.017297+00:00 replica S2 1",
+    "2026-12-22T09:43:07.271343+00:00 done S2 1",
+    "2026-12-22T09:43:07.281287+00:00 replica S5 0",
+    "2026-12-22T10:08:04.196719+00:00 done S5 0",
+    "2026-12-22T10:08:04.197901+00:00 replica S5 1",
+    "2026-12-22T10:32:46.084816+00:00 done S5 1"
+  ]
+}

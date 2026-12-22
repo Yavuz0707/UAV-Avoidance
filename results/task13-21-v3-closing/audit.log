@@ -1,0 +1,5 @@
+PASS S2 seed 0: 21 checkpoints, model ca2a937d9a62a393fa8f849c0c8af55808f37f4a981274b3e5050a405c72f71d
+PASS S2 seed 1: 21 checkpoints, model 0dc4d990457ad37f1d66d66aaa790e5934ec456a9aceace721b510f077048411
+PASS S5 seed 0: 21 checkpoints, model 3fd4d67b198bce1f1c14e752a86ab4be9044fd4b1da2f9b62a5d0d61e4f72677
+PASS S5 seed 1: 21 checkpoints, model 487ce0e6c3d3745d06400ecb1d712257f68574ddf839ce99a413d1aec2bb6659
+PASS: all 84 checkpoints, 252 hashes and 600 logged TUNING observations
