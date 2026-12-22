@@ -78,6 +78,8 @@ def train(args):
                         evaluation_checkpoints=[step for step in (50000, 100000) if step <= total])
     if curriculum and curriculum.get("initialization") == "fresh":
         settings.update(family=families[0], observation_version=environment_options["observation_version"])
+        if "environment_version" in environment_options:
+            settings["environment_version"] = environment_options["environment_version"]
     config = out / "configuration.json"
     existing = json.loads(config.read_text()) if config.exists() else None
     if existing is not None and any(existing.get(k) != v for k, v in settings.items()):

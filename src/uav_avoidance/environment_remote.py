@@ -10,10 +10,11 @@ from .errors import DataUnavailableError, ReadTimeoutError
 
 def _serve(pipe,spec,plugin,allow_test,pid_file,client_file,fault_log,environment_version):
     os.setsid()
-    client_file.write_text(str(os.getpid()),encoding="ascii")
     episode=None
     method="startup"
     try:
+        # Shutdown can remove the worker directory before a spawned client starts.
+        client_file.write_text(str(os.getpid()),encoding="ascii")
         episode=GazeboEpisode(spec,plugin,allow_sealed_test=allow_test,pid_file=pid_file,
                               fault_log=fault_log,environment_version=environment_version)
         pipe.send(("ok",(episode.partition,episode.hover,episode.detector_hover,
