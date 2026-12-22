@@ -80,6 +80,10 @@ def train(args):
         settings.update(family=families[0], observation_version=environment_options["observation_version"])
         if "environment_version" in environment_options:
             settings["environment_version"] = environment_options["environment_version"]
+    if curriculum and "evaluation_checkpoints" in curriculum:
+        settings.update(family=families[-1], observation_version=environment_options["observation_version"],
+                        environment_version=environment_options["environment_version"],
+                        evaluation_checkpoints=curriculum["evaluation_checkpoints"])
     config = out / "configuration.json"
     existing = json.loads(config.read_text()) if config.exists() else None
     if existing is not None and any(existing.get(k) != v for k, v in settings.items()):

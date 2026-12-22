@@ -81,6 +81,7 @@ class EnvironmentConfig:
     startup_telemetry: Path | None = None
     observation_version: str = "v1"
     environment_version: str = "v2"
+    trace_positions: bool = False
 
     def __post_init__(self):
         _check_split(self.split,self.allow_sealed_test)
@@ -102,6 +103,8 @@ class EnvironmentConfig:
             raise ValueError("Invalid margin or normalized action slew limit")
         if not math.isfinite(self.z_action_scale) or not 0<self.z_action_scale<=1:
             raise ValueError("Vertical action scale must be finite and in (0, 1]")
+        if type(self.trace_positions) is not bool:
+            raise ValueError("trace_positions must be Boolean")
         if type(self.prefetch) is not bool or type(self.retry_startup) is not bool:
             raise ValueError("Prefetch and startup retry must be explicit Booleans")
         if not 0<=self.fault_fraction_limit<=1:
@@ -283,8 +286,15 @@ class UAVAvoidanceEnv(gym.Env):
             self.last_metrics["startup_retry"]=initial_startup_fault
         reset_info = dict(self.layout_info)
         if self._tracker.goal_diagnostics is not None:
-            reset_info["goal_diagnostics"] = self._tracker.goal_diagnostics.snapshot()
+            reset_info["goal_diagnostics"] = self._goal_snapshot()
         return data.copy(), reset_info
+
+    def _goal_snapshot(self):
+        diagnostic = self._tracker.goal_diagnostics
+        record = diagnostic.snapshot()
+        if self.config.trace_positions:
+            record["position_m"] = list(diagnostic.position)
+        return record
 
     def _observe(self,tick,velocity):
         return observation(self.layout,tick,velocity,horizon=self.config.cpa_horizon_s,
@@ -324,7 +334,7 @@ class UAVAvoidanceEnv(gym.Env):
         info.update({"reward_terms":terms,"simulation_time_ns":tick.time_ns,"iteration":tick.iteration,
                      "yaw_rad":yaw,"altitude_m":tick.position[2],"sim_fault":False})
         if self._tracker.goal_diagnostics is not None:
-            info["goal_diagnostics"] = self._tracker.goal_diagnostics.snapshot()
+            info["goal_diagnostics"] = self._goal_snapshot()
         terminated,truncated=end_flags(kind)
         if terminated or truncated:
             self._finished=True

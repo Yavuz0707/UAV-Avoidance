@@ -10,6 +10,8 @@ class EpisodeTrace:
         self.samples = [{"decision": 0, "elapsed_sim_ns": 0,
                          "goal_distance_m": initial["goal_distance_m"],
                          "altitude_m": initial["altitude_m"]}]
+        if "position_m" in initial:
+            self.samples[0]["position_m"] = initial["position_m"]
         self.saturated = [0, 0, 0]
         self.absolute_rewards = Counter()
         self.rewards = Counter()
@@ -33,6 +35,8 @@ class EpisodeTrace:
             "applied_z": info["applied_action"][2],
             "body_z_m_s": info["body_twist_m_s"][2],
         })
+        if "position_m" in self.latest:
+            self.samples[-1]["position_m"] = self.latest["position_m"]
         for axis, command in enumerate(proposed):
             self.saturated[axis] += int(abs(command) > 0.95)
         terms = info["reward_terms"]
