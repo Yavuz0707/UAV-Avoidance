@@ -1,0 +1,4002 @@
+[
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 22788223925,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 162,
+    "elapsed_ns": 16188223925,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s1_static",
+    "mode": "oracle",
+    "layout_seed": 200000,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 22788223925,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 16188223925,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 23452108433,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 169,
+    "elapsed_ns": 16852108433,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081993,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s1_static",
+    "mode": "oracle",
+    "layout_seed": 200001,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 23452108433,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 16852108433,
+    "previous_hover_altitude_m": 0.5478148771081993,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 22355323469,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 158,
+    "elapsed_ns": 15755323469,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081996,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s1_static",
+    "mode": "oracle",
+    "layout_seed": 200002,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 22355323469,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 15755323469,
+    "previous_hover_altitude_m": 0.5478148771081996,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 22513177962,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 160,
+    "elapsed_ns": 15913177962,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s1_static",
+    "mode": "oracle",
+    "layout_seed": 200003,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 22513177962,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 15913177962,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 23540981243,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 170,
+    "elapsed_ns": 16940981243,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081989,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s1_static",
+    "mode": "oracle",
+    "layout_seed": 200004,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 23540981243,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 16940981243,
+    "previous_hover_altitude_m": 0.5478148771081989,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 22434005252,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 159,
+    "elapsed_ns": 15834005252,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081991,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s1_static",
+    "mode": "oracle",
+    "layout_seed": 200005,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 22434005252,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 15834005252,
+    "previous_hover_altitude_m": 0.5478148771081991,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 21067890560,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 145,
+    "elapsed_ns": 14467890560,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s1_static",
+    "mode": "oracle",
+    "layout_seed": 200006,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 21067890560,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14467890560,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 20781373175,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 142,
+    "elapsed_ns": 14181373175,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081992,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s1_static",
+    "mode": "oracle",
+    "layout_seed": 200007,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 20781373175,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14181373175,
+    "previous_hover_altitude_m": 0.5478148771081992,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 21008620945,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 145,
+    "elapsed_ns": 14408620945,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081991,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s1_static",
+    "mode": "oracle",
+    "layout_seed": 200008,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 21008620945,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14408620945,
+    "previous_hover_altitude_m": 0.5478148771081991,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 21405108323,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 149,
+    "elapsed_ns": 14805108323,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.547814877108199,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s1_static",
+    "mode": "oracle",
+    "layout_seed": 200009,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 21405108323,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14805108323,
+    "previous_hover_altitude_m": 0.547814877108199,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 12632000000,
+      "identifier": "static_obstacle",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "static_obstacle::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 61,
+    "elapsed_ns": 6032000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s1_static",
+    "mode": "straight",
+    "layout_seed": 200000,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 12632000000,
+      "identifier": "static_obstacle",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "static_obstacle::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 6032000000,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 11596000000,
+      "identifier": "static_obstacle",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "static_obstacle::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 50,
+    "elapsed_ns": 4996000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081993,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s1_static",
+    "mode": "straight",
+    "layout_seed": 200001,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 11596000000,
+      "identifier": "static_obstacle",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "static_obstacle::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 4996000000,
+    "previous_hover_altitude_m": 0.5478148771081993,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 12808000000,
+      "identifier": "static_obstacle",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "static_obstacle::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 63,
+    "elapsed_ns": 6208000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081996,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s1_static",
+    "mode": "straight",
+    "layout_seed": 200002,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 12808000000,
+      "identifier": "static_obstacle",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "static_obstacle::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 6208000000,
+    "previous_hover_altitude_m": 0.5478148771081996,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 12828000000,
+      "identifier": "static_obstacle",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "static_obstacle::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 63,
+    "elapsed_ns": 6228000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s1_static",
+    "mode": "straight",
+    "layout_seed": 200003,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 12828000000,
+      "identifier": "static_obstacle",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "static_obstacle::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 6228000000,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 12084000000,
+      "identifier": "static_obstacle",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "static_obstacle::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 55,
+    "elapsed_ns": 5484000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081989,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s1_static",
+    "mode": "straight",
+    "layout_seed": 200004,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 12084000000,
+      "identifier": "static_obstacle",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "static_obstacle::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 5484000000,
+    "previous_hover_altitude_m": 0.5478148771081989,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 12484000000,
+      "identifier": "static_obstacle",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "static_obstacle::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 59,
+    "elapsed_ns": 5884000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081991,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s1_static",
+    "mode": "straight",
+    "layout_seed": 200005,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 12484000000,
+      "identifier": "static_obstacle",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "static_obstacle::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 5884000000,
+    "previous_hover_altitude_m": 0.5478148771081991,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 21085974626,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 145,
+    "elapsed_ns": 14485974626,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s1_static",
+    "mode": "straight",
+    "layout_seed": 200006,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 21085974626,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14485974626,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 20798656230,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 142,
+    "elapsed_ns": 14198656230,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081992,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s1_static",
+    "mode": "straight",
+    "layout_seed": 200007,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 20798656230,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14198656230,
+    "previous_hover_altitude_m": 0.5478148771081992,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 21026528446,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 145,
+    "elapsed_ns": 14426528446,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081991,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s1_static",
+    "mode": "straight",
+    "layout_seed": 200008,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 21026528446,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14426528446,
+    "previous_hover_altitude_m": 0.5478148771081991,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 21424165048,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 149,
+    "elapsed_ns": 14824165048,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.547814877108199,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s1_static",
+    "mode": "straight",
+    "layout_seed": 200009,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 21424165048,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14824165048,
+    "previous_hover_altitude_m": 0.547814877108199,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 22518501355,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 160,
+    "elapsed_ns": 15918501355,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081995,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s2_narrow_passage",
+    "mode": "oracle",
+    "layout_seed": 200000,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 22518501355,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 15918501355,
+    "previous_hover_altitude_m": 0.5478148771081995,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 22983853433,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 164,
+    "elapsed_ns": 16383853433,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081996,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s2_narrow_passage",
+    "mode": "oracle",
+    "layout_seed": 200001,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 22983853433,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 16383853433,
+    "previous_hover_altitude_m": 0.5478148771081996,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 22973750437,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 164,
+    "elapsed_ns": 16373750437,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s2_narrow_passage",
+    "mode": "oracle",
+    "layout_seed": 200002,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 22973750437,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 16373750437,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 23677788448,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 171,
+    "elapsed_ns": 17077788448,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081995,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s2_narrow_passage",
+    "mode": "oracle",
+    "layout_seed": 200003,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 23677788448,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 17077788448,
+    "previous_hover_altitude_m": 0.5478148771081995,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 22935402552,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 164,
+    "elapsed_ns": 16335402552,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.547814877108199,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s2_narrow_passage",
+    "mode": "oracle",
+    "layout_seed": 200004,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 22935402552,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 16335402552,
+    "previous_hover_altitude_m": 0.547814877108199,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 23668315341,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 171,
+    "elapsed_ns": 17068315341,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081995,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s2_narrow_passage",
+    "mode": "oracle",
+    "layout_seed": 200005,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 23668315341,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 17068315341,
+    "previous_hover_altitude_m": 0.5478148771081995,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 21086160564,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 145,
+    "elapsed_ns": 14486160564,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s2_narrow_passage",
+    "mode": "oracle",
+    "layout_seed": 200006,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 21086160564,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14486160564,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 20909668624,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 144,
+    "elapsed_ns": 14309668624,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081992,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s2_narrow_passage",
+    "mode": "oracle",
+    "layout_seed": 200007,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 20909668624,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14309668624,
+    "previous_hover_altitude_m": 0.5478148771081992,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 21027872024,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 145,
+    "elapsed_ns": 14427872024,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s2_narrow_passage",
+    "mode": "oracle",
+    "layout_seed": 200008,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 21027872024,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14427872024,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 21358968335,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 148,
+    "elapsed_ns": 14758968335,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081993,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s2_narrow_passage",
+    "mode": "oracle",
+    "layout_seed": 200009,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 21358968335,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14758968335,
+    "previous_hover_altitude_m": 0.5478148771081993,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13848000000,
+      "identifier": "wall_upper",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "wall_upper::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 73,
+    "elapsed_ns": 7248000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081995,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s2_narrow_passage",
+    "mode": "straight",
+    "layout_seed": 200000,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13848000000,
+      "identifier": "wall_upper",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "wall_upper::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 7248000000,
+    "previous_hover_altitude_m": 0.5478148771081995,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 12672000000,
+      "identifier": "wall_lower",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "wall_lower::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 61,
+    "elapsed_ns": 6072000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081996,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s2_narrow_passage",
+    "mode": "straight",
+    "layout_seed": 200001,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 12672000000,
+      "identifier": "wall_lower",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "wall_lower::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 6072000000,
+    "previous_hover_altitude_m": 0.5478148771081996,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13756000000,
+      "identifier": "wall_upper",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "wall_upper::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 72,
+    "elapsed_ns": 7156000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s2_narrow_passage",
+    "mode": "straight",
+    "layout_seed": 200002,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13756000000,
+      "identifier": "wall_upper",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "wall_upper::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 7156000000,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13932000000,
+      "identifier": "wall_lower",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "wall_lower::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 74,
+    "elapsed_ns": 7332000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081995,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s2_narrow_passage",
+    "mode": "straight",
+    "layout_seed": 200003,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13932000000,
+      "identifier": "wall_lower",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "wall_lower::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 7332000000,
+    "previous_hover_altitude_m": 0.5478148771081995,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13680000000,
+      "identifier": "wall_upper",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "wall_upper::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 71,
+    "elapsed_ns": 7080000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.547814877108199,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s2_narrow_passage",
+    "mode": "straight",
+    "layout_seed": 200004,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13680000000,
+      "identifier": "wall_upper",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "wall_upper::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 7080000000,
+    "previous_hover_altitude_m": 0.547814877108199,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13224000000,
+      "identifier": "wall_upper",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "wall_upper::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 67,
+    "elapsed_ns": 6624000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081995,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s2_narrow_passage",
+    "mode": "straight",
+    "layout_seed": 200005,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13224000000,
+      "identifier": "wall_upper",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "wall_upper::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 6624000000,
+    "previous_hover_altitude_m": 0.5478148771081995,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 21104622450,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 146,
+    "elapsed_ns": 14504622450,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s2_narrow_passage",
+    "mode": "straight",
+    "layout_seed": 200006,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 21104622450,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14504622450,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 20927188889,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 144,
+    "elapsed_ns": 14327188889,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081992,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s2_narrow_passage",
+    "mode": "straight",
+    "layout_seed": 200007,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 20927188889,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14327188889,
+    "previous_hover_altitude_m": 0.5478148771081992,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 21046153207,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 145,
+    "elapsed_ns": 14446153207,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s2_narrow_passage",
+    "mode": "straight",
+    "layout_seed": 200008,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 21046153207,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14446153207,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 21378069241,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 148,
+    "elapsed_ns": 14778069241,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081993,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s2_narrow_passage",
+    "mode": "straight",
+    "layout_seed": 200009,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 21378069241,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14778069241,
+    "previous_hover_altitude_m": 0.5478148771081993,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 22084250940,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 155,
+    "elapsed_ns": 15484250940,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081995,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s3_encounter",
+    "mode": "oracle",
+    "layout_seed": 200000,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 22084250940,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 15484250940,
+    "previous_hover_altitude_m": 0.5478148771081995,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 23479349788,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 169,
+    "elapsed_ns": 16879349788,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.547814877108199,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s3_encounter",
+    "mode": "oracle",
+    "layout_seed": 200001,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 23479349788,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 16879349788,
+    "previous_hover_altitude_m": 0.547814877108199,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 23386164971,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 168,
+    "elapsed_ns": 16786164971,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s3_encounter",
+    "mode": "oracle",
+    "layout_seed": 200002,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 23386164971,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 16786164971,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 22872974942,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 163,
+    "elapsed_ns": 16272974942,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.547814877108199,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s3_encounter",
+    "mode": "oracle",
+    "layout_seed": 200003,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 22872974942,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 16272974942,
+    "previous_hover_altitude_m": 0.547814877108199,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 21609039276,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 151,
+    "elapsed_ns": 15009039276,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081996,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s3_encounter",
+    "mode": "oracle",
+    "layout_seed": 200004,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 21609039276,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 15009039276,
+    "previous_hover_altitude_m": 0.5478148771081996,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 22073337346,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 155,
+    "elapsed_ns": 15473337346,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081993,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s3_encounter",
+    "mode": "oracle",
+    "layout_seed": 200005,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 22073337346,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 15473337346,
+    "previous_hover_altitude_m": 0.5478148771081993,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 22116919803,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 156,
+    "elapsed_ns": 15516919803,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081991,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s3_encounter",
+    "mode": "oracle",
+    "layout_seed": 200006,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 22116919803,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 15516919803,
+    "previous_hover_altitude_m": 0.5478148771081991,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 20879114224,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 143,
+    "elapsed_ns": 14279114224,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081992,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s3_encounter",
+    "mode": "oracle",
+    "layout_seed": 200007,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 20879114224,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14279114224,
+    "previous_hover_altitude_m": 0.5478148771081992,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 20708295869,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 142,
+    "elapsed_ns": 14108295869,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081991,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s3_encounter",
+    "mode": "oracle",
+    "layout_seed": 200008,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 20708295869,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14108295869,
+    "previous_hover_altitude_m": 0.5478148771081991,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 21556667139,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 150,
+    "elapsed_ns": 14956667139,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s3_encounter",
+    "mode": "oracle",
+    "layout_seed": 200009,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 21556667139,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14956667139,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13492000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 69,
+    "elapsed_ns": 6892000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081995,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s3_encounter",
+    "mode": "straight",
+    "layout_seed": 200000,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13492000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 6892000000,
+    "previous_hover_altitude_m": 0.5478148771081995,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 14292000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 77,
+    "elapsed_ns": 7692000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.547814877108199,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s3_encounter",
+    "mode": "straight",
+    "layout_seed": 200001,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 14292000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 7692000000,
+    "previous_hover_altitude_m": 0.547814877108199,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13204000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 67,
+    "elapsed_ns": 6604000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s3_encounter",
+    "mode": "straight",
+    "layout_seed": 200002,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13204000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 6604000000,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13152000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 66,
+    "elapsed_ns": 6552000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.547814877108199,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s3_encounter",
+    "mode": "straight",
+    "layout_seed": 200003,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13152000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 6552000000,
+    "previous_hover_altitude_m": 0.547814877108199,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 14068000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 75,
+    "elapsed_ns": 7468000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081996,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s3_encounter",
+    "mode": "straight",
+    "layout_seed": 200004,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 14068000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 7468000000,
+    "previous_hover_altitude_m": 0.5478148771081996,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13980000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 74,
+    "elapsed_ns": 7380000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081993,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s3_encounter",
+    "mode": "straight",
+    "layout_seed": 200005,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13980000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 7380000000,
+    "previous_hover_altitude_m": 0.5478148771081993,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13116000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 66,
+    "elapsed_ns": 6516000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081991,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s3_encounter",
+    "mode": "straight",
+    "layout_seed": 200006,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13116000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 6516000000,
+    "previous_hover_altitude_m": 0.5478148771081991,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 20896957399,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 143,
+    "elapsed_ns": 14296957399,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081992,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s3_encounter",
+    "mode": "straight",
+    "layout_seed": 200007,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 20896957399,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14296957399,
+    "previous_hover_altitude_m": 0.5478148771081992,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 20725414026,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 142,
+    "elapsed_ns": 14125414026,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081991,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s3_encounter",
+    "mode": "straight",
+    "layout_seed": 200008,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 20725414026,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14125414026,
+    "previous_hover_altitude_m": 0.5478148771081991,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 21576107578,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 150,
+    "elapsed_ns": 14976107578,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s3_encounter",
+    "mode": "straight",
+    "layout_seed": 200009,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 21576107578,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14976107578,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 23374314466,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 168,
+    "elapsed_ns": 16774314466,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081995,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s4_side_crossing",
+    "mode": "oracle",
+    "layout_seed": 200000,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 23374314466,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 16774314466,
+    "previous_hover_altitude_m": 0.5478148771081995,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 23800031705,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 173,
+    "elapsed_ns": 17200031705,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s4_side_crossing",
+    "mode": "oracle",
+    "layout_seed": 200001,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 23800031705,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 17200031705,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 23381077093,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 168,
+    "elapsed_ns": 16781077093,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081992,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s4_side_crossing",
+    "mode": "oracle",
+    "layout_seed": 200002,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 23381077093,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 16781077093,
+    "previous_hover_altitude_m": 0.5478148771081992,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 23619774295,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 171,
+    "elapsed_ns": 17019774295,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081996,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s4_side_crossing",
+    "mode": "oracle",
+    "layout_seed": 200003,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 23619774295,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 17019774295,
+    "previous_hover_altitude_m": 0.5478148771081996,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 23618309464,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 171,
+    "elapsed_ns": 17018309464,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081989,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s4_side_crossing",
+    "mode": "oracle",
+    "layout_seed": 200004,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 23618309464,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 17018309464,
+    "previous_hover_altitude_m": 0.5478148771081989,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 23573483094,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 170,
+    "elapsed_ns": 16973483094,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081991,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s4_side_crossing",
+    "mode": "oracle",
+    "layout_seed": 200005,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 23573483094,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 16973483094,
+    "previous_hover_altitude_m": 0.5478148771081991,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 26768316292,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 202,
+    "elapsed_ns": 20168316292,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081991,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s4_side_crossing",
+    "mode": "oracle",
+    "layout_seed": 200006,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 26768316292,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 20168316292,
+    "previous_hover_altitude_m": 0.5478148771081991,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 26421121406,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 199,
+    "elapsed_ns": 19821121406,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081991,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s4_side_crossing",
+    "mode": "oracle",
+    "layout_seed": 200007,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 26421121406,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 19821121406,
+    "previous_hover_altitude_m": 0.5478148771081991,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 27329553366,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 208,
+    "elapsed_ns": 20729553366,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081992,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s4_side_crossing",
+    "mode": "oracle",
+    "layout_seed": 200008,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 27329553366,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 20729553366,
+    "previous_hover_altitude_m": 0.5478148771081992,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 25654637378,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 191,
+    "elapsed_ns": 19054637378,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s4_side_crossing",
+    "mode": "oracle",
+    "layout_seed": 200009,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 25654637378,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 19054637378,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13948000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/rotor_2::X3/rotor_2_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 74,
+    "elapsed_ns": 7348000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081995,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s4_side_crossing",
+    "mode": "straight",
+    "layout_seed": 200000,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13948000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/rotor_2::X3/rotor_2_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 7348000000,
+    "previous_hover_altitude_m": 0.5478148771081995,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 12560000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/rotor_0::X3/rotor_0_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 60,
+    "elapsed_ns": 5960000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s4_side_crossing",
+    "mode": "straight",
+    "layout_seed": 200001,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 12560000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/rotor_0::X3/rotor_0_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 5960000000,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 14080000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/rotor_2::X3/rotor_2_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 75,
+    "elapsed_ns": 7480000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081992,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s4_side_crossing",
+    "mode": "straight",
+    "layout_seed": 200002,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 14080000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/rotor_2::X3/rotor_2_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 7480000000,
+    "previous_hover_altitude_m": 0.5478148771081992,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13412000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/rotor_0::X3/rotor_0_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 69,
+    "elapsed_ns": 6812000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081996,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s4_side_crossing",
+    "mode": "straight",
+    "layout_seed": 200003,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13412000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/rotor_0::X3/rotor_0_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 6812000000,
+    "previous_hover_altitude_m": 0.5478148771081996,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13320000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/rotor_0::X3/rotor_0_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 68,
+    "elapsed_ns": 6720000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081989,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s4_side_crossing",
+    "mode": "straight",
+    "layout_seed": 200004,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13320000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/rotor_0::X3/rotor_0_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 6720000000,
+    "previous_hover_altitude_m": 0.5478148771081989,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13424000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/rotor_2::X3/rotor_2_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 69,
+    "elapsed_ns": 6824000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081991,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s4_side_crossing",
+    "mode": "straight",
+    "layout_seed": 200005,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 13424000000,
+      "identifier": "moving_box",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/rotor_2::X3/rotor_2_collision",
+          "moving_box::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 6824000000,
+    "previous_hover_altitude_m": 0.5478148771081991,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 20320296781,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 138,
+    "elapsed_ns": 13720296781,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081991,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s4_side_crossing",
+    "mode": "straight",
+    "layout_seed": 200006,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 20320296781,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 13720296781,
+    "previous_hover_altitude_m": 0.5478148771081991,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 20908026167,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 144,
+    "elapsed_ns": 14308026167,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081991,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s4_side_crossing",
+    "mode": "straight",
+    "layout_seed": 200007,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 20908026167,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14308026167,
+    "previous_hover_altitude_m": 0.5478148771081991,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 21037031464,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 145,
+    "elapsed_ns": 14437031464,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081992,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s4_side_crossing",
+    "mode": "straight",
+    "layout_seed": 200008,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 21037031464,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14437031464,
+    "previous_hover_altitude_m": 0.5478148771081992,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 21585054076,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 150,
+    "elapsed_ns": 14985054076,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s4_side_crossing",
+    "mode": "straight",
+    "layout_seed": 200009,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 21585054076,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14985054076,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 27781973402,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 212,
+    "elapsed_ns": 21181973402,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081995,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s5_multiple_threat",
+    "mode": "oracle",
+    "layout_seed": 200000,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 27781973402,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 21181973402,
+    "previous_hover_altitude_m": 0.5478148771081995,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 27002740843,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 205,
+    "elapsed_ns": 20402740843,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081995,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s5_multiple_threat",
+    "mode": "oracle",
+    "layout_seed": 200001,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 27002740843,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 20402740843,
+    "previous_hover_altitude_m": 0.5478148771081995,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 27322317433,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 208,
+    "elapsed_ns": 20722317433,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081991,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s5_multiple_threat",
+    "mode": "oracle",
+    "layout_seed": 200002,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 27322317433,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 20722317433,
+    "previous_hover_altitude_m": 0.5478148771081991,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 26078393812,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 195,
+    "elapsed_ns": 19478393812,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081993,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s5_multiple_threat",
+    "mode": "oracle",
+    "layout_seed": 200003,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 26078393812,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 19478393812,
+    "previous_hover_altitude_m": 0.5478148771081993,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 26353281940,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 198,
+    "elapsed_ns": 19753281940,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s5_multiple_threat",
+    "mode": "oracle",
+    "layout_seed": 200004,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 26353281940,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 19753281940,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 27041297593,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 205,
+    "elapsed_ns": 20441297593,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081996,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s5_multiple_threat",
+    "mode": "oracle",
+    "layout_seed": 200005,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 27041297593,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 20441297593,
+    "previous_hover_altitude_m": 0.5478148771081996,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 27336061269,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 208,
+    "elapsed_ns": 20736061269,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081991,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s5_multiple_threat",
+    "mode": "oracle",
+    "layout_seed": 200006,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 27336061269,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 20736061269,
+    "previous_hover_altitude_m": 0.5478148771081991,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 26544358734,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 200,
+    "elapsed_ns": 19944358734,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081988,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s5_multiple_threat",
+    "mode": "oracle",
+    "layout_seed": 200007,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 26544358734,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 19944358734,
+    "previous_hover_altitude_m": 0.5478148771081988,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 27095397335,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 205,
+    "elapsed_ns": 20495397335,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s5_multiple_threat",
+    "mode": "oracle",
+    "layout_seed": 200008,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 27095397335,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 20495397335,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 27065603860,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 205,
+    "elapsed_ns": 20465603860,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081989,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s5_multiple_threat",
+    "mode": "oracle",
+    "layout_seed": 200009,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 27065603860,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 20465603860,
+    "previous_hover_altitude_m": 0.5478148771081989,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 11296000000,
+      "identifier": "static_obstacle",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "static_obstacle::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 47,
+    "elapsed_ns": 4696000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081995,
+    "startup_retry": "ReadTimeoutError: No subscriber for /X3/gazebo/command/twist",
+    "kind": "reference",
+    "family": "s5_multiple_threat",
+    "mode": "straight",
+    "layout_seed": 200000,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 11296000000,
+      "identifier": "static_obstacle",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "static_obstacle::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 4696000000,
+    "previous_hover_altitude_m": 0.5478148771081995,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 10760000000,
+      "identifier": "static_obstacle",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "static_obstacle::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 42,
+    "elapsed_ns": 4160000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081995,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s5_multiple_threat",
+    "mode": "straight",
+    "layout_seed": 200001,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 10760000000,
+      "identifier": "static_obstacle",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "static_obstacle::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 4160000000,
+    "previous_hover_altitude_m": 0.5478148771081995,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "restricted_zone",
+    "terminal": {
+      "kind": "restricted_zone",
+      "time_ns": 16401986418,
+      "identifier": "restricted_zone",
+      "depth_m": 0.0009245859564959158,
+      "pairs": []
+    },
+    "strict_success": false,
+    "decisions": 99,
+    "elapsed_ns": 9801986418,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081991,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s5_multiple_threat",
+    "mode": "straight",
+    "layout_seed": 200002,
+    "previous_outcome": "restricted_zone",
+    "previous_terminal": {
+      "kind": "restricted_zone",
+      "time_ns": 16401986418,
+      "identifier": "restricted_zone",
+      "depth_m": 0.0009245859564959158,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 9801986418,
+    "previous_hover_altitude_m": 0.5478148771081991,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "restricted_zone",
+    "terminal": {
+      "kind": "restricted_zone",
+      "time_ns": 15345470427,
+      "identifier": "restricted_zone",
+      "depth_m": 0.001161960381151017,
+      "pairs": []
+    },
+    "strict_success": false,
+    "decisions": 88,
+    "elapsed_ns": 8745470427,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081993,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s5_multiple_threat",
+    "mode": "straight",
+    "layout_seed": 200003,
+    "previous_outcome": "restricted_zone",
+    "previous_terminal": {
+      "kind": "restricted_zone",
+      "time_ns": 15345470427,
+      "identifier": "restricted_zone",
+      "depth_m": 0.001161960381151017,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 8745470427,
+    "previous_hover_altitude_m": 0.5478148771081993,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "physical_collision",
+    "terminal": {
+      "kind": "physical_collision",
+      "time_ns": 10156000000,
+      "identifier": "static_obstacle",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "static_obstacle::body::collision"
+        ]
+      ]
+    },
+    "strict_success": false,
+    "decisions": 36,
+    "elapsed_ns": 3556000000,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s5_multiple_threat",
+    "mode": "straight",
+    "layout_seed": 200004,
+    "previous_outcome": "physical_collision",
+    "previous_terminal": {
+      "kind": "physical_collision",
+      "time_ns": 10156000000,
+      "identifier": "static_obstacle",
+      "depth_m": null,
+      "pairs": [
+        [
+          "x3::X3/base_link::X3/base_link_inertia_collision",
+          "static_obstacle::body::collision"
+        ]
+      ]
+    },
+    "previous_elapsed_ns": 3556000000,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "restricted_zone",
+    "terminal": {
+      "kind": "restricted_zone",
+      "time_ns": 15766182689,
+      "identifier": "restricted_zone",
+      "depth_m": 0.000834633545429897,
+      "pairs": []
+    },
+    "strict_success": false,
+    "decisions": 92,
+    "elapsed_ns": 9166182689,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081996,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s5_multiple_threat",
+    "mode": "straight",
+    "layout_seed": 200005,
+    "previous_outcome": "restricted_zone",
+    "previous_terminal": {
+      "kind": "restricted_zone",
+      "time_ns": 15766182689,
+      "identifier": "restricted_zone",
+      "depth_m": 0.000834633545429897,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 9166182689,
+    "previous_hover_altitude_m": 0.5478148771081996,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 20920624042,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 144,
+    "elapsed_ns": 14320624042,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081991,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s5_multiple_threat",
+    "mode": "straight",
+    "layout_seed": 200006,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 20920624042,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14320624042,
+    "previous_hover_altitude_m": 0.5478148771081991,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 20613747607,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 141,
+    "elapsed_ns": 14013747607,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081988,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s5_multiple_threat",
+    "mode": "straight",
+    "layout_seed": 200007,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 20613747607,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14013747607,
+    "previous_hover_altitude_m": 0.5478148771081988,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 21211265289,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 147,
+    "elapsed_ns": 14611265289,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s5_multiple_threat",
+    "mode": "straight",
+    "layout_seed": 200008,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 21211265289,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14611265289,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 20652740928,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 141,
+    "elapsed_ns": 14052740928,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081989,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "s5_multiple_threat",
+    "mode": "straight",
+    "layout_seed": 200009,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 20652740928,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14052740928,
+    "previous_hover_altitude_m": 0.5478148771081989,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 22729536560,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 162,
+    "elapsed_ns": 16129536560,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "x1_restricted_zone",
+    "mode": "oracle",
+    "layout_seed": 200000,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 22729536560,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 16129536560,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 23354389763,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 168,
+    "elapsed_ns": 16754389763,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081995,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "x1_restricted_zone",
+    "mode": "oracle",
+    "layout_seed": 200001,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 23354389763,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 16754389763,
+    "previous_hover_altitude_m": 0.5478148771081995,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 22570404915,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 160,
+    "elapsed_ns": 15970404915,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081991,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "x1_restricted_zone",
+    "mode": "oracle",
+    "layout_seed": 200002,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 22570404915,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 15970404915,
+    "previous_hover_altitude_m": 0.5478148771081991,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 22631521042,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 161,
+    "elapsed_ns": 16031521042,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.547814877108199,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "x1_restricted_zone",
+    "mode": "oracle",
+    "layout_seed": 200003,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 22631521042,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 16031521042,
+    "previous_hover_altitude_m": 0.547814877108199,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 22656299067,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 161,
+    "elapsed_ns": 16056299067,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081996,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "x1_restricted_zone",
+    "mode": "oracle",
+    "layout_seed": 200004,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 22656299067,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 16056299067,
+    "previous_hover_altitude_m": 0.5478148771081996,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 22255210827,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 157,
+    "elapsed_ns": 15655210827,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081993,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "x1_restricted_zone",
+    "mode": "oracle",
+    "layout_seed": 200005,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 22255210827,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 15655210827,
+    "previous_hover_altitude_m": 0.5478148771081993,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 20704917421,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 142,
+    "elapsed_ns": 14104917421,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081991,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "x1_restricted_zone",
+    "mode": "oracle",
+    "layout_seed": 200006,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 20704917421,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14104917421,
+    "previous_hover_altitude_m": 0.5478148771081991,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 21208880220,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 147,
+    "elapsed_ns": 14608880220,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081993,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "x1_restricted_zone",
+    "mode": "oracle",
+    "layout_seed": 200007,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 21208880220,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14608880220,
+    "previous_hover_altitude_m": 0.5478148771081993,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 20662646548,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 141,
+    "elapsed_ns": 14062646548,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081996,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "x1_restricted_zone",
+    "mode": "oracle",
+    "layout_seed": 200008,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 20662646548,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14062646548,
+    "previous_hover_altitude_m": 0.5478148771081996,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 20891176371,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 143,
+    "elapsed_ns": 14291176371,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081989,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "x1_restricted_zone",
+    "mode": "oracle",
+    "layout_seed": 200009,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 20891176371,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14291176371,
+    "previous_hover_altitude_m": 0.5478148771081989,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "restricted_zone",
+    "terminal": {
+      "kind": "restricted_zone",
+      "time_ns": 11909837731,
+      "identifier": "restricted_zone",
+      "depth_m": 0.0009936182798661042,
+      "pairs": []
+    },
+    "strict_success": false,
+    "decisions": 54,
+    "elapsed_ns": 5309837731,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081994,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "x1_restricted_zone",
+    "mode": "straight",
+    "layout_seed": 200000,
+    "previous_outcome": "restricted_zone",
+    "previous_terminal": {
+      "kind": "restricted_zone",
+      "time_ns": 11909837731,
+      "identifier": "restricted_zone",
+      "depth_m": 0.0009936182798661042,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 5309837731,
+    "previous_hover_altitude_m": 0.5478148771081994,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "restricted_zone",
+    "terminal": {
+      "kind": "restricted_zone",
+      "time_ns": 11288039858,
+      "identifier": "restricted_zone",
+      "depth_m": 0.0018199198023601815,
+      "pairs": []
+    },
+    "strict_success": false,
+    "decisions": 47,
+    "elapsed_ns": 4688039858,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081995,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "x1_restricted_zone",
+    "mode": "straight",
+    "layout_seed": 200001,
+    "previous_outcome": "restricted_zone",
+    "previous_terminal": {
+      "kind": "restricted_zone",
+      "time_ns": 11288039858,
+      "identifier": "restricted_zone",
+      "depth_m": 0.0018199198023601815,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 4688039858,
+    "previous_hover_altitude_m": 0.5478148771081995,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "restricted_zone",
+    "terminal": {
+      "kind": "restricted_zone",
+      "time_ns": 13047390991,
+      "identifier": "restricted_zone",
+      "depth_m": 0.000279849693724854,
+      "pairs": []
+    },
+    "strict_success": false,
+    "decisions": 65,
+    "elapsed_ns": 6447390991,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081991,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "x1_restricted_zone",
+    "mode": "straight",
+    "layout_seed": 200002,
+    "previous_outcome": "restricted_zone",
+    "previous_terminal": {
+      "kind": "restricted_zone",
+      "time_ns": 13047390991,
+      "identifier": "restricted_zone",
+      "depth_m": 0.000279849693724854,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 6447390991,
+    "previous_hover_altitude_m": 0.5478148771081991,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "restricted_zone",
+    "terminal": {
+      "kind": "restricted_zone",
+      "time_ns": 11212707107,
+      "identifier": "restricted_zone",
+      "depth_m": 0.0015129770253269337,
+      "pairs": []
+    },
+    "strict_success": false,
+    "decisions": 47,
+    "elapsed_ns": 4612707107,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.547814877108199,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "x1_restricted_zone",
+    "mode": "straight",
+    "layout_seed": 200003,
+    "previous_outcome": "restricted_zone",
+    "previous_terminal": {
+      "kind": "restricted_zone",
+      "time_ns": 11212707107,
+      "identifier": "restricted_zone",
+      "depth_m": 0.0015129770253269337,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 4612707107,
+    "previous_hover_altitude_m": 0.547814877108199,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "restricted_zone",
+    "terminal": {
+      "kind": "restricted_zone",
+      "time_ns": 13176732510,
+      "identifier": "restricted_zone",
+      "depth_m": 0.0015015048070107229,
+      "pairs": []
+    },
+    "strict_success": false,
+    "decisions": 66,
+    "elapsed_ns": 6576732510,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081996,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "x1_restricted_zone",
+    "mode": "straight",
+    "layout_seed": 200004,
+    "previous_outcome": "restricted_zone",
+    "previous_terminal": {
+      "kind": "restricted_zone",
+      "time_ns": 13176732510,
+      "identifier": "restricted_zone",
+      "depth_m": 0.0015015048070107229,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 6576732510,
+    "previous_hover_altitude_m": 0.5478148771081996,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "restricted_zone",
+    "terminal": {
+      "kind": "restricted_zone",
+      "time_ns": 12054069241,
+      "identifier": "restricted_zone",
+      "depth_m": 0.0008870700078802418,
+      "pairs": []
+    },
+    "strict_success": false,
+    "decisions": 55,
+    "elapsed_ns": 5454069241,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081993,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "x1_restricted_zone",
+    "mode": "straight",
+    "layout_seed": 200005,
+    "previous_outcome": "restricted_zone",
+    "previous_terminal": {
+      "kind": "restricted_zone",
+      "time_ns": 12054069241,
+      "identifier": "restricted_zone",
+      "depth_m": 0.0008870700078802418,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 5454069241,
+    "previous_hover_altitude_m": 0.5478148771081993,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 20722272874,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 142,
+    "elapsed_ns": 14122272874,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081991,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "x1_restricted_zone",
+    "mode": "straight",
+    "layout_seed": 200006,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 20722272874,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14122272874,
+    "previous_hover_altitude_m": 0.5478148771081991,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 21227245709,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 147,
+    "elapsed_ns": 14627245709,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081993,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "x1_restricted_zone",
+    "mode": "straight",
+    "layout_seed": 200007,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 21227245709,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14627245709,
+    "previous_hover_altitude_m": 0.5478148771081993,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 20679975784,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 141,
+    "elapsed_ns": 14079975784,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081996,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "x1_restricted_zone",
+    "mode": "straight",
+    "layout_seed": 200008,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 20679975784,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14079975784,
+    "previous_hover_altitude_m": 0.5478148771081996,
+    "elapsed_delta_ns": 0
+  },
+  {
+    "outcome": "goal",
+    "terminal": {
+      "kind": "goal",
+      "time_ns": 20908625628,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "strict_success": true,
+    "decisions": 144,
+    "elapsed_ns": 14308625628,
+    "goal_altitude_m": 0.55,
+    "hover_altitude_m": 0.5478148771081989,
+    "startup_retry": null,
+    "kind": "reference",
+    "family": "x1_restricted_zone",
+    "mode": "straight",
+    "layout_seed": 200009,
+    "previous_outcome": "goal",
+    "previous_terminal": {
+      "kind": "goal",
+      "time_ns": 20908625628,
+      "identifier": "destination",
+      "depth_m": null,
+      "pairs": []
+    },
+    "previous_elapsed_ns": 14308625628,
+    "previous_hover_altitude_m": 0.5478148771081989,
+    "elapsed_delta_ns": 0
+  }
+]

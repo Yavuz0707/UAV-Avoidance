@@ -1,0 +1,562 @@
+{
+  "repeatability": {
+    "kind": "repeatability",
+    "resets": 5,
+    "actions_per_reset": 30,
+    "matched_ticks_per_reset": 751,
+    "max_deviation_m": 0.0,
+    "hover_altitudes_m": [
+      0.5478148771081995,
+      0.5478148771081995,
+      0.5478148771081995,
+      0.5478148771081995,
+      0.5478148771081995
+    ],
+    "prepared_handoffs": 5,
+    "trace_sha256": "2d8646ae320b11848ef1bcb532fa56af8fefb116fa13d34c475bd18c29b3ce03"
+  },
+  "reference": [
+    {
+      "family": "s1_static",
+      "mode": "oracle",
+      "outcomes": {
+        "goal": 10
+      },
+      "category_mismatches": 0,
+      "terminal_mismatches": 0,
+      "max_elapsed_delta_ns": 0,
+      "max_hover_delta_m": 0.0,
+      "retries": 0
+    },
+    {
+      "family": "s1_static",
+      "mode": "straight",
+      "outcomes": {
+        "physical_collision": 6,
+        "goal": 4
+      },
+      "category_mismatches": 0,
+      "terminal_mismatches": 0,
+      "max_elapsed_delta_ns": 0,
+      "max_hover_delta_m": 0.0,
+      "retries": 0
+    },
+    {
+      "family": "s2_narrow_passage",
+      "mode": "oracle",
+      "outcomes": {
+        "goal": 10
+      },
+      "category_mismatches": 0,
+      "terminal_mismatches": 0,
+      "max_elapsed_delta_ns": 0,
+      "max_hover_delta_m": 0.0,
+      "retries": 0
+    },
+    {
+      "family": "s2_narrow_passage",
+      "mode": "straight",
+      "outcomes": {
+        "physical_collision": 6,
+        "goal": 4
+      },
+      "category_mismatches": 0,
+      "terminal_mismatches": 0,
+      "max_elapsed_delta_ns": 0,
+      "max_hover_delta_m": 0.0,
+      "retries": 0
+    },
+    {
+      "family": "s3_encounter",
+      "mode": "oracle",
+      "outcomes": {
+        "goal": 10
+      },
+      "category_mismatches": 0,
+      "terminal_mismatches": 0,
+      "max_elapsed_delta_ns": 0,
+      "max_hover_delta_m": 0.0,
+      "retries": 0
+    },
+    {
+      "family": "s3_encounter",
+      "mode": "straight",
+      "outcomes": {
+        "physical_collision": 7,
+        "goal": 3
+      },
+      "category_mismatches": 0,
+      "terminal_mismatches": 0,
+      "max_elapsed_delta_ns": 0,
+      "max_hover_delta_m": 0.0,
+      "retries": 0
+    },
+    {
+      "family": "s4_side_crossing",
+      "mode": "oracle",
+      "outcomes": {
+        "goal": 10
+      },
+      "category_mismatches": 0,
+      "terminal_mismatches": 0,
+      "max_elapsed_delta_ns": 0,
+      "max_hover_delta_m": 0.0,
+      "retries": 0
+    },
+    {
+      "family": "s4_side_crossing",
+      "mode": "straight",
+      "outcomes": {
+        "physical_collision": 6,
+        "goal": 4
+      },
+      "category_mismatches": 0,
+      "terminal_mismatches": 0,
+      "max_elapsed_delta_ns": 0,
+      "max_hover_delta_m": 0.0,
+      "retries": 0
+    },
+    {
+      "family": "s5_multiple_threat",
+      "mode": "oracle",
+      "outcomes": {
+        "goal": 10
+      },
+      "category_mismatches": 0,
+      "terminal_mismatches": 0,
+      "max_elapsed_delta_ns": 0,
+      "max_hover_delta_m": 0.0,
+      "retries": 0
+    },
+    {
+      "family": "s5_multiple_threat",
+      "mode": "straight",
+      "outcomes": {
+        "physical_collision": 3,
+        "restricted_zone": 3,
+        "goal": 4
+      },
+      "category_mismatches": 0,
+      "terminal_mismatches": 0,
+      "max_elapsed_delta_ns": 0,
+      "max_hover_delta_m": 0.0,
+      "retries": 1
+    },
+    {
+      "family": "x1_restricted_zone",
+      "mode": "oracle",
+      "outcomes": {
+        "goal": 10
+      },
+      "category_mismatches": 0,
+      "terminal_mismatches": 0,
+      "max_elapsed_delta_ns": 0,
+      "max_hover_delta_m": 0.0,
+      "retries": 0
+    },
+    {
+      "family": "x1_restricted_zone",
+      "mode": "straight",
+      "outcomes": {
+        "restricted_zone": 6,
+        "goal": 4
+      },
+      "category_mismatches": 0,
+      "terminal_mismatches": 0,
+      "max_elapsed_delta_ns": 0,
+      "max_hover_delta_m": 0.0,
+      "retries": 0
+    }
+  ],
+  "replicas": [
+    {
+      "stage": "S2",
+      "seed": 0,
+      "version": "v2",
+      "strict": 18,
+      "physical": 0,
+      "zone": 0,
+      "boundary": 30,
+      "timeout": 2,
+      "total_violations": 30,
+      "lower": 30,
+      "lower_share": 0.6,
+      "lower_share_of_boundary": 1.0,
+      "historical_success": 11,
+      "historical_violation": 39,
+      "gates": {
+        "absolute_success_floor": false,
+        "historical_success_floor": true,
+        "violation_ceiling": true
+      },
+      "gate_pass": false,
+      "terminal_ids": {
+        "z_min": 30,
+        "destination": 18,
+        "time_limit": 2
+      },
+      "collapse": false,
+      "non_solving": false,
+      "saved_v2_mismatches": [],
+      "transitions": {
+        "flight_boundary->flight_boundary": 30,
+        "goal->goal": 18,
+        "timeout->timeout": 2
+      },
+      "retries": 0
+    },
+    {
+      "stage": "S2",
+      "seed": 0,
+      "version": "v3",
+      "strict": 27,
+      "physical": 0,
+      "zone": 0,
+      "boundary": 4,
+      "timeout": 19,
+      "total_violations": 4,
+      "lower": 4,
+      "lower_share": 0.08,
+      "lower_share_of_boundary": 1.0,
+      "historical_success": 11,
+      "historical_violation": 39,
+      "gates": {
+        "absolute_success_floor": true,
+        "historical_success_floor": true,
+        "violation_ceiling": true
+      },
+      "gate_pass": true,
+      "terminal_ids": {
+        "time_limit": 19,
+        "destination": 27,
+        "z_min": 4
+      },
+      "collapse": false,
+      "non_solving": false,
+      "saved_v2_mismatches": [
+        200000,
+        200002,
+        200005,
+        200006,
+        200010,
+        200011,
+        200012,
+        200014,
+        200015,
+        200017,
+        200018,
+        200019,
+        200020,
+        200021,
+        200024,
+        200028,
+        200029,
+        200030,
+        200032,
+        200034,
+        200035,
+        200039,
+        200040,
+        200042,
+        200044,
+        200045
+      ],
+      "transitions": {
+        "flight_boundary->flight_boundary": 4,
+        "flight_boundary->goal": 9,
+        "flight_boundary->timeout": 17,
+        "goal->goal": 18,
+        "timeout->timeout": 2
+      },
+      "retries": 0
+    },
+    {
+      "stage": "S2",
+      "seed": 1,
+      "version": "v2",
+      "strict": 29,
+      "physical": 0,
+      "zone": 0,
+      "boundary": 21,
+      "timeout": 0,
+      "total_violations": 21,
+      "lower": 21,
+      "lower_share": 0.42,
+      "lower_share_of_boundary": 1.0,
+      "historical_success": 33,
+      "historical_violation": 17,
+      "gates": {
+        "absolute_success_floor": true,
+        "historical_success_floor": false,
+        "violation_ceiling": false
+      },
+      "gate_pass": false,
+      "terminal_ids": {
+        "z_min": 21,
+        "destination": 29
+      },
+      "collapse": false,
+      "non_solving": false,
+      "saved_v2_mismatches": [],
+      "transitions": {
+        "flight_boundary->flight_boundary": 21,
+        "goal->goal": 29
+      },
+      "retries": 0
+    },
+    {
+      "stage": "S2",
+      "seed": 1,
+      "version": "v3",
+      "strict": 28,
+      "physical": 0,
+      "zone": 0,
+      "boundary": 20,
+      "timeout": 2,
+      "total_violations": 20,
+      "lower": 20,
+      "lower_share": 0.4,
+      "lower_share_of_boundary": 1.0,
+      "historical_success": 33,
+      "historical_violation": 17,
+      "gates": {
+        "absolute_success_floor": true,
+        "historical_success_floor": false,
+        "violation_ceiling": false
+      },
+      "gate_pass": false,
+      "terminal_ids": {
+        "z_min": 20,
+        "destination": 28,
+        "time_limit": 2
+      },
+      "collapse": false,
+      "non_solving": false,
+      "saved_v2_mismatches": [
+        200021,
+        200033,
+        200038
+      ],
+      "transitions": {
+        "flight_boundary->flight_boundary": 19,
+        "flight_boundary->timeout": 2,
+        "goal->flight_boundary": 1,
+        "goal->goal": 28
+      },
+      "retries": 1
+    },
+    {
+      "stage": "S5",
+      "seed": 0,
+      "version": "v2",
+      "strict": 6,
+      "physical": 11,
+      "zone": 16,
+      "boundary": 1,
+      "timeout": 16,
+      "total_violations": 28,
+      "lower": 0,
+      "lower_share": 0.0,
+      "lower_share_of_boundary": 0.0,
+      "historical_success": 3,
+      "historical_violation": 45,
+      "gates": {
+        "absolute_success_floor": false,
+        "historical_success_floor": true,
+        "violation_ceiling": true
+      },
+      "gate_pass": false,
+      "terminal_ids": {
+        "x_max": 1,
+        "time_limit": 16,
+        "restricted_zone": 16,
+        "moving_box": 7,
+        "static_obstacle": 4,
+        "destination": 6
+      },
+      "collapse": true,
+      "non_solving": false,
+      "saved_v2_mismatches": [],
+      "transitions": {
+        "flight_boundary->flight_boundary": 1,
+        "goal->goal": 6,
+        "physical_collision->physical_collision": 11,
+        "restricted_zone->restricted_zone": 16,
+        "timeout->timeout": 16
+      },
+      "retries": 0
+    },
+    {
+      "stage": "S5",
+      "seed": 0,
+      "version": "v3",
+      "strict": 9,
+      "physical": 6,
+      "zone": 22,
+      "boundary": 1,
+      "timeout": 12,
+      "total_violations": 29,
+      "lower": 0,
+      "lower_share": 0.0,
+      "lower_share_of_boundary": 0.0,
+      "historical_success": 3,
+      "historical_violation": 45,
+      "gates": {
+        "absolute_success_floor": false,
+        "historical_success_floor": true,
+        "violation_ceiling": true
+      },
+      "gate_pass": false,
+      "terminal_ids": {
+        "x_max": 1,
+        "destination": 9,
+        "restricted_zone": 22,
+        "static_obstacle": 4,
+        "time_limit": 12,
+        "moving_box": 2
+      },
+      "collapse": true,
+      "non_solving": false,
+      "saved_v2_mismatches": [
+        200001,
+        200003,
+        200012,
+        200013,
+        200014,
+        200016,
+        200018,
+        200019,
+        200021,
+        200023,
+        200024,
+        200025,
+        200026,
+        200027,
+        200035,
+        200037,
+        200045,
+        200046
+      ],
+      "transitions": {
+        "flight_boundary->flight_boundary": 1,
+        "goal->goal": 4,
+        "goal->restricted_zone": 2,
+        "physical_collision->goal": 3,
+        "physical_collision->physical_collision": 6,
+        "physical_collision->restricted_zone": 1,
+        "physical_collision->timeout": 1,
+        "restricted_zone->restricted_zone": 13,
+        "restricted_zone->timeout": 3,
+        "timeout->goal": 2,
+        "timeout->restricted_zone": 6,
+        "timeout->timeout": 8
+      },
+      "retries": 0
+    },
+    {
+      "stage": "S5",
+      "seed": 1,
+      "version": "v2",
+      "strict": 14,
+      "physical": 17,
+      "zone": 5,
+      "boundary": 14,
+      "timeout": 0,
+      "total_violations": 36,
+      "lower": 1,
+      "lower_share": 0.02,
+      "lower_share_of_boundary": 0.07142857142857142,
+      "historical_success": 0,
+      "historical_violation": 49,
+      "gates": {
+        "absolute_success_floor": false,
+        "historical_success_floor": true,
+        "violation_ceiling": true
+      },
+      "gate_pass": false,
+      "terminal_ids": {
+        "x_max": 13,
+        "destination": 14,
+        "moving_box": 13,
+        "static_obstacle": 4,
+        "restricted_zone": 5,
+        "z_min": 1
+      },
+      "collapse": false,
+      "non_solving": false,
+      "saved_v2_mismatches": [],
+      "transitions": {
+        "flight_boundary->flight_boundary": 14,
+        "goal->goal": 14,
+        "physical_collision->physical_collision": 17,
+        "restricted_zone->restricted_zone": 5
+      },
+      "retries": 0
+    },
+    {
+      "stage": "S5",
+      "seed": 1,
+      "version": "v3",
+      "strict": 13,
+      "physical": 17,
+      "zone": 10,
+      "boundary": 10,
+      "timeout": 0,
+      "total_violations": 37,
+      "lower": 0,
+      "lower_share": 0.0,
+      "lower_share_of_boundary": 0.0,
+      "historical_success": 0,
+      "historical_violation": 49,
+      "gates": {
+        "absolute_success_floor": false,
+        "historical_success_floor": true,
+        "violation_ceiling": true
+      },
+      "gate_pass": false,
+      "terminal_ids": {
+        "static_obstacle": 7,
+        "destination": 13,
+        "restricted_zone": 10,
+        "x_max": 10,
+        "moving_box": 10
+      },
+      "collapse": false,
+      "non_solving": false,
+      "saved_v2_mismatches": [
+        200000,
+        200003,
+        200010,
+        200015,
+        200019,
+        200021,
+        200025,
+        200031,
+        200037,
+        200039,
+        200040
+      ],
+      "transitions": {
+        "flight_boundary->flight_boundary": 10,
+        "flight_boundary->goal": 3,
+        "flight_boundary->physical_collision": 1,
+        "goal->goal": 10,
+        "goal->physical_collision": 2,
+        "goal->restricted_zone": 2,
+        "physical_collision->physical_collision": 14,
+        "physical_collision->restricted_zone": 3,
+        "restricted_zone->restricted_zone": 5
+      },
+      "retries": 0
+    }
+  ],
+  "first_attempt_errors": [
+    {
+      "case": [
+        "repeatability"
+      ],
+      "error": "TypeError: RemoteEpisode.__init__() got an unexpected keyword argument 'environment_version'"
+    }
+  ],
+  "inputs_sha256": "f673ed0873545aab88b96dd5e62843085e89559fe596aedeee61625d80899d5f"
+}

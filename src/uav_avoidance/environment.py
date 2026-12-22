@@ -14,6 +14,7 @@ import numpy as np
 from .environment_contract import OBSERVATION_SIZES, RewardWeights, applied_action, end_flags, observation, cpa
 from .environment_contract import reward_terms
 from .environment_prefetch import PreparedServer
+from .environment_profile import apply_environment_profile, environment_profile
 from .environment_remote import RemoteEpisode
 from .environment_session import GazeboEpisode, episode_fault, measured_velocity
 from .errors import DataUnavailableError, ReadTimeoutError
@@ -79,9 +80,11 @@ class EnvironmentConfig:
     retry_startup: bool = False
     startup_telemetry: Path | None = None
     observation_version: str = "v1"
+    environment_version: str = "v2"
 
     def __post_init__(self):
         _check_split(self.split,self.allow_sealed_test)
+        environment_profile(self.environment_version)
         if not isinstance(self.observation_version, str) or self.observation_version not in OBSERVATION_SIZES:
             raise ValueError(f"Unknown observation version: {self.observation_version!r}")
         band = self.goal_diagnostics_band
@@ -159,6 +162,8 @@ class UAVAvoidanceEnv(gym.Env):
         if path is not None and self.config.prefetch:
             path=path.with_name(f"{path.name}.{next(self._session_serial)}")
         options = {"allow_sealed_test": self.config.allow_sealed_test, "pid_file": path}
+        if self.config.environment_version != "v2":
+            options["environment_version"] = self.config.environment_version
         if self.config.fault_log is not None and self._session_factory in (GazeboEpisode, RemoteEpisode):
             options["fault_log"] = self.config.fault_log
         return self._session_factory(spec, self.config.plugin, **options)
@@ -196,13 +201,17 @@ class UAVAvoidanceEnv(gym.Env):
             layout_seed=int(rng.integers(limits[0],limits[1]+1))
         return family,split,layout_seed
 
+    def _make_spec(self, key):
+        base = generate(*key, allow_test=self.config.allow_sealed_test)
+        return apply_environment_profile(base, self.config.environment_version)
+
     def prepare_next(self, *, seed=None, options=None):
         if self._prepared is None:
             return
         # Draw from a disposable RNG with the same state reset would use.
         rng=np.random.default_rng(seed) if seed is not None else deepcopy(self.np_random)
         key=self._draw(options,rng)
-        self._prepared.prepare(key,generate(*key,allow_test=self.config.allow_sealed_test))
+        self._prepared.prepare(key,self._make_spec(key))
 
     def reset(self, *, seed=None, options=None):
         if self.fault_budget.exceeded:
@@ -210,7 +219,7 @@ class UAVAvoidanceEnv(gym.Env):
         super().reset(seed=seed)
         key=self._draw(options,self.np_random)
         family,split,layout_seed=key
-        spec=generate(*key,allow_test=self.config.allow_sealed_test)
+        spec=self._make_spec(key)
         started=time.perf_counter()
         self._close_active()
         prefetch_fault=None
@@ -218,6 +227,8 @@ class UAVAvoidanceEnv(gym.Env):
         prefetched=ready=False
         self.layout_info={"layout_id":f"{family}/{split}/{layout_seed}","family":family,
                           "split":split,"layout_seed":layout_seed}
+        if self.config.environment_version != "v2":
+            self.layout_info["environment_version"] = self.config.environment_version
         self.layout=spec.layout
         try:
             if self._prepared is not None:

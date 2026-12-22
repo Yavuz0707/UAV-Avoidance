@@ -12,6 +12,10 @@ from uuid import uuid4
 from xml.etree import ElementTree as ET
 
 from .adapters.x3_control import X3Control
+from .environment_profile import (
+    V3_HOVER_ALTITUDE_TOLERANCE_M, V3_HOVER_SPAN_TOLERANCE_M, V3_HOVER_SPEED_TOLERANCE_M_S,
+    V3_HOVER_WINDOW_TICKS, environment_profile,
+)
 from .errors import DataUnavailableError, ReadTimeoutError
 from .fault_journal import write_fault
 from .functional_detectors import Ledger, Tick
@@ -93,9 +97,11 @@ class GazeboEpisode:
     SETTLE_S=0.025
     STEPS=25
 
-    def __init__(self, spec, plugin, *, allow_sealed_test=False, verification="light", pid_file=None, fault_log=None):
+    def __init__(self, spec, plugin, *, allow_sealed_test=False, verification="light",
+                 pid_file=None, fault_log=None, environment_version="v2"):
         if spec.layout.split=="test" and not allow_sealed_test:
             raise PermissionError("Sealed test simulations require explicit opt-in")
+        profile = environment_profile(environment_version)
         self.partition=f"task138-{uuid4().hex}"
         self._temp=tempfile.TemporaryDirectory(prefix="task138-world-")
         self._pid_file=pid_file
@@ -132,7 +138,7 @@ class GazeboEpisode:
             begin=self.control.pause()
             if begin.iterations!=0 or begin.timestamp.nanoseconds!=0:
                 raise DataUnavailableError("Fresh layout did not begin paused at iteration zero")
-            self.control.send_twist(0,0,.1,0)
+            self.control.send_twist(0,0,profile.climb_speed_m_s,0)
             time.sleep(.05)
             self.control.step(1000)
             self.control.send_twist(0,0,0,0)
@@ -144,6 +150,12 @@ class GazeboEpisode:
             self.hover_velocity=measured_velocity(ticks[-2],self.hover)
             if not 0.38<=self.hover.position[2]<=0.70 or self.detector_hover.pairs:
                 raise DataUnavailableError("Fresh layout did not reach a valid hover")
+            if environment_version == "v3":
+                recent_altitudes = [tick.position[2] for tick in ticks[-V3_HOVER_WINDOW_TICKS:]]
+                if (abs(self.hover.position[2]-profile.altitude_m) > V3_HOVER_ALTITUDE_TOLERANCE_M
+                        or abs(self.hover_velocity[2]) > V3_HOVER_SPEED_TOLERANCE_M_S
+                        or max(recent_altitudes)-min(recent_altitudes) > V3_HOVER_SPAN_TOLERANCE_M):
+                    raise DataUnavailableError("Environment v3 warmup did not settle at the configured altitude")
             self.startup_wall_s=time.perf_counter()-started
             self._boundary=end
         except BaseException as error:

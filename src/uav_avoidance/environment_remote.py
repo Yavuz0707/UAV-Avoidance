@@ -8,13 +8,14 @@ from .environment_session import GazeboEpisode, signal_group
 from .errors import DataUnavailableError, ReadTimeoutError
 
 
-def _serve(pipe,spec,plugin,allow_test,pid_file,client_file,fault_log):
+def _serve(pipe,spec,plugin,allow_test,pid_file,client_file,fault_log,environment_version):
     os.setsid()
     client_file.write_text(str(os.getpid()),encoding="ascii")
     episode=None
     method="startup"
     try:
-        episode=GazeboEpisode(spec,plugin,allow_sealed_test=allow_test,pid_file=pid_file,fault_log=fault_log)
+        episode=GazeboEpisode(spec,plugin,allow_sealed_test=allow_test,pid_file=pid_file,
+                              fault_log=fault_log,environment_version=environment_version)
         pipe.send(("ok",(episode.partition,episode.hover,episode.detector_hover,
                          episode.hover_velocity,episode.startup_wall_s)))
         while True:
@@ -44,14 +45,16 @@ def _serve(pipe,spec,plugin,allow_test,pid_file,client_file,fault_log):
 class RemoteEpisode:
     """Carry tick evidence over a pipe with no shared native-client threads."""
 
-    def __init__(self,spec,plugin,*,allow_sealed_test=False,pid_file,fault_log=None):
+    def __init__(self,spec,plugin,*,allow_sealed_test=False,pid_file,fault_log=None,
+                 environment_version="v2"):
         ctx=mp.get_context("spawn")
         own,peer=ctx.Pipe()
         self._pipe=own
         self._pid_file=pid_file
         self._client_file=pid_file.with_name(pid_file.name+".client")
         self._child=ctx.Process(target=_serve,
-                                args=(peer,spec,plugin,allow_sealed_test,pid_file,self._client_file,fault_log),
+                                args=(peer,spec,plugin,allow_sealed_test,pid_file,self._client_file,fault_log,
+                                      environment_version),
                                 daemon=True)
         self._child.start()
         peer.close()
