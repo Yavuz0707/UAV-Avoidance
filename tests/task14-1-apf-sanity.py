@@ -17,12 +17,12 @@ from uav_avoidance.functional_scenarios_v2 import catalog
 
 
 def run_episode(job):
-    family, seed, fault_log = job
+    family, seed, fault_log, *options = job
     cfg = EnvironmentConfig(Path("/plugin.so"), split="validation", families=(family,),
                             environment_version="v3", observation_version="v2", z_action_scale=.25,
                             slew_delta=.5, reward=RewardWeights(progress=2.),
                             retry_startup=True, fault_log=fault_log)
-    policy = APFPolicy()
+    policy = APFPolicy(*options)
     decision_ns, step_ms, gazebo_ms = [], [], []
     with UAVAvoidanceEnv(cfg) as env:
         obs, _ = env.reset(seed=seed, options={"layout_seed": seed})
