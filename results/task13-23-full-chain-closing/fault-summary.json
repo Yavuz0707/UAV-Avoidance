@@ -1,0 +1,227 @@
+{
+  "raw_records": {
+    "gazebo_startup": 25,
+    "environment_prefetch": 24,
+    "startup_retry": 24,
+    "vector_prefetch": 24,
+    "startup_not_retried": 2
+  },
+  "retries_by_stage": {
+    "S1": 3,
+    "S3": 3,
+    "S4": 3,
+    "S5": 13,
+    "X1": 2
+  },
+  "retries_by_split": {
+    "train": 8,
+    "validation": 16
+  },
+  "retries_by_utc_hour": {
+    "6": 2,
+    "10": 8,
+    "8": 2,
+    "7": 4,
+    "11": 2,
+    "13": 4,
+    "9": 1,
+    "12": 1
+  },
+  "retry_reasons": {
+    "DataUnavailableError: ReadTimeoutError: No subscriber for /X3/gazebo/command/twist": 12,
+    "DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline": 9,
+    "DataUnavailableError: Gazebo client process closed its pipe": 1,
+    "DataUnavailableError: ReadTimeoutError: No successful response from /gazebo/worlds before the deadline": 2
+  },
+  "discarded_speculative": [
+    {
+      "chain_stage": "S5",
+      "training_seed": 0,
+      "utc": "2026-12-23T07:40:58.414657+00:00",
+      "journal_stage": "startup_not_retried",
+      "split": "validation",
+      "layout_family": "s4_side_crossing",
+      "layout_seed": 200014,
+      "reason": "DataUnavailableError: ReadTimeoutError: No subscriber for /X3/gazebo/command/twist",
+      "scored": false,
+      "worker": null,
+      "pid": 2348741,
+      "disposition": "discarded speculative startup",
+      "disposition_utc": "2026-12-23T07:40:58.414657+00:00",
+      "startup_overlap_at_begin": 11
+    },
+    {
+      "chain_stage": "S5",
+      "training_seed": 1,
+      "utc": "2026-12-23T10:54:22.962643+00:00",
+      "journal_stage": "startup_not_retried",
+      "split": "validation",
+      "layout_family": "s1_static",
+      "layout_seed": 200013,
+      "reason": "DataUnavailableError: ReadTimeoutError: No qualifying X3 boundary clock before the deadline",
+      "scored": false,
+      "worker": null,
+      "pid": 1492728,
+      "disposition": "discarded speculative startup",
+      "disposition_utc": "2026-12-23T10:54:22.962643+00:00",
+      "startup_overlap_at_begin": 13
+    }
+  ],
+  "complete_startup_intervals": 37129,
+  "incomplete_startup_intervals": 562,
+  "startup_results_by_overlap": {
+    "1": {
+      "ready": 135
+    },
+    "2": {
+      "ready": 414
+    },
+    "3": {
+      "ready": 480
+    },
+    "4": {
+      "ready": 355
+    },
+    "5": {
+      "ready": 47
+    },
+    "6": {
+      "ready": 267
+    },
+    "7": {
+      "ready": 860
+    },
+    "8": {
+      "ready": 1256
+    },
+    "9": {
+      "ready": 1402
+    },
+    "10": {
+      "ready": 681
+    },
+    "11": {
+      "ready": 731,
+      "error": 1
+    },
+    "12": {
+      "ready": 582
+    },
+    "13": {
+      "ready": 2648,
+      "error": 2
+    },
+    "14": {
+      "ready": 6608,
+      "error": 3
+    },
+    "15": {
+      "ready": 7844,
+      "error": 3
+    },
+    "16": {
+      "ready": 6446,
+      "error": 8
+    },
+    "17": {
+      "ready": 1041,
+      "error": 1
+    },
+    "18": {
+      "ready": 1098
+    },
+    "19": {
+      "ready": 1687,
+      "error": 1
+    },
+    "20": {
+      "ready": 2515,
+      "error": 7
+    },
+    "21": {
+      "ready": 6
+    }
+  },
+  "startup_results_by_utc_hour": {
+    "11": {
+      "ready": 5438,
+      "error": 2
+    },
+    "12": {
+      "ready": 8405,
+      "error": 1
+    },
+    "13": {
+      "ready": 7100,
+      "error": 4
+    },
+    "7": {
+      "ready": 6683,
+      "error": 5
+    },
+    "8": {
+      "ready": 4076,
+      "error": 2
+    },
+    "9": {
+      "ready": 419,
+      "error": 1
+    },
+    "10": {
+      "ready": 4638,
+      "error": 9
+    },
+    "17": {
+      "ready": 29
+    },
+    "6": {
+      "ready": 315,
+      "error": 2
+    }
+  },
+  "startup_results_by_stage": {
+    "S1": {
+      "ready": 5361,
+      "error": 3
+    },
+    "S2": {
+      "ready": 5356
+    },
+    "S3": {
+      "ready": 5299,
+      "error": 3
+    },
+    "S4": {
+      "ready": 6349,
+      "error": 3
+    },
+    "S5": {
+      "ready": 12085,
+      "error": 15
+    },
+    "X1": {
+      "ready": 2653,
+      "error": 2
+    }
+  },
+  "startup_results_by_split": {
+    "train": {
+      "ready": 22603,
+      "error": 8
+    },
+    "validation": {
+      "ready": 14500,
+      "error": 18
+    }
+  },
+  "disposition_overlap": {
+    "20": 7,
+    "14": 3,
+    "19": 1,
+    "15": 3,
+    "13": 1,
+    "16": 8,
+    "17": 1
+  },
+  "unmatched_raw": []
+}

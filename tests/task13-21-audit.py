@@ -44,7 +44,7 @@ def verify_checkpoint(folder, directory, metadata):
     assert model.num_timesteps == step and model.observation_space.shape == (42,)
     parameters = tuple(model.policy.parameters())
     assert parameters and all(torch.isfinite(parameter).all() for parameter in parameters)
-    assert bool(model.policy.optimizer.state) == bool(step)
+    assert bool(model.policy.optimizer.state) == bool(step or metadata.get("source_sha256"))
     for state in model.policy.optimizer.state.values():
         assert all(torch.isfinite(value).all() for value in state.values() if isinstance(value, torch.Tensor))
     with files["vecnormalize"].open("rb") as handle:
@@ -56,7 +56,7 @@ def verify_checkpoint(folder, directory, metadata):
         assert np.isfinite(stats.mean).all() and np.isfinite(stats.var).all() and np.all(stats.var >= 0)
     with files["resume"].open("rb") as handle:
         state = pickle.load(handle)
-    assert (state["decisions"], state["target"], state["curriculum"]) == (step, 100_000, metadata)
+    assert (state["decisions"], state["target"], state["curriculum"]) == (step, metadata["stage_budget"], metadata)
     assert len(state["rng"]) == 3 and np.shape(state["normalization_returns"]) == (8,)
     assert np.isfinite(state["normalization_returns"]).all()
     assert len(state["cursor"]["episode_indices"]) == 8
