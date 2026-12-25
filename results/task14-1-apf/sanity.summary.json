@@ -1,0 +1,97 @@
+{
+  "config": {
+    "attraction_gain": 0.8,
+    "attraction_limit": 0.8,
+    "velocity_damping": 0.35,
+    "repulsion_gain": 1.0,
+    "influence_m": 0.8,
+    "closing_lookahead_s": 0.7,
+    "closing_cap_m": 0.45,
+    "zone_multiplier": 1.2,
+    "altitude_gain": 0.65,
+    "altitude_band_m": 0.17,
+    "gap_gain": 0.85,
+    "gap_lookahead_m": 3.0,
+    "escape_gain": 0.18,
+    "stagnation_threshold": 0.12,
+    "escape_mode": "off"
+  },
+  "workers": 8,
+  "episodes": 60,
+  "decisions": 13910,
+  "wall_s": 104.34505146900119,
+  "decisions_per_wall_s": 133.30771133054049,
+  "simulated_seconds_per_wall_s": 13.308619739054432,
+  "startup_retries": 0,
+  "outcomes_by_family": {
+    "s1_static": {
+      "timeout": 6,
+      "goal": 4
+    },
+    "s2_narrow_passage": {
+      "goal": 10
+    },
+    "s3_encounter": {
+      "physical_collision": 6,
+      "goal": 4
+    },
+    "s4_side_crossing": {
+      "goal": 7,
+      "physical_collision": 3
+    },
+    "s5_multiple_threat": {
+      "timeout": 5,
+      "physical_collision": 3,
+      "goal": 2
+    },
+    "x1_restricted_zone": {
+      "timeout": 6,
+      "goal": 4
+    }
+  },
+  "terminal_ids_by_family": {
+    "s1_static": {
+      "time_limit": 6,
+      "destination": 4
+    },
+    "s2_narrow_passage": {
+      "destination": 10
+    },
+    "s3_encounter": {
+      "moving_box": 6,
+      "destination": 4
+    },
+    "s4_side_crossing": {
+      "destination": 7,
+      "moving_box": 3
+    },
+    "s5_multiple_threat": {
+      "time_limit": 5,
+      "moving_box": 3,
+      "destination": 2
+    },
+    "x1_restricted_zone": {
+      "time_limit": 6,
+      "destination": 4
+    }
+  },
+  "latency_ms": {
+    "decision_ms": {
+      "mean": 0.0863019801581596,
+      "median": 0.072856,
+      "p95": 0.170077
+    },
+    "step_ms": {
+      "mean": 42.8780242379583,
+      "median": 40.3303775,
+      "p95": 45.235777
+    },
+    "gazebo_ms": {
+      "mean": 42.450858083752394,
+      "median": 39.915303999805474,
+      "p95": 44.79245399852516
+    }
+  },
+  "raw_sanity_sha256": "2a339e4572695445ef8008c101cb7ace81dfafa30c88fac531f015b12dffb8a5",
+  "source_commit": "769d38b"
+}

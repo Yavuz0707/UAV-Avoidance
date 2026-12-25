@@ -52,3 +52,27 @@ Deterministic APF has no training-seed spread. Use five paired disjoint blocks o
 At full TUNING flag a family **non_solving** at ≥50% timeouts and **collapse** at ≤20% strict success. A candidate is eligible for selection only with all required valid episodes and neither flag in any family. Report all candidates' per-family flags and outcomes even when ineligible. Failed infrastructure episodes remain in the journal, outside the scoring denominator. Retry an invalid episode once with the same layout and parameters. An unresolved episode leaves its candidate incomplete. Stop after the registered two stages, when the budget is exhausted, or at an unresolved finalist cutoff. If all candidates are ineligible or the final rank is shared, report that result and leave confirmation pending.
 
 Only after explicit approval and one unambiguous TUNING selection, evaluate the chosen configuration once on **CONFIRMATION seeds 200050–200099** per family. Freeze the configuration before opening those layouts and preserve the result without reselection. Keep the test split sealed. Task 14.1 authorizes the single default sanity run, with tuning and confirmation pending.
+
+## Default sanity evidence
+
+The default coefficients from protocol commit `769d38b` completed **60 episodes** on TUNING seeds **200000–200009**, with ten layouts per family, eight workers, zero startup retries and no scored faults. The default used escape mode `off`. No coefficient was changed after seeing the results.
+
+| Family | Strict goal | Physical contact | Zone | Boundary | Timeout |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| S1 | 4 | 0 | 0 | 0 | 6 |
+| S2 | 10 | 0 | 0 | 0 | 0 |
+| S3 | 4 | 6 | 0 | 0 | 0 |
+| S4 | 7 | 3 | 0 | 0 | 0 |
+| S5 | 2 | 3 | 0 | 0 | 5 |
+| X1 | 4 | 0 | 0 | 0 | 6 |
+
+All 12 contacts were with the moving box. The run processed **13,910 decisions in 104.35 wall seconds**, or **133.31 decisions/s** in aggregate and **13.31 simulated seconds per wall second**. Policy-only latency averaged **0.086 ms** (p95 **0.170 ms**), compared with **42.45 ms** for the Gazebo step (p95 **44.79 ms**). The policy consumed about **0.20%** of the Gazebo step time. These timings apply to this offline eight-worker run.
+
+Run with the existing CPU image and offline Gazebo ledger mount used for Task 13.19, with the workspace read-only and a fresh writable output directory at `/evidence`.
+
+```bash
+/usr/bin/python3 -B tests/task14-1-apf-sanity.py --workers 8 \
+  --output /evidence/sanity.jsonl
+```
+
+The scoped suite passed **276 unit and benchmark tests**, two Transport integrations and all 15 Gazebo regressions. Eight new tests cover APF terms and action plumbing. Five sealed-layout fixtures and four tests with a CartPole training fixture were skipped. Gymnasium reported its existing warnings about unbounded observation limits and passed the interface check. Escape variants were exercised in units. Their Gazebo performance, tuning validity across the full layout set, safety-layer effects and held-out performance remain unverified. [Sanity metrics and raw-log hash](../results/task14-1-apf/sanity.summary.json) · [Test log](../results/task14-1-apf/tests.log)
