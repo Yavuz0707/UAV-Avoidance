@@ -1,0 +1,509 @@
+{
+  "rows": 500,
+  "source_sha256": "b3e781d1bc5c822e6768cbf6e253041c806367c2c7eab27d147dae864a3d22ee",
+  "groups": [
+    {
+      "stage": "S5",
+      "seed": 0,
+      "n": 50,
+      "outcomes": {
+        "restricted_zone": 4,
+        "flight_boundary": 1,
+        "physical_collision": 45
+      },
+      "terminal_ids": {
+        "restricted_zone": 4,
+        "z_min": 1,
+        "static_obstacle": 28,
+        "moving_box": 17
+      },
+      "mismatches": [],
+      "retries": 1,
+      "lower": 1,
+      "lower_preceded_by_downward": 1,
+      "lower_recent_downward": 1,
+      "lower_sustained_downward": 1,
+      "lower_terminal_up": 1,
+      "lower_terminal_down": 0,
+      "lower_terminal_vz": [
+        0.049493033438920975,
+        0.049493033438920975,
+        0.049493033438920975
+      ],
+      "timeout_dwell": {
+        "dwell_goal_dx_m": null,
+        "dwell_goal_dy_m": null,
+        "dwell_goal_dz_m": null,
+        "dwell_mean_goal_distance_m": null,
+        "dwell_near_goal_share": null,
+        "dwell_xy_max_extent_m": null,
+        "min_sampled_goal_distance_m": null
+      },
+      "timeout_nearest_hazards": {}
+    },
+    {
+      "stage": "S5",
+      "seed": 1,
+      "n": 50,
+      "outcomes": {
+        "goal": 14,
+        "flight_boundary": 6,
+        "physical_collision": 27,
+        "restricted_zone": 3
+      },
+      "terminal_ids": {
+        "destination": 14,
+        "x_max": 3,
+        "z_min": 3,
+        "moving_box": 10,
+        "restricted_zone": 3,
+        "static_obstacle": 17
+      },
+      "mismatches": [],
+      "retries": 0,
+      "lower": 3,
+      "lower_preceded_by_downward": 3,
+      "lower_recent_downward": 3,
+      "lower_sustained_downward": 3,
+      "lower_terminal_up": 0,
+      "lower_terminal_down": 3,
+      "lower_terminal_vz": [
+        -0.02716265246272087,
+        -0.025436758995056152,
+        -0.02368287369608879
+      ],
+      "timeout_dwell": {
+        "dwell_goal_dx_m": null,
+        "dwell_goal_dy_m": null,
+        "dwell_goal_dz_m": null,
+        "dwell_mean_goal_distance_m": null,
+        "dwell_near_goal_share": null,
+        "dwell_xy_max_extent_m": null,
+        "min_sampled_goal_distance_m": null
+      },
+      "timeout_nearest_hazards": {}
+    },
+    {
+      "stage": "S5",
+      "seed": 2,
+      "n": 50,
+      "outcomes": {
+        "goal": 9,
+        "flight_boundary": 12,
+        "restricted_zone": 8,
+        "physical_collision": 21
+      },
+      "terminal_ids": {
+        "destination": 9,
+        "z_min": 11,
+        "x_max": 1,
+        "restricted_zone": 8,
+        "static_obstacle": 17,
+        "moving_box": 4
+      },
+      "mismatches": [],
+      "retries": 0,
+      "lower": 11,
+      "lower_preceded_by_downward": 11,
+      "lower_recent_downward": 11,
+      "lower_sustained_downward": 11,
+      "lower_terminal_up": 0,
+      "lower_terminal_down": 11,
+      "lower_terminal_vz": [
+        -0.125,
+        -0.11016520857810974,
+        -0.09055683761835098
+      ],
+      "timeout_dwell": {
+        "dwell_goal_dx_m": null,
+        "dwell_goal_dy_m": null,
+        "dwell_goal_dz_m": null,
+        "dwell_mean_goal_distance_m": null,
+        "dwell_near_goal_share": null,
+        "dwell_xy_max_extent_m": null,
+        "min_sampled_goal_distance_m": null
+      },
+      "timeout_nearest_hazards": {}
+    },
+    {
+      "stage": "S5",
+      "seed": 3,
+      "n": 50,
+      "outcomes": {
+        "physical_collision": 25,
+        "flight_boundary": 17,
+        "restricted_zone": 8
+      },
+      "terminal_ids": {
+        "static_obstacle": 17,
+        "moving_box": 8,
+        "z_min": 17,
+        "restricted_zone": 8
+      },
+      "mismatches": [],
+      "retries": 0,
+      "lower": 17,
+      "lower_preceded_by_downward": 17,
+      "lower_recent_downward": 17,
+      "lower_sustained_downward": 17,
+      "lower_terminal_up": 2,
+      "lower_terminal_down": 15,
+      "lower_terminal_vz": [
+        -0.12194164097309113,
+        -0.08160935342311859,
+        0.09529510140419006
+      ],
+      "timeout_dwell": {
+        "dwell_goal_dx_m": null,
+        "dwell_goal_dy_m": null,
+        "dwell_goal_dz_m": null,
+        "dwell_mean_goal_distance_m": null,
+        "dwell_near_goal_share": null,
+        "dwell_xy_max_extent_m": null,
+        "min_sampled_goal_distance_m": null
+      },
+      "timeout_nearest_hazards": {}
+    },
+    {
+      "stage": "S5",
+      "seed": 4,
+      "n": 50,
+      "outcomes": {
+        "physical_collision": 27,
+        "flight_boundary": 23
+      },
+      "terminal_ids": {
+        "static_obstacle": 20,
+        "z_min": 23,
+        "moving_box": 7
+      },
+      "mismatches": [],
+      "retries": 0,
+      "lower": 23,
+      "lower_preceded_by_downward": 23,
+      "lower_recent_downward": 23,
+      "lower_sustained_downward": 23,
+      "lower_terminal_up": 5,
+      "lower_terminal_down": 15,
+      "lower_terminal_vz": [
+        -0.125,
+        -0.029769975692033768,
+        0.125
+      ],
+      "timeout_dwell": {
+        "dwell_goal_dx_m": null,
+        "dwell_goal_dy_m": null,
+        "dwell_goal_dz_m": null,
+        "dwell_mean_goal_distance_m": null,
+        "dwell_near_goal_share": null,
+        "dwell_xy_max_extent_m": null,
+        "min_sampled_goal_distance_m": null
+      },
+      "timeout_nearest_hazards": {}
+    },
+    {
+      "stage": "X1",
+      "seed": 0,
+      "n": 50,
+      "outcomes": {
+        "goal": 14,
+        "flight_boundary": 22,
+        "timeout": 10,
+        "physical_collision": 4
+      },
+      "terminal_ids": {
+        "destination": 14,
+        "y_min": 7,
+        "time_limit": 10,
+        "z_min": 13,
+        "x_max": 2,
+        "supplementary_solid": 4
+      },
+      "mismatches": [],
+      "retries": 0,
+      "lower": 13,
+      "lower_preceded_by_downward": 13,
+      "lower_recent_downward": 13,
+      "lower_sustained_downward": 13,
+      "lower_terminal_up": 0,
+      "lower_terminal_down": 11,
+      "lower_terminal_vz": [
+        -0.050695765763521194,
+        -0.016530048102140427,
+        0.0043531619012355804
+      ],
+      "timeout_dwell": {
+        "dwell_goal_dx_m": [
+          0.01587614470549603,
+          0.9866869389862105,
+          1.3217439116557124
+        ],
+        "dwell_goal_dy_m": [
+          0.4188190585024456,
+          0.7639295285605151,
+          1.5704885701180344
+        ],
+        "dwell_goal_dz_m": [
+          -0.08532479735113374,
+          0.15430269068100472,
+          0.24157103252265222
+        ],
+        "dwell_mean_goal_distance_m": [
+          0.8714799347593783,
+          1.312592490883926,
+          2.0862222481354684
+        ],
+        "dwell_near_goal_share": [
+          0.0,
+          0.0,
+          0.13861386138613863
+        ],
+        "dwell_xy_max_extent_m": [
+          0.30750085236128677,
+          0.4756841834496629,
+          1.9826258494180047
+        ],
+        "min_sampled_goal_distance_m": [
+          0.3062503111581381,
+          0.3986511569798113,
+          0.550217632485772
+        ]
+      },
+      "timeout_nearest_hazards": {
+        "zone_secondary": 7,
+        "restricted_zone": 3
+      }
+    },
+    {
+      "stage": "X1",
+      "seed": 1,
+      "n": 50,
+      "outcomes": {
+        "restricted_zone": 9,
+        "timeout": 17,
+        "goal": 12,
+        "physical_collision": 6,
+        "flight_boundary": 6
+      },
+      "terminal_ids": {
+        "zone_secondary": 7,
+        "time_limit": 17,
+        "destination": 12,
+        "supplementary_solid": 6,
+        "z_min": 6,
+        "restricted_zone": 2
+      },
+      "mismatches": [],
+      "retries": 0,
+      "lower": 6,
+      "lower_preceded_by_downward": 6,
+      "lower_recent_downward": 6,
+      "lower_sustained_downward": 6,
+      "lower_terminal_up": 3,
+      "lower_terminal_down": 2,
+      "lower_terminal_vz": [
+        -0.05287296697497368,
+        0.013685649959370494,
+        0.10947620868682861
+      ],
+      "timeout_dwell": {
+        "dwell_goal_dx_m": [
+          0.08490510099225368,
+          0.9857430868503214,
+          1.2908199553272834
+        ],
+        "dwell_goal_dy_m": [
+          0.3165521269786057,
+          0.5166258080858923,
+          0.9346851771851146
+        ],
+        "dwell_goal_dz_m": [
+          -0.11742088471207723,
+          -0.0158176075161488,
+          0.04549821280988986
+        ],
+        "dwell_mean_goal_distance_m": [
+          0.6887422193159846,
+          1.24964052563776,
+          1.5101914791222788
+        ],
+        "dwell_near_goal_share": [
+          0.0,
+          0.0,
+          0.45544554455445546
+        ],
+        "dwell_xy_max_extent_m": [
+          0.2966242567911162,
+          0.5702147904149929,
+          1.6057853588357816
+        ],
+        "min_sampled_goal_distance_m": [
+          0.30589334968323634,
+          0.5835920341827122,
+          0.7550415582589955
+        ]
+      },
+      "timeout_nearest_hazards": {
+        "restricted_zone": 8,
+        "zone_secondary": 9
+      }
+    },
+    {
+      "stage": "X1",
+      "seed": 2,
+      "n": 50,
+      "outcomes": {
+        "goal": 24,
+        "restricted_zone": 8,
+        "physical_collision": 6,
+        "flight_boundary": 12
+      },
+      "terminal_ids": {
+        "destination": 24,
+        "zone_secondary": 6,
+        "supplementary_solid": 6,
+        "z_min": 11,
+        "restricted_zone": 2,
+        "x_max": 1
+      },
+      "mismatches": [],
+      "retries": 0,
+      "lower": 11,
+      "lower_preceded_by_downward": 11,
+      "lower_recent_downward": 11,
+      "lower_sustained_downward": 11,
+      "lower_terminal_up": 1,
+      "lower_terminal_down": 10,
+      "lower_terminal_vz": [
+        -0.04879523068666458,
+        -0.01915210485458374,
+        0.0052436948753893375
+      ],
+      "timeout_dwell": {
+        "dwell_goal_dx_m": null,
+        "dwell_goal_dy_m": null,
+        "dwell_goal_dz_m": null,
+        "dwell_mean_goal_distance_m": null,
+        "dwell_near_goal_share": null,
+        "dwell_xy_max_extent_m": null,
+        "min_sampled_goal_distance_m": null
+      },
+      "timeout_nearest_hazards": {}
+    },
+    {
+      "stage": "X1",
+      "seed": 3,
+      "n": 50,
+      "outcomes": {
+        "flight_boundary": 17,
+        "timeout": 2,
+        "restricted_zone": 15,
+        "goal": 10,
+        "physical_collision": 6
+      },
+      "terminal_ids": {
+        "z_min": 13,
+        "time_limit": 2,
+        "zone_secondary": 13,
+        "destination": 10,
+        "supplementary_solid": 6,
+        "y_min": 2,
+        "x_max": 2,
+        "restricted_zone": 2
+      },
+      "mismatches": [],
+      "retries": 0,
+      "lower": 13,
+      "lower_preceded_by_downward": 13,
+      "lower_recent_downward": 13,
+      "lower_sustained_downward": 13,
+      "lower_terminal_up": 0,
+      "lower_terminal_down": 13,
+      "lower_terminal_vz": [
+        -0.05924750864505768,
+        -0.034117136150598526,
+        -0.012344080954790115
+      ],
+      "timeout_dwell": {
+        "dwell_goal_dx_m": [
+          0.7181052089057864,
+          0.7195300641769307,
+          0.7209549194480749
+        ],
+        "dwell_goal_dy_m": [
+          -0.43649070295383535,
+          -0.3361390634164768,
+          -0.23578742387911833
+        ],
+        "dwell_goal_dz_m": [
+          -0.05960960707491769,
+          -0.0017210327502970024,
+          0.05616754157432369
+        ],
+        "dwell_mean_goal_distance_m": [
+          0.8753792384340232,
+          0.9023881185889615,
+          0.9293969987438998
+        ],
+        "dwell_near_goal_share": [
+          0.06930693069306931,
+          0.11881188118811882,
+          0.16831683168316833
+        ],
+        "dwell_xy_max_extent_m": [
+          0.805646433365681,
+          0.8178811249528388,
+          0.8301158165399966
+        ],
+        "min_sampled_goal_distance_m": [
+          0.33805483748844634,
+          0.455504168777693,
+          0.5729535000669397
+        ]
+      },
+      "timeout_nearest_hazards": {
+        "restricted_zone": 2
+      }
+    },
+    {
+      "stage": "X1",
+      "seed": 4,
+      "n": 50,
+      "outcomes": {
+        "goal": 14,
+        "flight_boundary": 22,
+        "restricted_zone": 14
+      },
+      "terminal_ids": {
+        "destination": 14,
+        "z_min": 18,
+        "restricted_zone": 13,
+        "zone_secondary": 1,
+        "x_max": 4
+      },
+      "mismatches": [],
+      "retries": 0,
+      "lower": 18,
+      "lower_preceded_by_downward": 18,
+      "lower_recent_downward": 18,
+      "lower_sustained_downward": 18,
+      "lower_terminal_up": 1,
+      "lower_terminal_down": 17,
+      "lower_terminal_vz": [
+        -0.125,
+        -0.09029372408986092,
+        0.013727870769798756
+      ],
+      "timeout_dwell": {
+        "dwell_goal_dx_m": null,
+        "dwell_goal_dy_m": null,
+        "dwell_goal_dz_m": null,
+        "dwell_mean_goal_distance_m": null,
+        "dwell_near_goal_share": null,
+        "dwell_xy_max_extent_m": null,
+        "min_sampled_goal_distance_m": null
+      },
+      "timeout_nearest_hazards": {}
+    }
+  ]
+}
