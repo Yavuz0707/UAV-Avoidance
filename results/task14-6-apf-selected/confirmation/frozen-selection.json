@@ -1,0 +1,25 @@
+{
+  "candidate": "C04",
+  "configuration": {
+    "attraction_gain": 0.8,
+    "attraction_limit": 1.0,
+    "velocity_damping": 0.35,
+    "repulsion_gain": 1.0,
+    "influence_m": 0.8,
+    "closing_lookahead_s": 0.7,
+    "closing_cap_m": 0.45,
+    "zone_multiplier": 1.2,
+    "altitude_gain": 0.65,
+    "altitude_band_m": 0.17,
+    "gap_gain": 0.85,
+    "gap_lookahead_m": 3.0,
+    "escape_gain": 0.18,
+    "stagnation_threshold": 0.12,
+    "escape_mode": "off"
+  },
+  "tuning_sha256": "5d1436692db77cc948d0755fbdb2e65fbf447244b1e789e17f9ba4235efe1c95",
+  "layout_range": [
+    200050,
+    200099
+  ]
+}

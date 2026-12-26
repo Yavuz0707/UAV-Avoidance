@@ -1,0 +1,13 @@
+family,subset,scored,goal,contact,zone,boundary,timeout,non_solving,collapse
+s1_static,TUNING,50,29,0,0,0,21,False,False
+s1_static,CONFIRMATION,50,32,0,0,0,18,False,False
+s2_narrow_passage,TUNING,50,50,0,0,0,0,False,False
+s2_narrow_passage,CONFIRMATION,50,50,0,0,0,0,False,False
+s3_encounter,TUNING,50,15,35,0,0,0,False,False
+s3_encounter,CONFIRMATION,50,16,34,0,0,0,False,False
+s4_side_crossing,TUNING,50,50,0,0,0,0,False,False
+s4_side_crossing,CONFIRMATION,50,50,0,0,0,0,False,False
+s5_multiple_threat,TUNING,50,22,18,0,0,10,False,False
+s5_multiple_threat,CONFIRMATION,50,16,20,0,0,14,False,False
+x1_restricted_zone,TUNING,50,20,0,0,0,30,True,False
+x1_restricted_zone,CONFIRMATION,50,20,0,0,0,30,True,False

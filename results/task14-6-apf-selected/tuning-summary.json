@@ -1,0 +1,512 @@
+{
+  "prior_tuning_sha256": "731726da8b967739b237af6cedb4f8a77e5b7c8f6b25d647342f8fa9cf9de258",
+  "gates": {
+    "C08": {
+      "original_eligible": false,
+      "main_five_eligible": false,
+      "original_failures": {
+        "s1_static": [
+          "non_solving"
+        ],
+        "s2_narrow_passage": [
+          "non_solving"
+        ],
+        "x1_restricted_zone": [
+          "non_solving"
+        ]
+      },
+      "main_five_failures": {
+        "s1_static": [
+          "non_solving"
+        ],
+        "s2_narrow_passage": [
+          "non_solving"
+        ]
+      },
+      "families": {
+        "s1_static": {
+          "counts": {
+            "timeout": 30,
+            "goal": 20
+          },
+          "non_solving": true,
+          "collapse": false,
+          "mean_policy_ms": 0.13760449002151495
+        },
+        "s2_narrow_passage": {
+          "counts": {
+            "timeout": 33,
+            "goal": 17
+          },
+          "non_solving": true,
+          "collapse": false,
+          "mean_policy_ms": 0.1773073189204076
+        },
+        "s3_encounter": {
+          "counts": {
+            "timeout": 23,
+            "goal": 22,
+            "physical_collision": 5
+          },
+          "non_solving": false,
+          "collapse": false,
+          "mean_policy_ms": 0.13927938558164937
+        },
+        "s4_side_crossing": {
+          "counts": {
+            "goal": 45,
+            "timeout": 1,
+            "physical_collision": 4
+          },
+          "non_solving": false,
+          "collapse": false,
+          "mean_policy_ms": 0.13716903809523812
+        },
+        "s5_multiple_threat": {
+          "counts": {
+            "timeout": 21,
+            "physical_collision": 7,
+            "goal": 22
+          },
+          "non_solving": false,
+          "collapse": false,
+          "mean_policy_ms": 0.18181483942915075
+        },
+        "x1_restricted_zone": {
+          "counts": {
+            "timeout": 30,
+            "goal": 20
+          },
+          "non_solving": true,
+          "collapse": false,
+          "mean_policy_ms": 0.1571864511669392
+        }
+      }
+    },
+    "C03": {
+      "original_eligible": false,
+      "main_five_eligible": false,
+      "original_failures": {
+        "s1_static": [
+          "non_solving",
+          "collapse"
+        ],
+        "s2_narrow_passage": [
+          "non_solving",
+          "collapse"
+        ],
+        "s3_encounter": [
+          "non_solving",
+          "collapse"
+        ],
+        "s4_side_crossing": [
+          "non_solving",
+          "collapse"
+        ],
+        "s5_multiple_threat": [
+          "non_solving",
+          "collapse"
+        ],
+        "x1_restricted_zone": [
+          "non_solving",
+          "collapse"
+        ]
+      },
+      "main_five_failures": {
+        "s1_static": [
+          "non_solving",
+          "collapse"
+        ],
+        "s2_narrow_passage": [
+          "non_solving",
+          "collapse"
+        ],
+        "s3_encounter": [
+          "non_solving",
+          "collapse"
+        ],
+        "s4_side_crossing": [
+          "non_solving",
+          "collapse"
+        ],
+        "s5_multiple_threat": [
+          "non_solving",
+          "collapse"
+        ]
+      },
+      "families": {
+        "s1_static": {
+          "counts": {
+            "timeout": 50
+          },
+          "non_solving": true,
+          "collapse": true,
+          "mean_policy_ms": 0.11904879380000001
+        },
+        "s2_narrow_passage": {
+          "counts": {
+            "timeout": 50
+          },
+          "non_solving": true,
+          "collapse": true,
+          "mean_policy_ms": 0.15138202233333334
+        },
+        "s3_encounter": {
+          "counts": {
+            "physical_collision": 22,
+            "timeout": 26,
+            "goal": 2
+          },
+          "non_solving": true,
+          "collapse": true,
+          "mean_policy_ms": 0.1150482908388521
+        },
+        "s4_side_crossing": {
+          "counts": {
+            "goal": 6,
+            "timeout": 44
+          },
+          "non_solving": true,
+          "collapse": true,
+          "mean_policy_ms": 0.11658876221302723
+        },
+        "s5_multiple_threat": {
+          "counts": {
+            "timeout": 50
+          },
+          "non_solving": true,
+          "collapse": true,
+          "mean_policy_ms": 0.15574202386666666
+        },
+        "x1_restricted_zone": {
+          "counts": {
+            "timeout": 47,
+            "goal": 3
+          },
+          "non_solving": true,
+          "collapse": true,
+          "mean_policy_ms": 0.1378921524971661
+        }
+      }
+    },
+    "C06": {
+      "original_eligible": false,
+      "main_five_eligible": false,
+      "original_failures": {
+        "s1_static": [
+          "non_solving"
+        ],
+        "x1_restricted_zone": [
+          "non_solving"
+        ]
+      },
+      "main_five_failures": {
+        "s1_static": [
+          "non_solving"
+        ]
+      },
+      "families": {
+        "s1_static": {
+          "counts": {
+            "timeout": 30,
+            "goal": 20
+          },
+          "non_solving": true,
+          "collapse": false,
+          "mean_policy_ms": 0.13670135230506547
+        },
+        "s2_narrow_passage": {
+          "counts": {
+            "goal": 32,
+            "timeout": 18
+          },
+          "non_solving": false,
+          "collapse": false,
+          "mean_policy_ms": 0.17019371182059523
+        },
+        "s3_encounter": {
+          "counts": {
+            "physical_collision": 30,
+            "goal": 20
+          },
+          "non_solving": false,
+          "collapse": false,
+          "mean_policy_ms": 0.13378278835523894
+        },
+        "s4_side_crossing": {
+          "counts": {
+            "goal": 42,
+            "physical_collision": 7,
+            "timeout": 1
+          },
+          "non_solving": false,
+          "collapse": false,
+          "mean_policy_ms": 0.13413758768836165
+        },
+        "s5_multiple_threat": {
+          "counts": {
+            "timeout": 22,
+            "goal": 28
+          },
+          "non_solving": false,
+          "collapse": false,
+          "mean_policy_ms": 0.1827119020661734
+        },
+        "x1_restricted_zone": {
+          "counts": {
+            "timeout": 30,
+            "goal": 20
+          },
+          "non_solving": true,
+          "collapse": false,
+          "mean_policy_ms": 0.15744465951838132
+        }
+      }
+    },
+    "C10": {
+      "original_eligible": false,
+      "main_five_eligible": false,
+      "original_failures": {
+        "s1_static": [
+          "non_solving"
+        ],
+        "s2_narrow_passage": [
+          "non_solving"
+        ],
+        "x1_restricted_zone": [
+          "non_solving"
+        ]
+      },
+      "main_five_failures": {
+        "s1_static": [
+          "non_solving"
+        ],
+        "s2_narrow_passage": [
+          "non_solving"
+        ]
+      },
+      "families": {
+        "s1_static": {
+          "counts": {
+            "timeout": 30,
+            "goal": 20
+          },
+          "non_solving": true,
+          "collapse": false,
+          "mean_policy_ms": 0.13167374529550133
+        },
+        "s2_narrow_passage": {
+          "counts": {
+            "timeout": 39,
+            "goal": 11
+          },
+          "non_solving": true,
+          "collapse": false,
+          "mean_policy_ms": 0.16933389615671388
+        },
+        "s3_encounter": {
+          "counts": {
+            "physical_collision": 30,
+            "goal": 20
+          },
+          "non_solving": false,
+          "collapse": false,
+          "mean_policy_ms": 0.13233125220830586
+        },
+        "s4_side_crossing": {
+          "counts": {
+            "goal": 34,
+            "physical_collision": 16
+          },
+          "non_solving": false,
+          "collapse": false,
+          "mean_policy_ms": 0.13248205806638924
+        },
+        "s5_multiple_threat": {
+          "counts": {
+            "timeout": 22,
+            "goal": 28
+          },
+          "non_solving": false,
+          "collapse": false,
+          "mean_policy_ms": 0.17789152493720847
+        },
+        "x1_restricted_zone": {
+          "counts": {
+            "timeout": 30,
+            "goal": 20
+          },
+          "non_solving": true,
+          "collapse": false,
+          "mean_policy_ms": 0.1552620523872679
+        }
+      }
+    },
+    "C04": {
+      "original_eligible": false,
+      "main_five_eligible": true,
+      "original_failures": {
+        "x1_restricted_zone": [
+          "non_solving"
+        ]
+      },
+      "main_five_failures": {},
+      "families": {
+        "s1_static": {
+          "counts": {
+            "timeout": 21,
+            "goal": 29
+          },
+          "non_solving": false,
+          "collapse": false,
+          "mean_policy_ms": 0.11460328321846451
+        },
+        "s2_narrow_passage": {
+          "counts": {
+            "goal": 50
+          },
+          "non_solving": false,
+          "collapse": false,
+          "mean_policy_ms": 0.14374230689719977
+        },
+        "s3_encounter": {
+          "counts": {
+            "physical_collision": 35,
+            "goal": 15
+          },
+          "non_solving": false,
+          "collapse": false,
+          "mean_policy_ms": 0.11393620250927725
+        },
+        "s4_side_crossing": {
+          "counts": {
+            "goal": 50
+          },
+          "non_solving": false,
+          "collapse": false,
+          "mean_policy_ms": 0.11639142091072499
+        },
+        "s5_multiple_threat": {
+          "counts": {
+            "timeout": 10,
+            "goal": 22,
+            "physical_collision": 18
+          },
+          "non_solving": false,
+          "collapse": false,
+          "mean_policy_ms": 0.15112253315033783
+        },
+        "x1_restricted_zone": {
+          "counts": {
+            "timeout": 30,
+            "goal": 20
+          },
+          "non_solving": true,
+          "collapse": false,
+          "mean_policy_ms": 0.13505963469275065
+        }
+      }
+    },
+    "C12": {
+      "original_eligible": false,
+      "main_five_eligible": false,
+      "original_failures": {
+        "s1_static": [
+          "non_solving"
+        ],
+        "x1_restricted_zone": [
+          "non_solving"
+        ]
+      },
+      "main_five_failures": {
+        "s1_static": [
+          "non_solving"
+        ]
+      },
+      "families": {
+        "s1_static": {
+          "counts": {
+            "timeout": 30,
+            "goal": 20
+          },
+          "non_solving": true,
+          "collapse": false,
+          "mean_policy_ms": 0.14455506762173395
+        },
+        "s2_narrow_passage": {
+          "counts": {
+            "goal": 45,
+            "timeout": 5
+          },
+          "non_solving": false,
+          "collapse": false,
+          "mean_policy_ms": 0.18407882729620068
+        },
+        "s3_encounter": {
+          "counts": {
+            "physical_collision": 30,
+            "goal": 20
+          },
+          "non_solving": false,
+          "collapse": false,
+          "mean_policy_ms": 0.14852870904971346
+        },
+        "s4_side_crossing": {
+          "counts": {
+            "goal": 35,
+            "physical_collision": 15
+          },
+          "non_solving": false,
+          "collapse": false,
+          "mean_policy_ms": 0.1413919926521015
+        },
+        "s5_multiple_threat": {
+          "counts": {
+            "timeout": 20,
+            "physical_collision": 9,
+            "goal": 21
+          },
+          "non_solving": false,
+          "collapse": false,
+          "mean_policy_ms": 0.1964307472179352
+        },
+        "x1_restricted_zone": {
+          "counts": {
+            "timeout": 30,
+            "goal": 20
+          },
+          "non_solving": true,
+          "collapse": false,
+          "mean_policy_ms": 0.17115006259292298
+        }
+      }
+    }
+  },
+  "eligible": [
+    "C04"
+  ],
+  "ranks": [
+    [
+      "C04"
+    ]
+  ],
+  "unresolved": [],
+  "selected": "C04",
+  "configuration": {
+    "attraction_gain": 0.8,
+    "attraction_limit": 1.0,
+    "velocity_damping": 0.35,
+    "repulsion_gain": 1.0,
+    "influence_m": 0.8,
+    "closing_lookahead_s": 0.7,
+    "closing_cap_m": 0.45,
+    "zone_multiplier": 1.2,
+    "altitude_gain": 0.65,
+    "altitude_band_m": 0.17,
+    "gap_gain": 0.85,
+    "gap_lookahead_m": 3.0,
+    "escape_gain": 0.18,
+    "stagnation_threshold": 0.12,
+    "escape_mode": "off"
+  }
+}
