@@ -1,0 +1,73 @@
+{
+  "scored": 2520,
+  "reserved": 1080,
+  "configs": 21,
+  "failed_episode_attempts": 0,
+  "recovered_startup_retries": 11,
+  "reused": 60,
+  "ranks": [],
+  "unresolved": [
+    "C00",
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20"
+  ],
+  "comparisons": {
+    "all_metrics_tie": 43,
+    "decision_latency_ms": 115,
+    "strict_success_rate": 14,
+    "violation_rate": 38
+  },
+  "cycle": [
+    "C00",
+    "C03",
+    "C08",
+    "C00"
+  ],
+  "components": [
+    [
+      "C00",
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C08",
+      "C09",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C16",
+      "C17",
+      "C18",
+      "C19",
+      "C20"
+    ],
+    [
+      "C07"
+    ]
+  ],
+  "screen_only_candidates_flag_free": [],
+  "source_commit": "77d3e00512e8cff2f00624fb8503c0f3d3770740"
+}
