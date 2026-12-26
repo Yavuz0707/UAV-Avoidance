@@ -54,10 +54,6 @@ def registered_cases(policies=POLICIES):
 
 @lru_cache(maxsize=10)
 def get_ppo(policy, branch):
-    from stable_baselines3 import PPO
-    import torch
-
-    torch.set_num_threads(1)
     seed = int(policy.split("-")[-1])
     target = 50000 if branch == "X1" else 150000
     folder = MODELS/branch/f"seed-{seed}"
@@ -65,6 +61,14 @@ def get_ppo(policy, branch):
     assert entry["decisions"] == target and entry["curriculum"]["stage"] == branch
     assert entry["curriculum"]["training_seed"] == seed
     assert (entry["curriculum"]["observation_version"], entry["curriculum"]["environment_version"]) == ("v2", "v3")
+    return load_policy(folder, entry)
+
+
+def load_policy(folder, entry):
+    from stable_baselines3 import PPO
+    import torch
+
+    torch.set_num_threads(1)
     with verified(folder, entry, "vecnormalize").open("rb") as stream:
         normalizer = pickle.load(stream)
     normalizer.training = False
@@ -91,15 +95,11 @@ def record_trace(folder, ticket, rows):
     return name
 
 
-def episode(case, name, folder):
+def episode(case, name, folder, *, configuration=None, extra_apf=False):
     family, layout, policy = case
-    if case not in registered_cases():
+    extra_case = extra_apf and policy == "apf-c04" and family in FAMILIES and 200010 <= layout < 200050
+    if case not in registered_cases() and not extra_case:
         raise ValueError("Case is outside the registered TUNING cohort")
-    started = perf_counter()
-    identity = {"family": family, "layout": layout, "policy": policy}
-    ticket = str(uuid4())
-    # A per-attempt log ties lower-level startup and step faults to one case.
-    fault_log = folder/"faults"/f"{ticket}.jsonl"
     if policy == "apf-c04":
         apf = APFPolicy(APFConfig(attraction_limit=1.))
         def predict(obs):
@@ -109,6 +109,19 @@ def episode(case, name, folder):
         def predict(obs):
             return model.predict(normalizer.normalize_obs(obs), deterministic=True)[0]
 
+    configuration = CONFIGS[name] if configuration is None else configuration
+    return rollout(case, folder, predict, configuration)
+
+
+def rollout(case, folder, predict, safety_config):
+    family, layout, policy = case
+    if not (family in FAMILIES and 200000 <= layout < 200050):
+        raise ValueError("Rollout only accepts the TUNING layout range")
+    started = perf_counter()
+    identity = {"family": family, "layout": layout, "policy": policy}
+    ticket = str(uuid4())
+    # A per-attempt log ties lower-level startup and step faults to one case.
+    fault_log = folder/"faults"/f"{ticket}.jsonl"
     config = EnvironmentConfig(Path("/plugin.so"), split="validation", families=(family,),
                                environment_version="v3", observation_version="v2",
                                z_action_scale=.25, slew_delta=.5, reward=RewardWeights(progress=2.),
@@ -119,7 +132,9 @@ def episode(case, name, folder):
     gazebo_s = 0.
     trace = []
     try:
-        with SafetyEnvironment(UAVAvoidanceEnv(config), CONFIGS[name]) as env:
+        raw = UAVAvoidanceEnv(config)
+        environment = SafetyEnvironment(raw, safety_config) if safety_config is not None else raw
+        with environment as env:
             obs, reset_info = env.reset(seed=layout, options={"layout_seed": layout})
             assert (reset_info["family"], reset_info["layout_seed"], reset_info["split"]) == (
                 family, layout, "validation")
@@ -129,8 +144,11 @@ def episode(case, name, folder):
                 after_policy = perf_counter_ns()
                 obs, _, terminated, truncated, info = env.step(proposed)
                 after_step = perf_counter_ns()
-                journal = info["safety_layer"]
-                layer_time = env.last_compute_ns
+                journal = info.get("safety_layer") or {
+                    "filtered_action": info["proposed_action"], "intervention": False,
+                    "filter_changed": False, "reason": None, "correction": "identity", "fallback": False,
+                }
+                layer_time = env.last_compute_ns if safety_config is not None else 0
                 policy_time, elapsed_step = after_policy-before, after_step-after_policy
                 policy_ns += policy_time
                 step_ns += elapsed_step
