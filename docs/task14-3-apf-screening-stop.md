@@ -66,3 +66,5 @@ The audit is read-only. Run the following in the existing network-disabled CPU i
 ```bash
 /usr/bin/python3 -B tests/task14-3-audit.py
 ```
+
+The post-commit offline suite passed **276 unit and benchmark tests, two Transport integrations, and 15 Gazebo regression checks** in 36 seconds. Five sealed-layout fixtures and four fixtures that train a CartPole checkpoint were skipped. The sweep remained paused and all new checks used existing smoke worlds or saved evidence. [Full test log](../results/task14-3-apf-screening/tests.log)
