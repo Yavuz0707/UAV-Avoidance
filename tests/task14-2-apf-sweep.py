@@ -37,11 +37,11 @@ VIOLATIONS = {"physical_collision", "restricted_zone", "flight_boundary"}
 METRICS = ("violation_rate", "strict_success_rate", "decision_latency_ms")
 
 
-def episode(family, seed, log, config):
+def episode(family, seed, log, config, *, confirmation=False):
     global SANITY_RUNNER
     if SANITY_RUNNER is None:
         SANITY_RUNNER = runpy.run_path(str(Path(__file__).with_name("task14-1-apf-sanity.py")))["run_episode"]
-    assert 200000 <= seed <= 200049
+    assert (200050 <= seed <= 200099) if confirmation else (200000 <= seed <= 200049)
     started = perf_counter()
     try:
         result = SANITY_RUNNER((family, seed, log, config))
@@ -129,8 +129,8 @@ def rank(results):
     return ranks, []
 
 
-def evaluate_candidate(pool, name, stage, families, seeds):
-    folder = OUTPUT/name
+def evaluate_candidate(pool, name, stage, families, seeds, *, output=OUTPUT):
+    folder = output/name
     folder.mkdir(exist_ok=True)
     if name == "C00":
         import_sanity(folder)
