@@ -46,3 +46,5 @@ APF TUNING retained its published screening and finalist worker accounting of 16
 Held-out evidence is limited to this one confirmation pass and the frozen APF configuration. The original six-family eligibility result stays on record. Behavior on the sealed test split, real aircraft and a shared safety layer remains unverified.
 
 [Per-family outcome comparison](../results/task14-6-apf-selected/tuning-confirmation.csv) · [Updated effort ledger](../results/task14-6-apf-selected/effort-ledger.json) · [One-shot confirmation summary](../results/task14-6-apf-selected/confirmation/summary.json) · [Unique episode evidence](../results/task14-6-apf-selected/confirmation-episodes.csv)
+
+The post-commit offline suite passed **276 unit and benchmark tests, two Transport integrations and 15 Gazebo regressions** in 33 seconds. Five sealed-layout cases and four tests with a CartPole training fixture were skipped. [Test log](../results/task14-6-apf-selected/tests.log)
