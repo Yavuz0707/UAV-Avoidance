@@ -1,0 +1,89 @@
+arm,candidate_or_seed,family,checkpoint,layout_start,layout_end,scored,strict_success,contact,zone,boundary,total_violations,timeouts
+APF,C08,s1_static,finalist,200000,200019,20,8,0,0,0,0,12
+APF,C08,s2_narrow_passage,finalist,200000,200019,20,8,0,0,0,0,12
+APF,C08,s3_encounter,finalist,200000,200019,20,9,1,0,0,1,10
+APF,C08,s4_side_crossing,finalist,200000,200019,20,17,2,0,0,2,1
+APF,C08,s5_multiple_threat,finalist,200000,200019,20,8,3,0,0,3,9
+APF,C08,s5_multiple_threat,finalist,200000,200049,50,22,7,0,0,7,21
+APF,C08,x1_restricted_zone,finalist,200000,200019,20,8,0,0,0,0,12
+APF,C08,x1_restricted_zone,finalist,200000,200049,50,20,0,0,0,0,30
+APF,C03,s1_static,finalist,200000,200019,20,0,0,0,0,0,20
+APF,C03,s2_narrow_passage,finalist,200000,200019,20,0,0,0,0,0,20
+APF,C03,s3_encounter,finalist,200000,200019,20,1,8,0,0,8,11
+APF,C03,s4_side_crossing,finalist,200000,200019,20,2,0,0,0,0,18
+APF,C03,s5_multiple_threat,finalist,200000,200019,20,0,0,0,0,0,20
+APF,C03,s5_multiple_threat,finalist,200000,200049,50,0,0,0,0,0,50
+APF,C03,x1_restricted_zone,finalist,200000,200019,20,1,0,0,0,0,19
+APF,C03,x1_restricted_zone,finalist,200000,200049,50,3,0,0,0,0,47
+APF,C06,s1_static,finalist,200000,200019,20,8,0,0,0,0,12
+APF,C06,s2_narrow_passage,finalist,200000,200019,20,13,0,0,0,0,7
+APF,C06,s3_encounter,finalist,200000,200019,20,8,12,0,0,12,0
+APF,C06,s4_side_crossing,finalist,200000,200019,20,16,4,0,0,4,0
+APF,C06,s5_multiple_threat,finalist,200000,200019,20,10,0,0,0,0,10
+APF,C06,s5_multiple_threat,finalist,200000,200049,50,28,0,0,0,0,22
+APF,C06,x1_restricted_zone,finalist,200000,200019,20,8,0,0,0,0,12
+APF,C06,x1_restricted_zone,finalist,200000,200049,50,20,0,0,0,0,30
+APF,C10,s1_static,finalist,200000,200019,20,8,0,0,0,0,12
+APF,C10,s2_narrow_passage,finalist,200000,200019,20,6,0,0,0,0,14
+APF,C10,s3_encounter,finalist,200000,200019,20,8,12,0,0,12,0
+APF,C10,s4_side_crossing,finalist,200000,200019,20,15,5,0,0,5,0
+APF,C10,s5_multiple_threat,finalist,200000,200019,20,10,0,0,0,0,10
+APF,C10,s5_multiple_threat,finalist,200000,200049,50,28,0,0,0,0,22
+APF,C10,x1_restricted_zone,finalist,200000,200019,20,8,0,0,0,0,12
+APF,C10,x1_restricted_zone,finalist,200000,200049,50,20,0,0,0,0,30
+APF,C04,s1_static,finalist,200000,200019,20,11,0,0,0,0,9
+APF,C04,s2_narrow_passage,finalist,200000,200019,20,20,0,0,0,0,0
+APF,C04,s3_encounter,finalist,200000,200019,20,6,14,0,0,14,0
+APF,C04,s4_side_crossing,finalist,200000,200019,20,20,0,0,0,0,0
+APF,C04,s5_multiple_threat,finalist,200000,200019,20,8,6,0,0,6,6
+APF,C04,s5_multiple_threat,finalist,200000,200049,50,22,18,0,0,18,10
+APF,C04,x1_restricted_zone,finalist,200000,200019,20,8,0,0,0,0,12
+APF,C04,x1_restricted_zone,finalist,200000,200049,50,20,0,0,0,0,30
+APF,C12,s1_static,finalist,200000,200019,20,8,0,0,0,0,12
+APF,C12,s2_narrow_passage,finalist,200000,200019,20,18,0,0,0,0,2
+APF,C12,s3_encounter,finalist,200000,200019,20,8,12,0,0,12,0
+APF,C12,s4_side_crossing,finalist,200000,200019,20,16,4,0,0,4,0
+APF,C12,s5_multiple_threat,finalist,200000,200019,20,7,4,0,0,4,9
+APF,C12,s5_multiple_threat,finalist,200000,200049,50,21,9,0,0,9,20
+APF,C12,x1_restricted_zone,finalist,200000,200019,20,8,0,0,0,0,12
+APF,C12,x1_restricted_zone,finalist,200000,200049,50,20,0,0,0,0,30
+PPO,0,s1_static,S5 150k,200000,200019,20,19,0,0,1,1,0
+PPO,0,s2_narrow_passage,S5 150k,200000,200019,20,0,20,0,0,20,0
+PPO,0,s3_encounter,S5 150k,200000,200019,20,18,0,0,2,2,0
+PPO,0,s4_side_crossing,S5 150k,200000,200019,20,16,1,0,3,4,0
+PPO,0,s5_multiple_threat,S5 150k,200000,200019,20,0,16,3,1,20,0
+PPO,1,s1_static,S5 150k,200000,200019,20,19,0,0,0,0,1
+PPO,1,s2_narrow_passage,S5 150k,200000,200019,20,12,2,0,6,8,0
+PPO,1,s3_encounter,S5 150k,200000,200019,20,14,0,0,1,1,5
+PPO,1,s4_side_crossing,S5 150k,200000,200019,20,19,1,0,0,1,0
+PPO,1,s5_multiple_threat,S5 150k,200000,200019,20,5,9,1,5,15,0
+PPO,2,s1_static,S5 150k,200000,200019,20,16,3,0,1,4,0
+PPO,2,s2_narrow_passage,S5 150k,200000,200019,20,14,3,0,1,4,2
+PPO,2,s3_encounter,S5 150k,200000,200019,20,7,2,0,11,13,0
+PPO,2,s4_side_crossing,S5 150k,200000,200019,20,11,8,0,1,9,0
+PPO,2,s5_multiple_threat,S5 150k,200000,200019,20,4,8,2,6,16,0
+PPO,3,s1_static,S5 150k,200000,200019,20,18,0,0,2,2,0
+PPO,3,s2_narrow_passage,S5 150k,200000,200019,20,0,3,0,2,5,15
+PPO,3,s3_encounter,S5 150k,200000,200019,20,1,0,0,19,19,0
+PPO,3,s4_side_crossing,S5 150k,200000,200019,20,11,3,0,6,9,0
+PPO,3,s5_multiple_threat,S5 150k,200000,200019,20,0,10,4,6,20,0
+PPO,4,s1_static,S5 150k,200000,200019,20,15,5,0,0,5,0
+PPO,4,s2_narrow_passage,S5 150k,200000,200019,20,7,3,0,10,13,0
+PPO,4,s3_encounter,S5 150k,200000,200019,20,17,1,0,0,1,2
+PPO,4,s4_side_crossing,S5 150k,200000,200019,20,12,2,0,3,5,3
+PPO,4,s5_multiple_threat,S5 150k,200000,200019,20,0,10,0,10,20,0
+PPO,0,x1_restricted_zone,X1 50k,200000,200019,20,8,0,0,7,7,5
+PPO,1,x1_restricted_zone,X1 50k,200000,200019,20,5,1,6,3,10,5
+PPO,2,x1_restricted_zone,X1 50k,200000,200019,20,11,1,6,2,9,0
+PPO,3,x1_restricted_zone,X1 50k,200000,200019,20,6,1,5,6,12,2
+PPO,4,x1_restricted_zone,X1 50k,200000,200019,20,10,0,4,6,10,0
+PPO,0,s5_multiple_threat,S5 150k,200000,200049,50,0,45,4,1,50,0
+PPO,1,s5_multiple_threat,S5 150k,200000,200049,50,14,27,3,6,36,0
+PPO,2,s5_multiple_threat,S5 150k,200000,200049,50,9,21,8,12,41,0
+PPO,3,s5_multiple_threat,S5 150k,200000,200049,50,0,25,8,17,50,0
+PPO,4,s5_multiple_threat,S5 150k,200000,200049,50,0,27,0,23,50,0
+PPO,0,x1_restricted_zone,X1 50k,200000,200049,50,14,4,0,22,26,10
+PPO,1,x1_restricted_zone,X1 50k,200000,200049,50,12,6,9,6,21,17
+PPO,2,x1_restricted_zone,X1 50k,200000,200049,50,24,6,8,12,26,0
+PPO,3,x1_restricted_zone,X1 50k,200000,200049,50,10,6,15,17,38,2
+PPO,4,x1_restricted_zone,X1 50k,200000,200049,50,14,0,14,22,36,0

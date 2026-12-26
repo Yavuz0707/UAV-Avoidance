@@ -1,0 +1,134 @@
+{
+  "descriptive_ranks": [
+    [
+      "C04"
+    ],
+    [
+      "C06",
+      "C08",
+      "C10"
+    ],
+    [
+      "C12"
+    ],
+    [
+      "C03"
+    ]
+  ],
+  "descriptive_unresolved": [],
+  "descriptive_ties": [
+    [
+      "C08",
+      "C06"
+    ],
+    [
+      "C08",
+      "C10"
+    ],
+    [
+      "C06",
+      "C10"
+    ]
+  ],
+  "eligible": [],
+  "ranked": [],
+  "selected": null,
+  "effort": {
+    "configurations": 21,
+    "scored_tuning": 3600,
+    "screen_decisions": 585365,
+    "added_decisions": 267721,
+    "screen_worker_seconds": 40989.49851136497,
+    "expansion_worker_seconds": 18703.530265047,
+    "screen_created_utc": "2026-12-25T12:22:48.938636+00:00",
+    "screen_completed_utc": "2026-12-26T10:13:32+00:00",
+    "failed_expansion_attempts": 0
+  },
+  "expansion_startup_retries": 2,
+  "expansion_failed_attempts": 0,
+  "events": [
+    {
+      "phase": "session_start",
+      "utc": "2026-12-26T10:23:30.636451+00:00",
+      "finalists": [
+        "C08",
+        "C03",
+        "C06",
+        "C10",
+        "C04",
+        "C12"
+      ]
+    },
+    {
+      "phase": "candidate_start",
+      "utc": "2026-12-26T10:23:30.660563+00:00",
+      "candidate": "C08"
+    },
+    {
+      "phase": "candidate_end",
+      "utc": "2026-12-26T10:30:10.845664+00:00",
+      "candidate": "C08",
+      "scored": 300
+    },
+    {
+      "phase": "candidate_start",
+      "utc": "2026-12-26T10:30:10.877365+00:00",
+      "candidate": "C03"
+    },
+    {
+      "phase": "candidate_end",
+      "utc": "2026-12-26T10:37:23.153640+00:00",
+      "candidate": "C03",
+      "scored": 300
+    },
+    {
+      "phase": "candidate_start",
+      "utc": "2026-12-26T10:37:23.182437+00:00",
+      "candidate": "C06"
+    },
+    {
+      "phase": "candidate_end",
+      "utc": "2026-12-26T10:44:08.513351+00:00",
+      "candidate": "C06",
+      "scored": 300
+    },
+    {
+      "phase": "candidate_start",
+      "utc": "2026-12-26T10:44:08.546383+00:00",
+      "candidate": "C10"
+    },
+    {
+      "phase": "candidate_end",
+      "utc": "2026-12-26T10:50:39.229189+00:00",
+      "candidate": "C10",
+      "scored": 300
+    },
+    {
+      "phase": "candidate_start",
+      "utc": "2026-12-26T10:50:39.255793+00:00",
+      "candidate": "C04"
+    },
+    {
+      "phase": "candidate_end",
+      "utc": "2026-12-26T10:56:27.603582+00:00",
+      "candidate": "C04",
+      "scored": 300
+    },
+    {
+      "phase": "candidate_start",
+      "utc": "2026-12-26T10:56:27.636349+00:00",
+      "candidate": "C12"
+    },
+    {
+      "phase": "candidate_end",
+      "utc": "2026-12-26T11:03:18.637258+00:00",
+      "candidate": "C12",
+      "scored": 300
+    },
+    {
+      "phase": "session_end",
+      "utc": "2026-12-26T11:03:19.311717+00:00",
+      "status": "finished_no_eligible"
+    }
+  ]
+}
