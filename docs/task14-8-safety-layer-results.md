@@ -249,3 +249,5 @@ The protocol explicitly says **“Stop with no selection when no candidate is el
 ## Verification scope
 
 The comparison is limited to ten TUNING layouts per family and the six frozen policies. Transition counts describe the saved runs. They provide no independent confirmation, broader or sealed-layout generalization, repeated timing benchmark, or formal safety proof. The registered confirmation/removal experiment was not run. The historical reference uses an earlier evaluator, so the expected layer compute cost is reported directly and cross-run latency differences are not attributed to the filter. The analysis used saved files and scheduled zero new simulation episodes for tuning or comparison.
+
+After the report commit, the network-disabled regression suite passed **287 unit and benchmark tests**, three live Gymnasium/SB3/VecEnv checks, two live Transport integration cases and **15 Gazebo regressions** in **90 seconds**. Five sealed-layout tests and four tests that require a CartPole training fixture were skipped. Only the main development container remained running. [Regression log](../results/task14-8-safety-closing/tests.log)
