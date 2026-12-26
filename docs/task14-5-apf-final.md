@@ -65,3 +65,5 @@ The registered result is to leave selection and confirmation pending. If the own
 2. **Extend the candidate search under a new budget.** Preserve the original result and require a new registered design and ledger, ideally a jointly specified gate for future matched APF and PPO evaluation. Each new complete APF candidate would cost **300 additional scored TUNING episodes**. Such work would exceed the currently matched budget and would need a corresponding allocation or explicit disclosure of unequal effort.
 
 No option was selected, and the protocol remains unchanged. A tuned eligible APF baseline, gate performance for PPO on all six full 50-layout pools, comparative held-out performance and real-world behavior remain unverified. No new tuning or confirmation or test evaluation was run.
+
+The post-commit offline suite passed **276 unit and benchmark tests, two Transport integrations and 15 Gazebo regressions** in 38 seconds. Five sealed-layout cases and four tests with a CartPole training fixture were skipped. [Test log](../results/task14-5-apf-closing/tests.log)
