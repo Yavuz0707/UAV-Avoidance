@@ -21,7 +21,7 @@ Each outcome cell below shows **strict goals / timeouts**, followed by the flag 
 | PPO S2, out of 50 | 16 / 10 | 19 / 26 N | 18 / 28 N | 15 / 33 N |
 | PPO S5, out of 50 | 3 / 0 C | 5 / 21 C | 5 / 16 C | 4 / 25 CN |
 | APF X1, out of 10 | 4 / 6 N | 4 / 6 N | 4 / 6 N | 4 / 6 N |
-| PPO X1, out of 50 | 30 / 5 | 27 / 14 | 27 / 13 | 24 / 16 |
+| PPO X1, out of 50 | 26 / 4 | 27 / 14 | 27 / 13 | 24 / 16 |
 
 The matched reference establishes that APF S1 non_solving and PPO S5 collapse were inherited. APF S5 and PPO S2 were both clear with the layer off. All candidates introduced a flag in both cells. L02 also introduced a timeout flag in PPO S5 on top of the inherited collapse. The cell-level amendment treats PPO S5 as already flagged. A stricter audit that disqualifies each newly triggered flag type would give L02 one more failure and leave all three configurations ineligible. No other main-family cells were flagged on either arm. X1 APF’s timeout flag was inherited for all candidates and did not enter the gate.
 
@@ -48,3 +48,5 @@ For PPO, the five outcomes on a given layout were removed together in the sensit
 | CONFIRMATION and test episodes | 0 | 0 |
 
 The saved audit is restricted to the frozen policies and registered TUNING cohort. Held-out performance, suitability as a shared layer, the cause of the added PPO timeouts, and APF layer-on results at 50 layouts remain unverified. [Local effort ledger](../results/task14-9-safety-closing/effort-ledger.json)
+
+The network-disabled regression suite passed **287 unit and benchmark tests**, three live interface checks, two Transport integration cases and **15 Gazebo regressions** in **92 seconds**. Five sealed-layout cases and four tests that require a CartPole training fixture were skipped. Only the main development container remained running. [Regression log](../results/task14-9-safety-closing/tests.log)
