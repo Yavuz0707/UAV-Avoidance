@@ -111,6 +111,8 @@ No amendment, tie-break or queue restart was applied. Any approved rule must be 
 | B | 2,400 | 479,370 | 11 | 0 |
 | C | 0 | 0 | 0 | 0 |
 
-B07 crossed its attempt budget after four startup retries by episode 168. A second attempt resumed its outstanding cases. Six same-layout startups were recovered for B07 in total, and all 300 scored cases were retained. Track B ran in about **65 min 49 s**. Track A has two recorded scheduler starts and took about **27 min 32 s** in its last session. The earlier interruption's cause and total active wall time for Track A are unverified. The audit checked all new scored identifiers against the plan, without reissuing any episode.
+B07 crossed its attempt budget after four startup retries by episode 168. A second attempt resumed its outstanding cases. Six same-layout startups were recovered for B07 in total, and all 300 scored cases were retained. The saved monotonic duration is **65 min 49 s** for Track B and **27 min 32 s** for Track A's last session. The UTC event spans are **68 min 59 s** and **27 min 7 s** respectively. Track A has two recorded scheduler starts. The earlier interruption's cause, the clock differences and Track A's total active wall time are unverified. The audit checked all new scored identifiers against the plan, without reissuing any episode.
 
 No new experiment, APF promotion, PPO probe, CONFIRMATION or test split was run in Task 15.1. Statistical separation within tied comparisons, controlled timing, and held-out performance remain unverified.
+
+The post-commit network-disabled suite passed **287 unit and benchmark tests**, three live interface checks, two Transport integrations and **15 Gazebo regressions** in **77 seconds**. It skipped five sealed-layout tests and four cases requiring a CartPole-training fixture. Only the main development container remained running. [Offline test log](../results/task15-1-track-b-review/tests.log)
