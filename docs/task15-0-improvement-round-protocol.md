@@ -46,6 +46,14 @@ Base every variant on frozen C04. The table gives the complete changes, with all
 
 Evaluate each on **200000–200049** across all six families. Keep saved C04 as an incumbent in the ranking without additional cases. Apply Task 14.6's main-five completeness, collapse and non_solving gate. Retain six equal family weights for ranking, including X1, and report X1 separately from eligibility. Use comparable active decision timing and disclose that C04's timing comes from an earlier run.
 
+### POST-HOC amendment for the Track B tie (Task 15.2)
+
+The owner approved paired layout-block wins after eligible pairwise ties paused Track B. The tie review showed that both proposed options leave B01 in the first tier. This amendment applies only to originally tied Track B pairs and keeps every strict comparison and gate decision under the registered rule.
+
+For a tied pair, compare the candidates within each of the same five modulo-five blocks, using the existing six equal family weights and metric definitions. Count a block as a win for the lower violation rate. Equal values contribute no win (numerical tolerance 1e-12). The candidate with more block wins takes that pair. If the vote counts tie, repeat the block votes for higher strict success, then for lower active decision latency. A pair still tied after all three votes remains unresolved. Recompute the ranking from these pairwise comparisons and pause on any remaining tie or cycle. Freeze a unique top eligible configuration before opening CONFIRMATION. The owner authorized one CONFIRMATION pass for that configuration on layouts 200050–200099 in all six families, with the existing APF runtime and no reselection afterward.
+
+Track A remains at no layer selected. Reporting L00 as a gate-failing PPO+layer or APF+layer reference requires separate owner approval. After closing B, resume only the already-registered Track C in its original snapshot. This amendment does not apply to Track C.
+
 ## C · bounded PPO probe
 
 Fresh CPU PPO and fresh VecNormalize per replica. Use S2 and S5, seeds 0 and 1, **100% current-family training sampling**, no layer, and the frozen v3/v2 C2 setup including vertical scale 0.25, progress 2.0 and slew 0.5. Hold all PPO hyperparameters fixed. The S5 chain diagnosis logged 145 physical contacts across 250 episodes, and the S2/S5 probes had unequal seed and family learning curves. Test the reward-incentive and insufficient-budget hypotheses separately.
