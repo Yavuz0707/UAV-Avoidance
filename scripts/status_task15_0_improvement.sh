@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
-name=uav-task15-0-improvement
+name=${TASK15_STATUS_CONTAINER:-uav-task15-0-improvement}
 state=$(docker inspect --format '{{.State.Status}} (exit {{.State.ExitCode}})' "$name" 2>/dev/null || printf unavailable)
 printf 'Container: %s\n' "$state"
 if [[ "$state" == running* ]]; then
@@ -12,6 +12,7 @@ fi
 python3 - "$root/results/task15-0-improvement" "$state" <<'PY'
 from datetime import datetime, timedelta, timezone
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -62,5 +63,5 @@ if state.startswith("running"):
     seconds += 19800*(1-sum(latest.values())/1_000_000) + 7200*(1-done["C"]/2400)
     print(f"Estimated finish if the queue clears each stop rule: "
           f"{datetime.now(timezone.utc)+timedelta(seconds=max(0,seconds)):%Y-%m-%d %H:%M UTC}")
-print("Log:", root/"launcher.log")
+print("Log:", os.environ.get("TASK15_STATUS_LOG") or root/"launcher.log")
 PY
