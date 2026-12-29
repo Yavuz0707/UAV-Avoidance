@@ -284,7 +284,7 @@ def train(args):
 
 
 def evaluate_group(folder, entry, workers, *, reference=False, scale=1.0, seeds=SEEDS,
-                   diagnostics_band=None, environment_options=None, trace_sink=None, family=FAMILY):
+                   diagnostics_band=None, environment_options=None, trace_sink=None, family=FAMILY, fault_limit=1.0):
     from stable_baselines3 import PPO
     from stable_baselines3.common.vec_env import VecNormalize
     from uav_avoidance.environment_vec import make_vec_env
@@ -293,7 +293,7 @@ def evaluate_group(folder, entry, workers, *, reference=False, scale=1.0, seeds=
     options = {"families": (family,)} | (environment_options or {})
     if traced:
         options["goal_diagnostics_band"] = diagnostics_band
-    raw = make_vec_env(layouts("validation",scale,fault_limit=1.0,options=options),workers,
+    raw = make_vec_env(layouts("validation",scale,fault_limit=fault_limit,options=options),workers,
                        seed=99,repeat_selected_layout=traced)
     env=raw
     model=None

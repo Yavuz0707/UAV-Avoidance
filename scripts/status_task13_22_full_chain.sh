@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
-name=uav-task13-22-full-chain
+name=${TASK13_CHAIN_CONTAINER:-uav-task13-22-full-chain}
+results=${TASK13_CHAIN_RESULTS:-"$root/results/task13-22-full-chain"}
 state=$(docker inspect --format '{{.State.Status}} (exit {{.State.ExitCode}})' "$name" 2>/dev/null || printf 'unavailable')
 printf 'Container: %s\n' "$state"
-python3 - "$root/results/task13-22-full-chain" "$state" <<'PY'
+python3 - "$results" "$state" <<'PY'
 from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
