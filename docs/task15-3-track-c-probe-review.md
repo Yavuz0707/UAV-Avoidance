@@ -149,3 +149,5 @@ Training estimates use eight workers at **55–85 decisions/s**. Evaluation adds
 3. **Report the probe only and defer the final PPO comparison.** This adds zero simulator work and preserves the result as a two-seed, single-family development study.
 
 No option or full-chain candidate was selected. Held-out generalization, the causal source of the 100k divergence, actual cost of a fresh chain, and whether any probe advantage transfers to a mixed curriculum remain unverified. No new training, CONFIRMATION or test-split evaluation ran during this review.
+
+The network-disabled regression suite passed **287 unit and benchmark tests**, three live interface checks, two Transport integrations and **15 Gazebo regressions** in **79 seconds**. It skipped five sealed-layout tests and four tests that require a CartPole training fixture. Only the main development container remained running. [Offline test log](../results/task15-3-track-c-review/tests.log)
