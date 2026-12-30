@@ -1,0 +1,617 @@
+{
+  "source_commit": "a8e0499c77f9b8318a6e2b64511363f5560460df",
+  "protocol_sha256": "78d00479642cbe7b995abb6b58ab41ba06a5f0b22ada236f8a7981da22c13d2a",
+  "frozen_chain_tuning_table_sha256": "f77fa7ab5ec1fb19a4b8c4eb6a89fdd3efef88116eae7f9c1718be319a96e73c",
+  "designation": {
+    "main_ppo": "frozen chain",
+    "frozen_chain_solves": {
+      "S1": 5,
+      "S2": 1,
+      "S3": 5,
+      "S4": 5,
+      "S5": 0
+    },
+    "p02_chain_solves": {
+      "S1": 5,
+      "S2": 2,
+      "S3": 4,
+      "S4": 5,
+      "S5": 0
+    },
+    "unavailable": [],
+    "s2_s5_improved": true,
+    "s1_s3_s4_retained": false,
+    "sealed_test_dispatched": false
+  },
+  "complete_parts": 30,
+  "checkpoints_verified": 730,
+  "component_hashes_verified": 2190,
+  "scored_groups": 160,
+  "scored_episodes": 3200,
+  "scored_evaluation_decisions": 483236,
+  "checkpointed_training_decisions": 3500000,
+  "logged_rollout_decisions": 3500000,
+  "scheduler_elapsed_s": 48867.810457,
+  "rollout_elapsed_s": 37384.201232035906,
+  "evaluation_elapsed_s": 10941.90483737205,
+  "faults": {
+    "raw_records": {
+      "gazebo_startup": 29,
+      "environment_prefetch": 24,
+      "startup_retry": 25,
+      "vector_prefetch": 24,
+      "startup_not_retried": 4,
+      "vector_startup_retry": 1
+    },
+    "retries_by_stage": {
+      "S3": 2,
+      "S4": 8,
+      "S5": 8,
+      "S2": 2,
+      "S1": 1,
+      "X1": 4
+    },
+    "retries_by_split": {
+      "validation": 17,
+      "train": 8
+    },
+    "retry_reasons": {
+      "DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline": 14,
+      "DataUnavailableError: ReadTimeoutError: No subscriber for /X3/gazebo/command/twist": 8,
+      "DataUnavailableError: ReadTimeoutError: No successful response from /gazebo/worlds before the deadline": 3
+    },
+    "discarded": [
+      {
+        "chain_stage": "S1",
+        "training_seed": 1,
+        "source": "S1/seed-1/worker-faults.jsonl",
+        "line": 2,
+        "utc": "2026-12-29T22:28:09.489962+00:00",
+        "layout_seed": 200007,
+        "reason": "DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline"
+      },
+      {
+        "chain_stage": "S3",
+        "training_seed": 1,
+        "source": "S3/seed-1/worker-faults.jsonl",
+        "line": 2,
+        "utc": "2026-12-29T23:13:59.419128+00:00",
+        "layout_seed": 200005,
+        "reason": "DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline"
+      },
+      {
+        "chain_stage": "S3",
+        "training_seed": 4,
+        "source": "S3/seed-4/worker-faults.jsonl",
+        "line": 2,
+        "utc": "2026-12-30T06:40:09.789158+00:00",
+        "layout_seed": 200013,
+        "reason": "DataUnavailableError: ReadTimeoutError: No subscriber for /X3/gazebo/command/twist"
+      },
+      {
+        "chain_stage": "S5",
+        "training_seed": 4,
+        "source": "S5/seed-4/worker-faults.jsonl",
+        "line": 10,
+        "utc": "2026-12-30T07:57:14.314644+00:00",
+        "layout_seed": 200013,
+        "reason": "DataUnavailableError: ReadTimeoutError: No qualifying X3 statistics before the deadline"
+      }
+    ],
+    "validation_infrastructure_faults": 17,
+    "scored_evaluation_episodes": 3200,
+    "worker_journal_sha256": {
+      "S1/seed-1/worker-faults.jsonl": "8a25f5307ff59c9f3ca80962ac71f73d66b009a6ec62b498c75213af05b6f964",
+      "S1/seed-4/worker-faults.jsonl": "af6da20170cc5a78c7f42d5d74e4db5294c89258ee6b08b9227e674a90da6428",
+      "S2/seed-2/worker-faults.jsonl": "eb67eda75dc8a263e24f2d26e70a139ab9795f6a32fea7d480c45c0bda8ecfb9",
+      "S2/seed-4/worker-faults.jsonl": "cd6413c9e7b895fee1afa15de01146a74997adf5e2a612795d585b4011721af9",
+      "S3/seed-0/worker-faults.jsonl": "1651635551b91bf4215bdf250bcf680f181f37ed260c0eb37b7c865591f37812",
+      "S3/seed-1/worker-faults.jsonl": "95b08d29543d42d9eff1b96a811df04b604afd57a5f2c6bd8ef0858dd46714b9",
+      "S3/seed-3/worker-faults.jsonl": "30ff18da57cd6656a7f2e2a6ae56f5940be58c9d7d20b9b110c109f9f7884743",
+      "S3/seed-4/worker-faults.jsonl": "62b508445fa0fa9de8c5c9995b5d19e1ff35515114e86630e216c160f9aac91f",
+      "S4/seed-0/worker-faults.jsonl": "cfc973cb40c13e0d508726106fac1cd749df007aa35cb2e34e7afb5413ba439f",
+      "S4/seed-1/worker-faults.jsonl": "58f4b9e9d12328a0457a072db8a4654aecbc088d6981b6e9ed41f000af2d56e3",
+      "S4/seed-2/worker-faults.jsonl": "a3f259ad64479353d6edb89894591abea56547f95124cc26001834e620fd4767",
+      "S4/seed-3/worker-faults.jsonl": "c501e459f99ae6b06f223f1a5d3ea252864098def1095478dd682e0d15b8dc1b",
+      "S4/seed-4/worker-faults.jsonl": "967f78caf80d1203242e8bcdf47b6a46bb4ea7c0c17b4e5e45312e37dd8dcb33",
+      "S5/seed-0/worker-faults.jsonl": "248a45d34f0a6b58d7e003dc1bc83e9b39417502351aadf0b28d817e427862d6",
+      "S5/seed-2/worker-faults.jsonl": "4fdfc1757c8b24b2b65ed80aa60e0a61c0a9033b379bf4790a670a7c6da4d8f9",
+      "S5/seed-3/worker-faults.jsonl": "dd00fb86dcc3a729aa67af5ab323955e78cc23e613ce85dc6172f7ed8955488f",
+      "S5/seed-4/worker-faults.jsonl": "b7c733b6adc2225abfbdd7837df74b7ff52a5dcc71b4b11f4bb8e9810aae9a73",
+      "X1/seed-0/worker-faults.jsonl": "45c7b4072a483972cf1de69af2997b94cb3d5a08fa327aa5064493c9abf78ab9",
+      "X1/seed-1/worker-faults.jsonl": "833b7eeaa25b3ced8f8688180ed8f2bb891433e85fb9f666bd745fa4c57da423",
+      "X1/seed-2/worker-faults.jsonl": "304e62cf952c814b888d02eee42c809af5c89827b672d754612118cc17dc899b"
+    }
+  },
+  "offline_tests": {
+    "unit_and_benchmark_passed": 287,
+    "live_interface_checks_passed": 3,
+    "transport_cases_passed": 2,
+    "gazebo_regressions_passed": 15,
+    "sealed_layout_tests_skipped": 5,
+    "training_fixture_tests_skipped": 4,
+    "wall_s": 88
+  },
+  "parts": {
+    "S1/seed-0": {
+      "training_decisions": 150000,
+      "checkpoints": 31,
+      "predecessor_sha256": null,
+      "final_hashes": {
+        "ppo": "5ff7bd7201e1057ed68433efd9997782f68d2d94fff431ba4865902ea38ae2aa",
+        "vecnormalize": "1fe87c86bdfa5af8510dfaec945b952f9b4fe092c5633cc80c60e7572d18615c",
+        "resume": "0eea3bfd0b17e54e896c3e6b31fe60afd351a51db06b5b041e63d82c7f74996c"
+      },
+      "final_observation_count": 150016.0001,
+      "final_reward_count": 150000.0001,
+      "observation_variance_range": [
+        6.66595562695584e-10,
+        6.9066250713964354
+      ]
+    },
+    "S1/seed-1": {
+      "training_decisions": 150000,
+      "checkpoints": 31,
+      "predecessor_sha256": null,
+      "final_hashes": {
+        "ppo": "1db547aeee5bb1b26b8ad12d2debcd6862633e58a77cd390740eed419dd62186",
+        "vecnormalize": "c63e5cdc1871000c084abb72b4090b1102983e35e28525abaec1320d932dca98",
+        "resume": "58959285940f11b168c8684c04effdaec75f74c209bba6744474e3ae4912187a"
+      },
+      "final_observation_count": 150016.0001,
+      "final_reward_count": 150000.0001,
+      "observation_variance_range": [
+        6.66595562695584e-10,
+        7.0155215837336256
+      ]
+    },
+    "S1/seed-2": {
+      "training_decisions": 150000,
+      "checkpoints": 31,
+      "predecessor_sha256": null,
+      "final_hashes": {
+        "ppo": "4996c9efdc71a85cb47776cbc659bffc30877a2b36efd37701d352b198348462",
+        "vecnormalize": "443175fdeec6e99e1b08408890e0955eb4920d167709e6706f16cadbd8b130ca",
+        "resume": "c583094adda90cdfed975a1a5eefaca9c2bf6fa1efb1e2e10a04cdb897ecb403"
+      },
+      "final_observation_count": 150016.0001,
+      "final_reward_count": 150000.0001,
+      "observation_variance_range": [
+        6.66595562695584e-10,
+        7.2022572460371395
+      ]
+    },
+    "S1/seed-3": {
+      "training_decisions": 150000,
+      "checkpoints": 31,
+      "predecessor_sha256": null,
+      "final_hashes": {
+        "ppo": "23dc5912892a0dca59fd8546b3f0fb9991fd952752f8d0b690d32ab2650d43dd",
+        "vecnormalize": "b725ddc2b060f106e68ce21b3292b99ea6bd17f9254102aa1f3cca91ec597214",
+        "resume": "a0a0b574113dacf7cd62f091738d38514377145bbc70ab2bc9236fe7748ab252"
+      },
+      "final_observation_count": 150016.0001,
+      "final_reward_count": 150000.0001,
+      "observation_variance_range": [
+        6.66595562695584e-10,
+        6.363079363966376
+      ]
+    },
+    "S1/seed-4": {
+      "training_decisions": 150000,
+      "checkpoints": 31,
+      "predecessor_sha256": null,
+      "final_hashes": {
+        "ppo": "9f3bb0d53c380f148b8a34085cecab566bcee2bde3449337cbff1e3fe9e5d0cb",
+        "vecnormalize": "c4cdfca73b28da265947381b2936b6c9220c03ff1cabce72678030dae53842b3",
+        "resume": "7a38a97012663ee9d5328a362b5fc7d80922cb60ecc4f4290f8a28a5adeac68c"
+      },
+      "final_observation_count": 150016.0001,
+      "final_reward_count": 150000.0001,
+      "observation_variance_range": [
+        6.66595562695584e-10,
+        7.691134147530658
+      ]
+    },
+    "S2/seed-0": {
+      "training_decisions": 150000,
+      "checkpoints": 31,
+      "predecessor_sha256": "5ff7bd7201e1057ed68433efd9997782f68d2d94fff431ba4865902ea38ae2aa",
+      "final_hashes": {
+        "ppo": "90864246f89e4662a5604d3eec29e530ca688fdb8c805c9ab89ead99c88eb4f6",
+        "vecnormalize": "f3668f73c78cef983eeede8e040f7c13e878c887bf27843179d9c17a3c1ad935",
+        "resume": "ce0e17c0b167c426b8bd8fcd30402a061a3dc7d4549c651ab6e47710064e7c65"
+      },
+      "final_observation_count": 300032.0001,
+      "final_reward_count": 300000.0001,
+      "observation_variance_range": [
+        3.332977814588784e-10,
+        6.306959969049454
+      ]
+    },
+    "S2/seed-1": {
+      "training_decisions": 150000,
+      "checkpoints": 31,
+      "predecessor_sha256": "1db547aeee5bb1b26b8ad12d2debcd6862633e58a77cd390740eed419dd62186",
+      "final_hashes": {
+        "ppo": "d4308c9b50231174c1ea4a7c9dab96dbac307bc6ddd7ae5de8662eb31021aef7",
+        "vecnormalize": "3839f9827efd01a54722b5d5a3e9987279532ad562595a64bed5aa0d7bdb509d",
+        "resume": "f9b52f91854e2b4d139207499d2c029c4f9445dcbb9f2de60a0c78be8a472bf1"
+      },
+      "final_observation_count": 300032.0001,
+      "final_reward_count": 300000.0001,
+      "observation_variance_range": [
+        3.332977814588784e-10,
+        6.312040380495946
+      ]
+    },
+    "S2/seed-2": {
+      "training_decisions": 150000,
+      "checkpoints": 31,
+      "predecessor_sha256": "4996c9efdc71a85cb47776cbc659bffc30877a2b36efd37701d352b198348462",
+      "final_hashes": {
+        "ppo": "d7b94ba86fdecb5136be761b6f6f66f5c576cc0c892783bf77b7060252b7a923",
+        "vecnormalize": "c09d907a54d701dd7fdba6d4aba31a556a3979c514af7691097a8e2be552ce01",
+        "resume": "ac2226adac3886091a464b975740d2f1f248a3b857fbf9841646aff448c67d5b"
+      },
+      "final_observation_count": 300032.0001,
+      "final_reward_count": 300000.0001,
+      "observation_variance_range": [
+        3.332977814588784e-10,
+        6.564830211133506
+      ]
+    },
+    "S2/seed-3": {
+      "training_decisions": 150000,
+      "checkpoints": 31,
+      "predecessor_sha256": "23dc5912892a0dca59fd8546b3f0fb9991fd952752f8d0b690d32ab2650d43dd",
+      "final_hashes": {
+        "ppo": "3750bc3ecbb05d59b0eb756ae277626534d27cffa2417e88e86127fd61fa55c7",
+        "vecnormalize": "6aaf8f7c00d9c13f27b14f4362ddf6b1acb123ab01afab6b33bcfbb5aa2e5948",
+        "resume": "917d956c037b7cdd8cb0944804c25299b49f6cd90a6486620c0a8910944b2c21"
+      },
+      "final_observation_count": 300032.0001,
+      "final_reward_count": 300000.0001,
+      "observation_variance_range": [
+        3.332977814588784e-10,
+        5.739497675394257
+      ]
+    },
+    "S2/seed-4": {
+      "training_decisions": 150000,
+      "checkpoints": 31,
+      "predecessor_sha256": "9f3bb0d53c380f148b8a34085cecab566bcee2bde3449337cbff1e3fe9e5d0cb",
+      "final_hashes": {
+        "ppo": "b026da2a530c1e4bdf0c0676814c348fc52ac843cfac4f152822756156f4bf14",
+        "vecnormalize": "e10a5aaa0f64eb1c90b806a47d1ded99a563f0938cb5dcd2a15687bd4eca6b56",
+        "resume": "05dc85309d2c3dedaba385b447987a991a47b8397fe7450c8e1e96569507c5bd"
+      },
+      "final_observation_count": 300032.0001,
+      "final_reward_count": 300000.0001,
+      "observation_variance_range": [
+        3.332977814588784e-10,
+        7.017247083269018
+      ]
+    },
+    "S3/seed-0": {
+      "training_decisions": 100000,
+      "checkpoints": 21,
+      "predecessor_sha256": "90864246f89e4662a5604d3eec29e530ca688fdb8c805c9ab89ead99c88eb4f6",
+      "final_hashes": {
+        "ppo": "719cd7eee55c28b3fcc264c56bfccc55274b14aab0fd62b44a032717a8353a04",
+        "vecnormalize": "e394747fb26736902c09f1d14a646a11f41a3fbb1c581ab54230160e189352cf",
+        "resume": "353d8ddb17e6dcf44a54b1d3b64e4ca7b298f5f0574beb841cf0d9ce9c570170"
+      },
+      "final_observation_count": 400048.0001,
+      "final_reward_count": 400000.0001,
+      "observation_variance_range": [
+        2.499700035370822e-10,
+        7.017408420328845
+      ]
+    },
+    "S3/seed-1": {
+      "training_decisions": 100000,
+      "checkpoints": 21,
+      "predecessor_sha256": "d4308c9b50231174c1ea4a7c9dab96dbac307bc6ddd7ae5de8662eb31021aef7",
+      "final_hashes": {
+        "ppo": "d17b08e81bbff95bd5373bcd0808f2c3d6e6ad3cfe99e14662acdc093d14bb50",
+        "vecnormalize": "0bfa832fe746c3eb6104d7283c7430471a92561f9a6c52464cee77e9d4f0bd7e",
+        "resume": "0fa0adf466e0c138255f349729aab9cec3ffb35cdd9bd4a1d212ca1452cbcd92"
+      },
+      "final_observation_count": 400048.0001,
+      "final_reward_count": 400000.0001,
+      "observation_variance_range": [
+        2.499700035370822e-10,
+        6.248861958034328
+      ]
+    },
+    "S3/seed-2": {
+      "training_decisions": 100000,
+      "checkpoints": 21,
+      "predecessor_sha256": "d7b94ba86fdecb5136be761b6f6f66f5c576cc0c892783bf77b7060252b7a923",
+      "final_hashes": {
+        "ppo": "ee433b3263941773ffebafe006d053b88073cf588ed0b5fd06ebb2ac858d3252",
+        "vecnormalize": "2cc53c8d51c02c96fd7edee4763c66fc1dd95aec49030f6bc81f7f40ef0e1be2",
+        "resume": "4185ee36320d4da07fb2c0f383a2630f78b6f07d0ec7892fcce51a018535bd62"
+      },
+      "final_observation_count": 400048.0001,
+      "final_reward_count": 400000.0001,
+      "observation_variance_range": [
+        2.499700035370822e-10,
+        6.35102085902082
+      ]
+    },
+    "S3/seed-3": {
+      "training_decisions": 100000,
+      "checkpoints": 21,
+      "predecessor_sha256": "3750bc3ecbb05d59b0eb756ae277626534d27cffa2417e88e86127fd61fa55c7",
+      "final_hashes": {
+        "ppo": "83c6f109ac47e43ecca64e67ba0ac7bfe3cf289804d3f7b472ace883ad5c0e63",
+        "vecnormalize": "869964505e069f4a42a754ccc9e9f3c8052784f9a0921a3c004522bf94c40338",
+        "resume": "3a1a04c719c8e699551881caeddb2925062f29245e34f73355bc6f2b81697196"
+      },
+      "final_observation_count": 400048.0001,
+      "final_reward_count": 400000.0001,
+      "observation_variance_range": [
+        2.499700035370822e-10,
+        5.605534070380394
+      ]
+    },
+    "S3/seed-4": {
+      "training_decisions": 100000,
+      "checkpoints": 21,
+      "predecessor_sha256": "b026da2a530c1e4bdf0c0676814c348fc52ac843cfac4f152822756156f4bf14",
+      "final_hashes": {
+        "ppo": "7ed8272aa1c5b254d50d27e47d67fcd72418467c4c034cb2a47289ed97565dea",
+        "vecnormalize": "8a1c23d54005102e51194cecb9883a9ff596ac8de97139d4c0c8fccc8ad2f60f",
+        "resume": "10854d3f32fc0425c9ae7f090c2edf57dda0dd0a79a59486b80b12927b0e0cf4"
+      },
+      "final_observation_count": 400048.0001,
+      "final_reward_count": 400000.0001,
+      "observation_variance_range": [
+        2.499700035370822e-10,
+        7.421707062410536
+      ]
+    },
+    "S4/seed-0": {
+      "training_decisions": 100000,
+      "checkpoints": 21,
+      "predecessor_sha256": "719cd7eee55c28b3fcc264c56bfccc55274b14aab0fd62b44a032717a8353a04",
+      "final_hashes": {
+        "ppo": "0380d97b38909e3713b537c204b2c57876a45322eaba2054358cbd2d3bd9c665",
+        "vecnormalize": "2e0cf5938498b97c9dfaac3083afc284e9bb43a29ea16c9781e08876cd7608bd",
+        "resume": "d76243099b4341493b4df84284728a3292ac8bcea882bb7c95f49135986df497"
+      },
+      "final_observation_count": 500064.0001,
+      "final_reward_count": 500000.0001,
+      "observation_variance_range": [
+        1.9997440323639015e-10,
+        6.62747354029099
+      ]
+    },
+    "S4/seed-1": {
+      "training_decisions": 100000,
+      "checkpoints": 21,
+      "predecessor_sha256": "d17b08e81bbff95bd5373bcd0808f2c3d6e6ad3cfe99e14662acdc093d14bb50",
+      "final_hashes": {
+        "ppo": "95bdfb587eef5ea7ae4a5c7b679d0011bee897ebe9a81077ad2187364f4819d0",
+        "vecnormalize": "dd2d0c98cfd48eef19065380d614b9763636cec726db61f8807dfc45eb39e818",
+        "resume": "63ba43eba05a653852c8b4210c8365068d1dc2beb440870946898447a14e75f6"
+      },
+      "final_observation_count": 500064.0001,
+      "final_reward_count": 500000.0001,
+      "observation_variance_range": [
+        1.9997440323639015e-10,
+        6.315688926851255
+      ]
+    },
+    "S4/seed-2": {
+      "training_decisions": 100000,
+      "checkpoints": 21,
+      "predecessor_sha256": "ee433b3263941773ffebafe006d053b88073cf588ed0b5fd06ebb2ac858d3252",
+      "final_hashes": {
+        "ppo": "c92467425ba4ff5a202602cc7432208c1525228743580748ebe336da52a0128a",
+        "vecnormalize": "3426829c3148df224cd0352b0ccb48d72879c68ece582bcfc14acbaca734801d",
+        "resume": "92a53e4df9202eb8ae95d0958397d37ef24b568749d107d3acc9d1943521d2d9"
+      },
+      "final_observation_count": 500064.0001,
+      "final_reward_count": 500000.0001,
+      "observation_variance_range": [
+        1.9997440323639015e-10,
+        6.085921636904671
+      ]
+    },
+    "S4/seed-3": {
+      "training_decisions": 100000,
+      "checkpoints": 21,
+      "predecessor_sha256": "83c6f109ac47e43ecca64e67ba0ac7bfe3cf289804d3f7b472ace883ad5c0e63",
+      "final_hashes": {
+        "ppo": "96e4cc5f8e666ecabf1585ceef08db72af1fad82cd613139d011a82faabab6f1",
+        "vecnormalize": "3e66c83b18bd0e1304f6abea61e4dbd9a2d571bc138ab84242da80978b6fc206",
+        "resume": "5de1cd93ca0a4358140d5e966b8eb45a2a17d3605c113061f8bd3bc49e9f3a68"
+      },
+      "final_observation_count": 500064.0001,
+      "final_reward_count": 500000.0001,
+      "observation_variance_range": [
+        1.9997440323639015e-10,
+        5.3630648056792465
+      ]
+    },
+    "S4/seed-4": {
+      "training_decisions": 100000,
+      "checkpoints": 21,
+      "predecessor_sha256": "7ed8272aa1c5b254d50d27e47d67fcd72418467c4c034cb2a47289ed97565dea",
+      "final_hashes": {
+        "ppo": "82349597b2a2c696ec0109311b7bcb7c4e81762c89c4332a7a5dba1d02155509",
+        "vecnormalize": "3cd94dd438d3074c4fb386cf9fe61b6b41f7e8c33e111aadb53b4d7fdb422e20",
+        "resume": "29721639f27f1896332435bc55000fdb6a28378970316f7b07453f568fe9519b"
+      },
+      "final_observation_count": 500064.0001,
+      "final_reward_count": 500000.0001,
+      "observation_variance_range": [
+        1.9997440323639015e-10,
+        7.169302085520375
+      ]
+    },
+    "S5/seed-0": {
+      "training_decisions": 150000,
+      "checkpoints": 31,
+      "predecessor_sha256": "0380d97b38909e3713b537c204b2c57876a45322eaba2054358cbd2d3bd9c665",
+      "final_hashes": {
+        "ppo": "3b772d1e3011e1255b53ce88008d1e7a60403d2b50e391e51f9f6ca7fa1d0abe",
+        "vecnormalize": "c0c4a554be15cb4baa7ca29792ef43fe25e63536e7d641acf54b553ae94151d1",
+        "resume": "aff40b825a8bcd7426f026fdadf3f439cbb0b21aa3b81ba64c42dbff1b9a49e6"
+      },
+      "final_observation_count": 650080.0001000001,
+      "final_reward_count": 650000.0001000001,
+      "observation_variance_range": [
+        1.538272212414126e-10,
+        6.570858139713678
+      ]
+    },
+    "S5/seed-1": {
+      "training_decisions": 150000,
+      "checkpoints": 31,
+      "predecessor_sha256": "95bdfb587eef5ea7ae4a5c7b679d0011bee897ebe9a81077ad2187364f4819d0",
+      "final_hashes": {
+        "ppo": "253b9e052161579d99c151c33fa484226b54c7a7e06eef03d3dfbb7327f98ebd",
+        "vecnormalize": "6cf5adf8522c27834d0e4b5dcd488a95d80b1656bb9bb1de5ef901f5eba08f27",
+        "resume": "dc345b7ae802ae56780922e100e99491f25bd2c7703fbadeb2010a6c34ca7915"
+      },
+      "final_observation_count": 650080.0001000001,
+      "final_reward_count": 650000.0001000001,
+      "observation_variance_range": [
+        3.076544424591528e-10,
+        6.222224410900966
+      ]
+    },
+    "S5/seed-2": {
+      "training_decisions": 150000,
+      "checkpoints": 31,
+      "predecessor_sha256": "c92467425ba4ff5a202602cc7432208c1525228743580748ebe336da52a0128a",
+      "final_hashes": {
+        "ppo": "aebaaf2d1ac2bcfc754b198b80f20316841d8e5321e29e8643eb8ece54cfc3e6",
+        "vecnormalize": "408d9d6984770d5216b0c845880b6f404b2627b002c5b523a17639ad597372d9",
+        "resume": "6eb528ba75605112a415a51467ae3587bfd9d2a5f6736d5043af98c23731977c"
+      },
+      "final_observation_count": 650080.0001000001,
+      "final_reward_count": 650000.0001000001,
+      "observation_variance_range": [
+        3.076544424591528e-10,
+        6.089119076915605
+      ]
+    },
+    "S5/seed-3": {
+      "training_decisions": 150000,
+      "checkpoints": 31,
+      "predecessor_sha256": "96e4cc5f8e666ecabf1585ceef08db72af1fad82cd613139d011a82faabab6f1",
+      "final_hashes": {
+        "ppo": "ed3c2dba0a8f364aec28dd225217841388aa52cf5c10f29c49a0df15a274188d",
+        "vecnormalize": "17f6181eeb202b13800d8c2d17447482c2f8b9fac425f58f4531447ca55d136a",
+        "resume": "0171b285fc5df2f075d35a374ca3cd253b4042edababacb85fd24a8755b4ad02"
+      },
+      "final_observation_count": 650080.0001000001,
+      "final_reward_count": 650000.0001000001,
+      "observation_variance_range": [
+        1.538272212414126e-10,
+        5.4855364585400705
+      ]
+    },
+    "S5/seed-4": {
+      "training_decisions": 150000,
+      "checkpoints": 31,
+      "predecessor_sha256": "82349597b2a2c696ec0109311b7bcb7c4e81762c89c4332a7a5dba1d02155509",
+      "final_hashes": {
+        "ppo": "3b6d7f658fa58f393d5b6183bce828c99debd6beb5b7c61602dbfaa3dfd8314a",
+        "vecnormalize": "ee895fc72d6b18d4cd47caee719666fe43ef2163d9b5d16659e947159702fd10",
+        "resume": "9f9e74234c0967223ebf14ef80f3d73697887ca7e285db349283a8c4159a97d9"
+      },
+      "final_observation_count": 650080.0001000001,
+      "final_reward_count": 650000.0001000001,
+      "observation_variance_range": [
+        1.538272212414126e-10,
+        6.881870115192706
+      ]
+    },
+    "X1/seed-0": {
+      "training_decisions": 50000,
+      "checkpoints": 11,
+      "predecessor_sha256": "5ff7bd7201e1057ed68433efd9997782f68d2d94fff431ba4865902ea38ae2aa",
+      "final_hashes": {
+        "ppo": "d437192feb5d3809f26f9ed2a84c59a79c453f9da79de880aa22a3c9bc473a8c",
+        "vecnormalize": "300faee2c21af70e3e254ccf51a3fd3a44b1afb8a366323c4789ac51edb3cf8e",
+        "resume": "6fbc3382d2fb9c1caa831c062cb38d6685e9b86e96a8c3a0c376f97a6e6eaa79"
+      },
+      "final_observation_count": 200024.0001,
+      "final_reward_count": 200000.0001,
+      "observation_variance_range": [
+        4.999400069491997e-10,
+        6.714610474666923
+      ]
+    },
+    "X1/seed-1": {
+      "training_decisions": 50000,
+      "checkpoints": 11,
+      "predecessor_sha256": "1db547aeee5bb1b26b8ad12d2debcd6862633e58a77cd390740eed419dd62186",
+      "final_hashes": {
+        "ppo": "d816c8248b898608e0e102bc3a488b44c192f15902fcacbf37ceb4b027be3bac",
+        "vecnormalize": "cf66cddfaa613e0107495939ae7e0a23c8d79b7528dc8f0014bcb4a7b423f784",
+        "resume": "b9aabb75e6a92be93be8342a3094338bc160912e94eed38cae65f0480e8d6691"
+      },
+      "final_observation_count": 200024.0001,
+      "final_reward_count": 200000.0001,
+      "observation_variance_range": [
+        4.999400069491997e-10,
+        6.439645882015131
+      ]
+    },
+    "X1/seed-2": {
+      "training_decisions": 50000,
+      "checkpoints": 11,
+      "predecessor_sha256": "4996c9efdc71a85cb47776cbc659bffc30877a2b36efd37701d352b198348462",
+      "final_hashes": {
+        "ppo": "d0d4f9be4eea0c7fd34a11ec52bf32fb54642d515daa8505629c1b96dea287a3",
+        "vecnormalize": "d83b0e35ba0af7644de9b31192892f01e3bbe2aeb281586634d005f9b4302f55",
+        "resume": "a9578177df3e23bcd699b0dcac9f6e63ad9e22c9855c183d947eafc04478fe73"
+      },
+      "final_observation_count": 200024.0001,
+      "final_reward_count": 200000.0001,
+      "observation_variance_range": [
+        4.999400069491997e-10,
+        6.649203055074667
+      ]
+    },
+    "X1/seed-3": {
+      "training_decisions": 50000,
+      "checkpoints": 11,
+      "predecessor_sha256": "23dc5912892a0dca59fd8546b3f0fb9991fd952752f8d0b690d32ab2650d43dd",
+      "final_hashes": {
+        "ppo": "e4c6ce3691141b1131c810c268869afb60a3338336ed66c451da1b2dd1f7784d",
+        "vecnormalize": "8fdce3ae209cab626b7d3c04c1e0f53cfb4086ef5a6681f35d952db64396521b",
+        "resume": "37720d6f25424fc4686bddb8ac757c07880574b2285cc1fc7bc43a09c14ab1bb"
+      },
+      "final_observation_count": 200024.0001,
+      "final_reward_count": 200000.0001,
+      "observation_variance_range": [
+        4.999400069491997e-10,
+        6.09006826271672
+      ]
+    },
+    "X1/seed-4": {
+      "training_decisions": 50000,
+      "checkpoints": 11,
+      "predecessor_sha256": "9f3bb0d53c380f148b8a34085cecab566bcee2bde3449337cbff1e3fe9e5d0cb",
+      "final_hashes": {
+        "ppo": "4b76e2a92326dc7fab88ee8416513c664515e906a4d2c61b6a4da57b9006edc1",
+        "vecnormalize": "3a11bfafcdb240f57033b0a360178cfac4918a76a9703740eb6be8b2ce4bb117",
+        "resume": "0b55171d2814a3d2cf221cf0663762adf52d25087ebef7db16e77eee3abce8cf"
+      },
+      "final_observation_count": 200024.0001,
+      "final_reward_count": 200000.0001,
+      "observation_variance_range": [
+        4.999400069491997e-10,
+        7.284021349299597
+      ]
+    }
+  }
+}
