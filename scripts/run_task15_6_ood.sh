@@ -34,13 +34,14 @@ if [[ ! -f "$record" ]]; then
     [[ -z $(git status --porcelain) ]] || { printf 'Commit the catalog and runner before archiving.\n' >&2; exit 1; }
     revision=$(git rev-parse HEAD)
     catalog_commit=$(git log -1 --format=%H -- "$catalog")
-    [[ "$catalog_commit" == "$revision" ]]
+    [[ -n "$catalog_commit" ]]
+    git diff --quiet "$catalog_commit" "$revision" -- "$catalog"
     state="$HOME/.local/state/uav-avoidance/task15-6"
     mkdir -p "$state"
     snapshot=$(mktemp -d "$state/$revision.XXXXXXXX")
     git archive "$revision" src tests scenarios assets configs scripts docs/task15-6-ood-protocol.md |
         tar -x -C "$snapshot"
-    python3 - "$snapshot" "$revision" "$out" <<'PY'
+    python3 - "$snapshot" "$revision" "$catalog_commit" "$out" <<'PY'
 from datetime import datetime, timedelta, timezone
 from hashlib import file_digest
 import json
@@ -50,7 +51,7 @@ import shutil
 import subprocess
 import sys
 
-snapshot, revision, out = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])
+snapshot, revision, catalog_commit, out = Path(sys.argv[1]), sys.argv[2], sys.argv[3], Path(sys.argv[4])
 frozen = Path("results/task13-22-full-chain")
 prior = json.loads((frozen / "launch.json").read_text())
 runtime = Path(prior["snapshot"]) / "runtime"
@@ -85,7 +86,7 @@ for seed in range(5):
         models[str(seed)][key] = field["sha256"]
 started = datetime.now(timezone.utc)
 data = {"scope": "out-of-distribution, descriptive, not part of the sealed test",
-        "catalog_commit": revision, "snapshot": str(snapshot), "image": prior["image"],
+        "catalog_commit": catalog_commit, "source_commit": revision, "snapshot": str(snapshot), "image": prior["image"],
         "catalog_sha256": digest(snapshot / "scenarios/ood_catalog_v1.json"),
         "protocol_sha256": digest(snapshot / "docs/task15-6-ood-protocol.md"),
         "runtime_source": str(runtime), "ledger_sha256": prior["ledger_sha256"], "models": models,
