@@ -68,21 +68,36 @@ def nearest_surface(obj, point):
     return tuple(x-y for x,y in zip(closest,p,strict=True)),obj.clearance(point)
 
 
-def passage_features(layout, position):
-    """Return world-frame XY offset and inner width for the S2 opening, in metres."""
-    if layout.family != "s2_narrow_passage":
-        return 0.0, 0.0, 0.0
-    walls = {obj.identifier: obj for obj in layout.solids}
-    lower, upper = walls.get("wall_lower"), walls.get("wall_upper")
-    if (lower is None or upper is None or lower.shape != "box" or upper.shape != "box"
-            or lower.center[0] != upper.center[0] or lower.half[0] != upper.half[0]):
-        raise DataUnavailableError("S2 opening requires two aligned passage walls")
+def _opening_geometry(lower, upper):
     lower_edge = lower.center[1] + lower.half[1]
     upper_edge = upper.center[1] - upper.half[1]
     width = upper_edge - lower_edge
     if not math.isfinite(width) or width <= 0.0:
-        raise DataUnavailableError("S2 opening requires a positive finite width")
-    return lower.center[0] - position[0], (lower_edge + upper_edge) / 2 - position[1], width
+        raise DataUnavailableError("Opening requires a positive finite width")
+    return (lower_edge + upper_edge) / 2, width
+
+
+def passage_features(layout, position):
+    """Return world-frame XY offset and inner width of the visible opening in metres."""
+    walls = {obj.identifier: obj for obj in layout.solids}
+    pairs = getattr(layout, "passage_pairs", ())
+    if pairs:
+        # The OOD corridor shares one side. Report the first gate whose
+        # trailing face has not passed the observer, using its outer wall's plane.
+        for lower_id, outer_id in pairs:
+            lower, outer = walls[lower_id], walls[outer_id]
+            if position[0] <= outer.center[0] + outer.half[0]:
+                center, width = _opening_geometry(lower, outer)
+                return outer.center[0] - position[0], center - position[1], width
+        return 0.0, 0.0, 0.0
+    if layout.family != "s2_narrow_passage":
+        return 0.0, 0.0, 0.0
+    lower, upper = walls.get("wall_lower"), walls.get("wall_upper")
+    if (lower is None or upper is None or lower.shape != "box" or upper.shape != "box"
+            or lower.center[0] != upper.center[0] or lower.half[0] != upper.half[0]):
+        raise DataUnavailableError("S2 opening requires two aligned passage walls")
+    center, width = _opening_geometry(lower, upper)
+    return lower.center[0] - position[0], center - position[1], width
 
 
 def observation(layout, tick, velocity, *, horizon, eps, margin, version="v1"):

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "scope": "out-of-distribution, descriptive, not part of the sealed test",
+  "environment": "v3",
+  "observation": "v2",
+  "nominal_altitude_m": 0.55,
+  "variations_per_map": 20,
+  "seed_base": 400000,
+  "map_seed_stride": 100,
+  "endpoint_xy_jitter_m": [0.06, 0.08],
+  "maps": [
+    {
+      "id": "ood_slalom",
+      "description": "Three differently sized solids staggered around the direct route.",
+      "threat_count": 3,
+      "start_xy": [-3.9, 0.0],
+      "goal_xy": [3.9, 0.0],
+      "oracle_waypoints_xy": [[-3.05, -1.65], [3.05, -1.65]],
+      "solids": [
+        {"id": "slalom_a", "shape": "box", "center": [-2.15, 0.32, 0.45], "half": [0.34, 0.38, 0.45]},
+        {"id": "slalom_b", "shape": "cylinder", "center": [0.0, -0.38, 0.56], "half": [0.45, 0.45, 0.56]},
+        {"id": "slalom_c", "shape": "box", "center": [2.15, 0.32, 0.32], "half": [0.50, 0.45, 0.32]}
+      ]
+    },
+    {
+      "id": "ood_l_wall",
+      "description": "Two joined walls form a concave L facing the approach.",
+      "threat_count": 2,
+      "start_xy": [-3.9, 0.35],
+      "goal_xy": [3.85, 0.35],
+      "oracle_waypoints_xy": [[-1.20, -1.62], [1.20, -1.62]],
+      "solids": [
+        {"id": "l_stem", "shape": "box", "center": [0.0, 0.68, 0.65], "half": [0.18, 1.24, 0.65]},
+        {"id": "l_arm", "shape": "box", "center": [-1.15, 1.75, 0.65], "half": [1.18, 0.17, 0.65]}
+      ]
+    },
+    {
+      "id": "ood_two_passages",
+      "description": "Two gates, 1.64 m and 1.32 m wide, share one longitudinal lower wall. This replaces four independent walls and uses three records.",
+      "threat_count": 3,
+      "start_xy": [-3.8, 1.35],
+      "goal_xy": [3.8, 1.35],
+      "oracle_waypoints_xy": [[-2.22, 0.56], [2.22, 0.56]],
+      "solids": [
+        {"id": "shared_lower", "shape": "box", "center": [0.0, -0.45, 0.65], "half": [2.0, 0.25, 0.65]},
+        {"id": "upper_first", "shape": "box", "center": [-1.20, 2.67, 0.65], "half": [0.24, 1.23, 0.65]},
+        {"id": "upper_second", "shape": "box", "center": [1.20, 2.51, 0.65], "half": [0.24, 1.39, 0.65]}
+      ],
+      "passage_pairs": [["shared_lower", "upper_first"], ["shared_lower", "upper_second"]]
+    },
+    {
+      "id": "ood_mover_zone",
+      "description": "A longitudinal opposing mover and one box-shaped virtual restricted zone. The mover is parallel to the route and no static solid is included.",
+      "threat_count": 2,
+      "start_xy": [-3.9, 0.0],
+      "goal_xy": [3.9, 0.0],
+      "oracle_waypoints_xy": [[-2.65, 1.92], [2.25, 1.92]],
+      "zones": [
+        {"id": "ood_zone", "shape": "box", "center": [0.65, 0.62, 0.65], "half": [0.55, 0.56, 0.65]}
+      ],
+      "motion": {
+        "volume": {"id": "ood_mover", "shape": "box", "center": [2.3, -0.28, 0.5], "half": [0.27, 0.27, 0.35]},
+        "velocity": [-0.38, 0.0, 0.0],
+        "delay_s": 7.8,
+        "duration_s": 10.0
+      }
+    },
+    {
+      "id": "ood_mixed_heights",
+      "description": "One 1.50 m tall box and two low solids, 0.25 m and 0.38 m.",
+      "threat_count": 3,
+      "start_xy": [-3.9, 0.0],
+      "goal_xy": [3.9, 0.0],
+      "oracle_waypoints_xy": [[-2.20, -1.45], [2.35, -1.45]],
+      "solids": [
+        {"id": "tall_box", "shape": "box", "center": [-0.85, 0.05, 0.75], "half": [0.36, 0.55, 0.75]},
+        {"id": "low_box", "shape": "box", "center": [0.65, -0.20, 0.125], "half": [0.37, 0.40, 0.125]},
+        {"id": "low_cylinder", "shape": "cylinder", "center": [1.8, 0.72, 0.19], "half": [0.42, 0.42, 0.19]}
+      ]
+    }
+  ]
+}

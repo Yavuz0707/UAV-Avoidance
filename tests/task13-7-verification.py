@@ -53,8 +53,9 @@ def _steer(position,target,speed):
 class ValidationWitness:
     """Waypoint tracking for validation only; no policy benchmark uses it."""
 
-    def __init__(self, spec, *, altitude_hold=False):
-        require_validation(spec)
+    def __init__(self, spec, *, altitude_hold=False, allow_ood=False):
+        if not (allow_ood and spec.layout.split == "ood"):
+            require_validation(spec)
         self.route = list(spec.route[1:])
         self.cursor = 0
         self.altitude_hold = altitude_hold
